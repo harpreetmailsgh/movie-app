@@ -8,7 +8,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.harpreetmails.moviedeck"
+      "package": "com.harpreetmails.moviedeck",
+      "versionCode": 1
     },
     "experiments": {
       "typedRoutes": true
