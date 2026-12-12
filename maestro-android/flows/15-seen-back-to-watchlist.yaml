@@ -1,0 +1,27 @@
+# T15 Seen screen: in Cards view, swiping a movie up sends it back to the
+# Watchlist (Nov 18 change).
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- tapOn: "List view"
+- swipe:
+    from:
+      text: "12 Angry Men"
+    direction: LEFT
+- tapOn: "✓ Seen"
+- runFlow: ../shared/tab-seen.yaml
+- tapOn: "Cards view"
+- extendedWaitUntil:
+    visible: "12 Angry Men"
+    timeout: 10000
+- takeScreenshot: 15a-seen-cards
+- swipe:
+    from:
+      text: "12 Angry Men"
+    direction: UP
+- waitForAnimationToEnd:
+    timeout: 5000
+- assertNotVisible: "12 Angry Men"
+- runFlow: ../shared/tab-watchlist.yaml
+- tapOn: "List view"
+- assertVisible: "12 Angry Men"

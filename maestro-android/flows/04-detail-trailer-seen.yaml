@@ -1,0 +1,37 @@
+# T04 Open a movie's details, play its trailer, then mark it Seen from
+# the details screen; it leaves the Watchlist and shows in Seen.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- tapOn: "Tiles view"
+- tapOn: "The Dark Knight"
+- extendedWaitUntil:
+    visible: "Trailer ▶"
+    timeout: 15000
+- assertVisible: "Trash"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 04a-details
+- tapOn: "Trailer ▶"
+- extendedWaitUntil:
+    visible: "(✕ Done|We couldn't find a trailer.*)"
+    timeout: 30000
+- assertVisible: "✕ Done"
+- waitForAnimationToEnd:
+    timeout: 10000
+- takeScreenshot: 04b-trailer
+- tapOn: "✕ Done"
+- extendedWaitUntil:
+    visible: "Trailer ▶"
+    timeout: 10000
+- tapOn:
+    text: "Seen"
+    rightOf:
+      text: "Trailer ▶"
+- extendedWaitUntil:
+    notVisible: "Trailer ▶"
+    timeout: 10000
+- assertNotVisible: "The Dark Knight"
+- runFlow: ../shared/tab-seen.yaml
+- assertVisible: "The Dark Knight"
+- takeScreenshot: 04c-seen-has-it

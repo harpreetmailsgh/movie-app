@@ -1,0 +1,29 @@
+# T14 Changes survive closing and reopening the app, and the privacy
+# sheet does not come back.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- tapOn: "List view"
+- swipe:
+    from:
+      text: "12 Angry Men"
+    direction: LEFT
+- tapOn: "✓ Seen"
+- extendedWaitUntil:
+    notVisible: "12 Angry Men"
+    timeout: 5000
+- stopApp
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    clearState: false
+- extendedWaitUntil:
+    visible: "Watchlist"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 8000
+- assertNotVisible: "Your privacy"
+- assertVisible: "The Shawshank Redemption"
+- assertNotVisible: "12 Angry Men"
+- runFlow: ../shared/tab-seen.yaml
+- assertVisible: "12 Angry Men"
+- takeScreenshot: 14-after-relaunch

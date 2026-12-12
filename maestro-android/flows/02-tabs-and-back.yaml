@@ -1,0 +1,28 @@
+# T02 Every tab opens; Add Movie opens as a sheet and the Android back
+# button closes it (instead of closing the app).
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-trending.yaml
+- extendedWaitUntil:
+    notVisible: "Finding what's trending…"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 02a-trending
+- assertNotVisible: "Couldn.t load trending movies.*"
+- runFlow: ../shared/tab-seen.yaml
+- assertVisible: "Nothing here yet\\.?"
+- takeScreenshot: 02b-seen-empty
+- runFlow: ../shared/tab-settings.yaml
+- assertVisible: "Settings"
+- assertVisible: "Save My Movie v1\\.6\\.33"
+- takeScreenshot: 02c-settings
+- runFlow: ../shared/open-add.yaml
+- assertVisible: "Paste a link from YouTube"
+- takeScreenshot: 02d-add-movie
+- back
+- extendedWaitUntil:
+    notVisible: "Search by title"
+    timeout: 10000
+- assertVisible: "Save My Movie v1\\.6\\.33"

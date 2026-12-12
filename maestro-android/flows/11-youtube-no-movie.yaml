@@ -1,0 +1,15 @@
+# T11 A YouTube Short with no movie in it says so and adds nothing.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/open-add.yaml
+- tapOn: "Paste link"
+- inputText: "https://www.youtube.com/shorts/kK9jr1CxROs"
+- hideKeyboard
+- tapOn: "Fetch"
+- extendedWaitUntil:
+    visible: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
+    timeout: 300000
+- takeScreenshot: 11-outcome
+- assertVisible: "Could not fetch any movie in this video\\."
+- assertNotVisible: "Added to your watchlist.*"

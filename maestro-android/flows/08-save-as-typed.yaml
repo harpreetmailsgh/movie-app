@@ -1,0 +1,23 @@
+# T08 Search with no match shows the no-match text and lets you save the
+# title exactly as typed.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/open-add.yaml
+- tapOn: "Search movies"
+- inputText: "Qwzx Placeholder Film"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "No matches.*"
+    timeout: 45000
+- takeScreenshot: 08a-no-matches
+- tapOn: ".*Save .Qwzx Placeholder Film. exactly as typed.*"
+- extendedWaitUntil:
+    notVisible: "Search by title"
+    timeout: 15000
+- runFlow: ../shared/tab-watchlist.yaml
+- tapOn: "List view"
+- extendedWaitUntil:
+    visible: "Qwzx Placeholder Film"
+    timeout: 15000
+- takeScreenshot: 08b-saved-as-typed

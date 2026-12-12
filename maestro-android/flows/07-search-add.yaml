@@ -1,0 +1,20 @@
+# T07 Add Movie: search a title, tap the result, it lands in Watchlist.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/open-add.yaml
+- tapOn: "Search movies"
+- inputText: "Inception"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "^Inception$"
+    timeout: 45000
+- takeScreenshot: 07a-search-results
+- tapOn: "^Inception$"
+- extendedWaitUntil:
+    notVisible: "Search by title"
+    timeout: 15000
+- runFlow: ../shared/tab-watchlist.yaml
+- tapOn: "List view"
+- assertVisible: "Inception"
+- takeScreenshot: 07b-watchlist-with-inception

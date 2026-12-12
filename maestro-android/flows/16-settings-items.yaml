@@ -1,0 +1,39 @@
+# T16 Settings on Android: no Apple sign-in, privacy policy opens and
+# Back returns, feedback sheet opens and closes, Replay guide works.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-settings.yaml
+- assertNotVisible: "Sign in with Apple"
+- scrollUntilVisible:
+    element:
+      text: "Read Privacy Policy"
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: 16a-settings-bottom
+- tapOn: "Read Privacy Policy"
+- extendedWaitUntil:
+    visible: "Privacy Policy"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 16b-privacy-policy
+- back
+- extendedWaitUntil:
+    visible: "Send feedback"
+    timeout: 10000
+- tapOn: "Send feedback"
+- extendedWaitUntil:
+    visible: "Tell us what.*"
+    timeout: 10000
+- takeScreenshot: 16c-feedback
+- tapOn: "Done"
+- extendedWaitUntil:
+    notVisible: "Tell us what.*"
+    timeout: 10000
+- tapOn: "Replay guide"
+- extendedWaitUntil:
+    visible: "Guide enabled.*"
+    timeout: 5000
+- tapOn: "(?i)ok"
+- assertVisible: "Settings"

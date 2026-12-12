@@ -1,0 +1,30 @@
+# T10 Core feature: paste a YouTube Shorts link about a movie, the app
+# finds the movie(s) and adds them to the Watchlist.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/open-add.yaml
+- tapOn: "Paste link"
+- inputText: "https://youtube.com/shorts/JeHimZxgX48"
+- hideKeyboard
+- tapOn: "Fetch"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 10a-processing
+- extendedWaitUntil:
+    visible: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
+    timeout: 300000
+- scrollUntilVisible:
+    element:
+      text: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins).*"
+    direction: DOWN
+    timeout: 10000
+    optional: true
+- takeScreenshot: 10b-outcome
+- assertVisible: "Added to your watchlist.*"
+- scrollUntilVisible:
+    element:
+      text: ".*Recent videos.*"
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: 10c-recent-videos

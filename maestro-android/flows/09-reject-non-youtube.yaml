@@ -1,0 +1,13 @@
+# T09 A non-YouTube link is rejected with a clear message.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/open-add.yaml
+- tapOn: "Paste link"
+- inputText: "https://www.instagram.com/reel/abc123/"
+- hideKeyboard
+- tapOn: "Fetch"
+- extendedWaitUntil:
+    visible: ".*Only YouTube videos supported.*"
+    timeout: 20000
+- takeScreenshot: 09-rejected

@@ -1,0 +1,26 @@
+# T01 Fresh install: app opens, privacy sheet shows once, Watchlist
+# appears with the 5 seeded movies as a swipe deck (Cards view).
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    clearState: true
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 01a-privacy-sheet
+- assertVisible: "Read the full Privacy Policy"
+- tapOn: "Continue"
+- extendedWaitUntil:
+    notVisible: "Loading posters…"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "The Shawshank Redemption"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 01b-watchlist-cards
+- assertVisible: "Watchlist"
+- assertNotVisible: "Your privacy"
