@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   build:
+    if: ${{ !contains(github.event.head_commit.message, '[eas]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -91,8 +92,47 @@ jobs:
           name: app-apk
           path: app.apk
 
+  build-eas:
+    # Alternative: Expo cloud build (uses one EAS build credit). Used when
+    # the commit message contains [eas].
+    if: ${{ contains(github.event.head_commit.message, '[eas]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Write .env.production (same keys as the store builds)
+        run: |
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\n' \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
+      - name: EAS build (Android preview APK)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx eas-cli build --platform android --profile preview --non-interactive --wait --json > eas-build.json
+          node -e "const d=require('./eas-build.json'); const b=Array.isArray(d)?d[0]:d; console.log(b.id); require('fs').appendFileSync(process.env.GITHUB_ENV,'BUILD_ID='+b.id+'\\n');"
+      - name: Download APK
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx eas-cli build:download --build-id "$BUILD_ID" --json > download.json
+          cp "$(node -e "console.log(require('./download.json').path)")" app.apk
+          ls -lh app.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-apk
+          path: app.apk
+
   test:
-    needs: build
+    needs: [build, build-eas]
+    if: ${{ always() && (needs.build.result == 'success' || needs.build-eas.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
