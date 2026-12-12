@@ -62,15 +62,23 @@ jobs:
         if: steps.apkcache.outputs.cache-hit != 'true'
         run: npx expo prebuild --platform android --no-install --clean
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Gradle cache
         if: steps.apkcache.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('package-lock.json') }}
 
       - name: Gradle assembleRelease (x86_64 only, debug-signed)
         if: steps.apkcache.outputs.cache-hit != 'true'
         working-directory: android
         env:
           NODE_ENV: production
-        run: ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace
+        run: |
+          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon || \
+          { echo "Retrying once (plugin download problems are often temporary)"; sleep 30; ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace; }
 
       - name: Copy APK
         if: steps.apkcache.outputs.cache-hit != 'true'
