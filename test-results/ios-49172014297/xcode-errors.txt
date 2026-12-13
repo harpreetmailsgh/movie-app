@@ -1,0 +1,12 @@
+/Users/runner/work/movie-app/movie-app/node_modules/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/RuntimeScheduler.h:53:26: error: 'RuntimeScheduler' cannot be annotated with either SWIFT_RETURNS_RETAINED or SWIFT_RETURNS_UNRETAINED because it is not returning a SWIFT_SHARED_REFERENCE type
+  SWIFT_RETURNS_RETAINED RuntimeScheduler(void *scheduler, ScheduleFn fn) noexcept
+                         ^
+/Users/runner/work/movie-app/movie-app/node_modules/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/RuntimeScheduler.h:61:26: error: 'RuntimeScheduler' cannot be annotated with either SWIFT_RETURNS_RETAINED or SWIFT_RETURNS_UNRETAINED because it is not returning a SWIFT_SHARED_REFERENCE type
+  SWIFT_RETURNS_RETAINED RuntimeScheduler() {}
+                         ^
+Failed frontend command:
+--
+The following build commands failed:
+	PhaseScriptExecution [CP-User]\ Build\ ExpoModulesJSI\ xcframework /Users/runner/work/movie-app/movie-app/ios/build/Build/Intermediates.noindex/Pods.build/Release-iphonesimulator/ExpoModulesJSI.build/Script-46EB2E0001E6D0.sh (in target 'ExpoModulesJSI' from project 'Pods')
+	Building workspace SaveMyMovie with scheme SaveMyMovie and configuration Release
+(2 failures)
