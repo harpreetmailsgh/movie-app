@@ -19,7 +19,7 @@ jobs:
           version: latest
       - name: Start a local Supabase
         run: |
-          mkdir -p /tmp/sb && cd /tmp/sb && supabase init --force >/dev/null
+          mkdir -p /tmp/sb && cd /tmp/sb && supabase --version && (supabase init 2>&1 | tail -3); ls -R supabase | head
           sed -i 's/^enable_anonymous_sign_ins = false/enable_anonymous_sign_ins = true/' supabase/config.toml
           mkdir -p supabase/functions
           cp -r "$GITHUB_WORKSPACE/supabase/functions/buzz-around" supabase/functions/
