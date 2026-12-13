@@ -1,0 +1,51 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on test
+ > Flow 23-discover-genres
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top movie picks from top creators" is visible... COMPLETED
+Tap on "Comedy genre"... COMPLETED
+Assert that "Comedies that never get old" is visible... COMPLETED
+Assert that "Fresh finds" is visible... COMPLETED
+Assert that "Handpicked" is not visible... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is not visible... COMPLETED
+Take screenshot 23a-comedy-fresh-only... COMPLETED
+Tap on "Action genre"... COMPLETED
+Assert that "Action movies with perfect fights" is visible... COMPLETED
+Assert that "Comedies that never get old" is not visible... COMPLETED
+Take screenshot 23b-action... COMPLETED
+Swipe from (85%, 19%) to (15%, 19%) in 500 ms... COMPLETED
+Swipe from (85%, 19%) to (15%, 19%) in 500 ms... COMPLETED
+Assert that "Psychological thriller genre" is visible... COMPLETED
+Tap on "Psychological thriller genre"... COMPLETED
+Assert that "Psychological thrillers that mess with you" is visible... COMPLETED
+Assert that "Handpicked" is not visible... COMPLETED
+Take screenshot 23c-psych-thriller-long-video... COMPLETED
+Swipe from (85%, 19%) to (15%, 19%) in 500 ms... COMPLETED
+Swipe from (85%, 19%) to (15%, 19%) in 500 ms... COMPLETED
+Assert that "Sci-fi genre" is visible... COMPLETED
+Tap on "Sci-fi genre"... COMPLETED
+Assert that "Sci-fi movies to watch next" is visible... COMPLETED
+Assert that "Mind-blowing sci-fi picks" is visible... COMPLETED
+Take screenshot 23d-scifi... COMPLETED
+Swipe from (15%, 19%) to (85%, 19%) in 500 ms... COMPLETED
+Swipe from (15%, 19%) to (85%, 19%) in 500 ms... COMPLETED
+Assert that "All genre" is visible... COMPLETED
+Tap on "All genre"... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is visible... COMPLETED
+Assert that "Handpicked" is visible... COMPLETED
+Scrolling DOWN until "Psychological thrillers that mess with you" is visible with speed 40, visibility percentage 100%, timeout 30000 ms, with centering disabled... COMPLETED
+Take screenshot 23e-all-scrolled... COMPLETED
