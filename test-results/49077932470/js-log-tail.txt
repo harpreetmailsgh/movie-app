@@ -1,0 +1,4 @@
+12-13 06:44:57.234 I/ReactNativeJS( 3523): Running "main"
+12-13 06:49:06.703 I/ReactNativeJS( 3523): [deckdbg] grant
+12-13 06:49:06.784 I/ReactNativeJS( 3523): [deckdbg] move#1 dx=0 dy=-44
+12-13 06:49:07.252 I/ReactNativeJS( 3523): [deckdbg] release moves=5 dx=0 dy=-412 dir=up
