@@ -1,0 +1,24 @@
+# iOS: a normal user's share (the link the share extension opens) imports as before, no admin card.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- openLink: "movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FjbYNrTUlf1U"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Paste a link from YouTube"
+    timeout: 30000
+- assertNotVisible: "Add to Buzz Around"
+- assertNotVisible: "Pick a genre.*"
+- takeScreenshot: 12a-opened-from-share
+- extendedWaitUntil:
+    visible: ".*(Finding the movies in this video|Added to your watchlist|Could not fetch any movie|Processing|Queued).*"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
+    timeout: 300000
+- takeScreenshot: 12b-outcome
+- assertVisible: "Added to your watchlist.*"

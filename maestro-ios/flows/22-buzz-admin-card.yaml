@@ -1,0 +1,30 @@
+# iOS: admin card via the link the share extension opens; Yes sends. (Daily-limit message is covered on Android and by the server test.)
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- openLink: "movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FjbYNrTUlf1U&buzzAdminTest=1"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Pick a genre\\. The video goes into Handpicked for 10 days\\."
+    timeout: 30000
+- assertVisible: "Add to my watchlist instead"
+- assertNotVisible: ".*Finding the movies in this video.*"
+- takeScreenshot: 22a-admin-card
+- tapOn: "Genre Horror"
+- tapOn:
+    text: "Add to Buzz Around"
+    index: 1
+- extendedWaitUntil:
+    visible: "Send a notification to users\\?"
+    timeout: 15000
+- assertVisible: "Added to Buzz Around"
+- takeScreenshot: 22b-ask-notification
+- tapOn: "Yes, send notification"
+- extendedWaitUntil:
+    visible: "Notification sent to 3 devices\\."
+    timeout: 10000
+- takeScreenshot: 22c-notification-sent

@@ -1,0 +1,15 @@
+# Marks 12 Angry Men as Seen from its details screen (no row swipe).
+appId: com.harpreetmails.moviedeck
+---
+- tapOn: "Tiles view"
+- tapOn: "12 Angry Men"
+- extendedWaitUntil:
+    visible: "Trailer ▶"
+    timeout: 15000
+- tapOn:
+    text: "Seen"
+    rightOf:
+      text: "Trailer ▶"
+- extendedWaitUntil:
+    notVisible: "Trailer ▶"
+    timeout: 10000

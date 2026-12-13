@@ -1,0 +1,61 @@
+# T23 Every genre chip: Comedy has only automatic picks (Handpicked
+# heading hidden, Fresh finds shown), Action, Psychological thriller
+# (one long video, full width), Sci-fi; then back to All.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top movie picks from top creators"
+    timeout: 15000
+- tapOn: "Comedy genre"
+- extendedWaitUntil:
+    visible: "Comedies that never get old"
+    timeout: 5000
+- assertVisible: "Fresh finds"
+- assertNotVisible: "Handpicked"
+- assertNotVisible: "5 horror movies that ruined my sleep"
+- takeScreenshot: 23a-comedy-fresh-only
+- tapOn: "Action genre"
+- extendedWaitUntil:
+    visible: "Action movies with perfect fights"
+    timeout: 5000
+- assertNotVisible: "Comedies that never get old"
+- takeScreenshot: 23b-action
+- scrollUntilVisible:
+    element: "Psychological thriller genre"
+    direction: RIGHT
+    timeout: 10000
+    centerElement: false
+- tapOn: "Psychological thriller genre"
+- extendedWaitUntil:
+    visible: "Psychological thrillers that mess with you"
+    timeout: 5000
+- assertNotVisible: "Handpicked"
+- takeScreenshot: 23c-psych-thriller-long-video
+- scrollUntilVisible:
+    element: "Sci-fi genre"
+    direction: RIGHT
+    timeout: 10000
+    centerElement: false
+- tapOn: "Sci-fi genre"
+- extendedWaitUntil:
+    visible: "Sci-fi movies to watch next"
+    timeout: 5000
+- assertVisible: "Mind-blowing sci-fi picks"
+- takeScreenshot: 23d-scifi
+- scrollUntilVisible:
+    element: "All genre"
+    direction: LEFT
+    timeout: 10000
+    centerElement: false
+- tapOn: "All genre"
+- extendedWaitUntil:
+    visible: "5 horror movies that ruined my sleep"
+    timeout: 5000
+- assertVisible: "Handpicked"
+- scrollUntilVisible:
+    element: "Psychological thrillers that mess with you"
+    direction: DOWN
+    timeout: 30000
+- takeScreenshot: 23e-all-scrolled

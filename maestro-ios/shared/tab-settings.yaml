@@ -1,0 +1,12 @@
+appId: com.harpreetmails.moviedeck
+---
+- runFlow:
+    when:
+      visible: ".*Settings, tab.*"
+    commands:
+      - tapOn: ".*Settings, tab.*"
+- runFlow:
+    when:
+      notVisible: ".*Settings, tab.*"
+    commands:
+      - tapOn: "Settings"

@@ -1,0 +1,6 @@
+appId: com.harpreetmails.moviedeck
+---
+- tapOn: ".*Add Movie, tab.*"
+- extendedWaitUntil:
+    visible: "Search by title"
+    timeout: 15000
