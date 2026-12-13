@@ -1,0 +1,12 @@
+12-13 01:53:34.173 I/ReactNativeJS( 3664): Running "main"
+12-13 01:59:27.741 I/ReactNativeJS( 4512): Running "main"
+12-13 02:03:15.566 I/ReactNativeJS( 5165): Running "main"
+12-13 02:07:26.550 I/ReactNativeJS( 5766): Running "main"
+12-13 02:10:40.398 I/ReactNativeJS( 6369): Running "main"
+12-13 02:14:25.694 I/ReactNativeJS( 7022): Running "main"
+12-13 02:17:01.393 I/ReactNativeJS( 7022): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 02:22:30.874 I/ReactNativeJS( 7726): Running "main"
+12-13 02:26:07.170 I/ReactNativeJS( 8078): Running "main"
+12-13 02:26:32.566 I/ReactNativeJS( 8562): Running "main"
+12-13 02:31:40.545 I/ReactNativeJS( 9192): Running "main"
+12-13 02:35:44.031 I/ReactNativeJS( 9768): Running "main"

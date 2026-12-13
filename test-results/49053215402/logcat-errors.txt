@@ -1,0 +1,278 @@
+12-13 01:52:50.980 W/ziparchive( 2680): Unable to open '/data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.dm': No such file or directory
+12-13 01:52:50.980 W/ziparchive( 2680): Unable to open '/data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.dm': No such file or directory
+12-13 01:52:51.367 W/dex2oat64( 2691): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk --oat-fd=8 --oat-location=/data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.harpreetmails.moviedeck,app-version-name:1.6.33,app-version-code:1,art-version:350820300
+12-13 01:52:51.616 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QbXZj3M2KY-WjDRn6hUsjw==/com.harpreetmails.moviedeck-Yto8gJljWqniVefGv7-buA==/base.apk' with 1 weak references
+12-13 01:52:55.688 E/ActivityManager(  581): Failure starting process com.harpreetmails.moviedeck
+12-13 01:52:55.688 E/ActivityManager(  581): java.lang.SecurityException: Package com.harpreetmails.moviedeck is currently frozen!
+12-13 01:52:57.715 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 01:52:57.804 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 01:52:57.805 W/mails.moviedeck( 3029): Unexpected CPU variant for x86: x86_64.
+12-13 01:52:57.805 W/mails.moviedeck( 3029): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 01:52:57.807 E/mails.moviedeck( 3029): Not starting debugger since process cannot load the jdwp agent.
+12-13 01:52:57.828 W/AlarmManager(  581): Package com.harpreetmails.moviedeck, uid 10209 lost permission to set exact alarms!
+12-13 01:52:58.524 W/SoLoader( 3029): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 01:52:58.648 W/SQLiteLog( 1514): (28) double-quoted string literal: "com.harpreetmails.moviedeck"
+12-13 01:52:58.899 W/ndroid.settings( 1015): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 01:52:59.745 W/.gms.persistent( 1084): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 01:52:59.850 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 01:52:59.997 W/ogle.android.as( 1402): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 01:53:32.204 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 01:53:32.253 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 01:53:32.745 W/mails.moviedeck( 3664): Unexpected CPU variant for x86: x86_64.
+12-13 01:53:32.745 W/mails.moviedeck( 3664): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 01:53:32.747 E/mails.moviedeck( 3664): Not starting debugger since process cannot load the jdwp agent.
+12-13 01:53:32.848 W/SoLoader( 3664): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 01:53:33.716 W/InputManager-JNI(  581): Input channel object 'b259772 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 01:53:33.759 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 01:53:34.246 W/unknown:ReactNative( 3664): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 01:53:34.246 W/unknown:ReactNative( 3664): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 01:53:34.284 W/mails.moviedeck( 3664): Entry not found
+12-13 01:53:36.540 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 01:53:37.401 W/unknown:ReactNative( 3664): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 01:53:38.707 W/mails.moviedeck( 3664): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 01:54:06.486 W/InputManager-JNI(  581): Input channel object '5dc03db com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 01:54:07.094 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 01:58:56.525 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 01:59:24.514 W/ActivityTaskManager(  581): Force removing ActivityRecord{16b04f8 u0 com.harpreetmails.moviedeck/.MainActivity t19 f}}: app died, no saved state
+12-13 01:59:24.544 W/InputManager-JNI(  581): Input channel object 'e3f7a2b com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 01:59:24.574 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{eae5036 ActivityRecord{16b04f8 u0 com.harpreetmails.moviedeck/.MainActivity t19 f} isExiting}}
+12-13 01:59:24.577 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 01:59:24.895 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{e3f7a2b u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 01:59:26.213 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 01:59:26.261 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 01:59:26.721 W/mails.moviedeck( 4512): Unexpected CPU variant for x86: x86_64.
+12-13 01:59:26.721 W/mails.moviedeck( 4512): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 01:59:26.725 E/mails.moviedeck( 4512): Not starting debugger since process cannot load the jdwp agent.
+12-13 01:59:26.976 W/SoLoader( 4512): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 01:59:27.538 W/InputManager-JNI(  581): Input channel object 'be91450 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 01:59:27.561 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 01:59:27.831 W/unknown:ReactNative( 4512): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 01:59:27.832 W/unknown:ReactNative( 4512): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 01:59:27.882 W/mails.moviedeck( 4512): Entry not found
+12-13 01:59:29.956 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 01:59:30.903 W/unknown:ReactNative( 4512): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 01:59:36.162 W/mails.moviedeck( 4512): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 01:59:48.082 W/InputManager-JNI(  581): Input channel object 'b555e40 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 01:59:48.367 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:01:31.120 W/ndroid.systemui(  861): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:03:01.053 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:03:01.717 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:03:12.233 W/ActivityTaskManager(  581): Force removing ActivityRecord{952d14c u0 com.harpreetmails.moviedeck/.MainActivity t20 f}}: app died, no saved state
+12-13 02:03:12.250 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{2d3a6aa ActivityRecord{952d14c u0 com.harpreetmails.moviedeck/.MainActivity t20 f} isExiting}}
+12-13 02:03:12.271 W/InputManager-JNI(  581): Input channel object '62a64f com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:03:12.288 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:03:12.487 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{62a64f u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:03:13.920 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:03:13.966 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:03:14.487 W/mails.moviedeck( 5165): Unexpected CPU variant for x86: x86_64.
+12-13 02:03:14.487 W/mails.moviedeck( 5165): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:03:14.490 E/mails.moviedeck( 5165): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:03:14.629 W/SoLoader( 5165): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:03:15.188 W/InputManager-JNI(  581): Input channel object '3d308d8 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:03:15.239 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:03:15.648 W/unknown:ReactNative( 5165): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:03:15.648 W/unknown:ReactNative( 5165): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:03:15.692 W/mails.moviedeck( 5165): Entry not found
+12-13 02:03:17.716 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:03:19.583 W/gle.android.gms( 1514): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:03:19.763 W/unknown:ReactNative( 5165): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:03:22.311 W/mails.moviedeck( 5165): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:03:35.403 W/InputManager-JNI(  581): Input channel object 'f6ae486 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:03:35.840 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:07:12.391 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:07:23.106 W/ActivityTaskManager(  581): Force removing ActivityRecord{c792ef9 u0 com.harpreetmails.moviedeck/.MainActivity t21 f}}: app died, no saved state
+12-13 02:07:23.131 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{364249f ActivityRecord{c792ef9 u0 com.harpreetmails.moviedeck/.MainActivity t21 f} isExiting}}
+12-13 02:07:23.155 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:07:23.202 W/InputManager-JNI(  581): Input channel object '933ab4d com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:07:23.504 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{933ab4d u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:07:24.859 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:07:24.909 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:07:25.410 W/mails.moviedeck( 5766): Unexpected CPU variant for x86: x86_64.
+12-13 02:07:25.410 W/mails.moviedeck( 5766): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:07:25.415 E/mails.moviedeck( 5766): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:07:25.495 W/SoLoader( 5766): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:07:26.205 W/InputManager-JNI(  581): Input channel object 'ca26c72 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:07:26.238 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:07:26.637 W/unknown:ReactNative( 5766): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:07:26.637 W/unknown:ReactNative( 5766): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:07:26.712 W/mails.moviedeck( 5766): Entry not found
+12-13 02:07:28.789 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:07:29.517 W/mails.moviedeck( 5766): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:07:30.726 W/unknown:ReactNative( 5766): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:07:51.916 W/InputManager-JNI(  581): Input channel object '1262118 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:07:52.157 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:08:36.781 W/ndroid.systemui(  861): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:09:48.525 W/mails.moviedeck( 5766): Suspending all threads took: 5.635ms
+12-13 02:10:26.976 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:10:37.059 W/ActivityTaskManager(  581): Force removing ActivityRecord{63c5a4 u0 com.harpreetmails.moviedeck/.MainActivity t22 f}}: app died, no saved state
+12-13 02:10:37.080 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{3c754d3 ActivityRecord{63c5a4 u0 com.harpreetmails.moviedeck/.MainActivity t22 f} isExiting}}
+12-13 02:10:37.091 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:10:37.171 W/InputManager-JNI(  581): Input channel object '3ac2146 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:10:37.358 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{3ac2146 u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:10:38.875 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:10:38.922 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:10:39.405 W/mails.moviedeck( 6369): Unexpected CPU variant for x86: x86_64.
+12-13 02:10:39.405 W/mails.moviedeck( 6369): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:10:39.406 E/mails.moviedeck( 6369): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:10:39.492 W/SoLoader( 6369): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:10:40.072 W/InputManager-JNI(  581): Input channel object 'b5ce451 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:10:40.108 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:10:40.472 W/unknown:ReactNative( 6369): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:10:40.472 W/unknown:ReactNative( 6369): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:10:40.521 W/mails.moviedeck( 6369): Entry not found
+12-13 02:10:42.579 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:10:44.243 W/gle.android.gms( 1514): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:10:44.578 W/unknown:ReactNative( 6369): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:10:45.070 W/mails.moviedeck( 6369): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:11:02.634 W/InputManager-JNI(  581): Input channel object '8a79a26 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:11:03.265 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:14:12.191 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:14:16.862 W/ndroid.systemui(  861): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:14:22.379 W/ActivityTaskManager(  581): Force removing ActivityRecord{2a1eb19 u0 com.harpreetmails.moviedeck/.MainActivity t23 f}}: app died, no saved state
+12-13 02:14:22.408 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:14:22.409 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{7848dbf ActivityRecord{2a1eb19 u0 com.harpreetmails.moviedeck/.MainActivity t23 f} isExiting}}
+12-13 02:14:22.457 W/InputManager-JNI(  581): Input channel object '7913d6d com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:14:22.688 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{7913d6d u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:14:24.064 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:14:24.114 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:14:24.590 W/mails.moviedeck( 7022): Unexpected CPU variant for x86: x86_64.
+12-13 02:14:24.590 W/mails.moviedeck( 7022): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:14:24.592 E/mails.moviedeck( 7022): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:14:24.714 W/SoLoader( 7022): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:14:25.353 W/InputManager-JNI(  581): Input channel object '5bd27c9 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:14:25.402 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:14:25.774 W/unknown:ReactNative( 7022): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:14:25.774 W/unknown:ReactNative( 7022): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:14:25.830 W/mails.moviedeck( 7022): Entry not found
+12-13 02:14:28.010 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:14:29.687 W/gle.android.gms( 1514): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:14:29.852 W/unknown:ReactNative( 7022): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:14:31.094 W/mails.moviedeck( 7022): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:14:50.694 W/InputManager-JNI(  581): Input channel object '4cca2f9 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:14:51.069 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:17:01.606 W/mails.moviedeck( 7022): Suspending all threads took: 5.681ms
+12-13 02:17:04.630 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:17:06.077 W/InteractionJankMonitor( 7022): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.harpreetmails.moviedeck
+12-13 02:17:16.528 E/FrameTracker( 7022): force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@0@com.harpreetmails.moviedeck>
+12-13 02:17:17.941 W/mails.moviedeck( 7022): Cleared Reference was only reachable from finalizer (only reported once)
+12-13 02:17:22.346 E/FrameTracker( 7022): force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@0@com.harpreetmails.moviedeck>
+12-13 02:22:17.674 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:22:27.596 W/ActivityTaskManager(  581): Force removing ActivityRecord{e740db8 u0 com.harpreetmails.moviedeck/.MainActivity t24 f}}: app died, no saved state
+12-13 02:22:27.604 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{2666f6 ActivityRecord{e740db8 u0 com.harpreetmails.moviedeck/.MainActivity t24 f} isExiting}}
+12-13 02:22:27.667 W/InputManager-JNI(  581): Input channel object '13f73cf com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:22:27.684 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:22:27.814 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{13f73cf u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:22:29.078 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:22:29.126 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:22:29.635 W/mails.moviedeck( 7726): Unexpected CPU variant for x86: x86_64.
+12-13 02:22:29.635 W/mails.moviedeck( 7726): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:22:29.641 E/mails.moviedeck( 7726): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:22:29.794 W/SoLoader( 7726): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:22:30.453 W/InputManager-JNI(  581): Input channel object 'c3c41d7 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:22:30.477 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:22:30.945 W/unknown:ReactNative( 7726): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:22:30.945 W/unknown:ReactNative( 7726): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:22:30.972 W/mails.moviedeck( 7726): Entry not found
+12-13 02:22:33.009 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:22:34.128 W/unknown:ReactNative( 7726): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:22:34.913 W/gle.android.gms( 1514): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:22:38.866 W/mails.moviedeck( 7726): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:22:51.091 W/InputManager-JNI(  581): Input channel object '9dd8ac6 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:22:51.379 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:25:56.660 W/ndroid.systemui(  861): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:26:03.898 W/mails.moviedeck( 7726): Cleared Reference was only reachable from finalizer (only reported once)
+12-13 02:26:04.339 W/ActivityTaskManager(  581): Force removing ActivityRecord{dba1483 u0 com.harpreetmails.moviedeck/.MainActivity t25 f}}: app died, no saved state
+12-13 02:26:04.372 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:26:04.415 W/InputManager-JNI(  581): Input channel object '7d9eb24 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:26:04.564 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:26:04.586 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{7d9eb24 u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:26:05.783 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:26:05.826 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:26:06.270 W/mails.moviedeck( 8078): Unexpected CPU variant for x86: x86_64.
+12-13 02:26:06.270 W/mails.moviedeck( 8078): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:26:06.276 E/mails.moviedeck( 8078): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:26:06.413 W/SoLoader( 8078): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:26:07.012 W/InputManager-JNI(  581): Input channel object '77f6f3c Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:26:07.056 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:26:07.275 W/unknown:ReactNative( 8078): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:26:07.275 W/unknown:ReactNative( 8078): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:26:07.345 W/mails.moviedeck( 8078): Entry not found
+12-13 02:26:10.638 W/unknown:ReactNative( 8078): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:26:16.437 W/mails.moviedeck( 8078): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:26:19.467 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:26:29.143 W/ActivityTaskManager(  581): Force removing ActivityRecord{292c55 u0 com.harpreetmails.moviedeck/.MainActivity t26 f}}: app died, no saved state
+12-13 02:26:29.152 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{134675b ActivityRecord{292c55 u0 com.harpreetmails.moviedeck/.MainActivity t26 f} isExiting}}
+12-13 02:26:29.176 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:26:29.198 W/InputManager-JNI(  581): Input channel object '588ec6e com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:26:29.451 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{588ec6e u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:26:30.811 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:26:30.860 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:26:31.363 W/mails.moviedeck( 8562): Unexpected CPU variant for x86: x86_64.
+12-13 02:26:31.363 W/mails.moviedeck( 8562): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:26:31.366 E/mails.moviedeck( 8562): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:26:31.485 W/SoLoader( 8562): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:26:32.159 W/InputManager-JNI(  581): Input channel object 'ad064ba Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:26:32.189 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:26:32.645 W/unknown:ReactNative( 8562): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:26:32.645 W/unknown:ReactNative( 8562): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:26:32.682 W/mails.moviedeck( 8562): Entry not found
+12-13 02:26:34.905 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:26:35.714 W/unknown:ReactNative( 8562): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:26:36.421 W/gle.android.gms( 1514): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:26:37.852 W/mails.moviedeck( 8562): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:26:57.135 W/InputManager-JNI(  581): Input channel object 'fe4fbf6 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:26:57.509 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:30:18.826 W/mails.moviedeck( 8562): Cleared Reference was only reachable from finalizer (only reported once)
+12-13 02:31:27.559 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:31:37.313 W/ActivityTaskManager(  581): Force removing ActivityRecord{e70da2d u0 com.harpreetmails.moviedeck/.MainActivity t27 f}}: app died, no saved state
+12-13 02:31:37.343 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{ddea4f3 ActivityRecord{e70da2d u0 com.harpreetmails.moviedeck/.MainActivity t27 f} isExiting}}
+12-13 02:31:37.344 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:31:37.509 W/InputManager-JNI(  581): Input channel object '20eba41 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:31:37.595 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{20eba41 u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:31:38.878 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:31:38.928 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:31:39.394 W/mails.moviedeck( 9192): Unexpected CPU variant for x86: x86_64.
+12-13 02:31:39.394 W/mails.moviedeck( 9192): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:31:39.396 E/mails.moviedeck( 9192): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:31:39.547 W/SoLoader( 9192): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:31:40.149 W/InputManager-JNI(  581): Input channel object '5409f18 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:31:40.177 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:31:40.626 W/unknown:ReactNative( 9192): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:31:40.626 W/unknown:ReactNative( 9192): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:31:40.685 W/mails.moviedeck( 9192): Entry not found
+12-13 02:31:42.816 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:31:44.059 W/mails.moviedeck( 9192): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:31:44.681 W/gle.android.gms( 1514): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:31:44.987 W/unknown:ReactNative( 9192): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:32:04.738 W/InputManager-JNI(  581): Input channel object 'e0077b4 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:32:05.156 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:35:11.437 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:35:13.132 W/ndroid.systemui(  861): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:35:16.027 W/mails.moviedeck( 9192): Cleared Reference was only reachable from finalizer (only reported once)
+12-13 02:35:31.289 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:35:40.660 W/ActivityTaskManager(  581): Force removing ActivityRecord{40f37df u0 com.harpreetmails.moviedeck/.MainActivity t28 f}}: app died, no saved state
+12-13 02:35:40.684 W/WindowManager(  581): removeAppToken: Attempted to remove non-existing token: Token{ed426f5 ActivityRecord{40f37df u0 com.harpreetmails.moviedeck/.MainActivity t28 f} isExiting}}
+12-13 02:35:40.705 W/InputManager-JNI(  581): Input channel object 'ab7078a com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:35:40.713 W/InputManager-JNI(  581): Input channel object 'a76fa53 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:35:40.735 W/ActivityTaskManager(  581): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-13 02:35:41.075 W/WindowManager(  581): Exception thrown during dispatchAppVisibility Window{a76fa53 u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-13 02:35:42.473 E/PermissionService(  581): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:35:42.518 E/PermissionService(  581): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 02:35:42.955 W/mails.moviedeck( 9768): Unexpected CPU variant for x86: x86_64.
+12-13 02:35:42.955 W/mails.moviedeck( 9768): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 02:35:42.964 E/mails.moviedeck( 9768): Not starting debugger since process cannot load the jdwp agent.
+12-13 02:35:43.159 W/SoLoader( 9768): Recording new base apk path: /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk
+12-13 02:35:43.723 W/InputManager-JNI(  581): Input channel object 'a4db1c8 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 02:35:43.756 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:35:44.124 W/unknown:ReactNative( 9768): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:35:44.124 W/unknown:ReactNative( 9768): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:35:44.159 W/mails.moviedeck( 9768): Entry not found
+12-13 02:35:46.225 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:35:47.177 W/unknown:ReactNative( 9768): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 02:35:47.330 W/mails.moviedeck( 9768): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 02:36:06.572 W/InputManager-JNI(  581): Input channel object '8b6fef7 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 02:36:07.182 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:39:28.092 W/PackageConfigPersister(  581): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 02:39:29.659 W/mails.moviedeck( 9768): Cleared Reference was only reachable from finalizer (only reported once)
+12-13 02:39:42.488 W/ndroid.systemui(  861): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references
+12-13 02:39:47.949 W/.apps.wellbeing( 1362): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~r48faJbhtI7KsoGBpJZycA==/com.harpreetmails.moviedeck-nu-2-8Aq8t2o7E4CZj64FQ==/base.apk' with 1 weak references

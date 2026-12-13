@@ -1,0 +1,18 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+03-watchlist-views: PASS (341s)
+05-list-swipe-actions: FAIL (244s) Assert that "✓ Seen" is visible... FAILED Assertion is false: "✓ Seen" is visible 
+05b-list-swipe-slow: FAIL (250s) Assert that "Trailer ▶" is not visible... FAILED Assertion is false: "Trailer ▶" is not visible 
+06-card-swipes: FAIL (194s) Assert that "The Godfather" is visible... FAILED Assertion is false: "The Godfather" is visible 
+06b-card-swipes-stepwise: FAIL (225s) Assert that "The Godfather" is visible... FAILED Assertion is false: "The Godfather" is visible 
+07-search-add: PASS (486s)
+14-persistence-relaunch: PASS (242s)
+15-seen-back-to-watchlist: PASS (308s)
+16-settings-items: FAIL (500s) Tap on "Done"... FAILED Element not found: Text matching regex: Done 
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+15
+sdk_gphone64_x86_64
+Physical size: 1080x2400
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.6.33

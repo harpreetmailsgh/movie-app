@@ -1,0 +1,34 @@
+Running on test
+ > Flow 15-seen-back-to-watchlist
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/seen-12-angry-men.yaml...
+  Tap on "Tiles view"... COMPLETED
+  Tap on "12 Angry Men"... COMPLETED
+  Assert that "Trailer ▶" is visible... COMPLETED
+  Tap on "Seen", Right of "Trailer ▶"... COMPLETED
+  Assert that "Trailer ▶" is not visible... COMPLETED
+Run ../shared/seen-12-angry-men.yaml... COMPLETED
+Run ../shared/tab-seen.yaml...
+  Tap on ".*Seen, tab.*"... COMPLETED
+Run ../shared/tab-seen.yaml... COMPLETED
+Tap on "Cards view"... COMPLETED
+Assert that "12 Angry Men" is visible... COMPLETED
+Take screenshot 15a-seen-cards... COMPLETED
+Swiping in UP direction on "12 Angry Men"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Assert that "12 Angry Men" is not visible... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... COMPLETED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that "12 Angry Men" is visible... COMPLETED
