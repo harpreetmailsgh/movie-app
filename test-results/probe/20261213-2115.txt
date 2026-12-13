@@ -1,0 +1,8 @@
+21:13:49 bztEu2zkyI8 length ?s try 1: {"reason":"deadline","count":0,"titles":[]}
+21:13:58 bztEu2zkyI8 length ?s try 2: {"reason":"ok","count":7,"titles":["The Exorcist","Halloween","The Shining","Nightmare on Elm Street","The Silence of the Lambs","The Texas Chain Saw Massacre","The Fly"]}
+21:14:12 EEo6wzOlNyQ length ?s try 1: {"reason":"ok","count":10,"titles":["The Watchers (2024)","Fear Street: Prom Queen (2025)","Final Destination: Bloodlines (2025)","The Last House (2026)","Korean Kanakaraju (2026)","Talk to Me (2022)","The Skeleton Key (2005)","The Ritual (2017)","Exhuma (2024)","Smile (2022)"]}
+21:14:31 EEo6wzOlNyQ length ?s try 2: {"reason":"ok","count":10,"titles":["The Watchers (2024)","Fear Street: Prom Queen (2025)","Final Destination: Bloodlines (2025)","The Last House (2026)","Korean Kanakaraju (2026)","Talk to Me (2022)","The Skeleton Key (2005)","The Ritual (2017)","Exhuma (2024)","Smile (2022)"]}
+21:14:52 IvR6nJu8030 length ?s try 1: {"reason":"ok","count":10,"titles":["It (2017)","A Nightmare on Elm Street","The Ring","Sinister","Halloween","The Texas Chain Saw Massacre","The Conjuring","The Shining","Hereditary","The Exorcist"]}
+21:14:59 IvR6nJu8030 length ?s try 2: {"reason":"ok","count":10,"titles":["It (2017)","A Nightmare on Elm Street","The Ring","Sinister","Halloween","The Texas Chain Saw Massacre","The Conjuring","The Shining","Hereditary","The Exorcist"]}
+21:15:18 JeHimZxgX48 length ?s try 1: {"reason":"no_movies","count":0,"titles":[]}
+21:15:25 JeHimZxgX48 length ?s try 2: {"reason":"no_movies","count":0,"titles":[]}
