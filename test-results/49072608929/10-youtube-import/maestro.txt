@@ -1,0 +1,29 @@
+Running on test
+ > Flow 10-youtube-import
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Search by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Tap on "Paste link"... COMPLETED
+Input text https://youtube.com/shorts/JeHimZxgX48... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Fetch"... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 10a-processing... COMPLETED
+Assert that ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible... COMPLETED
+Scrolling DOWN until ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins).*" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... COMPLETED
+Take screenshot 10b-outcome... COMPLETED
+Assert that "Added to your watchlist.*" is visible... COMPLETED
+Scrolling DOWN until ".*Recent videos.*" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... COMPLETED
+Take screenshot 10c-recent-videos... COMPLETED

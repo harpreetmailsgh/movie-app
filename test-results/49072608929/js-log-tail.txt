@@ -1,0 +1,26 @@
+12-13 05:41:56.021 I/ReactNativeJS( 3580): Running "main"
+12-13 05:45:05.607 I/ReactNativeJS( 3580): [deckdbg] grant
+12-13 05:45:05.822 I/ReactNativeJS( 3580): [deckdbg] move#1 dx=0 dy=-79
+12-13 05:45:06.069 I/ReactNativeJS( 3580): [deckdbg] release moves=2 dx=0 dy=-259 dir=up
+12-13 05:45:06.710 I/ReactNativeJS( 3580): [deckdbg] exit done finished=true
+12-13 05:45:06.710 I/ReactNativeJS( 3580): [deckdbg] finishCommit up The Shawshank Redemption
+12-13 05:45:16.540 I/ReactNativeJS( 3580): [deckdbg] grant
+12-13 05:45:16.558 I/ReactNativeJS( 3580): [deckdbg] move#1 dx=-1 dy=0
+12-13 05:45:18.217 I/ReactNativeJS( 3580): [deckdbg] release moves=7 dx=-253 dy=0 dir=left
+12-13 05:45:18.242 I/ReactNativeJS( 3580): [deckdbg] toBack exit start
+12-13 05:45:18.895 I/ReactNativeJS( 3580): [deckdbg] exit done finished=true
+12-13 05:45:18.895 I/ReactNativeJS( 3580): [deckdbg] finishCommit left The Godfather
+12-13 05:45:30.240 I/ReactNativeJS( 3580): [deckdbg] grant
+12-13 05:45:30.261 I/ReactNativeJS( 3580): [deckdbg] move#1 dx=0 dy=4
+12-13 05:45:31.048 I/ReactNativeJS( 3580): [deckdbg] release moves=5 dx=0 dy=349 dir=down
+12-13 05:45:31.820 I/ReactNativeJS( 3580): [deckdbg] exit done finished=true
+12-13 05:45:31.820 I/ReactNativeJS( 3580): [deckdbg] finishCommit down The Dark Knight
+12-13 05:45:54.352 I/ReactNativeJS( 4421): Running "main"
+12-13 05:50:07.012 I/ReactNativeJS( 4421): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 05:56:46.107 I/ReactNativeJS( 5359): Running "main"
+12-13 06:01:31.207 I/ReactNativeJS( 5359): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 06:09:28.003 I/ReactNativeJS( 6199): Running "main"
+12-13 06:13:37.332 I/ReactNativeJS( 6199): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 06:14:11.125 I/ReactNativeJS( 6844): Running "main"
+12-13 06:18:32.327 I/ReactNativeJS( 6844): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 06:19:05.108 I/ReactNativeJS( 6844): [gemini] ok, titles returned
