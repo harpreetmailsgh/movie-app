@@ -1,1 +1,6 @@
+05-list-swipe-actions
+05b-list-swipe-slow
+06-card-swipes
+06b-card-swipes-stepwise
 06c-card-next-long-swipe
+16-settings-items
