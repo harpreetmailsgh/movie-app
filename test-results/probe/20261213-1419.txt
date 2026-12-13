@@ -1,0 +1,10 @@
+14:17:25 JeHimZxgX48 try 1: {"reason":"no_movies","titles":[]}
+14:17:41 JeHimZxgX48 try 2: {"reason":"no_movies","titles":[]}
+14:17:57 JeHimZxgX48 try 3: {"reason":"no_movies","titles":[]}
+14:18:05 JeHimZxgX48 try 4: {"reason":"no_movies","titles":[]}
+14:18:15 JeHimZxgX48 try 5: {"reason":"ok","titles":["Prey for the Devil","Cobweb","Lote 36","Blind King"]}
+14:18:31 jbYNrTUlf1U try 1: {"reason":"ok","titles":["It (2017)","Insidious (2010)","Annabelle Creation (2017)","Halloween (1978)"]}
+14:18:37 jbYNrTUlf1U try 2: {"reason":"ok","titles":["It (2017)","Insidious (2010)","Annabelle Creation (2017)","Halloween (1978)"]}
+14:18:43 jbYNrTUlf1U try 3: {"reason":"ok","titles":["Sure, here is a list of the movies mentioned:","- IT (2017)","- INSIDIOUS (2010)","- ANNABELLE CREATION (2017)"]}
+14:18:59 jbYNrTUlf1U try 4: {"reason":"ok","titles":["It looks like you want a list of the movies mentioned in the video. Here is the list:","IT (2017)","INSIDIOUS (2010)","ANNABELLE CREATION (2017)"]}
+14:19:15 jbYNrTUlf1U try 5: {"reason":"ok","titles":["IT (2017)","INSIDIOUS (2010)","ANNABELLE CREATION (2017)","HALLOWEEN (1978)"]}
