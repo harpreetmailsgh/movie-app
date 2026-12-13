@@ -1,0 +1,37 @@
+12-13 06:58:13.156 W/ziparchive( 2381): Unable to open '/data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.dm': No such file or directory
+12-13 06:58:13.156 W/ziparchive( 2381): Unable to open '/data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.dm': No such file or directory
+12-13 06:58:13.249 W/dex2oat64( 2412): /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk --oat-fd=8 --oat-location=/data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context-fds=11:12 --class-loader-context=PCL[]{PCL[/system_ext/framework/androidx.window.extensions.jar]#PCL[/system_ext/framework/androidx.window.sidecar.jar]} --classpath-dir=/data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:36 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-name:com.harpreetmails.moviedeck,app-version-name:1.6.33,app-version-code:1,art-version:350820300
+12-13 06:58:17.229 W/ogle.android.as( 1445): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~QbXZj3M2KY-WjDRn6hUsjw==/com.harpreetmails.moviedeck-Yto8gJljWqniVefGv7-buA==/base.apk' with 1 weak references
+12-13 06:58:17.230 W/ogle.android.as( 1445): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 06:58:17.717 W/s.nexuslauncher( 1292): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 06:58:18.206 W/PackageConfigPersister(  586): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 06:58:18.271 W/AlarmManager(  586): Package com.harpreetmails.moviedeck, uid 10209 lost permission to set exact alarms!
+12-13 06:58:18.889 W/SQLiteLog( 1595): (28) double-quoted string literal: "com.harpreetmails.moviedeck"
+12-13 06:58:19.573 W/.apps.wellbeing( 1373): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 06:58:19.586 W/mails.moviedeck( 2831): Unexpected CPU variant for x86: x86_64.
+12-13 06:58:19.586 W/mails.moviedeck( 2831): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 06:58:19.588 E/mails.moviedeck( 2831): Not starting debugger since process cannot load the jdwp agent.
+12-13 06:58:19.985 W/SoLoader( 2831): Recording new base apk path: /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk
+12-13 06:58:20.655 W/gle.android.gms( 1595): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 06:58:21.184 W/ndroid.settings(  989): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 06:58:21.241 W/.gms.persistent( 1060): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 06:58:23.510 W/ogle.android.as( 1445): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 06:58:46.349 E/PermissionService(  586): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 06:58:46.398 E/PermissionService(  586): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-13 06:58:46.848 W/mails.moviedeck( 3527): Unexpected CPU variant for x86: x86_64.
+12-13 06:58:46.848 W/mails.moviedeck( 3527): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-13 06:58:46.850 E/mails.moviedeck( 3527): Not starting debugger since process cannot load the jdwp agent.
+12-13 06:58:47.008 W/SoLoader( 3527): Recording new base apk path: /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk
+12-13 06:58:47.574 W/InputManager-JNI(  586): Input channel object 'd4b5de8 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-13 06:58:47.639 W/PackageConfigPersister(  586): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 06:58:47.913 W/unknown:ReactNative( 3527): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 06:58:47.913 W/unknown:ReactNative( 3527): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 06:58:47.978 W/mails.moviedeck( 3527): Entry not found
+12-13 06:58:49.508 W/PackageConfigPersister(  586): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 06:58:51.457 W/unknown:ReactNative( 3527): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-13 06:58:53.610 W/mails.moviedeck( 3527): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-13 06:59:04.362 W/InputManager-JNI(  586): Input channel object 'fbd3b02 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-13 06:59:04.939 W/PackageConfigPersister(  586): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-13 07:02:04.545 W/ndroid.systemui(  833): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
+12-13 07:02:09.202 W/mails.moviedeck( 3527): Cleared Reference was only reachable from finalizer (only reported once)
+12-13 07:03:11.660 W/.apps.wellbeing( 1373): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PzDuSDTMRe6Wcee6QDwn2A==/com.harpreetmails.moviedeck-3bdMHHcxqqaOblV6rW40qw==/base.apk' with 1 weak references
