@@ -10,22 +10,25 @@ jobs:
   probe:
     if: contains(github.event.head_commit.message, '[probe]')
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Ask the server
+      - name: Ask the server (long videos vs Shorts)
         run: |
           set -a; . ./.env.production; set +a
           mkdir -p probe
-          for v in JeHimZxgX48 jbYNrTUlf1U; do
-            for i in 1 2 3 4 5; do
-              r=$(curl -s -m 60 -X POST "$EXPO_PUBLIC_SUPABASE_URL/functions/v1/gemini-titles" \
+          # Long top-10 list videos, then one Short for comparison. Shows each
+          # video's length and every title the movie server finds.
+          for v in bztEu2zkyI8 EEo6wzOlNyQ IvR6nJu8030 JeHimZxgX48; do
+            len=$(curl -s -m 30 -A "Mozilla/5.0" "https://www.youtube.com/watch?v=$v" | grep -o '"lengthSeconds":"[0-9]*"' | head -1 | tr -dc '0-9')
+            for i in 1 2; do
+              r=$(curl -s -m 90 -X POST "$EXPO_PUBLIC_SUPABASE_URL/functions/v1/gemini-titles" \
                 -H "Content-Type: application/json" \
                 -H "Authorization: Bearer $EXPO_PUBLIC_SUPABASE_ANON_KEY" \
                 -H "apikey: $EXPO_PUBLIC_SUPABASE_ANON_KEY" \
                 --data "{\"youtubeUrl\":\"https://www.youtube.com/watch?v=$v\"}")
-              echo "$(date -u +%T) $v try $i: $(echo "$r" | jq -c '{reason, titles: ((.titles // "") | split("\n") | .[0:4])}' 2>/dev/null || echo "$r" | head -c 200)" | tee -a probe/probe.txt
-              echo "::notice::$(tail -n1 probe/probe.txt)"
+              echo "$(date -u +%T) $v length ${len:-?}s try $i: $(echo "$r" | jq -c '{reason, count: ((.titles // "") | split("\n") | map(select(length>0)) | length), titles: ((.titles // "") | split("\n") | .[0:14])}' 2>/dev/null || echo "$r" | head -c 300)" | tee -a probe/probe.txt
+              echo "::notice::$(tail -n1 probe/probe.txt | cut -c1-200)"
               sleep 5
             done
           done
