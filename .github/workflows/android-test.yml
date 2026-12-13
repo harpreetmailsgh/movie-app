@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    if: ${{ !contains(github.event.head_commit.message, '[eas]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[eas]') && !contains(github.event.head_commit.message, '[results]') && !contains(github.event.head_commit.message, '[retest]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
