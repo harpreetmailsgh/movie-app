@@ -1,0 +1,24 @@
+Running on test
+ > Flow 05b-list-swipe-slow
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that "12 Angry Men" is visible... COMPLETED
+Take screenshot 05b-0-list... COMPLETED
+Swipe from (90%, 22%) to (25%, 22%) in 1200 ms... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 05b-1-after-slow-swipe... COMPLETED
+Assert that "Trailer ▶" is not visible... COMPLETED
+Assert that "✓ Seen" is visible... COMPLETED
+Tap on "✓ Seen"... COMPLETED
+Assert that "12 Angry Men" is not visible... COMPLETED
+Take screenshot 05b-2-after-seen... COMPLETED

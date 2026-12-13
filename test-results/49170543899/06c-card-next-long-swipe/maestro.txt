@@ -1,0 +1,25 @@
+Running on test
+ > Flow 06c-card-next-long-swipe
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Assert that "The Shawshank Redemption" is visible... COMPLETED
+Take screenshot 06c-0-before... COMPLETED
+Swipe from (85%, 45%) to (5%, 45%) in 500 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06c-1-after-long-left... COMPLETED
+Swipe from (85%, 45%) to (5%, 45%) in 500 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06c-2-after-second-left... COMPLETED
+Tap on "List view"... COMPLETED
+Take screenshot 06c-3-list... COMPLETED
+Assert that "The Godfather" is visible... COMPLETED
+Scrolling DOWN until "The Shawshank Redemption" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... COMPLETED
