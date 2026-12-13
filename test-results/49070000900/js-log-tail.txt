@@ -1,0 +1,20 @@
+12-13 05:09:58.322 I/ReactNativeJS( 3581): Running "main"
+12-13 05:13:56.835 I/ReactNativeJS( 4383): Running "main"
+12-13 05:16:06.809 I/ReactNativeJS( 4383): [deckdbg] grant
+12-13 05:16:07.093 I/ReactNativeJS( 4383): [deckdbg] move#1 dx=0 dy=-60
+12-13 05:16:07.391 I/ReactNativeJS( 4383): [deckdbg] release moves=2 dx=0 dy=-276 dir=up
+12-13 05:16:08.119 I/ReactNativeJS( 4383): [deckdbg] exit done finished=true
+12-13 05:16:08.119 I/ReactNativeJS( 4383): [deckdbg] finishCommit up The Shawshank Redemption
+12-13 05:16:17.641 I/ReactNativeJS( 4383): [deckdbg] grant
+12-13 05:16:17.643 I/ReactNativeJS( 4383): [deckdbg] move#1 dx=-2 dy=0
+12-13 05:16:18.546 I/ReactNativeJS( 4383): [deckdbg] release moves=4 dx=-46 dy=0 dir=null
+12-13 05:16:30.541 I/ReactNativeJS( 4383): [deckdbg] grant
+12-13 05:16:30.543 I/ReactNativeJS( 4383): [deckdbg] move#1 dx=0 dy=1
+12-13 05:16:31.262 I/ReactNativeJS( 4383): [deckdbg] release moves=6 dx=0 dy=279 dir=down
+12-13 05:16:31.968 I/ReactNativeJS( 4383): [deckdbg] exit done finished=true
+12-13 05:16:31.968 I/ReactNativeJS( 4383): [deckdbg] finishCommit down The Godfather
+12-13 05:17:11.806 I/ReactNativeJS( 5067): Running "main"
+12-13 05:20:20.577 I/ReactNativeJS( 5711): Running "main"
+12-13 05:23:55.327 I/ReactNativeJS( 5711): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 05:24:15.745 I/ReactNativeJS( 6370): Running "main"
+12-13 05:30:25.935 I/ReactNativeJS( 7105): Running "main"

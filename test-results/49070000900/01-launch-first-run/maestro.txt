@@ -1,0 +1,14 @@
+Running on test
+ > Flow 01-launch-first-run
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 01a-privacy-sheet... COMPLETED
+Assert that "Read the full Privacy Policy" is visible... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that "Loading posters…" is not visible... COMPLETED
+Assert that "The Shawshank Redemption" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 01b-watchlist-cards... COMPLETED
+Assert that "Watchlist" is visible... COMPLETED
+Assert that "Your privacy" is not visible... COMPLETED
