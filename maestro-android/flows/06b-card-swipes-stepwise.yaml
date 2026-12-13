@@ -18,10 +18,13 @@ appId: com.harpreetmails.moviedeck
     visible: "The Godfather"
     timeout: 10000
 - takeScreenshot: 06b-3-cards-before-left
+# A finger swipe across the card. (Maestro's "from text, direction LEFT"
+# only travels ~65dp from the left-aligned title, under the app's 110dp
+# commit threshold, so the card correctly snapped back.)
 - swipe:
-    from:
-      text: "The Godfather"
-    direction: LEFT
+    start: "85%, 45%"
+    end: "10%, 45%"
+    duration: 400
 - waitForAnimationToEnd:
     timeout: 5000
 - extendedWaitUntil:
