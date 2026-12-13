@@ -1,0 +1,352 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { Session } from '@supabase/supabase-js';
+import { getSupabase } from './supabase';
+import { fixtureBuzzVideos, isBuzzFixture } from './buzzFixture';
+import type { Movie } from './types';
+
+/**
+ * Buzz Around (Discover tab): YouTube Shorts and long videos of top-movie
+ * lists, picked by the weekly job (Fresh finds) or by the admin (Handpicked).
+ *
+ * Freshness: the feed is read from Supabase every time the Discover tab is
+ * opened, every time the app comes back to the foreground on it, and on
+ * pull-to-refresh. The AsyncStorage copy is only shown while that read is
+ * in flight, so a video added on the server shows for every user on their
+ * next open, with no app update. There is no weekly cache like Trending's.
+ */
+
+export type BuzzGenre = 'horror' | 'comedy' | 'action' | 'romance' | 'psych_thriller' | 'scifi';
+export type BuzzFilter = 'all' | BuzzGenre;
+
+export const BUZZ_GENRES: { id: BuzzGenre; label: string }[] = [
+  { id: 'horror', label: 'Horror' },
+  { id: 'comedy', label: 'Comedy' },
+  { id: 'action', label: 'Action' },
+  { id: 'romance', label: 'Romance' },
+  { id: 'psych_thriller', label: 'Psychological thriller' },
+  { id: 'scifi', label: 'Sci-fi' },
+];
+
+export const BUZZ_FILTERS: { id: BuzzFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  ...BUZZ_GENRES,
+];
+
+/** Up to 20 videos per genre; handpicked ones take their slots first. */
+export const PER_GENRE_LIMIT = 20;
+/** Videos shown before scrolling, and how many more each scroll adds. */
+export const PAGE_SIZE = 20;
+const NEW_FOR_MS = 7 * 86_400_000;
+
+/** The admin account (server checks this too, in is_buzz_admin()). */
+export const BUZZ_ADMIN_EMAIL = 'aitbconsulting@gmail.com';
+
+export interface BuzzMovie {
+  title: string;
+  year: number;
+  mediaType: 'movie' | 'tv';
+  tmdbID: number;
+  overview: string;
+  posterPath: string;
+  genres: string[];
+  originalLanguage: string;
+}
+
+export interface BuzzVideo {
+  id: string;
+  youtubeId: string;
+  youtubeUrl: string;
+  format: 'short' | 'long';
+  genre: BuzzGenre;
+  title: string;
+  channelName: string;
+  channelUrl: string;
+  thumbnailUrl: string;
+  postedAt: string | null;
+  addedAt: string;
+  movies: BuzzMovie[];
+  score: number;
+  handpicked: boolean;
+}
+
+const CACHE_KEY = 'buzz.cache.v1';
+const COLUMNS =
+  'id,youtube_id,youtube_url,format,genre,title,channel_name,channel_url,thumbnail_url,youtube_posted_at,added_at,movies,score,handpicked';
+
+// A row as PostgREST returns it.
+type Row = Record<string, unknown>;
+
+function fromRow(r: Row): BuzzVideo {
+  return {
+    id: String(r.id),
+    youtubeId: String(r.youtube_id ?? ''),
+    youtubeUrl: String(r.youtube_url ?? ''),
+    format: r.format === 'long' ? 'long' : 'short',
+    genre: String(r.genre) as BuzzGenre,
+    title: String(r.title ?? ''),
+    channelName: String(r.channel_name ?? ''),
+    channelUrl: String(r.channel_url ?? ''),
+    thumbnailUrl: String(r.thumbnail_url ?? '') || `https://i.ytimg.com/vi/${String(r.youtube_id)}/hqdefault.jpg`,
+    postedAt: r.youtube_posted_at ? String(r.youtube_posted_at) : null,
+    addedAt: String(r.added_at ?? new Date().toISOString()),
+    movies: Array.isArray(r.movies) ? (r.movies as BuzzMovie[]) : [],
+    score: Number(r.score ?? 0),
+    handpicked: r.handpicked === true,
+  };
+}
+
+/** Last list read, shown instantly while a fresh read loads. */
+export async function loadCachedBuzz(): Promise<BuzzVideo[] | null> {
+  try {
+    const raw = await AsyncStorage.getItem(CACHE_KEY);
+    return raw ? (JSON.parse(raw) as BuzzVideo[]) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Reads the live list from Supabase (row rules hide retired and expired videos). Throws on failure. */
+export async function fetchBuzzVideos(): Promise<BuzzVideo[]> {
+  if (isBuzzFixture()) return fixtureBuzzVideos();
+  const sb = getSupabase();
+  if (!sb) throw new Error('not_configured');
+  const { data, error } = await sb
+    .from('buzz_videos')
+    .select(COLUMNS)
+    .eq('active', true)
+    .order('added_at', { ascending: false })
+    .limit(1000);
+  if (error) throw error;
+  const list = ((data ?? []) as Row[]).map(fromRow);
+  void AsyncStorage.setItem(CACHE_KEY, JSON.stringify(list)).catch(() => {});
+  return list;
+}
+
+/** Counts a save or a play for the buzz score (once per user, video and day). Never throws. */
+export async function recordBuzzEvent(videoId: string, kind: 'save' | 'play'): Promise<void> {
+  if (isBuzzFixture()) return;
+  try {
+    const sb = getSupabase();
+    if (!sb) return;
+    await sb.rpc('record_buzz_event', { p_video_id: videoId, p_kind: kind });
+  } catch {
+    /* best effort */
+  }
+}
+
+export function isBuzzAdmin(session: Session | null): boolean {
+  const user = session?.user;
+  if (!user || user.is_anonymous) return false;
+  return (user.email ?? '').toLowerCase() === BUZZ_ADMIN_EMAIL;
+}
+
+export type AddResult =
+  | { ok: true; id: string; title: string; movies: number }
+  | { ok: false; message: string };
+
+const ADD_ERRORS: Record<string, string> = {
+  not_admin: 'Only the admin account can add to Buzz Around.',
+  bad_url: 'That doesn\'t look like a YouTube video link.',
+  bad_genre: 'Pick a genre first.',
+  not_embeddable: 'This video can\'t be played inside the app, so it can\'t be added.',
+  no_movies: 'No movies were found in this video, so it wasn\'t added.',
+  save_failed: 'The video couldn\'t be saved. Please try again.',
+};
+
+/** Admin only: adds a handpicked video (the server checks the admin and finds the movies). */
+export async function addHandpicked(youtubeUrl: string, genre: BuzzGenre): Promise<AddResult> {
+  if (isBuzzFixture()) return { ok: true, id: 'fixture-added', title: 'Test video', movies: 7 };
+  const sb = getSupabase();
+  if (!sb) return { ok: false, message: 'The app isn\'t connected to the server.' };
+  try {
+    const { data, error } = await sb.functions.invoke('buzz-around', {
+      body: { action: 'add', genre, youtubeUrl },
+    });
+    if (error) return { ok: false, message: 'The server couldn\'t add this video. Please try again.' };
+    const d = (data ?? {}) as { ok?: boolean; id?: string; title?: string; movies?: number; error?: string };
+    if (!d.ok || !d.id) return { ok: false, message: ADD_ERRORS[d.error ?? ''] ?? 'The video couldn\'t be added.' };
+    return { ok: true, id: d.id, title: d.title ?? '', movies: d.movies ?? 0 };
+  } catch {
+    return { ok: false, message: 'The server couldn\'t add this video. Please try again.' };
+  }
+}
+
+export type NotifyResult =
+  | { ok: true; sent: number; capped: boolean }
+  | { ok: false; message: string };
+
+/** Admin only: one push to every user about a handpicked video. The daily limit is checked on the server. */
+let fixtureNotifies = 0;
+export async function notifyUsers(videoId: string): Promise<NotifyResult> {
+  // Test builds: the first Yes sends, later ones hit the daily limit.
+  if (isBuzzFixture()) return { ok: true, sent: fixtureNotifies++ === 0 ? 3 : 0, capped: fixtureNotifies > 1 };
+  const sb = getSupabase();
+  if (!sb) return { ok: false, message: 'The app isn\'t connected to the server.' };
+  try {
+    const { data, error } = await sb.functions.invoke('buzz-around', { body: { action: 'notify', videoId } });
+    const d = (data ?? {}) as { ok?: boolean; sent?: number; capped?: boolean };
+    if (error || !d.ok) return { ok: false, message: 'The notification couldn\'t be sent.' };
+    return { ok: true, sent: d.sent ?? 0, capped: d.capped === true };
+  } catch {
+    return { ok: false, message: 'The notification couldn\'t be sent.' };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Feed building (pure; covered by the Discover Maestro flow and fixture data)
+// ---------------------------------------------------------------------------
+
+export function isNewVideo(v: BuzzVideo, now = Date.now()): boolean {
+  const t = Date.parse(v.addedAt);
+  return !Number.isNaN(t) && now - t < NEW_FOR_MS;
+}
+
+/** "Posted 2 months ago" from YouTube's publish date. */
+export function postedAgo(iso: string | null, now = Date.now()): string | null {
+  if (!iso) return null;
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return null;
+  const days = Math.max(0, Math.floor((now - t) / 86_400_000));
+  const unit = (n: number, w: string) => `Posted ${n} ${w}${n === 1 ? '' : 's'} ago`;
+  if (days < 1) return 'Posted today';
+  if (days < 7) return unit(days, 'day');
+  if (days < 30) return unit(Math.floor(days / 7), 'week');
+  if (days < 365) return unit(Math.floor(days / 30), 'month');
+  return unit(Math.floor(days / 365), 'year');
+}
+
+/** Moves a video down when it would follow one from the same channel. */
+export function spreadChannels(list: BuzzVideo[]): BuzzVideo[] {
+  const out = [...list];
+  for (let i = 1; i < out.length; i++) {
+    if (out[i].channelName && out[i].channelName === out[i - 1].channelName) {
+      const j = out.findIndex((v, k) => k > i && v.channelName !== out[i - 1].channelName);
+      if (j > i) {
+        const [moved] = out.splice(j, 1);
+        out.splice(i, 0, moved);
+      }
+    }
+  }
+  return out;
+}
+
+function genreSections(videos: BuzzVideo[], genre: BuzzGenre): { handpicked: BuzzVideo[]; fresh: BuzzVideo[] } {
+  const mine = videos.filter((v) => v.genre === genre);
+  const handpicked = mine
+    .filter((v) => v.handpicked)
+    .sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt));
+  // Handpicked has no limit; when it fills all 20 slots, only those show.
+  const room = Math.max(0, PER_GENRE_LIMIT - handpicked.length);
+  const fresh = mine
+    .filter((v) => !v.handpicked)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, room);
+  return { handpicked, fresh };
+}
+
+/** Genres take turns: first of each genre, then second of each, and so on. */
+function takeTurns(lists: BuzzVideo[][]): BuzzVideo[] {
+  const out: BuzzVideo[] = [];
+  const seen = new Set<string>();
+  const longest = Math.max(0, ...lists.map((l) => l.length));
+  for (let i = 0; i < longest; i++) {
+    for (const l of lists) {
+      const v = l[i];
+      if (v && !seen.has(v.youtubeId)) {
+        seen.add(v.youtubeId);
+        out.push(v);
+      }
+    }
+  }
+  return out;
+}
+
+export interface BuzzSections {
+  handpicked: BuzzVideo[];
+  fresh: BuzzVideo[];
+}
+
+export function buildSections(videos: BuzzVideo[], filter: BuzzFilter): BuzzSections {
+  if (filter !== 'all') {
+    const s = genreSections(videos, filter);
+    return { handpicked: spreadChannels(s.handpicked), fresh: spreadChannels(s.fresh) };
+  }
+  const per = BUZZ_GENRES.map((g) => genreSections(videos, g.id));
+  const handpicked = takeTurns(per.map((s) => s.handpicked));
+  const shown = new Set(handpicked.map((v) => v.youtubeId));
+  const fresh = takeTurns(per.map((s) => s.fresh)).filter((v) => !shown.has(v.youtubeId));
+  return { handpicked: spreadChannels(handpicked), fresh: spreadChannels(fresh) };
+}
+
+export type FeedRow =
+  | { key: string; kind: 'heading'; text: 'Handpicked' | 'Fresh finds' }
+  | { key: string; kind: 'shorts'; items: BuzzVideo[] }
+  | { key: string; kind: 'long'; item: BuzzVideo };
+
+/**
+ * Shorts go two to a row as tall tiles; a long video takes a full row, at
+ * most once every 2 rows of Shorts (sooner only when no Shorts are left).
+ */
+export function layoutRows(list: BuzzVideo[], prefix: string): FeedRow[] {
+  const shorts = list.filter((v) => v.format === 'short');
+  const longs = list.filter((v) => v.format === 'long');
+  const pos = new Map(list.map((v, i) => [v.id + v.genre, i]));
+  const rows: FeedRow[] = [];
+  let shortRowsSinceLong = 2;
+  while (shorts.length || longs.length) {
+    const nextLong = longs[0];
+    const nextShort = shorts[0];
+    const longFirst = nextLong && (!nextShort || (pos.get(nextLong.id + nextLong.genre) ?? 0) < (pos.get(nextShort.id + nextShort.genre) ?? 0));
+    if (nextLong && (!nextShort || (longFirst && shortRowsSinceLong >= 2))) {
+      longs.shift();
+      rows.push({ key: `${prefix}-l-${nextLong.id}-${nextLong.genre}`, kind: 'long', item: nextLong });
+      shortRowsSinceLong = 0;
+    } else {
+      const pair = shorts.splice(0, 2);
+      rows.push({ key: `${prefix}-s-${pair.map((v) => v.id + v.genre).join('-')}`, kind: 'shorts', items: pair });
+      shortRowsSinceLong++;
+    }
+  }
+  return rows;
+}
+
+/** The rows to show for the first `count` videos, with each section's heading only when it has videos. */
+export function feedRows(sections: BuzzSections, count: number): FeedRow[] {
+  const hp = sections.handpicked.slice(0, count);
+  const fresh = sections.fresh.slice(0, Math.max(0, count - hp.length));
+  const rows: FeedRow[] = [];
+  if (hp.length) {
+    rows.push({ key: 'h-handpicked', kind: 'heading', text: 'Handpicked' });
+    rows.push(...layoutRows(hp, 'hp'));
+  }
+  if (fresh.length) {
+    rows.push({ key: 'h-fresh', kind: 'heading', text: 'Fresh finds' });
+    rows.push(...layoutRows(fresh, 'fr'));
+  }
+  return rows;
+}
+
+/** A stored movie as a new Watchlist entry (the same fields the import fills). */
+export function buzzMovieToInput(m: BuzzMovie, v: BuzzVideo): Omit<Movie, 'id' | 'dateAdded'> {
+  return {
+    title: m.title,
+    year: m.year,
+    mediaType: m.mediaType,
+    genres: m.genres ?? [],
+    overview: m.overview ?? '',
+    posterPath: m.posterPath ?? '',
+    reelURL: v.youtubeUrl,
+    caption: v.channelName ? `${v.title} (${v.channelName})` : v.title,
+    notes: '',
+    status: 'watchlist',
+    tmdbID: m.tmdbID,
+    originalLanguage: m.originalLanguage ?? '',
+    cast: [],
+    imdbRating: 0,
+    needsReview: false,
+  };
+}
+
+export function embedUrl(youtubeId: string): string {
+  return `https://www.youtube.com/embed/${youtubeId}`;
+}

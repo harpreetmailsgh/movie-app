@@ -1,3 +1,9 @@
+# Trending now sits inside the Discover tab, behind the Buzz Around |
+# Trending switch (Discover always opens on Buzz Around).
 appId: com.harpreetmails.moviedeck
 ---
-- tapOn: ".*Trending, tab.*"
+- tapOn: ".*Discover, tab.*"
+- extendedWaitUntil:
+    visible: "Buzz Around"
+    timeout: 10000
+- tapOn: "Trending"

@@ -1,0 +1,84 @@
+# T20 Discover opens on Buzz Around with the heading, genre chips and the
+# Handpicked / Fresh finds sections; an empty genre says picks are coming;
+# "Save all movies to my watchlist" saves the video's movies; the switch
+# shows Trending; leaving and coming back opens Buzz Around again.
+# Uses the test videos built into emulator builds (EXPO_PUBLIC_BUZZ_FIXTURE=1).
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top movie picks from top creators"
+    timeout: 15000
+- assertVisible: "Buzz Around"
+- assertVisible: "Trending"
+- assertVisible: "All genre"
+- assertVisible: "Handpicked"
+- assertVisible: "New"
+- assertVisible: "Visit channel.*"
+- assertVisible: "Posted .* ago"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 20a-buzz-around-all
+- scrollUntilVisible:
+    element: "Fresh finds"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: 20b-fresh-finds
+- scrollUntilVisible:
+    element: "Top movie picks from top creators"
+    direction: UP
+    timeout: 20000
+- tapOn: "Horror genre"
+- waitForAnimationToEnd:
+    timeout: 3000
+- assertVisible: "Handpicked"
+- takeScreenshot: 20c-horror
+- scrollUntilVisible:
+    element: "Romance genre"
+    direction: RIGHT
+    timeout: 10000
+    centerElement: false
+- tapOn: "Romance genre"
+- extendedWaitUntil:
+    visible: "New picks for this genre are coming soon"
+    timeout: 5000
+- assertNotVisible: "Handpicked"
+- assertNotVisible: "Fresh finds"
+- takeScreenshot: 20d-romance-empty
+- scrollUntilVisible:
+    element: "All genre"
+    direction: LEFT
+    timeout: 10000
+    centerElement: false
+- tapOn: "All genre"
+- tapOn:
+    text: "Save all movies to my watchlist"
+    index: 0
+- extendedWaitUntil:
+    visible: "Saved 5 movies to your watchlist\\."
+    timeout: 5000
+- takeScreenshot: 20e-saved
+- tapOn:
+    text: "Save all movies to my watchlist"
+    index: 0
+- extendedWaitUntil:
+    visible: "These movies are already in your watchlist\\."
+    timeout: 5000
+- tapOn: "Trending"
+- extendedWaitUntil:
+    notVisible: "Finding what's trending…"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 8000
+- assertNotVisible: "Top movie picks from top creators"
+- takeScreenshot: 20f-trending-side
+- runFlow: ../shared/tab-watchlist.yaml
+- tapOn: "List view"
+- assertVisible: "The Conjuring"
+- takeScreenshot: 20g-watchlist-has-saved-movies
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top movie picks from top creators"
+    timeout: 10000
+- takeScreenshot: 20h-back-on-buzz-around

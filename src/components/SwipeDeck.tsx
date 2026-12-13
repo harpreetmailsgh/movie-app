@@ -41,8 +41,6 @@ const HINT_POS: Record<SwipeDir, object> = {
 };
 
 const ALL_DIRS: SwipeDir[] = ['left', 'right', 'up', 'down'];
-// TEST BRANCH ONLY: gesture debug counter.
-const dbgMoves = { n: 0 };
 
 interface Props {
   cards: Movie[];
@@ -205,7 +203,6 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
   const finishCommit = () => {
     const p = pendingRef.current;
     if (!p) return;
-    console.log(`[deckdbg] finishCommit ${p.dir} ${p.movie.title}`);
     pendingRef.current = null;
     exitAnimsRef.current.forEach((a) => a.stop());
     exitAnimsRef.current = [];
@@ -238,10 +235,8 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
       // this another responder could take over a sideways drag mid-swipe,
       // which snapped the card back and "Next" never moved to the next
       // card. iOS keeps the default (true).
-      onPanResponderTerminationRequest: () => { console.log('[deckdbg] terminationRequest'); return Platform.OS !== 'android'; },
+      onPanResponderTerminationRequest: () => Platform.OS !== 'android',
       onPanResponderGrant: () => {
-        console.log('[deckdbg] grant');
-        dbgMoves.n = 0;
         // Tap: reveal the direction hint pills (text labels).
         // Grabbing mid-exit settles the pending commit instantly — the
         // deck never blocks the next gesture.
@@ -259,8 +254,6 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
         setIsDragging(true);
       },
       onPanResponderMove: (_, g) => {
-        dbgMoves.n += 1;
-        if (dbgMoves.n === 1 || dbgMoves.n % 10 === 0) console.log(`[deckdbg] move#${dbgMoves.n} dx=${Math.round(g.dx)} dy=${Math.round(g.dy)}`);
         const dist = Math.hypot(g.dx, g.dy);
         position.setValue({ x: g.dx, y: g.dy });
         dragAmount.setValue(Math.min(1, dist / PEEL_FULL));
@@ -287,7 +280,6 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
       },
       onPanResponderRelease: (_, g) => {
         const dir = swipeDir(g.dx, g.dy);
-        console.log(`[deckdbg] release moves=${dbgMoves.n} dx=${Math.round(g.dx)} dy=${Math.round(g.dy)} dir=${dir}`);
         const active = dir && dirsRef.current.includes(dir) ? dir : null;
         if (!active) {
           snapBack();
@@ -318,7 +310,6 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
           ]);
           exitAnimsRef.current = [all];
           all.start(({ finished }) => {
-            console.log(`[deckdbg] exit done finished=${finished}`);
             if (finished) finishCommitRef.current();
           });
         };
@@ -380,7 +371,6 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
             setToBack(true);
             lingerFor(active);
             const back = backSlotRef.current;
-            console.log('[deckdbg] toBack exit start');
             runExit(
               [
                 Animated.timing(position, {
@@ -464,8 +454,7 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
           duration
         );
       },
-      onPanResponderTerminate: (_, g) => {
-        console.log(`[deckdbg] TERMINATE moves=${dbgMoves.n} dx=${Math.round(g.dx)} dy=${Math.round(g.dy)}`);
+      onPanResponderTerminate: () => {
         finishCommitRef.current();
         snapBack();
       },

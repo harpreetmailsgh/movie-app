@@ -1,0 +1,43 @@
+# T21 Freshness: the Buzz Around list is read again on tab reopen, on
+# return to the foreground and on pull-to-refresh. Each read of the test
+# data adds "Test video added after load N", the way a video inserted on
+# the server after the app loaded would appear.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top movie picks from top creators"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "5 horror movies that ruined my sleep"
+    timeout: 10000
+- assertNotVisible: "Test video added after load 1"
+- takeScreenshot: 21a-first-load
+# 1) Tab reopen
+- runFlow: ../shared/tab-watchlist.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Test video added after load 1"
+    timeout: 10000
+- takeScreenshot: 21b-after-tab-reopen
+# 2) Back from the background
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 3000
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Test video added after load 2"
+    timeout: 15000
+- takeScreenshot: 21c-after-foreground
+# 3) Pull to refresh
+- swipe:
+    start: "50%, 35%"
+    end: "50%, 85%"
+    duration: 800
+- extendedWaitUntil:
+    visible: "Test video added after load 3"
+    timeout: 15000
+- takeScreenshot: 21d-after-pull-to-refresh

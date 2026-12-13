@@ -1,0 +1,43 @@
+# T22 Admin share: the "Add to Buzz Around" card with a genre picker
+# replaces the import; after adding, "Send a notification to users?"
+# Yes sends; a second Yes the same day is skipped by the daily limit.
+# (The share link is opened by hooks/22-buzz-admin-card.pre.sh.)
+appId: com.harpreetmails.moviedeck
+---
+- extendedWaitUntil:
+    visible: "Pick a genre\\. The video goes into Handpicked for 10 days\\."
+    timeout: 30000
+- assertVisible: "Add to my watchlist instead"
+- assertNotVisible: ".*Finding the movies in this video.*"
+- takeScreenshot: 22a-admin-card
+- tapOn: "Genre Horror"
+- tapOn:
+    text: "Add to Buzz Around"
+    index: 1
+- extendedWaitUntil:
+    visible: "Send a notification to users\\?"
+    timeout: 15000
+- assertVisible: "Added to Buzz Around"
+- takeScreenshot: 22b-ask-notification
+- tapOn: "Yes, send notification"
+- extendedWaitUntil:
+    visible: "Notification sent to 3 devices\\."
+    timeout: 10000
+- takeScreenshot: 22c-notification-sent
+- back
+- openLink: "movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FJeHimZxgX48&buzzAdminTest=1"
+- extendedWaitUntil:
+    visible: "Pick a genre\\. The video goes into Handpicked for 10 days\\."
+    timeout: 30000
+- tapOn: "Genre Comedy"
+- tapOn:
+    text: "Add to Buzz Around"
+    index: 1
+- extendedWaitUntil:
+    visible: "Send a notification to users\\?"
+    timeout: 15000
+- tapOn: "Yes, send notification"
+- extendedWaitUntil:
+    visible: "Not sent: users already got a Discover notification today.*"
+    timeout: 10000
+- takeScreenshot: 22d-daily-limit

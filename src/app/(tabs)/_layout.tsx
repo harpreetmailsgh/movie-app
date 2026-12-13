@@ -34,8 +34,8 @@ export default function TabsLayout() {
         options={{ title: 'Watchlist', tabBarIcon: () => <Emoji>🔖</Emoji> }}
       />
       <Tabs.Screen
-        name="trending"
-        options={{ title: 'Trending', tabBarIcon: () => <Emoji>🔥</Emoji> }}
+        name="discover"
+        options={{ title: 'Discover', tabBarIcon: () => <Emoji>🔥</Emoji> }}
       />
       <Tabs.Screen
         name="add"

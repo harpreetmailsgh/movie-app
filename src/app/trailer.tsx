@@ -46,7 +46,7 @@ function videoIdFromEmbedUrl(url: string): string | null {
 }
 
 export default function TrailerScreen() {
-  const { url } = useLocalSearchParams<{ url?: string }>();
+  const { url, title } = useLocalSearchParams<{ url?: string; title?: string }>();
   const insets = useSafeAreaInsets();
   const trailerUrl = typeof url === 'string' && url ? url : null;
   const videoId = trailerUrl ? videoIdFromEmbedUrl(trailerUrl) : null;
@@ -54,7 +54,7 @@ export default function TrailerScreen() {
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.bar}>
-        <Text style={styles.title}>Trailer</Text>
+        <Text style={styles.title}>{typeof title === 'string' && title ? title : 'Trailer'}</Text>
         <Pressable onPress={() => router.back()} style={styles.closeBtn} hitSlop={12}>
           <Text style={styles.closeText}>✕ Done</Text>
         </Pressable>
