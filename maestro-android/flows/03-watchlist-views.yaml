@@ -1,18 +1,31 @@
-# T03 Watchlist Tiles and List views show all 5 seeded movies.
+# T03 Watchlist Tiles and List views show all 5 seeded movies
+# (scrolls for the ones below the fold).
 appId: com.harpreetmails.moviedeck
 ---
 - runFlow: ../shared/fresh.yaml
 - tapOn: "Tiles view"
-- assertVisible: "The Shawshank Redemption"
-- assertVisible: "The Godfather"
+- assertVisible: "12 Angry Men"
 - assertVisible: "The Dark Knight"
+- assertVisible: "The Godfather"
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 03a-tiles
+- scrollUntilVisible:
+    element:
+      text: "The Shawshank Redemption"
+    direction: DOWN
+    timeout: 15000
 - tapOn: "List view"
 - assertVisible: "12 Angry Men"
 - assertVisible: "The Godfather Part II"
-- assertVisible: "The Shawshank Redemption"
+- scrollUntilVisible:
+    element:
+      text: "The Shawshank Redemption"
+    direction: DOWN
+    timeout: 15000
 - takeScreenshot: 03b-list
 - tapOn: "Cards view"
-- assertVisible: "The Shawshank Redemption"
+- extendedWaitUntil:
+    visible: "The Shawshank Redemption"
+    timeout: 10000
+- takeScreenshot: 03c-cards

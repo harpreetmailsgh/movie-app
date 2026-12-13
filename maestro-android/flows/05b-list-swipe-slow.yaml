@@ -1,0 +1,23 @@
+# T05b Same as T05 but a slower, longer finger swipe across the first
+# list row (12 Angry Men), to check whether the row buttons appear when
+# the swipe is slow and starts at the row's right edge.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- tapOn: "List view"
+- assertVisible: "12 Angry Men"
+- takeScreenshot: 05b-0-list
+- swipe:
+    start: "90%, 22%"
+    end: "25%, 22%"
+    duration: 1200
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 05b-1-after-slow-swipe
+- assertNotVisible: "Trailer ▶"
+- assertVisible: "✓ Seen"
+- tapOn: "✓ Seen"
+- extendedWaitUntil:
+    notVisible: "12 Angry Men"
+    timeout: 5000
+- takeScreenshot: 05b-2-after-seen

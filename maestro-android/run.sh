@@ -35,7 +35,11 @@ adb shell dumpsys package $APP | grep -E "versionName|targetSdk|minSdk" > "$OUT/
 sleep 20
 
 FAILS=0
-for FLOW in "$ROOT"/maestro-android/flows/*.yaml; do
+FLOWS=$(ls "$ROOT"/maestro-android/flows/*.yaml)
+if [ -s "$ROOT/maestro-android/only.txt" ]; then
+  FLOWS=$(grep -v '^#' "$ROOT/maestro-android/only.txt" | sed '/^\s*$/d' | sed "s|^|$ROOT/maestro-android/flows/|; s|$|.yaml|")
+fi
+for FLOW in $FLOWS; do
   NAME="$(basename "$FLOW" .yaml)"
   DIR="$OUT/$NAME"
   mkdir -p "$DIR"

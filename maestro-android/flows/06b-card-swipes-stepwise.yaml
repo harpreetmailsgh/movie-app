@@ -1,0 +1,49 @@
+# T06b Swipe deck one action at a time, checking the List after each:
+# up = Seen, left = Next (card goes to the back), down = Trash.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- assertVisible: "The Shawshank Redemption"
+- swipe:
+    from:
+      text: "The Shawshank Redemption"
+    direction: UP
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 06b-1-cards-after-up
+- tapOn: "List view"
+- takeScreenshot: 06b-2-list-after-up
+- tapOn: "Cards view"
+- extendedWaitUntil:
+    visible: "The Godfather"
+    timeout: 10000
+- takeScreenshot: 06b-3-cards-before-left
+- swipe:
+    from:
+      text: "The Godfather"
+    direction: LEFT
+- waitForAnimationToEnd:
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "The Dark Knight"
+    timeout: 10000
+- takeScreenshot: 06b-4-cards-after-left
+- tapOn: "List view"
+- takeScreenshot: 06b-5-list-after-left
+- tapOn: "Cards view"
+- extendedWaitUntil:
+    visible: "The Dark Knight"
+    timeout: 10000
+- takeScreenshot: 06b-6-cards-before-down
+- swipe:
+    from:
+      text: "The Dark Knight"
+    direction: DOWN
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 06b-7-cards-after-down
+- tapOn: "List view"
+- takeScreenshot: 06b-8-list-after-down
+- assertNotVisible: "The Shawshank Redemption"
+- assertVisible: "The Godfather"
+- assertNotVisible: "The Dark Knight"

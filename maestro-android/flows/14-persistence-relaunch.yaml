@@ -3,12 +3,7 @@
 appId: com.harpreetmails.moviedeck
 ---
 - runFlow: ../shared/fresh.yaml
-- tapOn: "List view"
-- swipe:
-    from:
-      text: "12 Angry Men"
-    direction: LEFT
-- tapOn: "✓ Seen"
+- runFlow: ../shared/seen-12-angry-men.yaml
 - extendedWaitUntil:
     notVisible: "12 Angry Men"
     timeout: 5000
@@ -22,7 +17,7 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 8000
 - assertNotVisible: "Your privacy"
-- assertVisible: "The Shawshank Redemption"
+- assertVisible: "The Dark Knight"
 - assertNotVisible: "12 Angry Men"
 - runFlow: ../shared/tab-seen.yaml
 - assertVisible: "12 Angry Men"
