@@ -33,6 +33,10 @@ if [ $INSTALL_EXIT -ne 0 ]; then cat "$OUT/install.txt"; kill $LOGCAT_PID; exit 
 adb shell dumpsys package $APP | grep -E "versionName|targetSdk|minSdk" > "$OUT/package.txt"
 # Let the package manager settle after install.
 sleep 20
+# Hide system "isn't responding" dialogs (e.g. Pixel Launcher on a slow
+# emulator); they are not from this app but cover the screen.
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure anr_show_background 0
 
 FAILS=0
 FLOWS=$(ls "$ROOT"/maestro-android/flows/*.yaml)
@@ -45,6 +49,7 @@ for FLOW in $FLOWS; do
   mkdir -p "$DIR"
   HOOK="$ROOT/maestro-android/hooks/$NAME.pre.sh"
   if [ -f "$HOOK" ]; then bash "$HOOK" "$ROOT" "$DIR" > "$DIR/hook.txt" 2>&1; fi
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
   START=$(date +%s)
   echo "=== $NAME start $(date -u +%T)"
   ( cd "$DIR" && timeout 900 maestro test --test-output-dir "$DIR" "$FLOW" ) > "$DIR/maestro.txt" 2>&1

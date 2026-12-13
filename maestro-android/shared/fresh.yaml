@@ -5,6 +5,11 @@ appId: com.harpreetmails.moviedeck
 - launchApp:
     appId: com.harpreetmails.moviedeck
     clearState: true
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Wait"
 - extendedWaitUntil:
     visible: "Your privacy"
     timeout: 120000
