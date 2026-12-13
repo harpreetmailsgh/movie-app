@@ -1,0 +1,16 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on test
+ > Flow fresh
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Run flow when ".*isn't responding.*" is visible...
+Run flow when ".*isn't responding.*" is visible... SKIPPED
+Assert that "Your privacy" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that "Your privacy" is not visible... COMPLETED
+Assert that "Loading posters…" is not visible... COMPLETED
+Assert that "Watchlist" is visible... COMPLETED
+Starting: Intent { act=android.intent.action.VIEW dat=movierecommender://import/... pkg=com.harpreetmails.moviedeck }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+am start exit 0

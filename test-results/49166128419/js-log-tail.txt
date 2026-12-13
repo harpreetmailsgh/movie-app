@@ -1,0 +1,10 @@
+12-13 21:30:40.725 I/ReactNativeJS( 3571): Running "main"
+12-13 21:32:30.476 I/ReactNativeJS( 3571): '[import] sharedUrl:', 'present', 'queue length:', 0
+12-13 21:33:51.234 I/ReactNativeJS( 3571): '[import] sharedUrl:', 'present', 'queue length:', 0
+12-13 21:34:09.678 I/ReactNativeJS( 4613): Running "main"
+12-13 21:36:39.464 I/ReactNativeJS( 4613): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 21:36:52.860 I/ReactNativeJS( 5360): Running "main"
+12-13 21:39:30.479 W/ReactNativeJS( 5360): [store] persist([]) on non-empty library: 2026-12-13T21:39:30.479Z — library went from 5 movies to empty (caller: clearWatchlist)
+12-13 21:42:28.320 I/ReactNativeJS( 6154): Running "main"
+12-13 21:44:16.941 I/ReactNativeJS( 6154): '[import] sharedUrl:', 'present', 'queue length:', 0
+12-13 21:44:36.494 I/ReactNativeJS( 6154): [gemini] ok but empty titles (reason: no_movies)
