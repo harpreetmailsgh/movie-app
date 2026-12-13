@@ -4,6 +4,8 @@ name: Movie server probe
 on:
   push:
     branches: [android-test]
+permissions:
+  contents: write
 jobs:
   probe:
     if: contains(github.event.head_commit.message, '[probe]')
@@ -23,6 +25,7 @@ jobs:
                 -H "apikey: $EXPO_PUBLIC_SUPABASE_ANON_KEY" \
                 --data "{\"youtubeUrl\":\"https://www.youtube.com/watch?v=$v\"}")
               echo "$(date -u +%T) $v try $i: $(echo "$r" | jq -c '{reason, titles: ((.titles // "") | split("\n") | .[0:4])}' 2>/dev/null || echo "$r" | head -c 200)" | tee -a probe/probe.txt
+              echo "::notice::$(tail -n1 probe/probe.txt)"
               sleep 5
             done
           done
