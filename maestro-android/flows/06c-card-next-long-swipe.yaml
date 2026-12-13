@@ -1,0 +1,29 @@
+# T06c Watchlist card "Next": a long left swipe across the whole card
+# should send The Shawshank Redemption to the back and show the next card.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- assertVisible: "The Shawshank Redemption"
+- takeScreenshot: 06c-0-before
+- swipe:
+    start: "85%, 45%"
+    end: "5%, 45%"
+    duration: 500
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 06c-1-after-long-left
+- swipe:
+    start: "85%, 45%"
+    end: "5%, 45%"
+    duration: 500
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 06c-2-after-second-left
+- tapOn: "List view"
+- takeScreenshot: 06c-3-list
+- assertVisible: "The Godfather"
+- scrollUntilVisible:
+    element:
+      text: "The Shawshank Redemption"
+    direction: DOWN
+    timeout: 10000
