@@ -1,0 +1,36 @@
+Running on test
+ > Flow 21-discover-refresh
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top movie picks from top creators" is visible... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is visible... COMPLETED
+Assert that "Test video added after load 1" is not visible... COMPLETED
+Take screenshot 21a-first-load... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... COMPLETED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Test video added after load 1" is visible... COMPLETED
+Take screenshot 21b-after-tab-reopen... COMPLETED
+Press Home key... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Launch app "com.harpreetmails.moviedeck" without stopping app... COMPLETED
+Assert that "Test video added after load 2" is visible... COMPLETED
+Take screenshot 21c-after-foreground... COMPLETED
+Swipe from (50%, 35%) to (50%, 85%) in 800 ms... COMPLETED
+Assert that "Test video added after load 3" is visible... COMPLETED
+Take screenshot 21d-after-pull-to-refresh... COMPLETED

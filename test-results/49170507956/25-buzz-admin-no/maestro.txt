@@ -1,0 +1,10 @@
+Running on test
+ > Flow 25-buzz-admin-no
+Assert that "Pick a genre\. The video goes into Handpicked for 10 days\." is visible... COMPLETED
+Tap on "Genre Action"... COMPLETED
+Tap on "Add to Buzz Around", Index: 1... COMPLETED
+Assert that "Send a notification to users\?" is visible... COMPLETED
+Tap on "No, don't send notification"... COMPLETED
+Assert that "No notification was sent\." is visible... COMPLETED
+Assert that "Notification sent.*" is not visible... COMPLETED
+Take screenshot 25a-no-notification... COMPLETED

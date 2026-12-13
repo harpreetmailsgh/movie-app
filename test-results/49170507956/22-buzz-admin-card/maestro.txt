@@ -1,0 +1,23 @@
+Running on test
+ > Flow 22-buzz-admin-card
+Assert that "Pick a genre\. The video goes into Handpicked for 10 days\." is visible... COMPLETED
+Assert that "Add to my watchlist instead" is visible... COMPLETED
+Assert that ".*Finding the movies in this video.*" is not visible... COMPLETED
+Take screenshot 22a-admin-card... COMPLETED
+Tap on "Genre Horror"... COMPLETED
+Tap on "Add to Buzz Around", Index: 1... COMPLETED
+Assert that "Send a notification to users\?" is visible... COMPLETED
+Assert that "Added to Buzz Around" is visible... COMPLETED
+Take screenshot 22b-ask-notification... COMPLETED
+Tap on "Yes, send notification"... COMPLETED
+Assert that "Notification sent to 3 devices\." is visible... COMPLETED
+Take screenshot 22c-notification-sent... COMPLETED
+Press back... COMPLETED
+Open movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FJeHimZxgX48&buzzAdminTest=1... COMPLETED
+Assert that "Pick a genre\. The video goes into Handpicked for 10 days\." is visible... COMPLETED
+Tap on "Genre Comedy"... COMPLETED
+Tap on "Add to Buzz Around", Index: 1... COMPLETED
+Assert that "Send a notification to users\?" is visible... COMPLETED
+Tap on "Yes, send notification"... COMPLETED
+Assert that "Not sent: users already got a Discover notification today.*" is visible... COMPLETED
+Take screenshot 22d-daily-limit... COMPLETED

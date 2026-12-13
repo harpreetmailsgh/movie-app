@@ -1,0 +1,33 @@
+Running on test
+ > Flow 26-discover-save-no-movies
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top movie picks from top creators" is visible... COMPLETED
+Scrolling RIGHT until "Sci-fi genre" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... FAILED
+
+No visible element found: "Sci-fi genre"
+
+Could not find a visible element matching selector: "Sci-fi genre"
+Tip: Try adjusting the following settings to improve detection:
+- `timeout`: current = 10000ms → Increase if you need more time to find the element
+- `speed`: current = 40 (0-100 scale) → Increase for faster scrolling if element is far away
+- `waitToSettleTimeoutMs`: current = Not defined → Set this value (e.g., 500ms) if your UI updates frequently between scrolls
+- `visibilityPercentage`: current = 100% → Lower this value if you want to detect partially visible elements
+- `centerElement`: current = false → Enable if you want the element to be centered after finding it
+
+
+==== Debug output (logs & screenshots) ====
+
+/home/runner/work/movie-app/movie-app/test-results/26-discover-save-no-movies/2026-12-13_222143
