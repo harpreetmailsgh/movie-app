@@ -1,0 +1,18 @@
+# T12b Share Harpreet's Shorts link from the Android share sheet (sent by
+# hooks/12b-share-user-link.pre.sh) and record what the import gives.
+appId: com.harpreetmails.moviedeck
+---
+- extendedWaitUntil:
+    visible: "Paste a link from YouTube"
+    timeout: 30000
+- takeScreenshot: 12b-1-opened-from-share
+- extendedWaitUntil:
+    visible: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
+    timeout: 300000
+- takeScreenshot: 12b-2-outcome
+- tapOn:
+    text: ".*(Failed|Added|movie).*"
+    below: "Recent videos"
+    optional: true
+- takeScreenshot: 12b-3-recent-expanded
+- assertVisible: "Added to your watchlist.*"
