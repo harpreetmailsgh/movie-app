@@ -1,0 +1,10 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+06c-card-next-long-swipe: PASS (370s)
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+15
+sdk_gphone64_x86_64
+Physical size: 1080x2400
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.6.33
