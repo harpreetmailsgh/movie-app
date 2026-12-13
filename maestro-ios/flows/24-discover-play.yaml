@@ -34,7 +34,9 @@ appId: com.harpreetmails.moviedeck
     timeout: 8000
 - takeScreenshot: 24b-long-player
 - tapOn: "✕ Done"
+# The list keeps its scroll position after Done, so check the row we played
 - extendedWaitUntil:
-    visible: "Top movie picks from top creators"
+    visible: "Top 10 horror films of the decade"
     timeout: 10000
+- assertNotVisible: "✕ Done"
 - takeScreenshot: 24c-back-on-feed

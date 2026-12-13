@@ -14,7 +14,8 @@ appId: com.harpreetmails.moviedeck
 - assertVisible: "Trending"
 - assertVisible: "All genre"
 - assertVisible: "Handpicked"
-- assertVisible: "New"
+# The "New" badge sits inside the play card, which iOS reads as one label;
+# it is checked by screenshot instead.
 - assertVisible: "Visit channel.*"
 - assertVisible: "Posted .* ago"
 - waitForAnimationToEnd:

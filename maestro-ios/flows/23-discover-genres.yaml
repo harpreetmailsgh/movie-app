@@ -22,33 +22,60 @@ appId: com.harpreetmails.moviedeck
     timeout: 5000
 - assertNotVisible: "Comedies that never get old"
 - takeScreenshot: 23b-action
-- scrollUntilVisible:
-    element: "Psychological thriller genre"
-    direction: RIGHT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
+- swipe:
+    from: "Action genre"
+    direction: LEFT
+- runFlow:
+    when:
+      notVisible: "Psychological thriller genre"
+    commands:
+      - swipe:
+          from: "Romance genre"
+          direction: LEFT
+- extendedWaitUntil:
+    visible: "Psychological thriller genre"
+    timeout: 5000
 - tapOn: "Psychological thriller genre"
 - extendedWaitUntil:
     visible: "Psychological thrillers that mess with you"
     timeout: 5000
 - assertNotVisible: "Handpicked"
 - takeScreenshot: 23c-psych-thriller-long-video
-- scrollUntilVisible:
-    element: "Sci-fi genre"
-    direction: RIGHT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
+- swipe:
+    from: "Action genre"
+    direction: LEFT
+- runFlow:
+    when:
+      notVisible: "Sci-fi genre"
+    commands:
+      - swipe:
+          from: "Romance genre"
+          direction: LEFT
+- extendedWaitUntil:
+    visible: "Sci-fi genre"
+    timeout: 5000
 - tapOn: "Sci-fi genre"
 - extendedWaitUntil:
     visible: "Sci-fi movies to watch next"
     timeout: 5000
 - assertVisible: "Mind-blowing sci-fi picks"
 - takeScreenshot: 23d-scifi
-- scrollUntilVisible:
-    element: "All genre"
-    direction: LEFT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
+- swipe:
+    from: "Psychological thriller genre"
+    direction: RIGHT
+- runFlow:
+    when:
+      notVisible: "All genre"
+    commands:
+      - swipe:
+          from: "Romance genre"
+          direction: RIGHT
+- extendedWaitUntil:
+    visible: "All genre"
+    timeout: 5000
 - tapOn: "All genre"
 - extendedWaitUntil:
     visible: "5 horror movies that ruined my sleep"

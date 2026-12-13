@@ -17,8 +17,17 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: ".*(Finding the movies in this video|Added to your watchlist|Could not fetch any movie|Processing|Queued).*"
     timeout: 30000
+# iOS may show its "Enjoying Save My Movie?" rating prompt over the result
+- extendedWaitUntil:
+    visible: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic|Not Now).*"
+    timeout: 300000
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
 - extendedWaitUntil:
     visible: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
-    timeout: 300000
+    timeout: 30000
 - takeScreenshot: 12b-outcome
 - assertVisible: "Added to your watchlist.*"

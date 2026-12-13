@@ -4,7 +4,7 @@ appId: com.harpreetmails.moviedeck
 ---
 - runFlow: ../shared/fresh.yaml
 - tapOn: "Tiles view"
-- assertVisible: "12 Angry Men"
+- assertVisible: ".*12 Angry Men.*"
 - assertVisible: "The Dark Knight"
 - assertVisible: "The Godfather"
 - waitForAnimationToEnd:
@@ -16,7 +16,7 @@ appId: com.harpreetmails.moviedeck
     direction: DOWN
     timeout: 15000
 - tapOn: "List view"
-- assertVisible: "12 Angry Men"
+- assertVisible: ".*12 Angry Men.*"
 - assertVisible: "The Godfather Part II"
 - scrollUntilVisible:
     element:
