@@ -1,0 +1,9 @@
+12-13 13:39:03.260 I/ReactNativeJS( 3696): Running "main"
+12-13 13:41:19.874 I/ReactNativeJS( 3696): '[import] sharedUrl:', 'present', 'queue length:', 0
+12-13 13:41:33.588 I/ReactNativeJS( 3696): [gemini] ok, titles returned
+12-13 13:41:54.039 I/ReactNativeJS( 4753): Running "main"
+12-13 13:45:20.203 I/ReactNativeJS( 4753): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 13:45:48.307 I/ReactNativeJS( 4753): [gemini] ok, titles returned
+12-13 13:46:06.561 I/ReactNativeJS( 5518): Running "main"
+12-13 13:48:12.083 I/ReactNativeJS( 5518): '[import] sharedUrl:', 'present', 'queue length:', 0
+12-13 13:48:27.015 I/ReactNativeJS( 5518): [gemini] ok, titles returned

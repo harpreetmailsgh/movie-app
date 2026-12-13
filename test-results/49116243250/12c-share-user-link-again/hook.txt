@@ -1,0 +1,18 @@
+Running on test
+ > Flow fresh
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Run flow when ".*isn't responding.*" is visible...
+Run flow when ".*isn't responding.*" is visible... SKIPPED
+Assert that "Your privacy" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that "Your privacy" is not visible... COMPLETED
+Assert that "Loading posters…" is not visible... COMPLETED
+Assert that "Watchlist" is visible... COMPLETED
+date: Max 1 argument (see "date --help")
+Shared EXTRA_TEXT: https://youtube.com/shorts/jbYNrTUlf1U?si=8tj47kQP2aCKXqzC
+Starting: Intent { act=android.intent.action.SEND typ=text/plain cmp=com.harpreetmails.moviedeck/.ShareActivity (has extras) }
+am start exit 0
+--- activity starts since share (ShareActivity -> deep link):
+WARNING: -T  invalid, setting to 1
+--- deep link the app's task was opened with:
