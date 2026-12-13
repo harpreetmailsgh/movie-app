@@ -1,0 +1,60 @@
+# Test-only (android-test branch): Buzz Around server test on a throwaway
+# local Supabase started on the runner. Never touches the live project.
+# The movie check calls the live movie finder (read only), like the app.
+name: Buzz server test (local Supabase)
+on:
+  push:
+    branches: [android-test]
+permissions:
+  contents: read
+jobs:
+  server:
+    if: contains(github.event.head_commit.message, '[buzzsrv]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start a local Supabase
+        run: |
+          mkdir -p /tmp/sb && cd /tmp/sb && supabase init --force >/dev/null
+          sed -i 's/^enable_anonymous_sign_ins = false/enable_anonymous_sign_ins = true/' supabase/config.toml
+          mkdir -p supabase/functions
+          cp -r "$GITHUB_WORKSPACE/supabase/functions/buzz-around" supabase/functions/
+          # Test copy only: pushes go to a local stand-in for Expo, and the
+          # movie check uses the live movie finder (not deployed locally).
+          python3 - <<'PY'
+          p='supabase/functions/buzz-around/index.ts'; s=open(p).read()
+          s=s.replace('"https://exp.host/--/api/v2/push/send"','"http://expostub:9999/push"')
+          s=s.replace('`${env.supabaseUrl}/functions/v1/gemini-titles`','`${Deno.env.get("TITLES_URL")}/functions/v1/gemini-titles`')
+          a=s.index('async function checkMovies'); b=s.index('body: JSON.stringify({ youtubeUrl', a)
+          s=s[:a]+s[a:b].replace('env.serviceKey','(Deno.env.get("TITLES_KEY") ?? "")')+s[b:]
+          open(p,'w').write(s)
+          PY
+          grep -c 'expostub\|TITLES_' supabase/functions/buzz-around/index.ts
+          supabase start -x studio,imgproxy,vector,logflare,supavisor,mailpit,inbucket 2>&1 | tail -5 || supabase start 2>&1 | tail -5
+          supabase status -o env > /tmp/sb/status.env
+          sed -E 's/=.*/=…/' /tmp/sb/status.env
+      - name: Push stand-in and database changes
+        run: |
+          cd /tmp/sb; set -a; . ./status.env; set +a
+          NET=$(docker network ls --format '{{.Name}}' | grep supabase_network | head -1); echo "network $NET"
+          mkdir -p /tmp/out && chmod 777 /tmp/out
+          docker run -d --name expostub --network "$NET" -v /tmp/out:/out -v "$GITHUB_WORKSPACE/maestro-android/server:/s" python:3-alpine python /s/expo_stub.py
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$GITHUB_WORKSPACE/supabase/migrations/trending_push.sql" 2>&1 | tail -3
+          echo "--- buzz_around.sql (first run)"; psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$GITHUB_WORKSPACE/supabase/migrations/buzz_around.sql" 2>&1 | tail -5
+          echo "--- buzz_around.sql (second run, must also work)"; psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$GITHUB_WORKSPACE/supabase/migrations/buzz_around.sql" 2>&1 | tail -5
+      - name: Serve the function and run the checks
+        run: |
+          cd /tmp/sb; set -a; . ./status.env; set +a
+          printf 'TMDB_API_KEY=%s\nTITLES_URL=%s\nTITLES_KEY=%s\nBUZZ_CRON_SECRET=local-test-secret\n' \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" > fn.env
+          (supabase functions serve buzz-around --env-file fn.env > /tmp/serve.log 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null -X OPTIONS "$API_URL/functions/v1/buzz-around" && break; sleep 2; done; sleep 5
+          API="$API_URL" ANON="$ANON_KEY" SERVICE="$SERVICE_ROLE_KEY" DB="$DB_URL" OUT=/tmp/out CRON=local-test-secret \
+            FN="$API_URL/functions/v1/buzz-around" bash "$GITHUB_WORKSPACE/maestro-android/server/buzz_server_test.sh"
+      - name: Function log
+        if: always()
+        run: tail -60 /tmp/serve.log || true
