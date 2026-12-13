@@ -22,33 +22,54 @@ appId: com.harpreetmails.moviedeck
     timeout: 5000
 - assertNotVisible: "Comedies that never get old"
 - takeScreenshot: 23b-action
-- scrollUntilVisible:
-    element: "Psychological thriller genre"
-    direction: RIGHT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself (scrollUntilVisible swipes mid-screen)
+- swipe:
+    start: "85%, 19%"
+    end: "15%, 19%"
+    duration: 500
+- swipe:
+    start: "85%, 19%"
+    end: "15%, 19%"
+    duration: 500
+- extendedWaitUntil:
+    visible: "Psychological thriller genre"
+    timeout: 5000
 - tapOn: "Psychological thriller genre"
 - extendedWaitUntil:
     visible: "Psychological thrillers that mess with you"
     timeout: 5000
 - assertNotVisible: "Handpicked"
 - takeScreenshot: 23c-psych-thriller-long-video
-- scrollUntilVisible:
-    element: "Sci-fi genre"
-    direction: RIGHT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself (scrollUntilVisible swipes mid-screen)
+- swipe:
+    start: "85%, 19%"
+    end: "15%, 19%"
+    duration: 500
+- swipe:
+    start: "85%, 19%"
+    end: "15%, 19%"
+    duration: 500
+- extendedWaitUntil:
+    visible: "Sci-fi genre"
+    timeout: 5000
 - tapOn: "Sci-fi genre"
 - extendedWaitUntil:
     visible: "Sci-fi movies to watch next"
     timeout: 5000
 - assertVisible: "Mind-blowing sci-fi picks"
 - takeScreenshot: 23d-scifi
-- scrollUntilVisible:
-    element: "All genre"
-    direction: LEFT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself (scrollUntilVisible swipes mid-screen)
+- swipe:
+    start: "15%, 19%"
+    end: "85%, 19%"
+    duration: 500
+- swipe:
+    start: "15%, 19%"
+    end: "85%, 19%"
+    duration: 500
+- extendedWaitUntil:
+    visible: "All genre"
+    timeout: 5000
 - tapOn: "All genre"
 - extendedWaitUntil:
     visible: "5 horror movies that ruined my sleep"

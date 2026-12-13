@@ -1,12 +1,5 @@
-09-reject-non-youtube
-10-youtube-import
-10b-paste-user-link
-10d-paste-old-video
-11-youtube-no-movie
-12b-share-user-link
-12c-share-user-link-again
-12d-share-old-video-again
-13-clear-watchlist-and-trending-add
-14-persistence-relaunch
-15-seen-back-to-watchlist
-16-settings-items
+23-discover-genres
+24-discover-play
+26-discover-save-no-movies
+07-search-add
+08-save-as-typed
