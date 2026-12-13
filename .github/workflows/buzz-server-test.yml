@@ -20,7 +20,7 @@ jobs:
       - name: Start a local Supabase
         run: |
           mkdir -p /tmp/sb && cd /tmp/sb && supabase --version && (supabase init 2>&1 | tail -3); ls -R supabase | head
-          sed -i 's/^enable_anonymous_sign_ins = false/enable_anonymous_sign_ins = true/' supabase/config.toml
+          for c in supabase/config.toml supabase/config.jsonc; do [ -f $c ] && sed -i -E 's/("?enable_anonymous_sign_ins"?[ ]*[=:][ ]*)false/\1true/' $c && grep -n 'enable_anonymous' $c; done
           mkdir -p supabase/functions
           cp -r "$GITHUB_WORKSPACE/supabase/functions/buzz-around" supabase/functions/
           # Test copy only: pushes go to a local stand-in for Expo, and the

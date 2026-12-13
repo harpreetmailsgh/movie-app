@@ -52,7 +52,8 @@ jobs:
           set -o pipefail
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build 2>&1 | tee ../xcodebuild.log | grep -E "error:|warning: .*Buzz|BUILD|\*\*" | tail -40
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; grep -A12 "The following build commands failed" ../xcodebuild.log; exit 1; }
+          grep -E "\*\* BUILD" ../xcodebuild.log
           cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app
       - name: Boot a simulator and install
         run: |
@@ -77,8 +78,8 @@ jobs:
           D="test-results/ios-${{ github.run_id }}"; mkdir -p "$D"
           [ -d ios-results ] && rsync -a --include='*/' --include='*.png' --include='*.txt' --exclude='*' ios-results/ "$D/"
           find "$D" -path '*/debug/*' -name '*.png' -size +400k -delete 2>/dev/null || true
-          grep -E "error:" xcodebuild.log | head -40 > "$D/xcode-errors.txt" 2>/dev/null || true
+          grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" 2>/dev/null || true
           tail -200 /tmp/applog.txt > "$D/app-errors.txt" 2>/dev/null || true
-          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git stash -q || true; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           git add "$D"; git commit -q -m "iOS simulator results for run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin android-test && git push -q origin HEAD:android-test && break; sleep 5; done
