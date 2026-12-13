@@ -33,7 +33,7 @@ jobs:
           DEST="test-results/$RUN_ID"
           mkdir -p "$DEST"
           find raw -maxdepth 3 | sort > "$DEST/file-list.txt"
-          cp raw/summary.txt raw/device.txt raw/package.txt raw/install.txt "$DEST/" 2>/dev/null || true
+          cp raw/summary.txt raw/device.txt raw/package.txt raw/install.txt raw/host-mem.txt raw/oom.txt "$DEST/" 2>/dev/null || true
           head -c 200000 raw/crashes.txt > "$DEST/crashes.txt" 2>/dev/null || true
           tail -n 400 raw/js-log.txt > "$DEST/js-log-tail.txt" 2>/dev/null || true
           grep -E "moviedeck|ReactNative|AndroidRuntime" raw/logcat.txt | grep -E " E/| W/" | tail -n 400 > "$DEST/logcat-errors.txt" 2>/dev/null || true

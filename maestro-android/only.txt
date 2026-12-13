@@ -1,4 +1,6 @@
-06c-card-next-long-swipe
-06-card-swipes
-06b-card-swipes-stepwise
 16-settings-items
+06b-card-swipes-stepwise
+01-launch-first-run
+02-tabs-and-back
+03-watchlist-views
+04-detail-trailer-seen

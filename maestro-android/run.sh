@@ -25,6 +25,13 @@ adb shell wm size >> "$OUT/device.txt"
 adb logcat -c
 adb logcat -v time > "$OUT/logcat.txt" 2>&1 &
 LOGCAT_PID=$!
+# Host memory / emulator process size every 30s (the emulator has been
+# disappearing ~11 min into a run).
+( while true; do
+    echo "$(date -u +%T) $(free -m | awk 'NR==2{print "used="$3"MB free="$4"MB avail="$7"MB"}') qemu_rss_mb=$(ps -C qemu-system-x86_64 -o rss= 2>/dev/null | awk '{s+=$1} END{print int(s/1024)}') app_pss=$(adb shell dumpsys meminfo com.harpreetmails.moviedeck 2>/dev/null | grep -m1 'TOTAL PSS' | tr -s ' ' | cut -c1-60)"
+    sleep 30
+  done ) > "$OUT/host-mem.txt" 2>&1 &
+MEM_PID=$!
 
 timeout 300 adb install -r "$ROOT/app.apk" > "$OUT/install.txt" 2>&1
 INSTALL_EXIT=$?
@@ -72,6 +79,8 @@ for FLOW in $FLOWS; do
 done
 
 kill $LOGCAT_PID 2>/dev/null
+kill $MEM_PID 2>/dev/null
+sudo dmesg 2>/dev/null | grep -iE "killed process|out of memory|oom|qemu" | tail -n 50 > "$OUT/oom.txt"
 CRASHES=$(grep -c "FATAL EXCEPTION" "$OUT/logcat.txt")
 ANRS=$(grep -c "ANR in $APP" "$OUT/logcat.txt")
 JSERR=$(grep -cE "ReactNativeJS.*(Error|Unhandled)" "$OUT/logcat.txt")
