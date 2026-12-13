@@ -1,0 +1,21 @@
+Running on test
+ > Flow 09-reject-non-youtube
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Search by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Tap on "Paste link"... COMPLETED
+Input text https://www.instagram.com/reel/abc123/... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Fetch"... COMPLETED
+Assert that ".*Only YouTube videos supported.*" is visible... COMPLETED
+Take screenshot 09-rejected... COMPLETED

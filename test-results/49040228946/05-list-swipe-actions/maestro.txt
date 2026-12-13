@@ -1,0 +1,27 @@
+Running on test
+ > Flow 05-list-swipe-actions
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Swiping in LEFT direction on "12 Angry Men"... COMPLETED
+Assert that "✓ Seen" is visible... FAILED
+
+Assertion is false: "✓ Seen" is visible
+
+Assertion '"✓ Seen" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/home/runner/work/movie-app/movie-app/test-results/05-list-swipe-actions/2026-12-13_000705

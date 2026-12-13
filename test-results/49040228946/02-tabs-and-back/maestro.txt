@@ -1,0 +1,38 @@
+Running on test
+ > Flow 02-tabs-and-back
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-trending.yaml...
+  Tap on ".*Trending, tab.*"... COMPLETED
+Run ../shared/tab-trending.yaml... COMPLETED
+Assert that "Finding what's trending…" is not visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 02a-trending... COMPLETED
+Assert that "Couldn.t load trending movies.*" is not visible... COMPLETED
+Run ../shared/tab-seen.yaml...
+  Tap on ".*Seen, tab.*"... COMPLETED
+Run ../shared/tab-seen.yaml... COMPLETED
+Assert that "Nothing here yet\.?" is visible... COMPLETED
+Take screenshot 02b-seen-empty... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Tap on ".*Settings, tab.*"... COMPLETED
+Run ../shared/tab-settings.yaml... COMPLETED
+Assert that "Settings" is visible... COMPLETED
+Assert that "Save My Movie v1\.6\.33" is visible... COMPLETED
+Take screenshot 02c-settings... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Search by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Assert that "Paste a link from YouTube" is visible... COMPLETED
+Take screenshot 02d-add-movie... COMPLETED
+Press back... COMPLETED
+Assert that "Search by title" is not visible... COMPLETED
+Assert that "Save My Movie v1\.6\.33" is visible... COMPLETED

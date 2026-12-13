@@ -1,0 +1,15 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+01-launch-first-run: PASS (215s)
+02-tabs-and-back: PASS (321s)
+03-watchlist-views: FAIL (286s) Assert that "The Shawshank Redemption" is visible... FAILED Assertion is false: "The Shawshank Redemption" is visible 
+04-detail-trailer-seen: PASS (289s)
+05-list-swipe-actions: FAIL (279s) Assert that "✓ Seen" is visible... FAILED Assertion is false: "✓ Seen" is visible 
+06-card-swipes: FAIL (189s) Assert that "The Godfather" is visible... FAILED Assertion is false: "The Godfather" is visible 
+07-search-add: FAIL (297s) Assert that "Search by title" is not visible... FAILED Assertion is false: "Search by title" is not visible 
+08-save-as-typed: PASS (723s)
+09-reject-non-youtube: PASS (290s)
+10-youtube-import: PASS (310s)
+11-youtube-no-movie: PASS (291s)
+12-android-share-sheet: PASS (18s)
+13-clear-watchlist-and-trending-add: PASS (460s)
+14-persistence-relaunch: FAIL (594s) Tap on "✓ Seen"... FAILED Element not found: Text matching regex: ✓ Seen 

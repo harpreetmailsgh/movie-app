@@ -1,0 +1,28 @@
+Running on test
+ > Flow 08-save-as-typed
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Search by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Tap on "Search movies"... COMPLETED
+Input text Qwzx Placeholder Film... COMPLETED
+Hide Keyboard... COMPLETED
+Assert that "No matches.*" is visible... COMPLETED
+Take screenshot 08a-no-matches... COMPLETED
+Tap on ".*Save .Qwzx Placeholder Film. exactly as typed.*"... COMPLETED
+Assert that "Search by title" is not visible... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... COMPLETED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that "Qwzx Placeholder Film" is visible... COMPLETED
+Take screenshot 08b-saved-as-typed... COMPLETED

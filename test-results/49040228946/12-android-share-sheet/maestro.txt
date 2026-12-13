@@ -1,0 +1,8 @@
+Running on test
+ > Flow 12-android-share-sheet
+Assert that "Paste a link from YouTube" is visible... COMPLETED
+Take screenshot 12a-opened-from-share... COMPLETED
+Assert that ".*(Finding the movies in this video|Added to your watchlist|Could not fetch any movie|Processing|Queued).*" is visible... COMPLETED
+Assert that ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible... COMPLETED
+Take screenshot 12b-outcome... COMPLETED
+Assert that "Added to your watchlist.*" is visible... COMPLETED

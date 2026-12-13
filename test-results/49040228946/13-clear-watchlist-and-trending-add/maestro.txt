@@ -1,0 +1,37 @@
+Running on test
+ > Flow 13-clear-watchlist-and-trending-add
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Tap on ".*Settings, tab.*"... COMPLETED
+Run ../shared/tab-settings.yaml... COMPLETED
+Tap on "Clear Watchlist"... COMPLETED
+Assert that "Clear Watchlist\?" is visible... COMPLETED
+Take screenshot 13a-confirm... COMPLETED
+Tap on "(?i)clear"... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... COMPLETED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Assert that "Nothing here yet\.?" is visible... COMPLETED
+Run ../shared/tab-trending.yaml...
+  Tap on ".*Trending, tab.*"... COMPLETED
+Run ../shared/tab-trending.yaml... COMPLETED
+Assert that "Finding what's trending…" is not visible... COMPLETED
+Tap on "Cards view"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 13b-trending-cards... COMPLETED
+Swipe from (25%, 45%) to (95%, 45%) in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... COMPLETED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that "Nothing in your watchlist yet\." is not visible... COMPLETED
+Take screenshot 13c-watchlist-has-trending-movie... COMPLETED
