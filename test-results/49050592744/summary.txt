@@ -1,0 +1,18 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+03-watchlist-views: FAIL (155s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+05-list-swipe-actions: FAIL (158s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+05b-list-swipe-slow: FAIL (161s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+06-card-swipes: FAIL (159s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+06b-card-swipes-stepwise: FAIL (157s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+07-search-add: FAIL (159s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+14-persistence-relaunch: FAIL (158s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+15-seen-back-to-watchlist: FAIL (157s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+16-settings-items: FAIL (157s) Run ../shared/fresh.yaml... FAILED Assertion is false: "Your privacy" is visible 
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+15
+sdk_gphone64_x86_64
+Physical size: 1080x2400
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.6.33
