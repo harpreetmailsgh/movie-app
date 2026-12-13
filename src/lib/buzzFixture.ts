@@ -17,10 +17,6 @@ export function isBuzzFixture(): boolean {
   return process.env.EXPO_PUBLIC_BUZZ_FIXTURE === '1';
 }
 
-/** Shows the admin share card in a fixture build without signing in. */
-export function isBuzzFixtureAdmin(): boolean {
-  return isBuzzFixture() && process.env.EXPO_PUBLIC_BUZZ_FIXTURE_ADMIN === '1';
-}
 
 const M = (title: string, year: number, tmdbID: number, genres: string[]): BuzzMovie => ({
   title, year, tmdbID, genres, mediaType: 'movie', overview: '', posterPath: '', originalLanguage: 'English',

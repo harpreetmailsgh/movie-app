@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase } from './supabase';
-import { fixtureBuzzVideos, isBuzzFixture, isBuzzFixtureAdmin } from './buzzFixture';
+import { fixtureBuzzVideos, isBuzzFixture } from './buzzFixture';
 import type { Movie } from './types';
 
 /**
@@ -135,7 +135,6 @@ export async function recordBuzzEvent(videoId: string, kind: 'save' | 'play'): P
 }
 
 export function isBuzzAdmin(session: Session | null): boolean {
-  if (isBuzzFixtureAdmin()) return true;
   const user = session?.user;
   if (!user || user.is_anonymous) return false;
   return (user.email ?? '').toLowerCase() === BUZZ_ADMIN_EMAIL;
@@ -177,8 +176,10 @@ export type NotifyResult =
   | { ok: false; message: string };
 
 /** Admin only: one push to every user about a handpicked video. The daily limit is checked on the server. */
+let fixtureNotifies = 0;
 export async function notifyUsers(videoId: string): Promise<NotifyResult> {
-  if (isBuzzFixture()) return { ok: true, sent: 3, capped: false };
+  // Test builds: the first Yes sends, later ones hit the daily limit.
+  if (isBuzzFixture()) return { ok: true, sent: fixtureNotifies++ === 0 ? 3 : 0, capped: fixtureNotifies > 1 };
   const sb = getSupabase();
   if (!sb) return { ok: false, message: 'The app isn\'t connected to the server.' };
   try {
