@@ -100,7 +100,7 @@ check "long video still shows" "$(curl -s "$API/rest/v1/buzz_videos?select=id&id
 
 echo "== Schedules"
 echo "  $(sql "select string_agg(jobname||' '||schedule, '; ' order by jobname) from cron.job where jobname like 'buzz%'")"
-check "9 Buzz schedules exist" "$(sql "select count(*) from cron.job where jobname like 'buzz%'")" "9"
+check "8 Buzz schedules exist (daily score, 6 genres, summary)" "$(sql "select count(*) from cron.job where jobname like 'buzz%'")" "8"
 
 echo "== RESULT: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

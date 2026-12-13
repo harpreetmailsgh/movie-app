@@ -1,5 +1,5 @@
 # Test-only (android-test branch): build Save My Movie for the iOS
-# Simulator on a GitHub macOS runner (no Expo credits, no Apple account,
+# Simulator on a GitHub macOS 26 runner (EAS builds use Xcode 26.6) (no Expo credits, no Apple account,
 # no signing) and run the Maestro flows in maestro-ios/ on it. Results and
 # screenshots are committed to test-results/ios-<run id>/ on this branch.
 name: iOS simulator test
@@ -11,7 +11,7 @@ permissions:
 jobs:
   ios:
     if: contains(github.event.head_commit.message, '[iossim]')
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
