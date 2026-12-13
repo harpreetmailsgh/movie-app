@@ -1,0 +1,5 @@
+12-13 05:41:45.458 I/ReactNativeJS( 3569): Running "main"
+12-13 05:45:02.219 I/ReactNativeJS( 3569): '[import] sharedUrl:', 'absent', 'queue length:', 0
+12-13 05:45:35.242 I/ReactNativeJS( 3569): [gemini] ok but empty titles (reason: no_movies)
+12-13 05:45:49.200 I/ReactNativeJS( 4421): Running "main"
+12-13 05:47:13.289 I/ReactNativeJS( 4421): '[import] sharedUrl:', 'present', 'queue length:', 0

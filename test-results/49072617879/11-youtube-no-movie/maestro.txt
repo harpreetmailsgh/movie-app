@@ -1,0 +1,27 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on test
+ > Flow 11-youtube-no-movie
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Search by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Tap on "Paste link"... COMPLETED
+Input text https://www.youtube.com/shorts/kK9jr1CxROs... COMPLETED
+Hide Keyboard... COMPLETED
+Tap on "Fetch"... COMPLETED
+Assert that ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible... COMPLETED
+Take screenshot 11-outcome... COMPLETED
+Assert that "Could not fetch any movie in this video\." is visible... COMPLETED
+Assert that "Added to your watchlist.*" is not visible... COMPLETED
