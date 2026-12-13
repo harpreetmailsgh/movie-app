@@ -1,6 +1,5 @@
-16-settings-items
 06b-card-swipes-stepwise
-01-launch-first-run
-02-tabs-and-back
-03-watchlist-views
-04-detail-trailer-seen
+07-search-add
+08-save-as-typed
+09-reject-non-youtube
+10-youtube-import

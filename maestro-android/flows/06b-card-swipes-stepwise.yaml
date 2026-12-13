@@ -20,11 +20,13 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 06b-3-cards-before-left
 # A finger swipe across the card. (Maestro's "from text, direction LEFT"
 # only travels ~65dp from the left-aligned title, under the app's 110dp
-# commit threshold, so the card correctly snapped back.)
+# commit threshold, so the card correctly snapped back.) Slow (1.5 s) so the
+# emulator delivers enough move events; at 0.4 s it sometimes sent only 4
+# and the app saw a 46dp drag.
 - swipe:
     start: "85%, 45%"
     end: "10%, 45%"
-    duration: 400
+    duration: 1500
 - waitForAnimationToEnd:
     timeout: 5000
 - extendedWaitUntil:
