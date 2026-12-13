@@ -41,7 +41,7 @@ jobs:
             n=$(basename "$d"); mkdir -p "$DEST/$n"
             cp "$d"/maestro.txt "$d"/hook.txt "$DEST/$n/" 2>/dev/null || true
             find "$d" -name "*.png" | while read -r p; do
-              b=$(basename "$p" | tr -c 'A-Za-z0-9._-\n' '_')
+              b=$(basename "$p" | tr -c 'A-Za-z0-9._\n-' '_')
               cp "$p" "$DEST/$n/$b"
             done
             find "$d" -name "*.json" -size -400k -exec cp {} "$DEST/$n/" \; 2>/dev/null || true
