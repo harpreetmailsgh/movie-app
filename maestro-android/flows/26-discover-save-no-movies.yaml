@@ -1,0 +1,27 @@
+# T26 Save all on a video with no stored movies falls back to the normal
+# import screen, never the admin card.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top movie picks from top creators"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Sci-fi genre"
+    direction: RIGHT
+    timeout: 10000
+    centerElement: false
+- tapOn: "Sci-fi genre"
+- extendedWaitUntil:
+    visible: "Mind-blowing sci-fi picks"
+    timeout: 5000
+- tapOn:
+    text: "Save all movies to my watchlist"
+    index: 1
+- extendedWaitUntil:
+    visible: "Paste a link from YouTube"
+    timeout: 15000
+- assertNotVisible: "Add to Buzz Around"
+- assertNotVisible: "Pick a genre.*"
+- takeScreenshot: 26a-fallback-import

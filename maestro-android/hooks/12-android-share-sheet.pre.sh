@@ -8,6 +8,6 @@ adb shell cmd package query-activities --brief -a android.intent.action.SEND -t 
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell am start -a android.intent.action.SEND -t text/plain \
-  --es android.intent.extra.TEXT "'Check this out https://youtube.com/shorts/JeHimZxgX48'" \
+  --es android.intent.extra.TEXT "'Check this out https://youtube.com/shorts/jbYNrTUlf1U'" \
   -n com.harpreetmails.moviedeck/.ShareActivity
 echo "am start exit $?"

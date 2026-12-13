@@ -1,11 +1,15 @@
 # T12 Android share sheet: a YouTube link shared from another app opens
 # Save My Movie's import screen and starts finding the movie.
+# Normal (non-admin) users never get the Buzz Around admin card.
+# Uses a Short the movie server reliably finds movies in.
 # (The share itself is sent by hooks/12-android-share-sheet.pre.sh.)
 appId: com.harpreetmails.moviedeck
 ---
 - extendedWaitUntil:
     visible: "Paste a link from YouTube"
     timeout: 30000
+- assertNotVisible: "Add to Buzz Around"
+- assertNotVisible: "Pick a genre.*"
 - takeScreenshot: 12a-opened-from-share
 - extendedWaitUntil:
     visible: ".*(Finding the movies in this video|Added to your watchlist|Could not fetch any movie|Processing|Queued).*"

@@ -1,0 +1,20 @@
+# T25 Admin answers No to "Send a notification to users?": nothing is
+# sent. (Share link opened by hooks/25-buzz-admin-no.pre.sh.)
+appId: com.harpreetmails.moviedeck
+---
+- extendedWaitUntil:
+    visible: "Pick a genre\\. The video goes into Handpicked for 10 days\\."
+    timeout: 30000
+- tapOn: "Genre Action"
+- tapOn:
+    text: "Add to Buzz Around"
+    index: 1
+- extendedWaitUntil:
+    visible: "Send a notification to users\\?"
+    timeout: 15000
+- tapOn: "No, don't send notification"
+- extendedWaitUntil:
+    visible: "No notification was sent\\."
+    timeout: 10000
+- assertNotVisible: "Notification sent.*"
+- takeScreenshot: 25a-no-notification

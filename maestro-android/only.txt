@@ -1,4 +1,8 @@
-22-buzz-admin-card
-02-tabs-and-back
-13-clear-watchlist-and-trending-add
+23-discover-genres
+24-discover-play
+25-buzz-admin-no
+26-discover-save-no-movies
 12-android-share-sheet
+20-discover-buzz-around
+21-discover-refresh
+22-buzz-admin-card
