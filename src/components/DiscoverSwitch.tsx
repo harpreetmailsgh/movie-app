@@ -1,0 +1,80 @@
+import React, { useEffect, useState } from 'react';
+import { Animated, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+
+export type DiscoverView = 'buzz' | 'trending';
+
+const OPTIONS: { id: DiscoverView; label: string }[] = [
+  { id: 'buzz', label: 'Buzz Around' },
+  { id: 'trending', label: 'Trending' },
+];
+
+/** The slide switch at the top of Discover: a white pill that slides under the chosen side. */
+export default function DiscoverSwitch({
+  value, onChange,
+}: { value: DiscoverView; onChange: (v: DiscoverView) => void }) {
+  const [width, setWidth] = useState(0);
+  const [x] = useState(() => new Animated.Value(value === 'buzz' ? 0 : 1));
+
+  useEffect(() => {
+    Animated.spring(x, {
+      toValue: value === 'buzz' ? 0 : 1,
+      useNativeDriver: true,
+      speed: 18,
+      bounciness: 6,
+    }).start();
+  }, [value, x]);
+
+  const half = Math.max(0, (width - 8) / 2);
+  const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
+
+  return (
+    <View style={styles.track} onLayout={onLayout} accessibilityRole="tablist">
+      {width > 0 && (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            styles.pill,
+            { width: half, transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, half] }) }] },
+          ]}
+        />
+      )}
+      {OPTIONS.map((o) => {
+        const on = o.id === value;
+        return (
+          <Pressable
+            key={o.id}
+            style={styles.option}
+            onPress={() => onChange(o.id)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={o.label}
+          >
+            <Text style={[styles.label, on && styles.labelOn]}>{o.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  track: {
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginTop: 8,
+    padding: 4,
+    borderRadius: 22,
+    backgroundColor: 'rgba(255,255,255,0.12)',
+  },
+  pill: {
+    position: 'absolute',
+    top: 4,
+    left: 4,
+    bottom: 4,
+    borderRadius: 18,
+    backgroundColor: '#fff',
+  },
+  option: { flex: 1, paddingVertical: 9, alignItems: 'center', justifyContent: 'center' },
+  label: { color: 'rgba(255,255,255,0.75)', fontSize: 15, fontWeight: '700' },
+  labelOn: { color: '#000' },
+});

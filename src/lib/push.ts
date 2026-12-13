@@ -126,13 +126,17 @@ export function setupPushListeners(): void {
       /* channel setup is best-effort */
     });
   }
-  // Tap a notification → open the screen its data names: 'trending' opens
-  // the Trending tab; anything else (queue pushes send 'watchlist', older
-  // pushes send nothing) opens the Watchlist tab as before.
+  // Tap a notification → open the screen its data names: 'discover' (Buzz
+  // Around pushes) opens the Discover tab on Buzz Around; 'trending' (the
+  // weekly Trending push) opens Discover on its Trending side, since
+  // Trending now lives inside Discover; anything else (queue pushes send
+  // 'watchlist', older pushes send nothing) opens the Watchlist tab.
   Notifications.addNotificationResponseReceivedListener((response) => {
     const screen = response?.notification?.request?.content?.data?.screen;
     if (screen === 'trending') {
-      router.replace('/(tabs)/trending');
+      router.replace('/(tabs)/discover?view=trending');
+    } else if (screen === 'discover') {
+      router.replace('/(tabs)/discover');
     } else {
       router.replace('/(tabs)');
     }
