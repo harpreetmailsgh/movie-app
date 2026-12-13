@@ -1,0 +1,17 @@
+# T12 Android share sheet: a YouTube link shared from another app opens
+# Save My Movie's import screen and starts finding the movie.
+# (The share itself is sent by hooks/12-android-share-sheet.pre.sh.)
+appId: com.harpreetmails.moviedeck
+---
+- extendedWaitUntil:
+    visible: "Paste a link from YouTube"
+    timeout: 30000
+- takeScreenshot: 12d-a-opened-from-share
+- extendedWaitUntil:
+    visible: ".*(Finding the movies in this video|Added to your watchlist|Could not fetch any movie|Processing|Queued).*"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
+    timeout: 300000
+- takeScreenshot: 12d-b-outcome
+- assertVisible: "Added to your watchlist.*"
