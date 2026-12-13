@@ -1,0 +1,33 @@
+Running on test
+ > Flow 14-persistence-relaunch
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/seen-12-angry-men.yaml...
+  Tap on "Tiles view"... COMPLETED
+  Tap on "12 Angry Men"... COMPLETED
+  Assert that "Trailer ▶" is visible... COMPLETED
+  Tap on "Seen", Right of "Trailer ▶"... COMPLETED
+  Assert that "Trailer ▶" is not visible... COMPLETED
+Run ../shared/seen-12-angry-men.yaml... COMPLETED
+Assert that "12 Angry Men" is not visible... COMPLETED
+Stop com.harpreetmails.moviedeck... COMPLETED
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Assert that "Watchlist" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Assert that "Your privacy" is not visible... COMPLETED
+Assert that "The Dark Knight" is visible... COMPLETED
+Assert that "12 Angry Men" is not visible... COMPLETED
+Run ../shared/tab-seen.yaml...
+  Tap on ".*Seen, tab.*"... COMPLETED
+Run ../shared/tab-seen.yaml... COMPLETED
+Assert that "12 Angry Men" is visible... COMPLETED
+Take screenshot 14-after-relaunch... COMPLETED

@@ -1,0 +1,16 @@
+12-13 06:13:02.012 I/ReactNativeJS( 3554): Running "main"
+12-13 06:16:12.580 I/ReactNativeJS( 3554): '[import] sharedUrl:', 'present', 'queue length:', 0
+12-13 06:16:29.392 I/ReactNativeJS( 3554): [gemini] ok but empty titles (reason: no_movies)
+12-13 06:17:03.064 I/ReactNativeJS( 4621): Running "main"
+12-13 06:22:11.729 W/ReactNativeJS( 4621): [store] persist([]) on non-empty library: 2026-12-13T06:22:11.728Z — library went from 5 movies to empty (caller: clearWatchlist)
+12-13 06:24:11.599 I/ReactNativeJS( 4621): [deckdbg] grant
+12-13 06:24:11.644 I/ReactNativeJS( 4621): [deckdbg] move#1 dx=120 dy=0
+12-13 06:24:12.791 I/ReactNativeJS( 4621): [deckdbg] release moves=3 dx=274 dy=0 dir=right
+12-13 06:24:13.393 I/ReactNativeJS( 4621): [deckdbg] exit done finished=true
+12-13 06:24:13.393 I/ReactNativeJS( 4621): [deckdbg] finishCommit right The Super Mario Galaxy Movie
+12-13 06:26:18.165 I/ReactNativeJS( 5468): Running "main"
+12-13 06:31:23.905 I/ReactNativeJS( 5890): Running "main"
+12-13 06:31:50.914 I/ReactNativeJS( 6384): Running "main"
+12-13 06:36:57.251 I/ReactNativeJS( 6384): [deckdbg] grant
+12-13 06:36:57.329 I/ReactNativeJS( 6384): [deckdbg] move#1 dx=0 dy=-61
+12-13 06:36:57.846 I/ReactNativeJS( 6384): [deckdbg] release moves=4 dx=0 dy=-398 dir=up
