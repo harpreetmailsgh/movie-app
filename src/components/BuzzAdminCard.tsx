@@ -127,7 +127,7 @@ export default function BuzzAdminCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 14, padding: 14, marginTop: 4,
+    backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 14, padding: 14, marginTop: 4, marginBottom: 16,
     borderWidth: 1, borderColor: '#ff9f0a',
   },
   heading: { color: '#fff', fontSize: 19, fontWeight: '800' },
