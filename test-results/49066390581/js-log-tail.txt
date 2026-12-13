@@ -1,0 +1,11 @@
+12-13 04:37:06.823 I/ReactNativeJS( 3543): Running "main"
+12-13 04:41:12.976 I/ReactNativeJS( 4325): Running "main"
+12-13 04:43:45.615 I/ReactNativeJS( 4948): Running "main"
+12-13 04:45:10.124 I/ReactNativeJS( 4948): [deckdbg] grant
+12-13 04:45:10.291 I/ReactNativeJS( 4948): [deckdbg] move#1 dx=0 dy=-113
+12-13 04:45:10.645 I/ReactNativeJS( 4948): [deckdbg] release moves=2 dx=0 dy=-275 dir=up
+12-13 04:45:11.505 I/ReactNativeJS( 4948): [deckdbg] exit done finished=true
+12-13 04:45:11.513 I/ReactNativeJS( 4948): [deckdbg] finishCommit up The Shawshank Redemption
+12-13 04:45:15.164 I/ReactNativeJS( 4948): [deckdbg] grant
+12-13 04:45:15.165 I/ReactNativeJS( 4948): [deckdbg] move#1 dx=-1 dy=0
+12-13 04:45:16.105 I/ReactNativeJS( 4948): [deckdbg] release moves=5 dx=-65 dy=0 dir=null

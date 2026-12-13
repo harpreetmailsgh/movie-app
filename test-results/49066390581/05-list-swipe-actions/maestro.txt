@@ -1,0 +1,32 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on test
+ > Flow 05-list-swipe-actions
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Swiping in LEFT direction on "12 Angry Men"... COMPLETED
+Assert that "✓ Seen" is visible... COMPLETED
+Take screenshot 05a-row-actions... COMPLETED
+Tap on "✓ Seen"... COMPLETED
+Assert that "12 Angry Men" is not visible... COMPLETED
+Swiping in LEFT direction on "The Godfather Part II"... COMPLETED
+Assert that "🗑 Delete" is visible... COMPLETED
+Tap on "🗑 Delete"... COMPLETED
+Assert that "The Godfather Part II" is not visible... COMPLETED
+Assert that "The Godfather" is visible... COMPLETED
+Take screenshot 05b-after-actions... COMPLETED
+Run ../shared/tab-seen.yaml...
+  Tap on ".*Seen, tab.*"... COMPLETED
+Run ../shared/tab-seen.yaml... COMPLETED
+Assert that "12 Angry Men" is visible... COMPLETED
+Assert that "The Godfather Part II" is not visible... COMPLETED
