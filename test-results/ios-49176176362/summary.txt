@@ -1,0 +1,10 @@
+03-watchlist-views: FAIL (225s) — Assert that "12 Angry Men" is visible... FAILED
+12-share-link-normal-user: FAIL (510s) — Assert that ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible... FAILED
+13-clear-watchlist-and-trending-add: PASS (316s)
+20-discover-buzz-around: FAIL (146s) — Assert that "New" is visible... FAILED
+21-discover-refresh: PASS (180s)
+22-buzz-admin-card: PASS (139s)
+23-discover-genres: FAIL (171s) — Scrolling RIGHT until "Psychological thriller genre" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... FAILED
+24-discover-play: FAIL (170s) — Assert that "Top movie picks from top creators" is visible... FAILED
+25-buzz-admin-no: PASS (149s)
+26-discover-save-no-movies: FAIL (147s) — Scrolling RIGHT until "Sci-fi genre" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... FAILED

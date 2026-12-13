@@ -1,0 +1,200 @@
+2026-12-13 23:41:44.613237+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.613276+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.613306+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.645232+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.645282+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.645306+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.678863+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.679000+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.679045+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.695244+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 0; ignoreInteractionEvents: 0, systemGestureStateChange: 1
+2026-12-13 23:41:44.695433+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.695456+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.695475+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.695677+0000 0x30b5c    Activity    0x81bfd              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.695708+0000 0x30b5c    Activity    0x81bfe              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.711966+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.712070+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.712097+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.712286+0000 0x30b5c    Activity    0x81bff              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.728572+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.728618+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.728638+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.728787+0000 0x30b5c    Activity    0x81e30              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.762126+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.762272+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.762316+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.762640+0000 0x30b5c    Activity    0x81e31              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.778611+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.778675+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.778702+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.778865+0000 0x30b5c    Activity    0x81e32              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.811994+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.812043+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.812064+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.812251+0000 0x30b5c    Activity    0x81e33              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.845266+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.845315+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.845334+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.845489+0000 0x30b5c    Activity    0x81e34              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.861908+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.861949+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.861969+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.862115+0000 0x30b5c    Activity    0x81e35              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.895446+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.895620+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.895673+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.896023+0000 0x30b5c    Activity    0x81e36              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.928853+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.929025+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.929081+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.929424+0000 0x30b5c    Activity    0x81e37              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.962011+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.962065+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.962087+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.962265+0000 0x30b5c    Activity    0x81e38              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.978672+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.978736+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.978765+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.978977+0000 0x30b5c    Activity    0x81e39              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:44.995305+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:44.995388+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:44.995412+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:44.995600+0000 0x30b5c    Activity    0x81e3a              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.011931+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.011991+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.012009+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.012175+0000 0x30b5c    Activity    0x81e3b              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.045461+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.045611+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.045658+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.045986+0000 0x30b5c    Activity    0x81e3c              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.061950+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.062001+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.062042+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.062219+0000 0x30b5c    Activity    0x81e3d              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.095339+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.095411+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.095431+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.095611+0000 0x30b5c    Activity    0x81e3e              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.128875+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.129029+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.129073+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.129417+0000 0x30b5c    Activity    0x81e3f              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.161996+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.162130+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.162153+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.162367+0000 0x30b5c    Activity    0x81ee0              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.178574+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.178620+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.178640+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.178799+0000 0x30b5c    Activity    0x81ee1              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.212164+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.212319+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.212436+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.212782+0000 0x30b5c    Activity    0x81ee2              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.228689+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.228793+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.228817+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.228997+0000 0x30b5c    Activity    0x81ee3              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.245225+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.245273+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.245296+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.245444+0000 0x30b5c    Activity    0x81ee4              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.261934+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.261981+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.262007+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.262156+0000 0x30b5c    Activity    0x81ee5              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.295372+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.295450+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.295475+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.295712+0000 0x30b5c    Activity    0x81ee6              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.312074+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.312222+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.312268+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.312654+0000 0x30b5c    Activity    0x81ee7              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.312954+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Evaluating dispatch of UIEvent: 0x600003d55860; type: 0; subtype: 0; backing type: 11; shouldSend: 1; ignoreInteractionEvents: 0, systemGestureStateChange: 0
+2026-12-13 23:41:45.313021+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to windows: 1
+2026-12-13 23:41:45.313062+0000 0x30b5c    Default     0x0                  72794  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDispatch] Sending UIEvent type: 0; subtype: 0; to window: <UIWindow: 0x106d48170>; contextId: 0x3899A139
+2026-12-13 23:41:45.313264+0000 0x30b5c    Activity    0x81ee8              72794  0    SaveMyMovie: (UIKitCore) send gesture actions
+2026-12-13 23:41:45.902068+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-13 23:41:45.902111+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-13 23:41:45.902123+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-13 23:41:45.902136+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 72794 for query
+2026-12-13 23:41:45.902158+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-13 23:41:45.902193+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-13 23:41:45.902210+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-13 23:41:45.902229+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-13 23:41:45.902299+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-13 23:41:45.902376+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-13 23:41:45.903332+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000dc4390> {pid=72794} {uid=[ID:3 hash:0x106d48170]}
+2026-12-13 23:41:45.903461+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-13 23:41:45.903571+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-13 23:41:45.903701+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-13 23:41:45.983494+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000dc4090> {pid=72794} {uid=[ID:1 hash:0x0]}
+2026-12-13 23:41:45.983571+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-13 23:41:45.983590+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.08s
+2026-12-13 23:41:45.983671+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-13 23:41:45.984947+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 72794
+)} (error: (null))
+2026-12-13 23:41:45.985087+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000d4c4e0> (error: (null))
+2026-12-13 23:41:46.241091+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-13 23:41:46.241148+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-13 23:41:46.241162+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-13 23:41:46.241175+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 72794 for query
+2026-12-13 23:41:46.241192+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-13 23:41:46.241225+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-13 23:41:46.241243+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-13 23:41:46.241263+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-13 23:41:46.241287+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-13 23:41:46.241296+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-13 23:41:46.241802+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000dac060> {pid=72794} {uid=[ID:3 hash:0x106d48170]}
+2026-12-13 23:41:46.241866+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-13 23:41:46.241918+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-13 23:41:46.241936+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-13 23:41:46.307453+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000d79740> {pid=72794} {uid=[ID:1 hash:0x0]}
+2026-12-13 23:41:46.307585+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-13 23:41:46.307604+0000 0x30b5c    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.07s
+2026-12-13 23:41:46.307866+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-13 23:41:46.310467+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 72794
+)} (error: (null))
+2026-12-13 23:41:46.310610+0000 0x31cfd    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000d4fed0> (error: (null))
+2026-12-13 23:41:53.430450+0000 0x30b69    Default     0x0                  72794  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x10660d3e0] invalidated because the client process (pid 71998) either cancelled the connection or exited
+2026-12-13 23:41:53.435500+0000 0x30b69    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Connection from client with pid 71998 was invalidated.
+2026-12-13 23:41:53.474598+0000 0x31cf9    Default     0x0                  72794  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Handling posted change notification (com.apple.dt.automationmode.state-changed)
+2026-12-13 23:41:53.488080+0000 0x31cf9    Default     0x0                  72794  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-13 23:41:53.489056+0000 0x31cf9    Default     0x0                  72794  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1239f0d60] activating connection: mach=true listener=false peer=false name=com.apple.dt.automationmode.reader
+2026-12-13 23:41:53.495279+0000 0x31cf9    Default     0x0                  72794  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1239f0d60] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-13 23:41:53.495402+0000 0x31cf9    Default     0x0                  72794  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Comparing previous enabled state (1) to current enabled state (0)
+2026-12-13 23:41:53.499889+0000 0x31cf9    Default     0x0                  72794  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Automation Mode has been disabled, existing connections will be invalidated.
+2026-12-13 23:41:57.268130+0000 0x31cf9    Default     0x0                  72794  5    SaveMyMovie: (CoreServices) [com.apple.launchservices:db] NotifyToken::RegisterDispatch(com.apple.LaunchServices.database) fired for session key LSSessionKey(system: 0 uid: 501)

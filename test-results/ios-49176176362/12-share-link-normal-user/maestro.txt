@@ -1,0 +1,36 @@
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 12-share-link-normal-user
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Open movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FjbYNrTUlf1U... COMPLETED
+Run flow when "Open" is visible...
+  Tap on "Open"... COMPLETED
+Run flow when "Open" is visible... COMPLETED
+Assert that "Paste a link from YouTube" is visible... COMPLETED
+Assert that "Add to Buzz Around" is not visible... COMPLETED
+Assert that "Pick a genre.*" is not visible... COMPLETED
+Take screenshot 12a-opened-from-share... COMPLETED
+Assert that ".*(Finding the movies in this video|Added to your watchlist|Could not fetch any movie|Processing|Queued).*" is visible... COMPLETED
+Assert that ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible... FAILED
+
+Assertion is false: ".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible
+
+Assertion '".*(Added to your watchlist|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/Users/runner/work/movie-app/movie-app/ios-results/12-share-link-normal-user/debug/.maestro/tests/2026-12-13_230958
