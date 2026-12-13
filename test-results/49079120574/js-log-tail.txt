@@ -1,0 +1,6 @@
+12-13 06:58:37.858 I/ReactNativeJS( 3684): Running "main"
+12-13 07:03:42.197 I/ReactNativeJS( 3684): [deckdbg] grant
+12-13 07:03:42.275 I/ReactNativeJS( 3684): [deckdbg] move#1 dx=0 dy=-31
+12-13 07:03:42.713 I/ReactNativeJS( 3684): [deckdbg] release moves=4 dx=0 dy=-332 dir=up
+12-13 07:03:43.307 I/ReactNativeJS( 3684): [deckdbg] exit done finished=true
+12-13 07:03:43.307 I/ReactNativeJS( 3684): [deckdbg] finishCommit up 12 Angry Men
