@@ -1,0 +1,34 @@
+Running on test
+ > Flow 06-card-swipes
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Assert that "The Shawshank Redemption" is visible... COMPLETED
+Swiping in UP direction on "The Shawshank Redemption"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Assert that "The Godfather" is visible... COMPLETED
+Take screenshot 06a-after-swipe-up... COMPLETED
+Swipe from (85%, 45%) to (10%, 45%) in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Assert that "The Dark Knight" is visible... COMPLETED
+Swiping in DOWN direction on "The Dark Knight"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06b-after-swipe-down... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that "The Godfather" is visible... COMPLETED
+Assert that "12 Angry Men" is visible... COMPLETED
+Assert that "The Shawshank Redemption" is not visible... COMPLETED
+Assert that "The Dark Knight" is not visible... COMPLETED
+Run ../shared/tab-seen.yaml...
+  Tap on ".*Seen, tab.*"... COMPLETED
+Run ../shared/tab-seen.yaml... COMPLETED
+Assert that "The Shawshank Redemption" is visible... COMPLETED
+Assert that "The Dark Knight" is not visible... COMPLETED

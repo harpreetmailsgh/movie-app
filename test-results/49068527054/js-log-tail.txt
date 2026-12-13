@@ -1,0 +1,22 @@
+12-13 04:52:49.238 I/ReactNativeJS( 3608): Running "main"
+12-13 04:57:53.387 I/ReactNativeJS( 4412): Running "main"
+12-13 04:59:55.619 I/ReactNativeJS( 4412): [deckdbg] grant
+12-13 04:59:55.795 I/ReactNativeJS( 4412): [deckdbg] move#1 dx=0 dy=-29
+12-13 04:59:56.189 I/ReactNativeJS( 4412): [deckdbg] release moves=3 dx=0 dy=-308 dir=up
+12-13 04:59:56.864 I/ReactNativeJS( 4412): [deckdbg] exit done finished=true
+12-13 04:59:56.864 I/ReactNativeJS( 4412): [deckdbg] finishCommit up The Shawshank Redemption
+12-13 05:00:00.132 I/ReactNativeJS( 4412): [deckdbg] grant
+12-13 05:00:00.133 I/ReactNativeJS( 4412): [deckdbg] move#1 dx=-2 dy=0
+12-13 05:00:00.949 I/ReactNativeJS( 4412): [deckdbg] release moves=5 dx=-120 dy=0 dir=left
+12-13 05:00:00.953 I/ReactNativeJS( 4412): [deckdbg] toBack exit start
+12-13 05:00:01.712 I/ReactNativeJS( 4412): [deckdbg] exit done finished=true
+12-13 05:00:01.712 I/ReactNativeJS( 4412): [deckdbg] finishCommit left The Godfather
+12-13 05:00:04.815 I/ReactNativeJS( 4412): [deckdbg] grant
+12-13 05:00:04.833 I/ReactNativeJS( 4412): [deckdbg] move#1 dx=0 dy=1
+12-13 05:00:05.490 I/ReactNativeJS( 4412): [deckdbg] release moves=5 dx=0 dy=279 dir=down
+12-13 05:00:06.121 I/ReactNativeJS( 4412): [deckdbg] exit done finished=true
+12-13 05:00:06.121 I/ReactNativeJS( 4412): [deckdbg] finishCommit down The Dark Knight
+12-13 05:00:28.211 I/ReactNativeJS( 5002): Running "main"
+12-13 05:02:44.162 I/ReactNativeJS( 5002): [deckdbg] grant
+12-13 05:02:44.350 I/ReactNativeJS( 5002): [deckdbg] move#1 dx=0 dy=-75
+12-13 05:02:44.676 I/ReactNativeJS( 5002): [deckdbg] release moves=2 dx=0 dy=-236 dir=up
