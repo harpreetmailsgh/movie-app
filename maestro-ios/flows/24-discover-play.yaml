@@ -34,9 +34,14 @@ appId: com.harpreetmails.moviedeck
     timeout: 8000
 - takeScreenshot: 24b-long-player
 - tapOn: "✕ Done"
-# The list keeps its scroll position after Done, so check the row we played
+# Back on the feed: returning re-reads the list (test data adds a video on
+# each read), so rows can move; scroll to the row we played.
 - extendedWaitUntil:
-    visible: "Top 10 horror films of the decade"
+    notVisible: "✕ Done"
     timeout: 10000
-- assertNotVisible: "✕ Done"
+- assertVisible: "Buzz Around"
+- scrollUntilVisible:
+    element: "Top 10 horror films of the decade"
+    direction: DOWN
+    timeout: 20000
 - takeScreenshot: 24c-back-on-feed

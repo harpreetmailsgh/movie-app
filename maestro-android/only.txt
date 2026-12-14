@@ -1,5 +1,1 @@
-23-discover-genres
 24-discover-play
-26-discover-save-no-movies
-07-search-add
-08-save-as-typed
