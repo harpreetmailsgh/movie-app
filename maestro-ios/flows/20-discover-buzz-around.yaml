@@ -74,16 +74,34 @@ appId: com.harpreetmails.moviedeck
 - tapOn:
     text: "Save all movies to my watchlist"
     index: 0
+# iOS may show its "Enjoying Save My Movie?" rating prompt after a save
 - extendedWaitUntil:
-    visible: "Saved 5 movies to your watchlist\\."
-    timeout: 5000
+    visible: ".*(Saved 5 movies to your watchlist|already in your watchlist|Not Now).*"
+    timeout: 10000
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+- extendedWaitUntil:
+    visible: ".*Saved 5 movies to your watchlist\\..*"
+    timeout: 10000
 - takeScreenshot: 20e-saved
 - tapOn:
     text: "Save all movies to my watchlist"
     index: 0
+# iOS may show its "Enjoying Save My Movie?" rating prompt after a save
 - extendedWaitUntil:
-    visible: "These movies are already in your watchlist\\."
-    timeout: 5000
+    visible: ".*(Saved 5 movies to your watchlist|already in your watchlist|Not Now).*"
+    timeout: 10000
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+- extendedWaitUntil:
+    visible: ".*These movies are already in your watchlist\\..*"
+    timeout: 10000
 - tapOn: "Trending"
 - extendedWaitUntil:
     notVisible: "Finding what's trending…"
@@ -94,7 +112,7 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 20f-trending-side
 - runFlow: ../shared/tab-watchlist.yaml
 - tapOn: "List view"
-- assertVisible: "The Conjuring"
+- assertVisible: ".*The Conjuring.*"
 - takeScreenshot: 20g-watchlist-has-saved-movies
 - runFlow: ../shared/tab-discover.yaml
 - extendedWaitUntil:

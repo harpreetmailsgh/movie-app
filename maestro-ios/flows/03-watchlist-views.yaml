@@ -12,7 +12,7 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 03a-tiles
 - scrollUntilVisible:
     element:
-      text: "The Shawshank Redemption"
+      text: ".*The Shawshank Redemption.*"
     direction: DOWN
     timeout: 15000
 - tapOn: "List view"
@@ -20,12 +20,12 @@ appId: com.harpreetmails.moviedeck
 - assertVisible: ".*The Godfather Part II.*"
 - scrollUntilVisible:
     element:
-      text: "The Shawshank Redemption"
+      text: ".*The Shawshank Redemption.*"
     direction: DOWN
     timeout: 15000
 - takeScreenshot: 03b-list
 - tapOn: "Cards view"
 - extendedWaitUntil:
-    visible: "The Shawshank Redemption"
+    visible: ".*The Shawshank Redemption.*"
     timeout: 10000
 - takeScreenshot: 03c-cards
