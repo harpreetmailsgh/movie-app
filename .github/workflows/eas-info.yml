@@ -22,3 +22,47 @@ jobs:
         run: |
           npx -y eas-cli@latest whoami || true
           npx -y eas-cli@latest device:list --json --non-interactive 2>&1 | sed -E 's/("identifier": ")[^"]{6}([^"]*)"/\1******\2"/' || true
+
+  # [expogo]: publish the Discover branch as an EAS Update that Expo Go
+  # (SDK 57) can open. It goes to its own update branch "discover-preview"
+  # with runtime version exposdk:57.0.0, so no store build (runtime 1.6.33,
+  # channel production) can ever load it. Checks the channels first.
+  expogo:
+    if: contains(github.event.head_commit.message, '[expogo]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/discover-buzz-around
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Check store channels (read only)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx -y eas-cli@latest channel:list --non-interactive --json > channels.json 2>/dev/null || npx -y eas-cli@latest channel:list --non-interactive | tee channels.txt
+          cat channels.json 2>/dev/null | head -c 4000; echo
+          if grep -q 'discover-preview' channels.json channels.txt 2>/dev/null; then echo "A channel already points at discover-preview; stopping"; exit 1; fi
+      - name: Use Expo Go's runtime version (this runner only, not committed)
+        run: |
+          node -e "const f='app.json',a=require('./'+f);a.expo.runtimeVersion={policy:'sdkVersion'};require('fs').writeFileSync(f,JSON.stringify(a,null,2))"
+          RV=$(npx expo config --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const c=JSON.parse(s);console.log(c.runtimeVersion&&c.runtimeVersion.policy?'policy:'+c.runtimeVersion.policy:c.runtimeVersion)})")
+          echo "runtime: $RV"; [ "$RV" != "1.6.33" ] || { echo "runtime would match store builds; stopping"; exit 1; }
+      - name: Publish to discover-preview (iOS, test videos on)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          EXPO_PUBLIC_TMDB_API_KEY: ${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}
+          EXPO_PUBLIC_GEMINI_API_KEY: ${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}
+          EXPO_PUBLIC_BUZZ_FIXTURE: "1"
+        run: |
+          npx -y eas-cli@latest update --branch discover-preview --platform ios --message "Discover preview for Expo Go" --non-interactive --json > update.json
+          cat update.json
+          node -e "const u=require('./update.json');const x=Array.isArray(u)?u[0]:u;console.log('GROUP',x.group,'RUNTIME',x.runtimeVersion,'BRANCH',x.branch)"
+          GROUP=$(node -e "const u=require('./update.json');console.log((Array.isArray(u)?u[0]:u).group)")
+          echo "EXPO_GO_URL $(curl -s 'https://qr.expo.dev/eas-update?projectId=646085b5-a3c9-4755-8dec-963c6f72223c&groupId='$GROUP'&format=url')"
