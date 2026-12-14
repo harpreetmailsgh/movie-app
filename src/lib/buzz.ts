@@ -350,3 +350,15 @@ export function buzzMovieToInput(m: BuzzMovie, v: BuzzVideo): Omit<Movie, 'id' |
 export function embedUrl(youtubeId: string): string {
   return `https://www.youtube.com/embed/${youtubeId}`;
 }
+
+// Videos opened from the feed, so the player screen can show their movies and
+// the "Save all movies to my watchlist" button without another database read.
+const openedVideos = new Map<string, BuzzVideo>();
+
+export function rememberBuzzVideo(v: BuzzVideo): void {
+  openedVideos.set(v.id, v);
+}
+
+export function rememberedBuzzVideo(id: string | undefined | null): BuzzVideo | null {
+  return id ? openedVideos.get(id) ?? null : null;
+}

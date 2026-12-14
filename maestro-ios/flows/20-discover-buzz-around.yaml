@@ -8,7 +8,7 @@ appId: com.harpreetmails.moviedeck
 - runFlow: ../shared/fresh.yaml
 - runFlow: ../shared/tab-discover.yaml
 - extendedWaitUntil:
-    visible: "Top movie picks from top creators"
+    visible: "Top picks from top YouTubers"
     timeout: 15000
 - assertVisible: "Buzz Around"
 - assertVisible: "Trending"
@@ -27,7 +27,7 @@ appId: com.harpreetmails.moviedeck
     timeout: 20000
 - takeScreenshot: 20b-fresh-finds
 - scrollUntilVisible:
-    element: "Top movie picks from top creators"
+    element: "Top picks from top YouTubers"
     direction: UP
     timeout: 20000
 - tapOn: "Horror genre"
@@ -71,9 +71,17 @@ appId: com.harpreetmails.moviedeck
     visible: "All genre"
     timeout: 5000
 - tapOn: "All genre"
-- tapOn:
-    text: "Save all movies to my watchlist"
-    index: 0
+# Save all lives in the player now, not on the grid
+- assertNotVisible: "Save all movies to my watchlist"
+- scrollUntilVisible:
+    element: "Play 5 horror movies that ruined my sleep"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Play 5 horror movies that ruined my sleep"
+- extendedWaitUntil:
+    visible: "✕ Done"
+    timeout: 10000
+- tapOn: "Save all movies to my watchlist"
 # iOS may show its "Enjoying Save My Movie?" rating prompt after a save
 - extendedWaitUntil:
     visible: ".*(Saved 5 movies to your watchlist|already in your watchlist|Not Now).*"
@@ -87,9 +95,7 @@ appId: com.harpreetmails.moviedeck
     visible: ".*Saved 5 movies to your watchlist\\..*"
     timeout: 10000
 - takeScreenshot: 20e-saved
-- tapOn:
-    text: "Save all movies to my watchlist"
-    index: 0
+- tapOn: "Save all movies to my watchlist"
 # iOS may show its "Enjoying Save My Movie?" rating prompt after a save
 - extendedWaitUntil:
     visible: ".*(Saved 5 movies to your watchlist|already in your watchlist|Not Now).*"
@@ -102,13 +108,17 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: ".*These movies are already in your watchlist\\..*"
     timeout: 10000
+- tapOn: "✕ Done"
+- extendedWaitUntil:
+    notVisible: "✕ Done"
+    timeout: 10000
 - tapOn: "Trending"
 - extendedWaitUntil:
     notVisible: "Finding what's trending…"
     timeout: 90000
 - waitForAnimationToEnd:
     timeout: 8000
-- assertNotVisible: "Top movie picks from top creators"
+- assertNotVisible: "Top picks from top YouTubers"
 - takeScreenshot: 20f-trending-side
 - runFlow: ../shared/tab-watchlist.yaml
 - tapOn: "List view"
@@ -116,6 +126,6 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 20g-watchlist-has-saved-movies
 - runFlow: ../shared/tab-discover.yaml
 - extendedWaitUntil:
-    visible: "Top movie picks from top creators"
+    visible: "Top picks from top YouTubers"
     timeout: 10000
 - takeScreenshot: 20h-back-on-buzz-around

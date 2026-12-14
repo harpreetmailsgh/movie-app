@@ -5,7 +5,7 @@ appId: com.harpreetmails.moviedeck
 - runFlow: ../shared/fresh.yaml
 - runFlow: ../shared/tab-discover.yaml
 - extendedWaitUntil:
-    visible: "Top movie picks from top creators"
+    visible: "Top picks from top YouTubers"
     timeout: 15000
 # Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
 - swipe:
@@ -25,9 +25,11 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Mind-blowing sci-fi picks"
     timeout: 5000
-- tapOn:
-    text: "Save all movies to my watchlist"
-    index: 1
+- tapOn: "Play Mind-blowing sci-fi picks"
+- extendedWaitUntil:
+    visible: "✕ Done"
+    timeout: 10000
+- tapOn: "Save all movies to my watchlist"
 - extendedWaitUntil:
     visible: "Paste a link from YouTube"
     timeout: 15000

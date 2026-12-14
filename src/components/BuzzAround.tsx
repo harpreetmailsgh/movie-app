@@ -4,14 +4,17 @@ import {
   StyleSheet, Text, useWindowDimensions, View,
 } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { useStore } from '../lib/store';
 import {
-  BUZZ_FILTERS, BuzzFilter, BuzzVideo, PAGE_SIZE, buildSections, buzzMovieToInput, embedUrl,
-  feedRows, fetchBuzzVideos, isNewVideo, loadCachedBuzz, postedAgo, recordBuzzEvent, FeedRow,
+  BUZZ_FILTERS, BuzzFilter, BuzzVideo, PAGE_SIZE, buildSections, embedUrl,
+  feedRows, fetchBuzzVideos, isNewVideo, loadCachedBuzz, postedAgo, recordBuzzEvent, rememberBuzzVideo, FeedRow,
 } from '../lib/buzz';
 
 const H_PAD = 16;
 const GAP = 10;
+/** Height of the text under a short's picture: 1-line title, channel line, posted line, row gap. */
+const SHORT_TEXT_H = 82;
+/** The section heading ("Handpicked") above the first row. */
+const SECTION_H = 30;
 
 /**
  * Buzz Around: top-movie videos from YouTube creators, by genre.
@@ -19,15 +22,15 @@ const GAP = 10;
  * foreground while it is showing, and on pull-to-refresh (see lib/buzz.ts).
  */
 export default function BuzzAround() {
-  const { addMovie, hasMovie } = useStore();
   const { width } = useWindowDimensions();
   const [videos, setVideos] = useState<BuzzVideo[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [filter, setFilter] = useState<BuzzFilter>('all');
   const [count, setCount] = useState(PAGE_SIZE);
-  /** Per-video line under its button after a save tap. */
-  const [saved, setSaved] = useState<Record<string, string>>({});
+  /** Measured heights, so two rows of shorts fit on the first screen. */
+  const [viewH, setViewH] = useState(0);
+  const [headH, setHeadH] = useState(0);
   const focused = useRef(false);
   const loading = useRef(false);
 
@@ -79,36 +82,24 @@ export default function BuzzAround() {
 
   const play = (v: BuzzVideo) => {
     void recordBuzzEvent(v.id, 'play');
-    router.push({ pathname: '/trailer', params: { url: embedUrl(v.youtubeId), title: 'Buzz Around' } });
-  };
-
-  const saveAll = (v: BuzzVideo) => {
-    if (v.movies.length === 0) {
-      // No stored list: fall back to the app's usual YouTube import.
-      router.push({ pathname: '/import', params: { sharedUrl: v.youtubeUrl, fromBuzz: '1' } });
-      return;
-    }
-    let added = 0;
-    for (const m of v.movies) {
-      if (hasMovie({ title: m.title, year: m.year, mediaType: m.mediaType, tmdbID: m.tmdbID })) continue;
-      addMovie(buzzMovieToInput(m, v));
-      added++;
-    }
-    if (added > 0) void recordBuzzEvent(v.id, 'save');
-    setSaved((s) => ({
-      ...s,
-      [v.id]: added === 0
-        ? 'These movies are already in your watchlist.'
-        : `Saved ${added} ${added === 1 ? 'movie' : 'movies'} to your watchlist.`,
-    }));
+    rememberBuzzVideo(v);
+    router.push({
+      pathname: '/trailer',
+      params: { url: embedUrl(v.youtubeId), title: 'Buzz Around', buzzId: v.id },
+    });
   };
 
   const shortWidth = (width - H_PAD * 2 - GAP) / 2;
   const longWidth = width - H_PAD * 2;
+  // Shorts: two per row, and short enough that two rows (four videos) fit
+  // under the heading and chips, like the Trending tiles. Never taller than
+  // a 2:3 poster, never shorter than a square.
+  const fitH = viewH && headH ? (viewH - headH - SECTION_H) / 2 - SHORT_TEXT_H : shortWidth * 1.3;
+  const shortThumbH = Math.round(Math.min(shortWidth * 1.5, Math.max(shortWidth, fitH)));
 
   const header = (
-    <View>
-      <Text style={styles.heading}>Top movie picks from top creators</Text>
+    <View onLayout={(e) => setHeadH(e.nativeEvent.layout.height)}>
+      <Text style={styles.heading}>Top picks from top YouTubers</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
         {BUZZ_FILTERS.map((f) => {
           const on = f.id === filter;
@@ -137,13 +128,13 @@ export default function BuzzAround() {
         <Pressable onPress={() => play(v)} accessibilityRole="button" accessibilityLabel={`Play ${v.title}`}>
           <Image
             source={{ uri: v.thumbnailUrl || `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` }}
-            style={[styles.thumb, { width: w, height: tall ? (w * 16) / 9 : (w * 9) / 16 }]}
+            style={[styles.thumb, { width: w, height: tall ? shortThumbH : (w * 9) / 16 }]}
             resizeMode="cover"
           />
           <View style={styles.playBadge}><Text style={styles.playGlyph}>▶</Text></View>
           {isNewVideo(v) && <View style={styles.newBadge}><Text style={styles.newText}>New</Text></View>}
         </Pressable>
-        <Text style={styles.title} numberOfLines={2}>{v.title}</Text>
+        <Text style={styles.title} numberOfLines={tall ? 1 : 2}>{v.title}</Text>
         <View style={styles.metaRow}>
           <Text style={styles.channel} numberOfLines={1}>{v.channelName}</Text>
           {!!v.channelUrl && (
@@ -158,15 +149,6 @@ export default function BuzzAround() {
           )}
         </View>
         {!!ago && <Text style={styles.ago}>{ago}</Text>}
-        <Pressable
-          style={styles.saveBtn}
-          onPress={() => saveAll(v)}
-          accessibilityRole="button"
-          accessibilityLabel="Save all movies to my watchlist"
-        >
-          <Text style={styles.saveText}>Save all movies to my watchlist</Text>
-        </Pressable>
-        {!!saved[v.id] && <Text style={styles.savedLine}>{saved[v.id]}</Text>}
       </View>
     );
   };
@@ -200,6 +182,7 @@ export default function BuzzAround() {
       onEndReachedThreshold={0.6}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { void load(true); }} tintColor="#fff" />}
       contentContainerStyle={styles.list}
+      onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
       testID="buzz-feed"
     />
   );
@@ -214,14 +197,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16,
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)',
   },
-  chipOn: { backgroundColor: '#fff', borderColor: '#fff' },
+  chipOn: { backgroundColor: '#ff453a', borderColor: '#ff453a' },
   chipText: { color: '#fff', fontSize: 14, fontWeight: '600' },
-  chipTextOn: { color: '#000' },
+  chipTextOn: { color: '#fff' },
   section: {
     color: 'rgba(255,255,255,0.6)', fontSize: 13, fontWeight: '700', textTransform: 'uppercase',
     letterSpacing: 0.6, paddingHorizontal: H_PAD, marginTop: 8, marginBottom: 8,
   },
-  row: { flexDirection: 'row', paddingHorizontal: H_PAD, marginBottom: 18, alignItems: 'flex-start' },
+  row: { flexDirection: 'row', paddingHorizontal: H_PAD, marginBottom: 14, alignItems: 'flex-start' },
   tile: {},
   thumb: { borderRadius: 12, backgroundColor: '#1c1c1e' },
   playBadge: {
@@ -239,11 +222,5 @@ const styles = StyleSheet.create({
   channel: { color: 'rgba(255,255,255,0.7)', fontSize: 12, flexShrink: 1 },
   visit: { color: '#64d2ff', fontSize: 12, fontWeight: '600' },
   ago: { color: 'rgba(255,255,255,0.5)', fontSize: 12, marginTop: 2 },
-  saveBtn: {
-    marginTop: 8, backgroundColor: '#30d158', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10,
-    alignItems: 'center',
-  },
-  saveText: { color: '#000', fontSize: 13, fontWeight: '700', textAlign: 'center' },
-  savedLine: { color: '#30d158', fontSize: 12, marginTop: 6 },
   empty: { color: 'rgba(255,255,255,0.6)', fontSize: 15, textAlign: 'center', marginTop: 40, paddingHorizontal: 24 },
 });
