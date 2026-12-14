@@ -142,3 +142,20 @@ jobs:
           npx -y eas-cli@latest update:list --branch production --non-interactive --json --limit 10 > upd.json 2> upd.err || true
           tail -c 600 upd.err
           node -e "let u;try{u=require('./upd.json')}catch(e){console.log('no json');process.exit(0)};const a=u.currentPage||u.updateGroups||u;console.log('UPDATES',Array.isArray(a)?a.length:JSON.stringify(u).slice(0,300));if(Array.isArray(a))for(const g of a)console.log('-',g.runtimeVersion,g.platforms||g.platform,g.createdAt,(g.message||'').slice(0,60))"
+
+  # [ascinfo]: read-only. Asks Expo's API whether App Store submissions are
+  # set up (past submissions, stored App Store Connect key), lists recent iOS
+  # builds and update channels. Changes nothing.
+  ascinfo:
+    if: contains(github.event.head_commit.message, '[ascinfo]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: App Store submission setup (read only)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: node tools/ascinfo.mjs
