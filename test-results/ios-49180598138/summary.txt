@@ -1,0 +1,10 @@
+03-watchlist-views: FAIL (188s) — Assert that "The Dark Knight" is visible... FAILED
+12-share-link-normal-user: PASS (124s)
+13-clear-watchlist-and-trending-add: PASS (185s)
+20-discover-buzz-around: FAIL (175s) — Scrolling RIGHT until "Romance genre" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... FAILED
+21-discover-refresh: PASS (166s)
+22-buzz-admin-card: PASS (129s)
+23-discover-genres: PASS (201s)
+24-discover-play: PASS (236s)
+25-buzz-admin-no: PASS (146s)
+26-discover-save-no-movies: PASS (206s)

@@ -1,0 +1,32 @@
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 26-discover-save-no-movies
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top movie picks from top creators" is visible... COMPLETED
+Swiping in LEFT direction on "Action genre"... COMPLETED
+Run flow when "Sci-fi genre" is not visible...
+Run flow when "Sci-fi genre" is not visible... SKIPPED
+Assert that "Sci-fi genre" is visible... COMPLETED
+Tap on "Sci-fi genre"... COMPLETED
+Assert that "Mind-blowing sci-fi picks" is visible... COMPLETED
+Tap on "Save all movies to my watchlist", Index: 1... COMPLETED
+Assert that "Paste a link from YouTube" is visible... COMPLETED
+Assert that "Add to Buzz Around" is not visible... COMPLETED
+Assert that "Pick a genre.*" is not visible... COMPLETED
+Take screenshot 26a-fallback-import... COMPLETED
