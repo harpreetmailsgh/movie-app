@@ -13,15 +13,21 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: feature/discover-buzz-around
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-      - name: Registered devices
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Registered devices (public log, so names and ids are masked)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           npx -y eas-cli@latest whoami || true
-          npx -y eas-cli@latest device:list --json --non-interactive 2>&1 | sed -E 's/("identifier": ")[^"]{6}([^"]*)"/\1******\2"/' || true
+          npx -y eas-cli@latest device:list --apple-team-id 35RMGFPQKH --json --non-interactive > devices.json 2> devices.err || true
+          tail -c 1500 devices.err
+          node -e "let d;try{d=JSON.parse(require('fs').readFileSync('devices.json','utf8'))}catch(e){console.log('no json');process.exit(0)};const a=Array.isArray(d)?d:(d.devices||d.appleDevices||[]);console.log('DEVICES',a.length);for(const x of a)console.log('-',x.deviceClass||'',x.model||'',(x.identifier||'').slice(-4),x.createdAt||'',x.enabled===false?'disabled':'')"
 
   # [expogo]: publish the Discover branch as an EAS Update that Expo Go
   # (SDK 57) can open. It goes to its own update branch "discover-preview"
