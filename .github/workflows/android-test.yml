@@ -81,8 +81,14 @@ jobs:
         env:
           NODE_ENV: production
         run: |
-          ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon || \
-          { echo "Retrying once (plugin download problems are often temporary)"; sleep 30; ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon --stacktrace; }
+          # More memory for Gradle and Kotlin (an earlier run ran out of Metaspace),
+          # and skip lint checks, which a test build doesn't need.
+          sed -i '/^org.gradle.jvmargs=/d' gradle.properties
+          echo 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8' >> gradle.properties
+          echo 'kotlin.daemon.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g' >> gradle.properties
+          GOPTS="-PreactNativeArchitectures=x86_64 --no-daemon -x lintVitalAnalyzeRelease -x lintVitalRelease -x lintVitalReportRelease"
+          ./gradlew assembleRelease $GOPTS || \
+          { echo "Retrying once (plugin download problems are often temporary)"; sleep 30; ./gradlew assembleRelease $GOPTS --stacktrace; }
 
       - name: Copy APK
         if: steps.apkcache.outputs.cache-hit != 'true'
