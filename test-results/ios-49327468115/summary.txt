@@ -1,0 +1,7 @@
+20-discover-buzz-around: PASS (360s)
+21-discover-refresh: PASS (188s)
+22-buzz-admin-card: PASS (118s)
+23-discover-genres: PASS (179s)
+24-discover-play: PASS (191s)
+25-buzz-admin-no: PASS (157s)
+26-discover-save-no-movies: PASS (184s)
