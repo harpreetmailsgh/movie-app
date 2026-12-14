@@ -108,3 +108,37 @@ jobs:
         run: |
           npx -y eas-cli@latest build --platform ios --profile preview --non-interactive --freeze-credentials --wait --json --message "Discover test build for owner's iPhone (not for store)" > build.json || { cat build.json; exit 1; }
           node -e "const b=require('./build.json');const x=Array.isArray(b)?b[0]:b;console.log('BUILD',x.id,x.status,x.distribution,(x.artifacts||{}).buildUrl||'')"
+
+  # [ipacheck]: read-only. Look inside the Dec 14 test build's .ipa for the
+  # expo-updates switch, and list production-branch updates. Changes nothing.
+  ipacheck:
+    if: contains(github.event.head_commit.message, '[ipacheck]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/discover-buzz-around
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Expo.plist inside the test build
+        run: |
+          curl -sSL -o app.ipa https://expo.dev/artifacts/eas/qhoZIA36SBgod87mX_iQF3c0suyRjnTVdZ9SY5tgm6M.ipa
+          ls -la app.ipa
+          unzip -o -q app.ipa 'Payload/*.app/Expo.plist' 'Payload/*.app/Info.plist'
+          python3 -c "
+          import plistlib,glob
+          d=plistlib.load(open(glob.glob('Payload/*.app/Expo.plist')[0],'rb'))
+          for k in sorted(d): print('EXPO_PLIST',k,d[k] if 'Header' not in k else '(headers)')
+          i=plistlib.load(open(glob.glob('Payload/*.app/Info.plist')[0],'rb'))
+          print('BUNDLE',i.get('CFBundleIdentifier'),i.get('CFBundleVersion'))"
+      - name: Production-branch updates (read only)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx -y eas-cli@latest update:list --branch production --non-interactive --json --limit 10 > upd.json 2> upd.err || true
+          tail -c 600 upd.err
+          node -e "let u;try{u=require('./upd.json')}catch(e){console.log('no json');process.exit(0)};const a=u.currentPage||u.updateGroups||u;console.log('UPDATES',Array.isArray(a)?a.length:JSON.stringify(u).slice(0,300));if(Array.isArray(a))for(const g of a)console.log('-',g.runtimeVersion,g.platforms||g.platform,g.createdAt,(g.message||'').slice(0,60))"
