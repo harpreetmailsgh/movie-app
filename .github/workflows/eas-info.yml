@@ -72,3 +72,39 @@ jobs:
           node -e "const u=require('./update.json');const x=Array.isArray(u)?u[0]:u;console.log('GROUP',x.group,'RUNTIME',x.runtimeVersion,'BRANCH',x.branch)"
           GROUP=$(node -e "const u=require('./update.json');console.log((Array.isArray(u)?u[0]:u).group)")
           echo "EXPO_GO_URL $(curl -s 'https://qr.expo.dev/eas-update?projectId=646085b5-a3c9-4755-8dec-963c6f72223c&groupId='$GROUP'&format=url')"
+
+  # [iosbuild]: ONE iOS internal (ad hoc) build of feature/discover-buzz-around
+  # for the owner's registered iPhone, approved Dec 14 2026. Same bundle id,
+  # existing Expo-managed ad hoc credentials (frozen, nothing changed on Apple).
+  # Runner-only tweaks, never committed: expo-updates turned off so store
+  # (production channel) updates can't replace this test code; sample Buzz
+  # videos on (live database has no Buzz tables yet). No submit.
+  iosbuild:
+    if: contains(github.event.head_commit.message, '[iosbuild]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/discover-buzz-around
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Runner-only config (updates off, test videos on)
+        run: |
+          node -e "const f='app.json',a=require('./'+f);a.expo.updates=Object.assign({},a.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(a,null,2))"
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_BUZZ_FIXTURE=1\n' \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
+          grep -c EXPO_PUBLIC .env.production
+          npx expo config --type public --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const c=JSON.parse(s);console.log('bundle',c.ios.bundleIdentifier,'updates.enabled',c.updates&&c.updates.enabled,'runtime',c.runtimeVersion);if(c.ios.bundleIdentifier!=='com.harpreetmails.moviedeck'||!(c.updates&&c.updates.enabled===false))process.exit(1)})"
+      - name: EAS build (iOS, internal, 1 credit)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx -y eas-cli@latest build --platform ios --profile preview --non-interactive --freeze-credentials --wait --json --message "Discover test build for owner's iPhone (not for store)" > build.json || { cat build.json; exit 1; }
+          node -e "const b=require('./build.json');const x=Array.isArray(b)?b[0]:b;console.log('BUILD',x.id,x.status,x.distribution,(x.artifacts||{}).buildUrl||'')"
