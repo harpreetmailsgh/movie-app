@@ -35,11 +35,20 @@ appId: com.harpreetmails.moviedeck
     timeout: 3000
 - assertVisible: "Handpicked"
 - takeScreenshot: 20c-horror
-- scrollUntilVisible:
-    element: "Romance genre"
-    direction: RIGHT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
+- swipe:
+    from: "Action genre"
+    direction: LEFT
+- runFlow:
+    when:
+      notVisible: "Romance genre"
+    commands:
+      - swipe:
+          from: "Romance genre"
+          direction: LEFT
+- extendedWaitUntil:
+    visible: "Romance genre"
+    timeout: 5000
 - tapOn: "Romance genre"
 - extendedWaitUntil:
     visible: "New picks for this genre are coming soon"
@@ -47,11 +56,20 @@ appId: com.harpreetmails.moviedeck
 - assertNotVisible: "Handpicked"
 - assertNotVisible: "Fresh finds"
 - takeScreenshot: 20d-romance-empty
-- scrollUntilVisible:
-    element: "All genre"
-    direction: LEFT
-    timeout: 10000
-    centerElement: false
+# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
+- swipe:
+    from: "Romance genre"
+    direction: RIGHT
+- runFlow:
+    when:
+      notVisible: "All genre"
+    commands:
+      - swipe:
+          from: "Comedy genre"
+          direction: RIGHT
+- extendedWaitUntil:
+    visible: "All genre"
+    timeout: 5000
 - tapOn: "All genre"
 - tapOn:
     text: "Save all movies to my watchlist"

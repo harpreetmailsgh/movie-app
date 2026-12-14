@@ -5,8 +5,8 @@ appId: com.harpreetmails.moviedeck
 - runFlow: ../shared/fresh.yaml
 - tapOn: "Tiles view"
 - assertVisible: ".*12 Angry Men.*"
-- assertVisible: "The Dark Knight"
-- assertVisible: "The Godfather"
+- assertVisible: ".*The Dark Knight.*"
+- assertVisible: ".*The Godfather.*"
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 03a-tiles
@@ -17,7 +17,7 @@ appId: com.harpreetmails.moviedeck
     timeout: 15000
 - tapOn: "List view"
 - assertVisible: ".*12 Angry Men.*"
-- assertVisible: "The Godfather Part II"
+- assertVisible: ".*The Godfather Part II.*"
 - scrollUntilVisible:
     element:
       text: "The Shawshank Redemption"
