@@ -1,0 +1,200 @@
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-14 00:38:03.342047+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-14 00:38:03.500272+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000d2d590> {pid=17114} {uid=[ID:1 hash:0x0]}
+2026-12-14 00:38:03.500460+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-14 00:38:03.500488+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.16s
+2026-12-14 00:38:03.500594+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-14 00:38:03.500659+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-14 00:38:03.500720+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-14 00:38:03.500743+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-14 00:38:03.502254+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 17114
+)} (error: (null))
+2026-12-14 00:38:03.502489+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000d4c5d0> (error: (null))
+2026-12-14 00:38:04.073443+0000 0xd6a2     Default     0x0                  17114  0    SaveMyMovie: (BoardServices) [com.apple.BoardServices:XPCErrors] [S:7] Alloc 17114:FBWorkspace-com.harpreetmails.moviedeck
+2026-12-14 00:38:04.073817+0000 0xd6a2     Default     0x0                  17114  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x12379f580] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x1046cabe0.peer[20845].0x12379f580
+2026-12-14 00:38:04.079032+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessWorkspace] [app<com.apple.ios.StoreKitUIService>:20845] Connection established.
+2026-12-14 00:38:04.079439+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessWorkspace] [app<com.apple.ios.StoreKitUIService>:20845] created proxy of <BSXPCServiceConnectionProxy<FBSWorkspaceServiceServerInterface>: 0x60000299dab0>
+2026-12-14 00:38:04.079692+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Process] [app<com.apple.ios.StoreKitUIService>:20845] Connection to remote process established!
+2026-12-14 00:38:04.082067+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessWorkspace] received incoming handshake : process=<FBApplicationProcess: 0x121191fa0; app<com.apple.ios.StoreKitUIService>:20845(vA455); taskState: Running; visibility: Foreground> remote=<BSAuditToken: 0x6000017ec140; AUID: 501; EUID: 501; EGID: 20; RUID: 501; RGID: 20; PID: 20845; ASID: 100014; PIDVersion: 42069> remnants=0
+2026-12-14 00:38:04.082090+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Scene] [UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Client process connected: [app<com.apple.ios.StoreKitUIService((null))>:20845]
+2026-12-14 00:38:04.143936+0000 0xfb78     Activity    0x395eb              17114  0    SaveMyMovie: (RunningBoardServices) observedProcessStatesDidChange
+2026-12-14 00:38:04.144981+0000 0xfb78     Default     0x395eb              17114  0    SaveMyMovie: (RunningBoardServices) [com.apple.runningboard:monitor] Received state update for 20845 (app<com.apple.ios.StoreKitUIService((null))>, running-active-NotVisible
+2026-12-14 00:38:04.727604+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessScene] [0x600003790780:UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Sending scene action [Logical Activate][0xf5b9] to process 0x121191fa0 (watchdog: 8.81s cpu over 27.22s)
+2026-12-14 00:38:04.727806+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessScene] [0x600003790780:UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Sending scene create.
+2026-12-14 00:38:04.842878+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessWorkspace] received outgoing handshake : process=<FBApplicationProcess: 0x121191fa0; app<com.apple.ios.StoreKitUIService>:20845(vA455); taskState: Running; visibility: Foreground>
+2026-12-14 00:38:05.045477+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:SceneExtension] Ingesting properties from UIApplicationSceneClientSettings...
+2026-12-14 00:38:05.051822+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIApplicationSceneClientSettings[derived]> on FBSSceneClientSettings
+2026-12-14 00:38:05.126936+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessWorkspace] [app<com.apple.ios.StoreKitUIService>:20845] Dropping launch assertion.
+2026-12-14 00:38:05.138493+0000 0xfb78     Activity    0x395ec              17114  0    SaveMyMovie: (RunningBoardServices) observedProcessStatesDidChange
+2026-12-14 00:38:05.138606+0000 0xfb78     Default     0x395ec              17114  0    SaveMyMovie: (RunningBoardServices) [com.apple.runningboard:monitor] Received state update for 20845 (app<com.apple.ios.StoreKitUIService((null))>, running-active-NotVisible
+2026-12-14 00:38:05.252522+0000 0xfb78     Activity    0x395ed              17114  0    SaveMyMovie: (RunningBoardServices) observedProcessStatesDidChange
+2026-12-14 00:38:05.252794+0000 0xfb78     Default     0x395ed              17114  0    SaveMyMovie: (RunningBoardServices) [com.apple.runningboard:monitor] Received state update for 20845 (app<com.apple.ios.StoreKitUIService((null))>, running-active-NotVisible
+2026-12-14 00:38:05.262739+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:ProcessScene] [0x600003790780:UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Scene action [Logical Activate][0xf5b9] completed with success: 1
+2026-12-14 00:38:05.263611+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Scene] [UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] scene content state changed: ready
+2026-12-14 00:38:05.326811+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Scene] [UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Sending action(s) to "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-14 00:38:05.328317+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Scene] [UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Sending action(s): _UISceneHostingViewAppearanceActionHostToClient
+2026-12-14 00:38:05.339041+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x6000017d68c0> Hosting window did change to <SKStoreReviewPresentationWindow: 0x104eaebf0; baseClass = UIApplicationRotationFollowingWindow; frame = (0 0; 390 844); gestureRecognizers = <NSArray: 0x600000d1d0b0>; layer = <UIWindowLayer: 0x6000017f2a00>>.
+2026-12-14 00:38:05.339216+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x6000017d68c0> Waiting for a hosting window.
+2026-12-14 00:38:05.339449+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x6000017d68c0> Hosting environment did change to <0x60000033af60:FBSScene:sceneID:com.harpreetmails.moviedeck-default>.
+2026-12-14 00:38:05.339739+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Scene] [UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Setting parent scene: (FBSceneManager):sceneID:com.harpreetmails.moviedeck-default
+2026-12-14 00:38:05.342348+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Scene] [UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] propagating 14 settings from (FBSceneManager):sceneID:com.harpreetmails.moviedeck-default
+2026-12-14 00:38:05.344164+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:_UIChildRemoteContentRegistry] <_UIChildRemoteContentRegistry: 0x600000d5c240; parentScene: <FBSScene: 0x6000033005a0>; childScenes: 1; childViewServices: 0> Registry is now tracking child scene <FBScene: 0x6000003469e0>
+2026-12-14 00:38:05.345309+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:UISceneRelationshipManagement] <_UISceneRelationshipManagementHostComponent:0x6000017ee7c0> Scene <FBScene: 0x6000003469e0> is hosted in <UIWindowScene: 0x104e0c460>
+2026-12-14 00:38:05.352743+0000 0xeaba     Activity    0x395ee              17114  0    SaveMyMovie: (RunningBoardServices) observedProcessStatesDidChange
+2026-12-14 00:38:05.359850+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServices] Calling connection handler with ready view controller for <SKRemoteReviewViewController: 0x107023000; service: com.apple.ios.StoreKitUIService; implementation: scene hosting> {
+    pid: 20845;
+    serviceViewControllerInterface: SKUIServiceReviewViewController;
+    exportedInterface: SKUIClientReviewViewController;
+    implementation: <_UIRemoteViewControllerSceneHostingImpl: 0x60000265ee20; identityToken: 17114->app<com.apple.ios.StoreKitUIService((null))>/UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206> {
+        session: <_UIViewServiceHostSession: 0x600002994380; service: com.apple.ios.StoreKitUIService; invalidated: NO> {
+            pid: 20845;
+            assertion: <RBSAssertion:0x60000178dd40| state:RBSAssertionStateValid descriptor:<<RBSAssertionDescriptor| "com.apple.viewservice.session.app" ID:1637-17114-1171 target:20845>>;
+            legacyAssertion: <BKSProcessAssertion: 0x60000218d630>;
+            endpoint: <BSServiceConnectionEndpoint: 0x6000002dcda0; target: com.apple.uikit.viewservice.com.apple.ios.StoreKitUIService; service: com.apple.uikit.viewservice.session>;
+            synchronizer: <FBSceneSynchronizer:0x600001784100 FBProcess:[app<com.apple.ios.StoreKitUIService>:20845][20845]>;
+            connections: [
+                <NSXPCConnection: 0x600003334be0> connection to service with pid 20845 named (null)
+            ];
+        };
+        auxiliaryConnection: <NSXPCConnection: 0x600003334be0> connection to service with pid 20845 named (null);
+    };
+}
+2026-12-14 00:38:05.355949+0000 0xeaba     Default     0x395ee              17114  0    SaveMyMovie: (RunningBoardServices) [com.apple.runningboard:monitor] Received state update for 20845 (app<com.apple.ios.StoreKitUIService((null))>, running-active-NotVisible
+2026-12-14 00:38:05.377570+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (FrontBoard) [com.apple.FrontBoard:Scene] [UISceneHosting-com.harpreetmails.moviedeck:UIHostedScene-com.apple.ios.StoreKitUIService-74F4938C-594D-4839-A18C-64476181B206] Sending action(s) to "_UIViewServiceSceneExtension": _UIViewServiceHostAppearanceAction
+2026-12-14 00:38:05.378275+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (UIKitCore) [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
+2026-12-14 00:38:06.932255+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-14 00:38:06.932354+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-14 00:38:06.932382+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-14 00:38:06.932399+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 17114 for query
+2026-12-14 00:38:06.932429+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-14 00:38:06.932480+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-14 00:38:06.932536+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-14 00:38:06.932540+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-14 00:38:06.932570+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-14 00:38:06.932581+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-14 00:38:06.933445+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000d15440> {pid=17114} {uid=[ID:458 hash:0x104eaebf0]}
+2026-12-14 00:38:06.933573+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-14 00:38:06.933629+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-14 00:38:06.933650+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-14 00:38:07.048863+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000d5cbd0> {pid=17114} {uid=[ID:1 hash:0x0]}
+2026-12-14 00:38:07.049104+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-14 00:38:07.049128+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.12s
+2026-12-14 00:38:07.049338+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-14 00:38:07.049433+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-14 00:38:07.049515+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 20845, child of Other, is remote hosted
+2026-12-14 00:38:07.049553+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-14 00:38:07.049842+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-14 00:38:07.052564+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 17114
+)} (error: (null))
+2026-12-14 00:38:07.052644+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 20845
+2026-12-14 00:38:07.052995+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000d55500> (error: (null))
+2026-12-14 00:38:09.774166+0000 0xd6a2     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-14 00:38:09.774472+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-14 00:38:09.774581+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-14 00:38:09.774655+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 17114 for query
+2026-12-14 00:38:09.774739+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-14 00:38:09.774878+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-14 00:38:09.774984+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-14 00:38:09.774974+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-14 00:38:09.775024+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-14 00:38:09.775030+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-14 00:38:09.777716+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000d54f90> {pid=17114} {uid=[ID:458 hash:0x104eaebf0]}
+2026-12-14 00:38:09.778163+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-14 00:38:09.778462+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-14 00:38:09.778503+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-14 00:38:09.942723+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000d62d00> {pid=17114} {uid=[ID:1 hash:0x0]}
+2026-12-14 00:38:09.942877+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-14 00:38:09.942894+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.17s
+2026-12-14 00:38:09.943025+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-14 00:38:09.943088+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-14 00:38:09.943170+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 20845, child of Other, is remote hosted
+2026-12-14 00:38:09.943220+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-14 00:38:09.943298+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-14 00:38:09.944631+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 17114
+)} (error: (null))
+2026-12-14 00:38:09.944694+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 20845
+2026-12-14 00:38:09.944912+0000 0xfb78     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000d70480> (error: (null))
+2026-12-14 00:38:10.414763+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-14 00:38:10.414832+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-14 00:38:10.414847+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-14 00:38:10.414860+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 17114 for query
+2026-12-14 00:38:10.414879+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-14 00:38:10.414916+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-14 00:38:10.414936+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-14 00:38:10.415008+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-14 00:38:10.415086+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-14 00:38:10.415091+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-14 00:38:10.415881+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000d5f6c0> {pid=17114} {uid=[ID:458 hash:0x104eaebf0]}
+2026-12-14 00:38:10.415970+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-14 00:38:10.416035+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-14 00:38:10.416052+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-14 00:38:10.510467+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000d717a0> {pid=17114} {uid=[ID:1 hash:0x0]}
+2026-12-14 00:38:10.510602+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-14 00:38:10.510617+0000 0xd64d     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.10s
+2026-12-14 00:38:10.510723+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-14 00:38:10.510772+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-14 00:38:10.510829+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 20845, child of Other, is remote hosted
+2026-12-14 00:38:10.510861+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-14 00:38:10.510876+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-14 00:38:10.512365+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 17114
+)} (error: (null))
+2026-12-14 00:38:10.512439+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 20845
+2026-12-14 00:38:10.512611+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000d574b0> (error: (null))
+2026-12-14 00:38:21.945679+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x10468cc80] invalidated because the client process (pid 15488) either cancelled the connection or exited
+2026-12-14 00:38:21.946220+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Connection from client with pid 15488 was invalidated.
+2026-12-14 00:38:22.239206+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Handling posted change notification (com.apple.dt.automationmode.state-changed)
+2026-12-14 00:38:22.245532+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-14 00:38:22.246645+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1229b8ef0] activating connection: mach=true listener=false peer=false name=com.apple.dt.automationmode.reader
+2026-12-14 00:38:22.276889+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1229b8ef0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-14 00:38:22.276977+0000 0xeaba     Default     0x0                  17114  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Comparing previous enabled state (1) to current enabled state (0)
+2026-12-14 00:38:22.278140+0000 0xfb84     Default     0x0                  17114  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Automation Mode has been disabled, existing connections will be invalidated.
+2026-12-14 00:38:26.260529+0000 0xfb78     Default     0x0                  17114  5    SaveMyMovie: (CoreServices) [com.apple.launchservices:db] NotifyToken::RegisterDispatch(com.apple.LaunchServices.database) fired for session key LSSessionKey(system: 0 uid: 501)

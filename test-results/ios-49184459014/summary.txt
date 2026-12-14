@@ -1,0 +1,2 @@
+03-watchlist-views: FAIL (352s) — Scrolling DOWN until "The Shawshank Redemption" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... FAILED
+20-discover-buzz-around: FAIL (346s) — Assert that "Saved 5 movies to your watchlist\." is visible... FAILED
