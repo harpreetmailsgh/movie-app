@@ -22,6 +22,9 @@ appId: com.harpreetmails.moviedeck
     visible: "That doesn't look like a YouTube video link\\."
     timeout: 10000
 - takeScreenshot: 25a-not-youtube
+# Add puts the keyboard away, so tap the link box first
+- tapOn:
+    id: "buzz-admin-link"
 - eraseText: 60
 - inputText: "https://youtube.com/shorts/jbYNrTUlf1U"
 - tapOn: "Genre Action"

@@ -52,6 +52,9 @@ appId: com.harpreetmails.moviedeck
     timeout: 10000
 - takeScreenshot: 22e-already-added
 # A second video; Yes again the same day hits the daily limit
+# Add puts the keyboard away, so tap the link box first
+- tapOn:
+    id: "buzz-admin-link"
 - eraseText: 60
 - inputText: "https://youtube.com/shorts/testpick001"
 - tapOn: "Genre Comedy"
