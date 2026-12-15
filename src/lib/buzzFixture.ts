@@ -70,6 +70,7 @@ function vid(
     title,
     channelName: channel,
     channelUrl: `https://www.youtube.com/@${channel.replace(/\s+/g, '')}`,
+    channelLogoUrl: '',
     thumbnailUrl: '',
     postedAt: new Date(now - (opts.postedDaysAgo ?? 40) * day).toISOString(),
     addedAt: new Date(now - (opts.addedDaysAgo ?? 12) * day).toISOString(),

@@ -223,17 +223,24 @@ async function ytVideos(ids: string[], key: string): Promise<YtVideo[]> {
   return out;
 }
 
-async function ytChannelSubs(ids: string[], key: string): Promise<Map<string, number | null>> {
-  const out = new Map<string, number | null>();
+interface YtChannel { subs: number | null; logo: string }
+
+/** Subscriber count and small logo for each channel (1 quota unit per 50 channels). */
+async function ytChannels(ids: string[], key: string): Promise<Map<string, YtChannel>> {
+  const out = new Map<string, YtChannel>();
   for (let i = 0; i < ids.length; i += 50) {
-    const params = new URLSearchParams({ part: "statistics", id: ids.slice(i, i + 50).join(","), key });
+    const params = new URLSearchParams({ part: "snippet,statistics", id: ids.slice(i, i + 50).join(","), key });
     const res = await timedFetch(`${YT_API}/channels?${params}`);
     if (!res.ok) throw new Error(`youtube channels ${res.status}`);
     // deno-lint-ignore no-explicit-any
     const json = await res.json() as { items?: any[] };
     for (const c of json.items ?? []) {
       const hidden = c.statistics?.hiddenSubscriberCount === true;
-      out.set(c.id, hidden ? null : Number(c.statistics?.subscriberCount ?? 0) || 0);
+      const th = c.snippet?.thumbnails ?? {};
+      out.set(c.id, {
+        subs: hidden ? null : Number(c.statistics?.subscriberCount ?? 0) || 0,
+        logo: String((th.default ?? th.medium ?? th.high)?.url ?? ""),
+      });
     }
   }
   return out;
@@ -569,9 +576,9 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
       }
       // 2. Filter
       const videos = await ytVideos([...ids], env.ytKey);
-      const subs = await ytChannelSubs([...new Set(videos.map((v) => v.channelId))], env.ytKey);
+      const channels = await ytChannels([...new Set(videos.map((v) => v.channelId))], env.ytKey);
       const pool = videos
-        .filter((v) => passesFilters(v, subs.get(v.channelId), blocked))
+        .filter((v) => passesFilters(v, channels.get(v.channelId)?.subs, blocked))
         .sort((a, b) => viewsPerDay(b.views, b.publishedAt) - viewsPerDay(a.views, a.publishedAt));
 
       // 3. Check the movies, a few at a time, inside the time budget.
@@ -611,6 +618,7 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
           channel_id: v.channelId,
           channel_name: v.channelTitle,
           channel_url: `https://www.youtube.com/channel/${v.channelId}`,
+          channel_logo_url: channels.get(v.channelId)?.logo ?? "",
           thumbnail_url: v.thumbnail,
           youtube_posted_at: v.publishedAt || null,
           youtube_views: v.views,
@@ -748,7 +756,7 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
   const id = parseYouTubeId(url);
   if (!id) return { ok: false, error: "not_youtube" };
 
-  let meta: { title: string; channelId: string | null; channelName: string; channelUrl: string; thumb: string; postedAt: string | null; views: number; seconds: number } | null = null;
+  let meta: { title: string; channelId: string | null; channelName: string; channelUrl: string; channelLogo: string; thumb: string; postedAt: string | null; views: number; seconds: number } | null = null;
   if (env.ytKey) {
     try {
       const [v] = await ytVideos([id], env.ytKey);
@@ -756,17 +764,22 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
         if (!v.embeddable) return { ok: false, error: "not_embeddable" };
         meta = {
           title: v.title, channelId: v.channelId, channelName: v.channelTitle,
-          channelUrl: `https://www.youtube.com/channel/${v.channelId}`, thumb: v.thumbnail,
+          channelUrl: `https://www.youtube.com/channel/${v.channelId}`, channelLogo: "", thumb: v.thumbnail,
           postedAt: v.publishedAt || null, views: v.views, seconds: v.seconds,
         };
       }
     } catch { /* fall back to oEmbed */ }
   }
+  if (meta?.channelId && env.ytKey) {
+    try {
+      meta.channelLogo = (await ytChannels([meta.channelId], env.ytKey)).get(meta.channelId)?.logo ?? "";
+    } catch { /* no logo; the app shows the channel's first letter */ }
+  }
   if (!meta) {
     const o = await oembed(id);
     if (!o) return { ok: false, error: "unreadable" };
     meta = {
-      title: o.title, channelId: null, channelName: o.author, channelUrl: o.authorUrl,
+      title: o.title, channelId: null, channelName: o.author, channelUrl: o.authorUrl, channelLogo: "",
       thumb: o.thumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, postedAt: null, views: 0,
       seconds: /\/shorts\//.test(url) ? 60 : 600,
     };
@@ -787,6 +800,7 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
     channel_id: meta.channelId,
     channel_name: meta.channelName,
     channel_url: meta.channelUrl,
+    channel_logo_url: meta.channelLogo,
     thumbnail_url: meta.thumb,
     youtube_posted_at: meta.postedAt,
     youtube_views: meta.views,

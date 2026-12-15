@@ -12,7 +12,7 @@ import {
 const H_PAD = 16;
 const GAP = 10;
 /** Height of the text under a short's picture: 1-line title, channel line, posted line, row gap. */
-const SHORT_TEXT_H = 82;
+const SHORT_TEXT_H = 84;
 /** The section heading ("Handpicked") above the first row. */
 const SECTION_H = 30;
 
@@ -136,7 +136,10 @@ export default function BuzzAround() {
         </Pressable>
         <Text style={styles.title} numberOfLines={tall ? 1 : 2}>{v.title}</Text>
         <View style={styles.metaRow}>
-          <Text style={styles.channel} numberOfLines={1}>{v.channelName}</Text>
+          <View style={styles.channelBox}>
+            <ChannelLogo name={v.channelName} uri={v.channelLogoUrl} />
+            <Text style={styles.channel} numberOfLines={1}>{v.channelName}</Text>
+          </View>
           {!!v.channelUrl && (
             <Pressable
               onPress={() => { void Linking.openURL(v.channelUrl); }}
@@ -219,8 +222,34 @@ const styles = StyleSheet.create({
   newText: { color: '#000', fontSize: 12, fontWeight: '800' },
   title: { color: '#fff', fontSize: 14, fontWeight: '700', marginTop: 8, lineHeight: 19 },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3, flexWrap: 'wrap' },
+  channelBox: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
+  logo: { width: 18, height: 18, borderRadius: 9, backgroundColor: '#3a3a3c' },
+  logoLetter: { alignItems: 'center', justifyContent: 'center' },
+  logoLetterText: { color: '#fff', fontSize: 10, fontWeight: '800' },
   channel: { color: 'rgba(255,255,255,0.7)', fontSize: 12, flexShrink: 1 },
   visit: { color: '#64d2ff', fontSize: 12, fontWeight: '600' },
   ago: { color: 'rgba(255,255,255,0.5)', fontSize: 12, marginTop: 2 },
   empty: { color: 'rgba(255,255,255,0.6)', fontSize: 15, textAlign: 'center', marginTop: 40, paddingHorizontal: 24 },
 });
+
+/** The channel's round logo; the channel's first letter when there is no logo or it fails to load. */
+function ChannelLogo({ name, uri }: { name: string; uri: string }) {
+  const [failed, setFailed] = React.useState(false);
+  if (uri && !failed) {
+    return (
+      <Image
+        source={{ uri }}
+        style={styles.logo}
+        onError={() => setFailed(true)}
+        accessibilityIgnoresInvertColors
+        accessible={false}
+      />
+    );
+  }
+  const letter = (name.trim()[0] ?? '?').toUpperCase();
+  return (
+    <View style={[styles.logo, styles.logoLetter]} accessible={false}>
+      <Text style={styles.logoLetterText}>{letter}</Text>
+    </View>
+  );
+}

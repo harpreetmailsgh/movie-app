@@ -61,6 +61,8 @@ export interface BuzzVideo {
   title: string;
   channelName: string;
   channelUrl: string;
+  /** The channel's small logo from YouTube; empty when unknown (the app then shows the first letter). */
+  channelLogoUrl: string;
   thumbnailUrl: string;
   postedAt: string | null;
   addedAt: string;
@@ -71,7 +73,7 @@ export interface BuzzVideo {
 
 const CACHE_KEY = 'buzz.cache.v1';
 const COLUMNS =
-  'id,youtube_id,youtube_url,format,genre,title,channel_name,channel_url,thumbnail_url,youtube_posted_at,added_at,movies,score,handpicked';
+  'id,youtube_id,youtube_url,format,genre,title,channel_name,channel_url,channel_logo_url,thumbnail_url,youtube_posted_at,added_at,movies,score,handpicked';
 
 // A row as PostgREST returns it.
 type Row = Record<string, unknown>;
@@ -86,6 +88,7 @@ function fromRow(r: Row): BuzzVideo {
     title: String(r.title ?? ''),
     channelName: String(r.channel_name ?? ''),
     channelUrl: String(r.channel_url ?? ''),
+    channelLogoUrl: String(r.channel_logo_url ?? ''),
     thumbnailUrl: String(r.thumbnail_url ?? '') || `https://i.ytimg.com/vi/${String(r.youtube_id)}/hqdefault.jpg`,
     postedAt: r.youtube_posted_at ? String(r.youtube_posted_at) : null,
     addedAt: String(r.added_at ?? new Date().toISOString()),
