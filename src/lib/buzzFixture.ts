@@ -24,9 +24,9 @@ export function isBuzzFixture(): boolean {
  * way it will with live data. Each was checked with YouTube's public oEmbed
  * (public and embeddable) on Dec 15, 2026. Their movie lists are left empty,
  * because reading a video's description needs the YouTube API key, so "Save
- * all" falls back to the app's usual import of that video. Channel logos also
- * need the key, so the letter circle shows. No "added after load" cards here.
- * English only: the one Hindi-dubbed video found is left out.
+ * all" falls back to the app's usual import of that video. Channel logos and
+ * spoken languages were read with the YouTube Data API on Dec 15, 2026.
+ * No "added after load" cards here. English only: the Hindi videos are left out.
  */
 function isRealFixture(): boolean {
   return process.env.EXPO_PUBLIC_BUZZ_FIXTURE === 'real';
@@ -38,8 +38,6 @@ const REAL: RealRow[] = [
   ['romance', 'YQwUBHXJyYk', 'short', '5 Must-Watch Movies for Couples', 'TinyFrameTales', 'https://www.youtube.com/@TinyFrameTales', true],
   ['psych_thriller', 'zkRFmpwUy4c', 'short', '10 Essential Psychological Thrillers 🎥😧', 'IMDb', 'https://www.youtube.com/@imdb', true],
   ['horror', 'xKSZb1vpWeg', 'short', "Top 5 Horror Movies Of 2026 You Can't Miss 🎬", 'TenFold', 'https://www.youtube.com/@TenFoldshort', true],
-  ['horror', 'sZomDK_DhVY', 'short', 'Top 5 Best Horror Movies of 2026 So Far 😱', 'ROOKIE DOX', 'https://www.youtube.com/@rookiedox'],
-  ['horror', 'jHGfiRt_EqM', 'short', 'Must Watch 5 Horror Movies🎞️🎬', 'Lefty', 'https://www.youtube.com/@Lefty113'],
   ['horror', 'c7GIglFBeF4', 'short', 'Top 5 Most Scariest Horror Films ☠️', 'Profounder', 'https://www.youtube.com/@Profounder5'],
   ['horror', 'GTyorhbjigI', 'long', 'Top 5 Must-Watch Horror Movies That Will Keep You Up All Night! 🎃👻', 'Epic Edits', 'https://www.youtube.com/@ibnurhossainayon2152'],
   ['comedy', '-3YV9nsdslo', 'short', 'TOP 10 BEST COMEDY MOVIES OF ALL TIME', 'FaizFlicks', 'https://www.youtube.com/@Faizflicks'],
@@ -52,7 +50,6 @@ const REAL: RealRow[] = [
   ['action', 'bMQXgObsG7Y', 'long', 'The 10 Best Action Movies of All Time', 'CinePrime English', 'https://www.youtube.com/@CinePrimeEnglish'],
   ['action', 'hYLpibtc4Go', 'long', 'Top 10 Action Movies That Will Blow Your Mind', 'Movie Rush', 'https://www.youtube.com/@MovieRushey'],
   ['romance', 'trm-ZW8U_l4', 'short', '5 Best Romantic Movies That Will Make You Fall in Love ❤️', '4th Cross Films', 'https://www.youtube.com/@4thcrossfilms'],
-  ['romance', 'VAtimfaH7Vc', 'short', '💖 Must-Watch Romance Movies You Shouldn’t Miss!', 'Moviate', 'https://www.youtube.com/@movieate8'],
   ['romance', 'jQaXWWnfhSY', 'long', 'Top 10 Romantic Movies of All Time', 'Vintage Film Vault', 'https://www.youtube.com/@VintageFilmVault'],
   ['romance', 'U2N-cbSkXx4', 'long', 'Top 10 Romantic Movies You Must Watch', 'CopyTube', 'https://www.youtube.com/@CopyTube007'],
   ['psych_thriller', 'I5n8BG8bk5Y', 'long', '10 Most Psychological Thriller Movies of All Time', 'Spoiler FHD', 'https://www.youtube.com/@SpoilerFHD'],
@@ -66,6 +63,37 @@ const REAL: RealRow[] = [
   ['scifi', 'C8xAuN_nHNc', 'long', 'Top 10 Science Fiction Films of All Time', 'CineFix', 'https://www.youtube.com/@CineFix'],
 ];
 
+// Channel logos, read with the YouTube Data API on Dec 15, 2026 (public
+// images on YouTube's own image server).
+const REAL_LOGOS: Record<string, string> = {
+  'YQwUBHXJyYk': 'https://yt3.ggpht.com/fyasaqu9kqXZh9J1QiBVx0NZPt6KZyasH348KjSKpcsZz-tQtR18e24oVe59OChxGz_km5Mwbg=s88-c-k-c0x00ffffff-no-rj',
+  'zkRFmpwUy4c': 'https://yt3.ggpht.com/v9COMuQA-lnNR2j16Ufm8Sx82NgvXCiFU-AE-DYkd51wqRYuG0HLVhBvuDTsCaAs-iSL7lON=s88-c-k-c0x00ffffff-no-rj',
+  'xKSZb1vpWeg': 'https://yt3.ggpht.com/ssO_Na2lGXUePkPjpn9wIip5ccwRnzBOJG2qVt3Uh9FcvcJhC06aVT_CDTseopKcN4e06a1RP7Y=s88-c-k-c0x00ffffff-no-rj',
+  'c7GIglFBeF4': 'https://yt3.ggpht.com/tCamAqXyzQ_CsUX4M-bRl4wj-_Pl8_kYg0S7TfspFficuikVWvmkZkVPcdqSmsXAu9krpHhZ3A=s88-c-k-c0x00ffffff-no-rj',
+  'GTyorhbjigI': 'https://yt3.ggpht.com/pg1ZYviMrGBcW2YzHifCSqnP0KHMYKGs596298qgoafkR0RVRYqWUkHfVUi-Zr8Yc1guDi4f=s88-c-k-c0x00ffffff-no-rj',
+  '-3YV9nsdslo': 'https://yt3.ggpht.com/0fjsHgfwIbdIoH623BCkkmny2mb1tI2lQ_mVTbZqotEx5Ik_5bC7fZxgGW128Dp6FH_MqwoZqZw=s88-c-k-c0x00ffffff-no-rj',
+  '_IpZ7yxE6kI': 'https://yt3.ggpht.com/4ccTBywhs8DAdPeh9m8cVay0eWUYHFliH624U9OoUyx_fxF6ibEZUDpvDQx935EJ7ao6hm1QvQ=s88-c-k-c0x00ffffff-no-rj',
+  'W8aUSwp_oYI': 'https://yt3.ggpht.com/ytc/AIdro_lqy-Twjre3rk51efyU-YgDY-lDPuiioict7SoSfT0nJw=s88-c-k-c0x00ffffff-no-rj',
+  '1tVGDNLK4OU': 'https://yt3.ggpht.com/esgR2j1qnebwfb0viUi7MzbCwKTks711BJZqnKLsN-WztcaRh68fmhFJkhi7iReXvQq4Hpi_mQ=s88-c-k-c0x00ffffff-no-rj',
+  'Mgt6A1TsI78': 'https://yt3.ggpht.com/O_jT7eMyh6ueXWHMS5ctqHafiz9qa2jSHteu3zKgHC0cKRdNk1x6K6y4RNKeUhaWfDH5RMcwbQ=s88-c-k-c0x00ffffff-no-rj',
+  'bhhBXtW99IM': 'https://yt3.ggpht.com/Ft3bhEuXlur8_YfRLvoP5LbLnwCsVa_LAzis0cuRdvelhMWLQaB9mpIDL6PuXxBMyrolNjSfvw=s88-c-k-c0x00ffffff-no-rj',
+  'Ca6W4QGW1qU': 'https://yt3.ggpht.com/N7pJ2o7iX805PqFWYVZ0XX5tgJbGcixTkKBN8mWtkw9MVNUiccq04Z60VA45h4b27weUXCiIqA=s88-c-k-c0x00ffffff-no-rj',
+  'bMQXgObsG7Y': 'https://yt3.ggpht.com/qSldCtHzoevIvN5zmO-OcM_ddU5mvRjvjcRpwGcvtruLFPGvlHUY2F12r84q_vEJN2H8X1TEdgY=s88-c-k-c0x00ffffff-no-rj',
+  'hYLpibtc4Go': 'https://yt3.ggpht.com/tCy4dRA-P7uD2UjjfYaWR31bWb1JkHBK4Z8pUHJesxBI_zolL0zf3o6SMOYD_HZreJ3Uth0=s88-c-k-c0x00ffffff-no-rj',
+  'trm-ZW8U_l4': 'https://yt3.ggpht.com/i_6l8GbR-ngfU3XTrfZotezPF6-CNqPCVF-X1AOZJlYJaiZU3R56As2eOSspnFUnB4u4v2GdyX8=s88-c-k-c0x00ffffff-no-rj',
+  'jQaXWWnfhSY': 'https://yt3.ggpht.com/2DGB2-NYEMtb1ipFVLY4InUC2ClUKTccws-wR9T5zTH0Iux1mxgsbXUNa9IjNm_LUxc_joUJ=s88-c-k-c0x00ffffff-no-rj',
+  'U2N-cbSkXx4': 'https://yt3.ggpht.com/cLFXEgn19jpNJOj4rVx9le5a7zXskFtFwqHw-Xef_6KX3qeygRvN9jI3Gu5A1fLD3W-2AcaLxQ=s88-c-k-c0x00ffffff-no-rj',
+  'I5n8BG8bk5Y': 'https://yt3.ggpht.com/a0N8Uhj-u070jYi_8R9gKzqm9kNR0ZdUMeHMFDl3DoUewlF4lXhSehHxo2nZ2fnNOmBwlrwN-mg=s88-c-k-c0x00ffffff-no-rj',
+  'ohjRdP6oylk': 'https://yt3.ggpht.com/OfECuCXLXPmZzm6Gq9OXojT017j2bqQ0UrU5bw351noeGB0lJOA0XkfvkijJIwjbrfL1pnXJ8A=s88-c-k-c0x00ffffff-no-rj',
+  '5vc82i37tcU': 'https://yt3.ggpht.com/3MWz_Lzgiqx8eYakqHLlF6488J9mdw7XyU-RNz2RvUElY5__PhzXaeNNuzPBvycb92LzXyewZIo=s88-c-k-c0x00ffffff-no-rj',
+  'NQV3SHVFJxc': 'https://yt3.ggpht.com/wLI-HisY0l_d750NcbZegpWOwBMkiATf0BaQSh3qp3GTKtjdpQofUnPlygiD8-2Z0eCDI01s=s88-c-k-c0x00ffffff-no-rj',
+  'CoretW2Dvvo': 'https://yt3.ggpht.com/NhVfhRXVAgHfBVgqJo2cp1eCrGZRj1V_cvDnNOcnoj64giUEnjNsfOKyBmYRkyTSMO8TSrEe=s88-c-k-c0x00ffffff-no-rj',
+  'E-vnPD08Gjw': 'https://yt3.ggpht.com/ytc/AIdro_ma9tOWNpbAj1wPmkJKyaUgCT5UEaEjtnpwd0BT-mtriWM=s88-c-k-c0x00ffffff-no-rj',
+  'apZDoc_wr58': 'https://yt3.ggpht.com/1dbyYMqqZaoYCOGve1PDVF_x2yM3OnUUqfSLdno4KXgbCtQkGPyhFq01jzjYRQL61vLfUhXRpQ=s88-c-k-c0x00ffffff-no-rj',
+  'l-ziSvqQSFs': 'https://yt3.ggpht.com/Nxu3TKfKXFOSyCEn6oabxEzhNlxi3s9UXfk4LEjvx15SaZJ1Na5n2-RFR8oy89szkWFq2fK9uA=s88-c-k-c0x00ffffff-no-rj',
+  'C8xAuN_nHNc': 'https://yt3.ggpht.com/N_51br0NAmICRlAxjb1vuPxwO6JrBjNxqKqgowz_pfrkZ0aJyuG_UScf1f7nTPg1HC-akOJs=s88-c-k-c0x00ffffff-no-rj',
+};
+
 function realList(): BuzzVideo[] {
   const now = Date.now();
   let hp = 0;
@@ -78,7 +106,7 @@ function realList(): BuzzVideo[] {
     title,
     channelName,
     channelUrl,
-    channelLogoUrl: '',
+    channelLogoUrl: REAL_LOGOS[ytId] ?? '',
     thumbnailUrl: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
     postedAt: null,
     // Handpicked: added 1-3 days ago. The rest: a couple are "New" (added this week).
