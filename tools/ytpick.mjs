@@ -61,14 +61,25 @@ async function watch(id) {
     description: (vd.shortDescription ?? '').slice(0, 1500),
   };
 }
-const out = {};
-for (const [g, [qLong, qShort]] of Object.entries(G)) {
-  out[g] = [];
-  const cands = [...(await search(qShort, true)).slice(0, 8).map((x) => ({ ...x, kind: 'short' })), ...(await search(qLong, false)).slice(0, 8)];
-  for (const c of cands) {
-    try { const w = await watch(c.id); if (w) out[g].push({ ...w, kind: c.kind }); } catch (e) { console.log('watch fail', c.id, String(e).slice(0, 80)); }
-    await sleep(400);
-  }
-  console.log(g, out[g].length, 'found;', out[g].filter((v) => v.embeddable && v.playable === 'OK').length, 'embeddable');
+const IDS = {
+  horror: ['aoGK2ByNCDM', 'xKSZb1vpWeg', 'sZomDK_DhVY', 'jHGfiRt_EqM', 'c7GIglFBeF4', 'GTyorhbjigI'],
+  comedy: ['-3YV9nsdslo', '_IpZ7yxE6kI', 'W8aUSwp_oYI', 'R9DSamkQKeY', '1tVGDNLK4OU'],
+  action: ['Mgt6A1TsI78', 'bhhBXtW99IM', 'Y93a-f8WnLQ', 'Ca6W4QGW1qU', 'bMQXgObsG7Y', 'hYLpibtc4Go'],
+  romance: ['YQwUBHXJyYk', 'trm-ZW8U_l4', 'VAtimfaH7Vc', 'jQaXWWnfhSY', 'U2N-cbSkXx4'],
+  psych_thriller: ['zkRFmpwUy4c', 'I5n8BG8bk5Y', 'ohjRdP6oylk', '5vc82i37tcU'],
+  scifi: ['NQV3SHVFJxc', 'CoretW2Dvvo', 'E-vnPD08Gjw', 'apZDoc_wr58', 'l-ziSvqQSFs', 'C8xAuN_nHNc'],
+};
+async function isShort(id) {
+  try { const r = await fetch(`https://www.youtube.com/shorts/${id}`, { method: 'HEAD', redirect: 'manual', headers: UA }); return r.status === 200; } catch { return null; }
 }
-fs.writeFileSync('ytpick.json', JSON.stringify(out, null, 1));
+for (const [g, ids] of Object.entries(IDS)) {
+  for (const id of ids) {
+    try {
+      const w = await watch(id);
+      if (!w) { console.log('NOPE', g, id); continue; }
+      w.short = await isShort(id);
+      console.log('VID ' + JSON.stringify({ g, ...w }));
+    } catch (e) { console.log('FAIL', g, id, String(e).slice(0, 80)); }
+    await sleep(500);
+  }
+}
