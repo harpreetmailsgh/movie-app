@@ -8,7 +8,7 @@ const OPTIONS: { id: DiscoverView; label: string }[] = [
   { id: 'trending', label: 'Trending' },
 ];
 
-/** The slide switch at the top of Discover: a white pill that slides under the chosen side. */
+/** The slide switch at the top of Discover: a red pill that slides under the chosen side. */
 export default function DiscoverSwitch({
   value, onChange,
 }: { value: DiscoverView; onChange: (v: DiscoverView) => void }) {
@@ -64,7 +64,9 @@ const styles = StyleSheet.create({
     marginTop: 8,
     padding: 4,
     borderRadius: 22,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: '#2c2c2e',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.18)',
   },
   pill: {
     position: 'absolute',
@@ -72,9 +74,9 @@ const styles = StyleSheet.create({
     left: 4,
     bottom: 4,
     borderRadius: 18,
-    backgroundColor: '#fff',
+    backgroundColor: '#ff453a',
   },
   option: { flex: 1, paddingVertical: 9, alignItems: 'center', justifyContent: 'center' },
   label: { color: 'rgba(255,255,255,0.75)', fontSize: 15, fontWeight: '700' },
-  labelOn: { color: '#000' },
+  labelOn: { color: '#fff' },
 });
