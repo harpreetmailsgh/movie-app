@@ -159,3 +159,38 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: node tools/ascinfo.mjs
+
+  # [tfbuild]: Discover test build for TestFlight (1 iOS build credit; the owner
+  # said yes on Dec 15). Store-signed build 9, version 1.6.34, runtime stays
+  # 1.6.33, on its own update channel "discover-test" so it never reads the
+  # production channel and store users never get it. Sample videos on.
+  # Sent to TestFlight with the App Store key Expo already holds.
+  tfbuild:
+    if: contains(github.event.head_commit.message, '[tfbuild]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/discover-buzz-around
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Runner-only config (test channel, build 9, test videos on)
+        run: |
+          node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync('app.json'));a.expo.version='1.6.34';a.expo.runtimeVersion='1.6.33';a.expo.ios.buildNumber='9';fs.writeFileSync('app.json',JSON.stringify(a,null,2));const e=JSON.parse(fs.readFileSync('eas.json'));e.build.testflight={extends:'production',channel:'discover-test',distribution:'store'};fs.writeFileSync('eas.json',JSON.stringify(e,null,2));console.log(JSON.stringify(e.build.testflight))"
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_BUZZ_FIXTURE=1\n' \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
+          grep -c EXPO_PUBLIC .env.production
+          npx expo config --type public --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const c=JSON.parse(s);const u=c.updates||{};console.log('bundle',c.ios.bundleIdentifier,'version',c.version,'build',c.ios.buildNumber,'runtime',c.runtimeVersion,'updates.enabled',u.enabled);if(c.ios.bundleIdentifier!=='com.harpreetmails.moviedeck'||c.ios.buildNumber!=='9'||c.runtimeVersion!=='1.6.33'||u.enabled===false)process.exit(1)})"
+      - name: EAS build (iOS, store-signed, 1 credit) and send to TestFlight
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx -y eas-cli@latest build --platform ios --profile testflight --non-interactive --freeze-credentials --auto-submit-with-profile production --wait --json --message "Discover test build for TestFlight (sample videos, channel discover-test)" > build.json || { cat build.json; exit 1; }
+          node -e "const b=require('./build.json');const x=Array.isArray(b)?b[0]:b;console.log('BUILD',x.id,x.status,x.distribution,x.channel,x.appVersion,x.appBuildVersion)"
