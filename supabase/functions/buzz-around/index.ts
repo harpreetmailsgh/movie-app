@@ -774,6 +774,8 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
       const [v] = await ytVideos([id], env.ytKey);
       if (v) {
         if (!v.embeddable) return { ok: false, error: "not_embeddable" };
+        // English only for now (the app hides other languages, so it would never show).
+        if (v.language && !v.language.toLowerCase().startsWith("en")) return { ok: false, error: "not_english", language: v.language };
         meta = {
           title: v.title, channelId: v.channelId, channelName: v.channelTitle,
           channelUrl: `https://www.youtube.com/channel/${v.channelId}`, channelLogo: "", thumb: v.thumbnail,

@@ -169,6 +169,7 @@ const ADD_ERRORS: Record<string, string> = {
   handpicked_full: 'This genre already has 10 handpicked videos. Delete one first.',
   already_added: 'This video is already in Discover.',
   not_embeddable: 'This video can\'t be played inside the app, so it can\'t be added.',
+  not_english: 'This video isn\'t in English. Discover shows English videos only for now.',
   no_movies: 'No movies were found in this video, so it wasn\'t added.',
   save_failed: 'The video couldn\'t be saved. Please try again.',
 };
