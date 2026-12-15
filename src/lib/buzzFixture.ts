@@ -26,6 +26,7 @@ export function isBuzzFixture(): boolean {
  * because reading a video's description needs the YouTube API key, so "Save
  * all" falls back to the app's usual import of that video. Channel logos also
  * need the key, so the letter circle shows. No "added after load" cards here.
+ * English only: the one Hindi-dubbed video found is left out.
  */
 function isRealFixture(): boolean {
   return process.env.EXPO_PUBLIC_BUZZ_FIXTURE === 'real';
@@ -34,10 +35,9 @@ function isRealFixture(): boolean {
 type RealRow = [BuzzGenre, string, 'short' | 'long', string, string, string, boolean?];
 // [genre, YouTube id, format, title, channel name, channel url, handpicked]
 const REAL: RealRow[] = [
-  ['horror', 'aoGK2ByNCDM', 'short', 'Top 5 Horror Movies 😱🔥 | Must Watch Hindi Dubbed', '2 for all movie', 'https://www.youtube.com/@2forallmovie', true],
   ['romance', 'YQwUBHXJyYk', 'short', '5 Must-Watch Movies for Couples', 'TinyFrameTales', 'https://www.youtube.com/@TinyFrameTales', true],
   ['psych_thriller', 'zkRFmpwUy4c', 'short', '10 Essential Psychological Thrillers 🎥😧', 'IMDb', 'https://www.youtube.com/@imdb', true],
-  ['horror', 'xKSZb1vpWeg', 'short', "Top 5 Horror Movies Of 2026 You Can't Miss 🎬", 'TenFold', 'https://www.youtube.com/@TenFoldshort'],
+  ['horror', 'xKSZb1vpWeg', 'short', "Top 5 Horror Movies Of 2026 You Can't Miss 🎬", 'TenFold', 'https://www.youtube.com/@TenFoldshort', true],
   ['horror', 'sZomDK_DhVY', 'short', 'Top 5 Best Horror Movies of 2026 So Far 😱', 'ROOKIE DOX', 'https://www.youtube.com/@rookiedox'],
   ['horror', 'jHGfiRt_EqM', 'short', 'Must Watch 5 Horror Movies🎞️🎬', 'Lefty', 'https://www.youtube.com/@Lefty113'],
   ['horror', 'c7GIglFBeF4', 'short', 'Top 5 Most Scariest Horror Films ☠️', 'Profounder', 'https://www.youtube.com/@Profounder5'],
@@ -86,6 +86,7 @@ function realList(): BuzzVideo[] {
     movies: [],
     score: REAL.length - i,
     handpicked: handpicked === true,
+    language: 'en',
   }));
 }
 
@@ -149,6 +150,7 @@ function vid(
     movies: opts.movies ?? [],
     score: opts.score ?? 3,
     handpicked: opts.handpicked === true,
+    language: 'en',
   };
 }
 
@@ -179,7 +181,7 @@ let reads = 0;
 /** One read of the test feed; every read after the first adds one more video. */
 export async function fixtureBuzzVideos(): Promise<BuzzVideo[]> {
   await new Promise((r) => setTimeout(r, 300));
-  if (isRealFixture()) return realList();
+  if (isRealFixture()) return withAdminChanges(realList());
   reads++;
   const list = baseList();
   for (let i = 1; i < reads; i++) {
@@ -190,5 +192,69 @@ export async function fixtureBuzzVideos(): Promise<BuzzVideo[]> {
       addedAt: new Date(Date.now() - (reads - i) * 1000).toISOString(),
     });
   }
-  return list;
+  return withAdminChanges(list);
+}
+
+// Admin panel in test builds: adds and deletes change only this phone's test list.
+const adminAdded: BuzzVideo[] = [];
+const adminRemoved = new Set<string>();
+
+function withAdminChanges(list: BuzzVideo[]): BuzzVideo[] {
+  return [...adminAdded, ...list].filter((v) => !adminRemoved.has(v.id));
+}
+
+export function fixtureRemoveHandpicked(id: string): void {
+  adminRemoved.add(id);
+}
+
+function youtubeIdOf(url: string): string | null {
+  const m = url.trim().match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+export async function fixtureAddHandpicked(
+  url: string, genre: BuzzGenre,
+): Promise<{ ok: true; id: string; title: string; movies: number } | { ok: false; error: string }> {
+  const ytId = youtubeIdOf(url);
+  if (!ytId) return { ok: false, error: 'bad_url' };
+  const current = withAdminChanges(isRealFixture() ? realList() : baseList());
+  if (current.some((v) => v.youtubeId === ytId)) return { ok: false, error: 'already_added' };
+  if (current.filter((v) => v.handpicked && v.genre === genre).length >= 10) return { ok: false, error: 'handpicked_full' };
+  let title = 'Test video';
+  let channelName = 'Test channel';
+  let channelUrl = '';
+  if (isRealFixture()) {
+    // YouTube's public oEmbed: title and channel, and whether it can play in the app.
+    try {
+      const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${ytId}`)}`);
+      if (r.status === 401 || r.status === 403) return { ok: false, error: 'not_embeddable' };
+      if (!r.ok) return { ok: false, error: 'bad_url' };
+      const j = (await r.json()) as { title?: string; author_name?: string; author_url?: string };
+      title = j.title ?? title;
+      channelName = j.author_name ?? channelName;
+      channelUrl = j.author_url ?? '';
+    } catch {
+      return { ok: false, error: 'save_failed' };
+    }
+  }
+  const short = /\/shorts\//.test(url);
+  adminAdded.unshift({
+    id: `added-${ytId}`,
+    youtubeId: ytId,
+    youtubeUrl: short ? `https://www.youtube.com/shorts/${ytId}` : `https://www.youtube.com/watch?v=${ytId}`,
+    format: short ? 'short' : 'long',
+    genre,
+    title,
+    channelName,
+    channelUrl,
+    channelLogoUrl: '',
+    thumbnailUrl: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+    postedAt: null,
+    addedAt: new Date().toISOString(),
+    movies: [],
+    score: 0,
+    handpicked: true,
+    language: 'en',
+  });
+  return { ok: true, id: `added-${ytId}`, title, movies: 0 };
 }

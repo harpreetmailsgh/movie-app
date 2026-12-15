@@ -9,14 +9,14 @@ type NotifyState =
   | { kind: 'done'; text: string };
 
 /**
- * Shown on the Add Movie screen instead of the usual import when the admin
- * account shares a YouTube link to the app. Adds the video to Buzz Around
- * as Handpicked (it shows for 10 days), then asks whether to notify users.
- * The server checks the admin account again for both steps.
+ * On the Discover admin screen, for a pasted YouTube link: adds the video
+ * to Handpicked (it shows for 10 days; at most 10 per genre), then asks
+ * whether to notify users. The server checks the admin account again for
+ * both steps.
  */
 export default function BuzzAdminCard({
-  url, onUseImport,
-}: { url: string; onUseImport: () => void }) {
+  url, onAdded, onClear,
+}: { url: string; onAdded: () => void; onClear: () => void }) {
   const [genre, setGenre] = useState<BuzzGenre | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,8 +29,10 @@ export default function BuzzAdminCard({
     setError(null);
     const r = await addHandpicked(url, genre);
     setBusy(false);
-    if (r.ok) setAdded({ id: r.id, title: r.title, movies: r.movies, genre });
-    else setError(r.message);
+    if (r.ok) {
+      setAdded({ id: r.id, title: r.title, movies: r.movies, genre });
+      onAdded();
+    } else setError(r.message);
   };
 
   const answer = async (yes: boolean) => {
@@ -73,7 +75,14 @@ export default function BuzzAdminCard({
           </>
         )}
         {notify.kind === 'sending' && <ActivityIndicator color="#fff" style={styles.spinner} />}
-        {notify.kind === 'done' && <Text style={styles.result}>{notify.text}</Text>}
+        {notify.kind === 'done' && (
+          <>
+            <Text style={styles.result}>{notify.text}</Text>
+            <Pressable onPress={onClear} style={styles.linkBtn} accessibilityRole="button" accessibilityLabel="Add another video">
+              <Text style={styles.link}>Add another video</Text>
+            </Pressable>
+          </>
+        )}
       </View>
     );
   }
@@ -116,11 +125,6 @@ export default function BuzzAdminCard({
         </Pressable>
       )}
       {!!error && <Text style={styles.error}>{error}</Text>}
-      {!busy && (
-        <Pressable onPress={onUseImport} style={styles.linkBtn} accessibilityRole="button" accessibilityLabel="Add to my watchlist instead">
-          <Text style={styles.link}>Add to my watchlist instead</Text>
-        </Pressable>
-      )}
     </View>
   );
 }

@@ -18,10 +18,6 @@ import type { RecentVideoEntry } from '../lib/recentVideos';
 import { describeGeminiFailure } from '../lib/geminiDiagnostics';
 import type { GeminiFailureReason } from '../lib/gemini';
 import { computeRetryAt, formatRetryMessage } from '../lib/retrySchedule';
-import { useAuth } from '../lib/auth';
-import { isBuzzAdmin } from '../lib/buzz';
-import { isBuzzFixture } from '../lib/buzzFixture';
-import BuzzAdminCard from '../components/BuzzAdminCard';
 
 const FIELD_BG = '#C7C7CC';
 const SEARCH_DEBOUNCE_MS = 500;
@@ -125,13 +121,9 @@ function RecentVideoRow({ entry, expanded, onToggle, onRetry }: {
 export default function ImportScreen() {
   const { importReel, settings, addMovie, hasMovie } = useStore();
   // Deep link from the iOS share extension: movierecommender://import?sharedUrl=...
-  // fromBuzz=1: the Buzz Around fallback import, never the admin card.
-  // buzzAdminTest=1 shows the admin card in emulator test builds only
-  // (EXPO_PUBLIC_BUZZ_FIXTURE=1); store builds ignore it.
-  const { sharedUrl, fromBuzz, buzzAdminTest } = useLocalSearchParams<{ sharedUrl?: string; fromBuzz?: string; buzzAdminTest?: string }>();
-  const { ready: authReady, session } = useAuth();
-  /** Admin share of a YouTube link: shows the "Add to Buzz Around" card instead of importing. */
-  const [buzzUrl, setBuzzUrl] = useState<string | null>(null);
+  // Handpicked Discover videos are added on the Discover admin screen; a
+  // shared link is always a normal import, the admin account's too.
+  const { sharedUrl } = useLocalSearchParams<{ sharedUrl?: string }>();
   /** One link field for YouTube — paste a YouTube link to add a movie.
    *  Only YouTube links are accepted (any watch / Shorts / youtu.be link
    *  with a video id); anything else is rejected before it is queued. */
@@ -286,9 +278,6 @@ export default function ImportScreen() {
     // logged.
     console.log('[import] sharedUrl:', sharedUrl ? 'present' : 'absent', 'queue length:', queueItems.length);
     if (sharedHandled.current || !sharedUrl) return;
-    // Wait for the saved sign-in to load, so the admin check below is right.
-    const adminTest = isBuzzFixture() && buzzAdminTest === '1';
-    if (!authReady && !adminTest) return;
     sharedHandled.current = true;
     const incoming = String(sharedUrl);
     // YouTube-only gate, same as the Fetch tap: a shared non-YouTube
@@ -307,16 +296,10 @@ export default function ImportScreen() {
     // Share-extension URLs go through the fetch queue now — no auto-run.
     // Don't seed the text field: the queue shows the item, and leaving the
     // URL in the field would let one Fetch tap enqueue it a second time.
-    // The Buzz Around admin account gets the "Add to Buzz Around" card
-    // (with "Add to my watchlist instead"); everyone else imports as before.
-    if (fromBuzz !== '1' && (adminTest || isBuzzAdmin(session))) {
-      queueMicrotask(() => setBuzzUrl(incoming));
-      return;
-    }
     void enqueue(incoming);
     // The guard ref above keeps this a one-shot, so no dependency tracking is needed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sharedUrl, authReady]);
+  }, [sharedUrl]);
 
   // ---- Fetch queue worker: one item at a time, oldest queued first -------------
   // Guard ref so the effect never starts two items concurrently. processQueueItem
@@ -493,16 +476,6 @@ export default function ImportScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <SheetGrabber />
-      {buzzUrl !== null && (
-        <BuzzAdminCard
-          url={buzzUrl}
-          onUseImport={() => {
-            const u = buzzUrl;
-            setBuzzUrl(null);
-            void enqueue(u);
-          }}
-        />
-      )}
       <View style={[styles.section, styles.firstSection]}>
         <Text style={styles.heading}>Search by title</Text>
         <View style={styles.sectionCard}>

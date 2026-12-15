@@ -96,6 +96,8 @@ create table if not exists public.buzz_videos (
   unique (youtube_id, genre)
 );
 alter table public.buzz_videos add column if not exists channel_logo_url text not null default '';
+-- Spoken language from YouTube (e.g. 'en'); the app shows English only for now.
+alter table public.buzz_videos add column if not exists language text not null default '';
 
 create index if not exists buzz_videos_feed_idx
   on public.buzz_videos (genre, active, handpicked, score desc);
