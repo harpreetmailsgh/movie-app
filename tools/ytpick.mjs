@@ -72,7 +72,7 @@ const IDS = {
 async function isShort(id) {
   try { const r = await fetch(`https://www.youtube.com/shorts/${id}`, { method: 'HEAD', redirect: 'manual', headers: UA }); return r.status === 200; } catch { return null; }
 }
-for (const [g, ids] of Object.entries(IDS)) {
+for (const [g, ids] of Object.entries(process.env.YT_WATCH ? IDS : {})) {
   for (const id of ids) {
     try {
       const w = await watch(id);
