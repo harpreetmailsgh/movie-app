@@ -194,3 +194,20 @@ jobs:
         run: |
           npx -y eas-cli@latest build --platform ios --profile testflight --non-interactive --freeze-credentials --auto-submit-with-profile production --wait --json --message "Discover test build for TestFlight (sample videos, channel discover-test)" > build.json || { cat build.json; exit 1; }
           node -e "const b=require('./build.json');const x=Array.isArray(b)?b[0]:b;console.log('BUILD',x.id,x.status,x.distribution,x.channel,x.appVersion,x.appBuildVersion)"
+
+  # [ytpick]: read-only. Reads YouTube's public search and watch pages for
+  # real top-movie-list videos to use as test data. No key, changes nothing.
+  ytpick:
+    if: contains(github.event.head_commit.message, '[ytpick]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node tools/ytpick.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ytpick
+          path: ytpick.json
