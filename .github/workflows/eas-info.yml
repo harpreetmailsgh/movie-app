@@ -250,3 +250,28 @@ jobs:
         with:
           name: ytpick
           path: ytpick.json
+
+  # [ytlogo]: read-only. Uses the YOUTUBEKEY secret (YouTube Data API,
+  # free quota, about 2 units) to read the channel logos and languages of
+  # the TestFlight test videos. The key is never printed. Changes nothing.
+  ytlogo:
+    if: contains(github.event.head_commit.message, '[ytlogo]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/discover-buzz-around
+      - uses: actions/checkout@v4
+        with:
+          path: at
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - env:
+          YT_KEY: ${{ secrets.YOUTUBEKEY }}
+        run: node at/tools/ytlogo.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ytlogo
+          path: ytlogo.json
