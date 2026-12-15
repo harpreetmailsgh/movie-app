@@ -1,0 +1,100 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 20-discover-buzz-around
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Assert that "Buzz Around" is visible... COMPLETED
+Assert that "Trending" is visible... COMPLETED
+Assert that "All genre" is visible... COMPLETED
+Assert that "Handpicked" is visible... COMPLETED
+Assert that "Visit channel.*" is visible... COMPLETED
+Assert that "Posted .* ago" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 20a-buzz-around-all... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is not visible... COMPLETED
+Scrolling DOWN until "Comedies that never get old" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot 20b-fresh-finds... COMPLETED
+Scrolling UP until "Top picks from top YouTubers" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Handpicked"... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is visible... COMPLETED
+Tap on "Horror genre"... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Assert that "Handpicked" is visible... COMPLETED
+Take screenshot 20c-horror... COMPLETED
+Swiping in LEFT direction on "Action genre"... COMPLETED
+Run flow when "Romance genre" is not visible...
+Run flow when "Romance genre" is not visible... SKIPPED
+Assert that "Romance genre" is visible... COMPLETED
+Tap on "Romance genre"... COMPLETED
+Assert that "No handpicked videos yet" is visible... COMPLETED
+Take screenshot 20d-romance-empty... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Assert that "New picks for this genre are coming soon" is visible... COMPLETED
+Take screenshot 20d2-romance-fresh-empty... COMPLETED
+Tap on "Handpicked"... COMPLETED
+Swiping in RIGHT direction on "Romance genre"... COMPLETED
+Run flow when "All genre" is not visible...
+Run flow when "All genre" is not visible... SKIPPED
+Assert that "All genre" is visible... COMPLETED
+Tap on "All genre"... COMPLETED
+Assert that "Save all movies to my watchlist" is not visible... COMPLETED
+Scrolling DOWN until "Play 5 horror movies that ruined my sleep" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... COMPLETED
+Tap on "Play 5 horror movies that ruined my sleep"... COMPLETED
+Assert that "✕ Done" is visible... COMPLETED
+Tap on "Save all movies to my watchlist"... COMPLETED
+Assert that ".*(Saved 5 movies to your watchlist|already in your watchlist|Not Now).*" is visible... COMPLETED
+Run flow when "Not Now" is visible...
+  Tap on "Not Now"... COMPLETED
+Run flow when "Not Now" is visible... COMPLETED
+Assert that ".*Saved 5 movies to your watchlist\..*" is visible... COMPLETED
+Take screenshot 20e-saved... COMPLETED
+Tap on "Save all movies to my watchlist"... COMPLETED
+Assert that ".*(Saved 5 movies to your watchlist|already in your watchlist|Not Now).*" is visible... COMPLETED
+Run flow when "Not Now" is visible...
+Run flow when "Not Now" is visible... SKIPPED
+Assert that ".*These movies are already in your watchlist\..*" is visible... COMPLETED
+Tap on "✕ Done"... COMPLETED
+Assert that "✕ Done" is not visible... COMPLETED
+Tap on "Trending"... COMPLETED
+Assert that "Finding what's trending…" is not visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Assert that "Top picks from top YouTubers" is not visible... COMPLETED
+Take screenshot 20f-trending-side... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Run flow when ".*Watchlist, tab.*" is visible...
+    Tap on ".*Watchlist, tab.*"... COMPLETED
+  Run flow when ".*Watchlist, tab.*" is visible... COMPLETED
+  Run flow when ".*Watchlist, tab.*" is not visible...
+  Run flow when ".*Watchlist, tab.*" is not visible... SKIPPED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that ".*The Conjuring.*" is visible... COMPLETED
+Take screenshot 20g-watchlist-has-saved-movies... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Take screenshot 20h-back-on-buzz-around... COMPLETED
