@@ -71,6 +71,10 @@ appId: com.harpreetmails.moviedeck
     direction: DOWN
     timeout: 20000
 - takeScreenshot: 22g-list-has-two
+- scrollUntilVisible:
+    element: "Delete Test video"
+    direction: DOWN
+    timeout: 10000
 - tapOn:
     text: "Delete Test video"
     index: 0
