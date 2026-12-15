@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, Keyboard } from 'react-native';
 import { BUZZ_GENRES, BuzzGenre, addHandpicked, notifyUsers } from '../lib/buzz';
 
 type Added = { id: string; title: string; movies: number; genre: BuzzGenre };
@@ -25,6 +25,8 @@ export default function BuzzAdminCard({
 
   const add = async () => {
     if (!genre || busy) return;
+    // Put the keyboard away so the result and the list below are in view.
+    Keyboard.dismiss();
     setBusy(true);
     setError(null);
     const r = await addHandpicked(url, genre);
