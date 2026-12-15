@@ -1,16 +1,30 @@
-# T22 Admin share: the "Add to Buzz Around" card with a genre picker
-# replaces the import; after adding, "Send a notification to users?"
-# Yes sends; a second Yes the same day is skipped by the daily limit.
-# (The share link is opened by hooks/22-buzz-admin-card.pre.sh.)
+# T22 Admin panel: the Admin button next to the heading opens Discover
+# admin. A pasted link shows the genre picker; after adding, "Send a
+# notification to users?" Yes sends; a second Yes the same day is skipped
+# by the daily limit. The list shows each genre's handpicked videos
+# (n of 10), and Delete removes one after a confirm.
+# (Test builds: adds and deletes change only this phone's test list.)
 appId: com.harpreetmails.moviedeck
 ---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 15000
+- tapOn: "Admin"
+- extendedWaitUntil:
+    visible: "Handpicked videos"
+    timeout: 10000
+- assertVisible: "Comedy \\(0 of 10\\)"
+- takeScreenshot: 22a-admin-panel
+- tapOn:
+    id: "buzz-admin-link"
+- inputText: "https://youtube.com/shorts/JeHimZxgX48"
 - extendedWaitUntil:
     visible: "Pick a genre\\. The video goes into Handpicked for 10 days\\."
-    timeout: 30000
-- assertVisible: "Add to my watchlist instead"
-- assertNotVisible: ".*Finding the movies in this video.*"
-- takeScreenshot: 22a-admin-card
-- tapOn: "Genre Horror"
+    timeout: 10000
+- takeScreenshot: 22b-genre-picker
+- tapOn: "Genre Comedy"
 - tapOn:
     text: "Add to Buzz Around"
     index: 1
@@ -18,17 +32,28 @@ appId: com.harpreetmails.moviedeck
     visible: "Send a notification to users\\?"
     timeout: 15000
 - assertVisible: "Added to Buzz Around"
-- takeScreenshot: 22b-ask-notification
+- takeScreenshot: 22c-ask-notification
 - tapOn: "Yes, send notification"
 - extendedWaitUntil:
     visible: "Notification sent to 3 devices\\."
     timeout: 10000
-- takeScreenshot: 22c-notification-sent
-- back
-- openLink: "movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FJeHimZxgX48&buzzAdminTest=1"
+- takeScreenshot: 22d-notification-sent
+# Same video again is refused
+- tapOn: "Add another video"
+- tapOn:
+    id: "buzz-admin-link"
+- inputText: "https://youtube.com/shorts/JeHimZxgX48"
+- tapOn: "Genre Comedy"
+- tapOn:
+    text: "Add to Buzz Around"
+    index: 1
 - extendedWaitUntil:
-    visible: "Pick a genre\\. The video goes into Handpicked for 10 days\\."
-    timeout: 30000
+    visible: "This video is already in Discover\\."
+    timeout: 10000
+- takeScreenshot: 22e-already-added
+# A second video; Yes again the same day hits the daily limit
+- eraseText: 60
+- inputText: "https://youtube.com/shorts/testpick001"
 - tapOn: "Genre Comedy"
 - tapOn:
     text: "Add to Buzz Around"
@@ -40,4 +65,21 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Not sent: users already got a Discover notification today.*"
     timeout: 10000
-- takeScreenshot: 22d-daily-limit
+- takeScreenshot: 22f-daily-limit
+- scrollUntilVisible:
+    element: "Comedy \\(2 of 10\\)"
+    direction: DOWN
+    timeout: 20000
+- takeScreenshot: 22g-list-has-two
+- tapOn:
+    text: "Delete Test video"
+    index: 0
+- extendedWaitUntil:
+    visible: "Delete this video\\?"
+    timeout: 5000
+- takeScreenshot: 22h-confirm-delete
+- tapOn: "(Delete|DELETE)"
+- extendedWaitUntil:
+    visible: "Comedy \\(1 of 10\\)"
+    timeout: 10000
+- takeScreenshot: 22i-after-delete

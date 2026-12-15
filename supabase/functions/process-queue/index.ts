@@ -823,7 +823,7 @@ async function batchPush(sb: ReturnType<typeof createClient>): Promise<void> {
           body: JSON.stringify([{
             to: g.token,
             sound: "default",
-            title: `🎬 ${g.movies} movies found from ${g.videos} videos`,
+            title: `🎬 ${g.movies} ${g.movies === 1 ? 'movie' : 'movies'} found from ${g.videos} ${g.videos === 1 ? 'video' : 'videos'}`,
             body: "Tap to view your watchlist",
             data: { screen: "watchlist" },
           }]),

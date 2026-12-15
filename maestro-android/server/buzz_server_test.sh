@@ -50,6 +50,25 @@ check "long video saved as long, handpicked" "$(sql "select format||','||handpic
 echo "  movies saved with the long video: $(sql "select jsonb_array_length(movies) from buzz_videos where id='$LONG_ID'")"
 R=$(call "$ADMIN" '{"action":"add","genre":"comedy","youtubeUrl":"https://www.youtube.com/watch?v=IvR6nJu8030"}'); echo "  add second long: $(echo "$R" | jq -c '{ok,movies,error,reason}')"
 
+echo "== Handpicked limit (10 per genre), duplicates and Delete"
+check "same video again is refused" "$(call "$ADMIN" '{"action":"add","genre":"horror","youtubeUrl":"https://youtube.com/shorts/jbYNrTUlf1U"}' | jq -r .error)" "already_added"
+check "language column saved (empty without a YouTube key)" "$(sql "select coalesce(language,'null') from buzz_videos where id='$SHORT_ID'")" ""
+for i in 1 2 3 4 5 6 7 8; do
+  sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title, handpicked, expires_at) values ('fakeHpick0$i','https://youtube.com/shorts/fakeHpick0$i','short','horror','Test handpicked $i',true, now()+interval '10 days')"
+done
+check "horror now has 10 handpicked" "$(sql "select count(*) from buzz_videos where genre='horror' and handpicked and active")" "10"
+R=$(call "$ADMIN" '{"action":"add","genre":"horror","youtubeUrl":"https://youtube.com/shorts/JeHimZxgX48"}'); echo "  11th add: $R"
+check "11th handpicked is refused" "$(echo "$R" | jq -r '"\(.error),\(.limit)"')" "handpicked_full,10"
+check "other genres still take adds (comedy not full)" "$(sql "select count(*) < 10 from buzz_videos where genre='comedy' and handpicked and active")" "t"
+FAKE_ID=$(sql "select id from buzz_videos where youtube_id='fakeHpick01'")
+check "normal user can't delete" "$(call "$USER" "{\"action\":\"remove\",\"videoId\":\"$FAKE_ID\"}" | jq -r .error)" "not_admin"
+check "delete with a bad id is refused" "$(call "$ADMIN" '{"action":"remove","videoId":"nope"}' | jq -r .error)" "no_video"
+check "admin deletes a handpicked video" "$(call "$ADMIN" "{\"action\":\"remove\",\"videoId\":\"$FAKE_ID\"}" | jq -r .ok)" "true"
+check "deleted video is off for users" "$(sql "select active||','||(retired_at is not null) from buzz_videos where id='$FAKE_ID'")" "false,true"
+check "deleting it twice says no_video" "$(call "$ADMIN" "{\"action\":\"remove\",\"videoId\":\"$FAKE_ID\"}" | jq -r .error)" "no_video"
+check "a slot is free again (9 of 10)" "$(sql "select count(*) from buzz_videos where genre='horror' and handpicked and active")" "9"
+sql "update buzz_videos set active=false, retired_at=now() where youtube_id like 'fakeHpick0%'"
+
 echo "== Every app user sees new videos right away (read rules)"
 rest() { curl -s "$API/rest/v1/buzz_videos?select=id&order=added_at.desc" -H "apikey: $ANON" -H "Authorization: Bearer $1" | jq -r 'length'; }
 check "signed-out read sees both" "$(rest "$ANON" | tr -d ' ')" "$(sql "select count(*) from buzz_videos where active")"

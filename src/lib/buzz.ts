@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase } from './supabase';
-import { fixtureBuzzVideos, isBuzzFixture } from './buzzFixture';
+import { fixtureAddHandpicked, fixtureBuzzVideos, fixtureRemoveHandpicked, isBuzzFixture } from './buzzFixture';
 import type { Movie } from './types';
 
 /**
@@ -32,8 +32,12 @@ export const BUZZ_FILTERS: { id: BuzzFilter; label: string }[] = [
   ...BUZZ_GENRES,
 ];
 
-/** Up to 20 videos per genre; handpicked ones take their slots first. */
-export const PER_GENRE_LIMIT = 20;
+/** Up to 10 handpicked videos per genre (the admin deletes one to add more). */
+export const HANDPICKED_LIMIT = 10;
+/** Up to 20 Fresh finds per genre, on top of the handpicked ones. */
+export const FRESH_LIMIT = 20;
+/** Discover shows English videos only for now; a video with no known language is kept. */
+export const BUZZ_LANGUAGES = ['en'];
 /** Videos shown before scrolling, and how many more each scroll adds. */
 export const PAGE_SIZE = 20;
 const NEW_FOR_MS = 7 * 86_400_000;
@@ -61,17 +65,23 @@ export interface BuzzVideo {
   title: string;
   channelName: string;
   channelUrl: string;
+  /** The channel's small logo from YouTube; empty when unknown (the app then shows the first letter). */
+  channelLogoUrl: string;
   thumbnailUrl: string;
   postedAt: string | null;
   addedAt: string;
   movies: BuzzMovie[];
   score: number;
   handpicked: boolean;
+  /** The video's language from YouTube ('en', 'hi', ...); empty when unknown. */
+  language: string;
 }
+
+export type BuzzList = 'handpicked' | 'fresh';
 
 const CACHE_KEY = 'buzz.cache.v1';
 const COLUMNS =
-  'id,youtube_id,youtube_url,format,genre,title,channel_name,channel_url,thumbnail_url,youtube_posted_at,added_at,movies,score,handpicked';
+  'id,youtube_id,youtube_url,format,genre,title,channel_name,channel_url,channel_logo_url,thumbnail_url,youtube_posted_at,added_at,movies,score,handpicked,language';
 
 // A row as PostgREST returns it.
 type Row = Record<string, unknown>;
@@ -86,12 +96,14 @@ function fromRow(r: Row): BuzzVideo {
     title: String(r.title ?? ''),
     channelName: String(r.channel_name ?? ''),
     channelUrl: String(r.channel_url ?? ''),
+    channelLogoUrl: String(r.channel_logo_url ?? ''),
     thumbnailUrl: String(r.thumbnail_url ?? '') || `https://i.ytimg.com/vi/${String(r.youtube_id)}/hqdefault.jpg`,
     postedAt: r.youtube_posted_at ? String(r.youtube_posted_at) : null,
     addedAt: String(r.added_at ?? new Date().toISOString()),
     movies: Array.isArray(r.movies) ? (r.movies as BuzzMovie[]) : [],
     score: Number(r.score ?? 0),
     handpicked: r.handpicked === true,
+    language: String(r.language ?? ''),
   };
 }
 
@@ -117,9 +129,15 @@ export async function fetchBuzzVideos(): Promise<BuzzVideo[]> {
     .order('added_at', { ascending: false })
     .limit(1000);
   if (error) throw error;
-  const list = ((data ?? []) as Row[]).map(fromRow);
+  const list = ((data ?? []) as Row[]).map(fromRow).filter(inShownLanguage);
   void AsyncStorage.setItem(CACHE_KEY, JSON.stringify(list)).catch(() => {});
   return list;
+}
+
+/** English only for now: a video in another language is left out; unknown language is kept. */
+export function inShownLanguage(v: BuzzVideo): boolean {
+  const lang = v.language.toLowerCase().split('-')[0];
+  return !lang || BUZZ_LANGUAGES.includes(lang);
 }
 
 /** Counts a save or a play for the buzz score (once per user, video and day). Never throws. */
@@ -148,14 +166,55 @@ const ADD_ERRORS: Record<string, string> = {
   not_admin: 'Only the admin account can add to Buzz Around.',
   bad_url: 'That doesn\'t look like a YouTube video link.',
   bad_genre: 'Pick a genre first.',
+  handpicked_full: 'This genre already has 10 handpicked videos. Delete one first.',
+  already_added: 'This video is already in Discover.',
   not_embeddable: 'This video can\'t be played inside the app, so it can\'t be added.',
   no_movies: 'No movies were found in this video, so it wasn\'t added.',
   save_failed: 'The video couldn\'t be saved. Please try again.',
 };
 
+function addError(code: string, genre: BuzzGenre): string {
+  if (code === 'handpicked_full') {
+    const label = BUZZ_GENRES.find((g) => g.id === genre)?.label ?? 'This genre';
+    return `${label} already has ${HANDPICKED_LIMIT} handpicked videos. Delete one first.`;
+  }
+  return ADD_ERRORS[code] ?? 'The video couldn\'t be added.';
+}
+
+/** Admin only: removes a handpicked video from Discover (the server checks the admin). */
+export async function removeHandpicked(videoId: string): Promise<{ ok: true } | { ok: false; message: string }> {
+  if (isBuzzFixture()) {
+    fixtureRemoveHandpicked(videoId);
+    return { ok: true };
+  }
+  const sb = getSupabase();
+  if (!sb) return { ok: false, message: 'The app isn\'t connected to the server.' };
+  try {
+    const { data, error } = await sb.functions.invoke('buzz-around', { body: { action: 'remove', videoId } });
+    const d = (data ?? {}) as { ok?: boolean; error?: string };
+    if (error || !d.ok) {
+      return { ok: false, message: d.error === 'not_admin' ? ADD_ERRORS.not_admin : 'The video couldn\'t be deleted. Please try again.' };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, message: 'The video couldn\'t be deleted. Please try again.' };
+  }
+}
+
+/** Days a handpicked video has left before it is removed (10 days from when it was added). */
+export function handpickedDaysLeft(v: BuzzVideo, now = Date.now()): number {
+  const t = Date.parse(v.addedAt);
+  if (Number.isNaN(t)) return 10;
+  return Math.max(0, Math.ceil((t + 10 * 86_400_000 - now) / 86_400_000));
+}
+
 /** Admin only: adds a handpicked video (the server checks the admin and finds the movies). */
 export async function addHandpicked(youtubeUrl: string, genre: BuzzGenre): Promise<AddResult> {
-  if (isBuzzFixture()) return { ok: true, id: 'fixture-added', title: 'Test video', movies: 7 };
+  if (isBuzzFixture()) {
+    const r = await fixtureAddHandpicked(youtubeUrl, genre);
+    if (!r.ok) return { ok: false, message: addError(r.error, genre) };
+    return r;
+  }
   const sb = getSupabase();
   if (!sb) return { ok: false, message: 'The app isn\'t connected to the server.' };
   try {
@@ -164,7 +223,7 @@ export async function addHandpicked(youtubeUrl: string, genre: BuzzGenre): Promi
     });
     if (error) return { ok: false, message: 'The server couldn\'t add this video. Please try again.' };
     const d = (data ?? {}) as { ok?: boolean; id?: string; title?: string; movies?: number; error?: string };
-    if (!d.ok || !d.id) return { ok: false, message: ADD_ERRORS[d.error ?? ''] ?? 'The video couldn\'t be added.' };
+    if (!d.ok || !d.id) return { ok: false, message: addError(d.error ?? '', genre) };
     return { ok: true, id: d.id, title: d.title ?? '', movies: d.movies ?? 0 };
   } catch {
     return { ok: false, message: 'The server couldn\'t add this video. Please try again.' };
@@ -235,13 +294,12 @@ function genreSections(videos: BuzzVideo[], genre: BuzzGenre): { handpicked: Buz
   const handpicked = mine
     .filter((v) => v.handpicked)
     .sort((a, b) => Date.parse(b.addedAt) - Date.parse(a.addedAt));
-  // Handpicked has no limit; when it fills all 20 slots, only those show.
-  const room = Math.max(0, PER_GENRE_LIMIT - handpicked.length);
+  // Up to 10 handpicked (newest first) and, separately, up to 20 Fresh finds.
   const fresh = mine
     .filter((v) => !v.handpicked)
     .sort((a, b) => b.score - a.score)
-    .slice(0, room);
-  return { handpicked, fresh };
+    .slice(0, FRESH_LIMIT);
+  return { handpicked: handpicked.slice(0, HANDPICKED_LIMIT), fresh };
 }
 
 /** Genres take turns: first of each genre, then second of each, and so on. */
@@ -279,7 +337,6 @@ export function buildSections(videos: BuzzVideo[], filter: BuzzFilter): BuzzSect
 }
 
 export type FeedRow =
-  | { key: string; kind: 'heading'; text: 'Handpicked' | 'Fresh finds' }
   | { key: string; kind: 'shorts'; items: BuzzVideo[] }
   | { key: string; kind: 'long'; item: BuzzVideo };
 
@@ -310,20 +367,9 @@ export function layoutRows(list: BuzzVideo[], prefix: string): FeedRow[] {
   return rows;
 }
 
-/** The rows to show for the first `count` videos, with each section's heading only when it has videos. */
-export function feedRows(sections: BuzzSections, count: number): FeedRow[] {
-  const hp = sections.handpicked.slice(0, count);
-  const fresh = sections.fresh.slice(0, Math.max(0, count - hp.length));
-  const rows: FeedRow[] = [];
-  if (hp.length) {
-    rows.push({ key: 'h-handpicked', kind: 'heading', text: 'Handpicked' });
-    rows.push(...layoutRows(hp, 'hp'));
-  }
-  if (fresh.length) {
-    rows.push({ key: 'h-fresh', kind: 'heading', text: 'Fresh finds' });
-    rows.push(...layoutRows(fresh, 'fr'));
-  }
-  return rows;
+/** The rows to show for the first `count` videos of the chosen list (Handpicked or Fresh finds). */
+export function feedRows(sections: BuzzSections, list: BuzzList, count: number): FeedRow[] {
+  return layoutRows(sections[list].slice(0, count), list === 'handpicked' ? 'hp' : 'fr');
 }
 
 /** A stored movie as a new Watchlist entry (the same fields the import fills). */

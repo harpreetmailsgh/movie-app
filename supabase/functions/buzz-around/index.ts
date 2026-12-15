@@ -84,7 +84,10 @@ const SEARCHES: Record<BuzzGenre, string[]> = {
   scifi: ["top 10 sci-fi movies", "best sci-fi movies to watch"],
 };
 
+/** Fresh finds (automatic) per genre, separate from Handpicked. */
 export const PER_GENRE = 20;
+/** Handpicked videos per genre (Harpreet, Dec 15: 10 handpicked, 20 fresh finds). */
+export const HANDPICKED_LIMIT = 10;
 const MIN_MOVIES = 5;
 const MAX_PER_CHANNEL_PER_GENRE = 2;
 const MAX_PER_CHANNEL_OVERALL = 3;
@@ -223,17 +226,24 @@ async function ytVideos(ids: string[], key: string): Promise<YtVideo[]> {
   return out;
 }
 
-async function ytChannelSubs(ids: string[], key: string): Promise<Map<string, number | null>> {
-  const out = new Map<string, number | null>();
+interface YtChannel { subs: number | null; logo: string }
+
+/** Subscriber count and small logo for each channel (1 quota unit per 50 channels). */
+async function ytChannels(ids: string[], key: string): Promise<Map<string, YtChannel>> {
+  const out = new Map<string, YtChannel>();
   for (let i = 0; i < ids.length; i += 50) {
-    const params = new URLSearchParams({ part: "statistics", id: ids.slice(i, i + 50).join(","), key });
+    const params = new URLSearchParams({ part: "snippet,statistics", id: ids.slice(i, i + 50).join(","), key });
     const res = await timedFetch(`${YT_API}/channels?${params}`);
     if (!res.ok) throw new Error(`youtube channels ${res.status}`);
     // deno-lint-ignore no-explicit-any
     const json = await res.json() as { items?: any[] };
     for (const c of json.items ?? []) {
       const hidden = c.statistics?.hiddenSubscriberCount === true;
-      out.set(c.id, hidden ? null : Number(c.statistics?.subscriberCount ?? 0) || 0);
+      const th = c.snippet?.thumbnails ?? {};
+      out.set(c.id, {
+        subs: hidden ? null : Number(c.statistics?.subscriberCount ?? 0) || 0,
+        logo: String((th.default ?? th.medium ?? th.high)?.url ?? ""),
+      });
     }
   }
   return out;
@@ -486,9 +496,9 @@ export interface ActiveRow {
 
 /** How many automatic videos the genre should hold, and how many to try to add. */
 export function slotsToFill(active: ActiveRow[], now = Date.now()): { target: number; wantAdd: number } {
-  const handpicked = active.filter((r) => r.handpicked && (!r.expires_at || Date.parse(r.expires_at) > now)).length;
+  // Fresh finds keep their own 20, whatever Handpicked holds.
   const auto = active.filter((r) => !r.handpicked).length;
-  const target = Math.max(0, PER_GENRE - handpicked);
+  const target = PER_GENRE;
   const empty = Math.max(0, target - auto);
   // Weekly turnover only when there is something old enough to retire.
   const retirable = active.filter((r) => !r.handpicked && now - Date.parse(r.added_at) > PROTECT_NEW_DAYS * 86_400_000).length;
@@ -569,9 +579,9 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
       }
       // 2. Filter
       const videos = await ytVideos([...ids], env.ytKey);
-      const subs = await ytChannelSubs([...new Set(videos.map((v) => v.channelId))], env.ytKey);
+      const channels = await ytChannels([...new Set(videos.map((v) => v.channelId))], env.ytKey);
       const pool = videos
-        .filter((v) => passesFilters(v, subs.get(v.channelId), blocked))
+        .filter((v) => passesFilters(v, channels.get(v.channelId)?.subs, blocked))
         .sort((a, b) => viewsPerDay(b.views, b.publishedAt) - viewsPerDay(a.views, a.publishedAt));
 
       // 3. Check the movies, a few at a time, inside the time budget.
@@ -611,6 +621,8 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
           channel_id: v.channelId,
           channel_name: v.channelTitle,
           channel_url: `https://www.youtube.com/channel/${v.channelId}`,
+          channel_logo_url: channels.get(v.channelId)?.logo ?? "",
+          language: v.language,
           thumbnail_url: v.thumbnail,
           youtube_posted_at: v.publishedAt || null,
           youtube_views: v.views,
@@ -624,7 +636,7 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
       }
     }
 
-    // 5. Retire (always, so a genre over 20 after new handpicked adds shrinks).
+    // 5. Retire (always, so Fresh finds never stay above 20).
     const { data: nowActive } = await sb.from("buzz_videos")
       .select("id,handpicked,score,added_at,expires_at").eq("genre", genre).eq("active", true);
     const act = (nowActive ?? []) as ActiveRow[];
@@ -748,7 +760,15 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
   const id = parseYouTubeId(url);
   if (!id) return { ok: false, error: "not_youtube" };
 
-  let meta: { title: string; channelId: string | null; channelName: string; channelUrl: string; thumb: string; postedAt: string | null; views: number; seconds: number } | null = null;
+  const sb = createClient(env.supabaseUrl, env.serviceKey);
+  const { data: hp } = await sb.from("buzz_videos").select("youtube_id,expires_at")
+    .eq("genre", genre).eq("active", true).eq("handpicked", true);
+  const live = ((hp ?? []) as { youtube_id: string; expires_at: string | null }[])
+    .filter((r) => !r.expires_at || Date.parse(r.expires_at) > Date.now());
+  if (live.some((r) => r.youtube_id === id)) return { ok: false, error: "already_added" };
+  if (live.length >= HANDPICKED_LIMIT) return { ok: false, error: "handpicked_full", limit: HANDPICKED_LIMIT };
+
+  let meta: { title: string; channelId: string | null; channelName: string; channelUrl: string; channelLogo: string; thumb: string; postedAt: string | null; views: number; seconds: number; language: string } | null = null;
   if (env.ytKey) {
     try {
       const [v] = await ytVideos([id], env.ytKey);
@@ -756,19 +776,24 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
         if (!v.embeddable) return { ok: false, error: "not_embeddable" };
         meta = {
           title: v.title, channelId: v.channelId, channelName: v.channelTitle,
-          channelUrl: `https://www.youtube.com/channel/${v.channelId}`, thumb: v.thumbnail,
-          postedAt: v.publishedAt || null, views: v.views, seconds: v.seconds,
+          channelUrl: `https://www.youtube.com/channel/${v.channelId}`, channelLogo: "", thumb: v.thumbnail,
+          postedAt: v.publishedAt || null, views: v.views, seconds: v.seconds, language: v.language,
         };
       }
     } catch { /* fall back to oEmbed */ }
+  }
+  if (meta?.channelId && env.ytKey) {
+    try {
+      meta.channelLogo = (await ytChannels([meta.channelId], env.ytKey)).get(meta.channelId)?.logo ?? "";
+    } catch { /* no logo; the app shows the channel's first letter */ }
   }
   if (!meta) {
     const o = await oembed(id);
     if (!o) return { ok: false, error: "unreadable" };
     meta = {
-      title: o.title, channelId: null, channelName: o.author, channelUrl: o.authorUrl,
+      title: o.title, channelId: null, channelName: o.author, channelUrl: o.authorUrl, channelLogo: "",
       thumb: o.thumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, postedAt: null, views: 0,
-      seconds: /\/shorts\//.test(url) ? 60 : 600,
+      seconds: /\/shorts\//.test(url) ? 60 : 600, language: "",
     };
   }
 
@@ -777,7 +802,6 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
   if (check.movies.length === 0) return { ok: false, error: "no_movies" };
 
   const format = /\/shorts\//.test(url) ? "short" : await videoFormat(id, meta.seconds);
-  const sb = createClient(env.supabaseUrl, env.serviceKey);
   const expires = new Date(Date.now() + HANDPICKED_DAYS * 86_400_000).toISOString();
   const { data: saved, error } = await sb.from("buzz_videos").upsert({
     youtube_id: id,
@@ -787,6 +811,8 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
     channel_id: meta.channelId,
     channel_name: meta.channelName,
     channel_url: meta.channelUrl,
+    channel_logo_url: meta.channelLogo,
+    language: meta.language,
     thumbnail_url: meta.thumb,
     youtube_posted_at: meta.postedAt,
     youtube_views: meta.views,
@@ -806,6 +832,20 @@ async function isAdminCaller(req: Request, env: Env): Promise<boolean> {
   const asUser = createClient(env.supabaseUrl, env.anonKey, { global: { headers: { Authorization: auth } } });
   const { data } = await asUser.rpc("is_buzz_admin");
   return data === true;
+}
+
+/** Admin Delete in the Discover admin panel: takes a handpicked video off now. */
+async function runRemove(req: Request, body: { videoId?: unknown }, env: Env) {
+  if (!(await isAdminCaller(req, env))) return { ok: false, error: "not_admin" };
+  const videoId = String(body.videoId ?? "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(videoId)) return { ok: false, error: "no_video" };
+  const sb = createClient(env.supabaseUrl, env.serviceKey);
+  const { data, error } = await sb.from("buzz_videos")
+    .update({ active: false, retired_at: new Date().toISOString() })
+    .eq("id", videoId).eq("handpicked", true).eq("active", true).select("id");
+  if (error) return { ok: false, error: "remove_failed" };
+  if (!data || data.length === 0) return { ok: false, error: "no_video" };
+  return { ok: true };
 }
 
 async function runNotify(req: Request, body: { videoId?: unknown }, env: Env) {
@@ -831,6 +871,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
   try {
     if (body.action === "add") return jsonResponse(await runAdd(req, body, env));
     if (body.action === "notify") return jsonResponse(await runNotify(req, body, env));
+    if (body.action === "remove") return jsonResponse(await runRemove(req, body, env));
     // Weekly and summary only for the scheduled calls.
     const secret = req.headers.get("x-buzz-cron") ?? "";
     if (!env.cronSecret || secret !== env.cronSecret) return jsonResponse({ ok: false, error: "forbidden" });

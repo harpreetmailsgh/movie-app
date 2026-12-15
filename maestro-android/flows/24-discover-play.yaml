@@ -22,6 +22,8 @@ appId: com.harpreetmails.moviedeck
     visible: "Top picks from top YouTubers"
     timeout: 10000
 - tapOn: "Horror genre"
+# The long video is an automatic pick, so it is under Fresh finds
+- tapOn: "Fresh finds"
 - scrollUntilVisible:
     element: "Play Top 10 horror films of the decade"
     direction: DOWN

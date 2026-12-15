@@ -1,10 +1,29 @@
-# T25 Admin answers No to "Send a notification to users?": nothing is
-# sent. (Share link opened by hooks/25-buzz-admin-no.pre.sh.)
+# T25 Admin panel: admin answers No to "Send a notification to users?":
+# nothing is sent. A link that isn't YouTube is refused.
 appId: com.harpreetmails.moviedeck
 ---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
 - extendedWaitUntil:
-    visible: "Pick a genre\\. The video goes into Handpicked for 10 days\\."
-    timeout: 30000
+    visible: "Top picks from top YouTubers"
+    timeout: 15000
+- tapOn: "Admin"
+- extendedWaitUntil:
+    visible: "Handpicked videos"
+    timeout: 10000
+- tapOn:
+    id: "buzz-admin-link"
+- inputText: "https://example.com/video"
+- tapOn: "Genre Action"
+- tapOn:
+    text: "Add to Buzz Around"
+    index: 1
+- extendedWaitUntil:
+    visible: "That doesn't look like a YouTube video link\\."
+    timeout: 10000
+- takeScreenshot: 25a-not-youtube
+- eraseText: 60
+- inputText: "https://youtube.com/shorts/jbYNrTUlf1U"
 - tapOn: "Genre Action"
 - tapOn:
     text: "Add to Buzz Around"
@@ -17,4 +36,4 @@ appId: com.harpreetmails.moviedeck
     visible: "No notification was sent\\."
     timeout: 10000
 - assertNotVisible: "Notification sent.*"
-- takeScreenshot: 25a-no-notification
+- takeScreenshot: 25b-no-notification

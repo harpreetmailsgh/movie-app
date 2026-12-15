@@ -1,5 +1,5 @@
 # T20 Discover opens on Buzz Around with the heading, genre chips and the
-# Handpicked / Fresh finds sections; an empty genre says picks are coming;
+# Handpicked / Fresh finds switch; an empty genre says so in each list;
 # "Save all movies to my watchlist" saves the video's movies; the switch
 # shows Trending; leaving and coming back opens Buzz Around again.
 # Uses the test videos built into emulator builds (EXPO_PUBLIC_BUZZ_FIXTURE=1).
@@ -20,8 +20,13 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 20a-buzz-around-all
+# The Handpicked / Fresh finds switch: Fresh finds hides the handpicked videos
+- tapOn: "Fresh finds"
+- extendedWaitUntil:
+    notVisible: "5 horror movies that ruined my sleep"
+    timeout: 5000
 - scrollUntilVisible:
-    element: "Fresh finds"
+    element: "Comedies that never get old"
     direction: DOWN
     timeout: 20000
 - takeScreenshot: 20b-fresh-finds
@@ -29,6 +34,10 @@ appId: com.harpreetmails.moviedeck
     element: "Top picks from top YouTubers"
     direction: UP
     timeout: 20000
+- tapOn: "Handpicked"
+- extendedWaitUntil:
+    visible: "5 horror movies that ruined my sleep"
+    timeout: 5000
 - tapOn: "Horror genre"
 - waitForAnimationToEnd:
     timeout: 3000
@@ -41,11 +50,15 @@ appId: com.harpreetmails.moviedeck
     centerElement: false
 - tapOn: "Romance genre"
 - extendedWaitUntil:
+    visible: "No handpicked videos yet"
+    timeout: 5000
+- takeScreenshot: 20d-romance-empty
+- tapOn: "Fresh finds"
+- extendedWaitUntil:
     visible: "New picks for this genre are coming soon"
     timeout: 5000
-- assertNotVisible: "Handpicked"
-- assertNotVisible: "Fresh finds"
-- takeScreenshot: 20d-romance-empty
+- takeScreenshot: 20d2-romance-fresh-empty
+- tapOn: "Handpicked"
 - scrollUntilVisible:
     element: "All genre"
     direction: LEFT

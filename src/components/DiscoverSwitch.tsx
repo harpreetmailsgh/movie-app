@@ -8,27 +8,35 @@ const OPTIONS: { id: DiscoverView; label: string }[] = [
   { id: 'trending', label: 'Trending' },
 ];
 
-/** The slide switch at the top of Discover: a white pill that slides under the chosen side. */
+/** The slide switch at the top of Discover: a red pill that slides under the chosen side. */
 export default function DiscoverSwitch({
   value, onChange,
 }: { value: DiscoverView; onChange: (v: DiscoverView) => void }) {
+  return <SlideSwitch options={OPTIONS} value={value} onChange={onChange} />;
+}
+
+/** A two-sided switch with a red pill that slides under the chosen side. */
+export function SlideSwitch<T extends string>({
+  options, value, onChange, small = false,
+}: { options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; small?: boolean }) {
+  const first = options[0].id;
   const [width, setWidth] = useState(0);
-  const [x] = useState(() => new Animated.Value(value === 'buzz' ? 0 : 1));
+  const [x] = useState(() => new Animated.Value(value === first ? 0 : 1));
 
   useEffect(() => {
     Animated.spring(x, {
-      toValue: value === 'buzz' ? 0 : 1,
+      toValue: value === first ? 0 : 1,
       useNativeDriver: true,
       speed: 18,
       bounciness: 6,
     }).start();
-  }, [value, x]);
+  }, [value, x, first]);
 
   const half = Math.max(0, (width - 8) / 2);
   const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
 
   return (
-    <View style={styles.track} onLayout={onLayout} accessibilityRole="tablist">
+    <View style={[styles.track, small && styles.trackSmall]} onLayout={onLayout} accessibilityRole="tablist">
       {width > 0 && (
         <Animated.View
           pointerEvents="none"
@@ -38,18 +46,18 @@ export default function DiscoverSwitch({
           ]}
         />
       )}
-      {OPTIONS.map((o) => {
+      {options.map((o) => {
         const on = o.id === value;
         return (
           <Pressable
             key={o.id}
-            style={styles.option}
+            style={[styles.option, small && styles.optionSmall]}
             onPress={() => onChange(o.id)}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={o.label}
           >
-            <Text style={[styles.label, on && styles.labelOn]}>{o.label}</Text>
+            <Text style={[styles.label, small && styles.labelSmall, on && styles.labelOn]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -64,7 +72,9 @@ const styles = StyleSheet.create({
     marginTop: 8,
     padding: 4,
     borderRadius: 22,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: '#2c2c2e',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.18)',
   },
   pill: {
     position: 'absolute',
@@ -72,9 +82,12 @@ const styles = StyleSheet.create({
     left: 4,
     bottom: 4,
     borderRadius: 18,
-    backgroundColor: '#fff',
+    backgroundColor: '#ff453a',
   },
   option: { flex: 1, paddingVertical: 9, alignItems: 'center', justifyContent: 'center' },
   label: { color: 'rgba(255,255,255,0.75)', fontSize: 15, fontWeight: '700' },
-  labelOn: { color: '#000' },
+  labelOn: { color: '#fff' },
+  trackSmall: { marginTop: 0, marginBottom: 12 },
+  optionSmall: { paddingVertical: 7 },
+  labelSmall: { fontSize: 14 },
 });

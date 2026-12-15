@@ -1,6 +1,7 @@
-# T23 Every genre chip: Comedy has only automatic picks (Handpicked
-# heading hidden, Fresh finds shown), Action, Psychological thriller
-# (one long video, full width), Sci-fi; then back to All.
+# T23 Every genre chip on Fresh finds: Comedy, Action, Psychological
+# thriller (one long video, full width), Sci-fi; then back to All, and
+# Handpicked again shows the handpicked videos. The list choice stays
+# when the genre changes.
 appId: com.harpreetmails.moviedeck
 ---
 - runFlow: ../shared/fresh.yaml
@@ -8,14 +9,13 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Top picks from top YouTubers"
     timeout: 15000
+- tapOn: "Fresh finds"
 - tapOn: "Comedy genre"
 - extendedWaitUntil:
     visible: "Comedies that never get old"
     timeout: 5000
-- assertVisible: "Fresh finds"
-- assertNotVisible: "Handpicked"
 - assertNotVisible: "5 horror movies that ruined my sleep"
-- takeScreenshot: 23a-comedy-fresh-only
+- takeScreenshot: 23a-comedy-fresh
 - tapOn: "Action genre"
 - extendedWaitUntil:
     visible: "Action movies with perfect fights"
@@ -38,7 +38,6 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Psychological thrillers that mess with you"
     timeout: 5000
-- assertNotVisible: "Handpicked"
 - takeScreenshot: 23c-psych-thriller-long-video
 # Swipe the genre row itself (scrollUntilVisible swipes mid-screen)
 - swipe:
@@ -71,12 +70,17 @@ appId: com.harpreetmails.moviedeck
     visible: "All genre"
     timeout: 5000
 - tapOn: "All genre"
-- extendedWaitUntil:
-    visible: "5 horror movies that ruined my sleep"
-    timeout: 5000
-- assertVisible: "Handpicked"
 - scrollUntilVisible:
     element: "Psychological thrillers that mess with you"
     direction: DOWN
     timeout: 30000
 - takeScreenshot: 23e-all-scrolled
+- scrollUntilVisible:
+    element: "Top picks from top YouTubers"
+    direction: UP
+    timeout: 20000
+- tapOn: "Handpicked"
+- extendedWaitUntil:
+    visible: "5 horror movies that ruined my sleep"
+    timeout: 5000
+- takeScreenshot: 23f-all-handpicked

@@ -136,6 +136,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="trailer" options={{ headerShown: false }} />
         <Stack.Screen name="privacy" options={{ title: 'Privacy Policy' }} />
+        <Stack.Screen name="buzz-admin" options={{ title: 'Discover admin' }} />
       </Stack>
       <PrivacyGate />
       {!introDone && <SplashIntro onDone={() => setIntroDone(true)} />}

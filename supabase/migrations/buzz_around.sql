@@ -76,6 +76,8 @@ create table if not exists public.buzz_videos (
   channel_id text,
   channel_name text not null default '',
   channel_url text not null default '',
+  -- The channel's small round logo from YouTube (empty when unknown).
+  channel_logo_url text not null default '',
   thumbnail_url text not null default '',
   youtube_posted_at timestamptz,
   youtube_views bigint not null default 0,
@@ -93,6 +95,9 @@ create table if not exists public.buzz_videos (
   retired_at timestamptz,
   unique (youtube_id, genre)
 );
+alter table public.buzz_videos add column if not exists channel_logo_url text not null default '';
+-- Spoken language from YouTube (e.g. 'en'); the app shows English only for now.
+alter table public.buzz_videos add column if not exists language text not null default '';
 
 create index if not exists buzz_videos_feed_idx
   on public.buzz_videos (genre, active, handpicked, score desc);
