@@ -33,6 +33,8 @@ LOGCAT_PID=$!
   done ) > "$OUT/host-mem.txt" 2>&1 &
 MEM_PID=$!
 
+# A copy signed with a different key may be in the cached emulator image; remove it first.
+adb uninstall com.harpreetmails.moviedeck >/dev/null 2>&1 || true
 timeout 300 adb install -r "$ROOT/app.apk" > "$OUT/install.txt" 2>&1
 INSTALL_EXIT=$?
 echo "BUILD+INSTALL: $([ $INSTALL_EXIT -eq 0 ] && echo PASS || echo FAIL) (adb install exit $INSTALL_EXIT)" | tee -a "$SUMMARY"
