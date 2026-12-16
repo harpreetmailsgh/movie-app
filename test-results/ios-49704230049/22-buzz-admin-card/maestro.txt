@@ -1,0 +1,62 @@
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 22-buzz-admin-card
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Tap on "Admin"... COMPLETED
+Assert that "Handpicked videos" is visible... COMPLETED
+Assert that "Comedy \(0 of 10\)" is visible... COMPLETED
+Take screenshot 22a-admin-panel... COMPLETED
+Tap on id: buzz-admin-link... COMPLETED
+Input text https://youtube.com/shorts/JeHimZxgX48... COMPLETED
+Assert that "Pick a genre\. The video goes into Handpicked for 10 days\." is visible... COMPLETED
+Take screenshot 22b-genre-picker... COMPLETED
+Tap on "Genre Comedy"... COMPLETED
+Tap on "Add to Buzz Around", Index: 1... COMPLETED
+Assert that "Send a notification to users\?" is visible... COMPLETED
+Assert that "Added to Buzz Around" is visible... COMPLETED
+Take screenshot 22c-ask-notification... COMPLETED
+Tap on "Yes, send notification"... COMPLETED
+Assert that "Notification sent to 3 devices\." is visible... COMPLETED
+Take screenshot 22d-notification-sent... COMPLETED
+Tap on "Add another video"... COMPLETED
+Tap on id: buzz-admin-link... COMPLETED
+Input text https://youtube.com/shorts/JeHimZxgX48... COMPLETED
+Tap on "Genre Comedy"... COMPLETED
+Tap on "Add to Buzz Around", Index: 1... COMPLETED
+Assert that "This video is already in Discover\." is visible... COMPLETED
+Take screenshot 22e-already-added... COMPLETED
+Tap on id: buzz-admin-link... COMPLETED
+Erase 60 characters... COMPLETED
+Input text https://youtube.com/shorts/testpick001... COMPLETED
+Tap on "Genre Comedy"... COMPLETED
+Tap on "Add to Buzz Around", Index: 1... COMPLETED
+Assert that "Send a notification to users\?" is visible... COMPLETED
+Tap on "Yes, send notification"... COMPLETED
+Assert that "Not sent: users already got a Discover notification today.*" is visible... COMPLETED
+Take screenshot 22f-daily-limit... COMPLETED
+Scrolling DOWN until "Comedy \(2 of 10\)" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot 22g-list-has-two... COMPLETED
+Scrolling DOWN until "Delete Test video" is visible with speed 40, visibility percentage 100%, timeout 10000 ms, with centering disabled... COMPLETED
+Tap on "Delete Test video", Index: 0... COMPLETED
+Assert that "Delete this video\?" is visible... COMPLETED
+Take screenshot 22h-confirm-delete... COMPLETED
+Tap on "(Delete|DELETE)"... COMPLETED
+Assert that "Comedy \(1 of 10\)" is visible... COMPLETED
+Take screenshot 22i-after-delete... COMPLETED

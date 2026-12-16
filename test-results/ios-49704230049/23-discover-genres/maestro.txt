@@ -1,0 +1,56 @@
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 23-discover-genres
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Comedy genre"... COMPLETED
+Assert that "Comedies that never get old" is visible... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is not visible... COMPLETED
+Take screenshot 23a-comedy-fresh... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Action genre"... COMPLETED
+Assert that "Action movies with perfect fights" is visible... COMPLETED
+Assert that "Comedies that never get old" is not visible... COMPLETED
+Take screenshot 23b-action... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Psychological thriller genre"... COMPLETED
+Assert that "Psychological thrillers that mess with you" is visible... COMPLETED
+Take screenshot 23c-psych-thriller-long-video... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Sci-fi genre"... COMPLETED
+Assert that "Sci-fi movies to watch next" is visible... COMPLETED
+Assert that "Mind-blowing sci-fi picks" is visible... COMPLETED
+Take screenshot 23d-scifi... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Assert that "Choose a genre" is visible... COMPLETED
+Take screenshot 23d2-genre-dropdown... COMPLETED
+Tap on "Time travel genre"... COMPLETED
+Assert that "Time travel movies that bend your brain" is visible... COMPLETED
+Assert that "Genre: Time travel" is visible... COMPLETED
+Take screenshot 23d3-time-travel... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "All genre"... COMPLETED
+Scrolling DOWN until "Psychological thrillers that mess with you" is visible with speed 40, visibility percentage 100%, timeout 30000 ms, with centering disabled... COMPLETED
+Take screenshot 23e-all-scrolled... COMPLETED
+Scrolling UP until "Top picks from top YouTubers" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Handpicked"... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is visible... COMPLETED
+Take screenshot 23f-all-handpicked... COMPLETED
