@@ -119,7 +119,11 @@ check "long video still shows" "$(curl -s "$API/rest/v1/buzz_videos?select=id&id
 
 echo "== Schedules"
 echo "  $(sql "select string_agg(jobname||' '||schedule, '; ' order by jobname) from cron.job where jobname like 'buzz%'")"
-check "8 Buzz schedules exist (daily score, 6 genres, summary)" "$(sql "select count(*) from cron.job where jobname like 'buzz%'")" "8"
+check "9 Buzz schedules exist (daily score, 7 genres, summary)" "$(sql "select count(*) from cron.job where jobname like 'buzz%'")" "9"
+check "time travel genre accepted by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fakeTimeTr1','https://youtube.com/shorts/fakeTimeTr1','short','time_travel','Time travel test') returning genre")" "time_travel"
+check "unknown genre still refused by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fakeWestern','https://youtube.com/shorts/fakeWestern','short','western','x') returning genre" 2>/dev/null || echo refused)" "refused"
+R=$(call "$ANON" '{"action":"weekly","genre":"time_travel"}' "$CRON"); echo "  weekly time travel with no YouTube key: $R"
+echo "$R" | jq -e '.ok==true' >/dev/null && ok "weekly job accepts time_travel" || bad "weekly time_travel" "$R"
 
 echo "== RESULT: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

@@ -275,3 +275,18 @@ jobs:
         with:
           name: ytlogo
           path: ytlogo.json
+
+  # [ytsearch]: read-only. Searches YouTube with the YOUTUBEKEY secret
+  # (free quota, about 200 units) for time travel test videos.
+  ytsearch:
+    if: contains(github.event.head_commit.message, '[ytsearch]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - env:
+          YT_KEY: ${{ secrets.YOUTUBEKEY }}
+        run: node tools/ytsearch.mjs
