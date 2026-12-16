@@ -61,9 +61,16 @@ const REAL: RealRow[] = [
   ['scifi', 'apZDoc_wr58', 'short', 'Top 10 Sci-Fi Movies You Must Watch Before You Die! 🚀', 'Movietime', 'https://www.youtube.com/@MovieWorld-w4t'],
   ['scifi', 'l-ziSvqQSFs', 'long', 'Top 10 Science Fiction Movies', 'Fantasy for the Ages', 'https://www.youtube.com/@FantasyfortheAges'],
   ['scifi', 'C8xAuN_nHNc', 'long', 'Top 10 Science Fiction Films of All Time', 'CineFix', 'https://www.youtube.com/@CineFix'],
+  ['time_travel', 'g8GCMbmu2ME', 'short', 'Top 10 Must-Watch Time Travel Movies', 'Rohit Reveals', 'https://www.youtube.com/@rohitrevealsx', true],
+  ['time_travel', 'enuG-w5gIKY', 'short', '5 Top Notch Time Travel Movies', 'Mr Cinephiler', 'https://www.youtube.com/@mrcinephiler'],
+  ['time_travel', 'YBS6nErI85o', 'short', 'Top 10 Time Travel Movies', 'FaizFlicks', 'https://www.youtube.com/@faizflicks'],
+  ['time_travel', 'hqFF3MXXDFI', 'short', 'Top 10 best time travel movies', 'Film Shorts 15', 'https://www.youtube.com/@filmshorts-2m'],
+  ['time_travel', 'NohUe97XcBk', 'long', 'Top 10 Best Time Travel Movies', 'Cnext', 'https://www.youtube.com/@cnext'],
+  ['time_travel', 'riEM8jUeuEU', 'long', 'Top 15 Greatest Time Travel Movies', 'WatchMojo.com', 'https://www.youtube.com/@watchmojo'],
+  ['time_travel', '3u0jql0u8MA', 'long', '7 Best Time Travel Movies', 'Thyview', 'https://www.youtube.com/@thyview'],
 ];
 
-// Channel logos, read with the YouTube Data API on Dec 15, 2026 (public
+// Channel logos, read with the YouTube Data API on Dec 15, 2026 (time travel: Dec 16) (public
 // images on YouTube's own image server).
 const REAL_LOGOS: Record<string, string> = {
   'YQwUBHXJyYk': 'https://yt3.ggpht.com/fyasaqu9kqXZh9J1QiBVx0NZPt6KZyasH348KjSKpcsZz-tQtR18e24oVe59OChxGz_km5Mwbg=s88-c-k-c0x00ffffff-no-rj',
@@ -92,6 +99,13 @@ const REAL_LOGOS: Record<string, string> = {
   'apZDoc_wr58': 'https://yt3.ggpht.com/1dbyYMqqZaoYCOGve1PDVF_x2yM3OnUUqfSLdno4KXgbCtQkGPyhFq01jzjYRQL61vLfUhXRpQ=s88-c-k-c0x00ffffff-no-rj',
   'l-ziSvqQSFs': 'https://yt3.ggpht.com/Nxu3TKfKXFOSyCEn6oabxEzhNlxi3s9UXfk4LEjvx15SaZJ1Na5n2-RFR8oy89szkWFq2fK9uA=s88-c-k-c0x00ffffff-no-rj',
   'C8xAuN_nHNc': 'https://yt3.ggpht.com/N_51br0NAmICRlAxjb1vuPxwO6JrBjNxqKqgowz_pfrkZ0aJyuG_UScf1f7nTPg1HC-akOJs=s88-c-k-c0x00ffffff-no-rj',
+  'g8GCMbmu2ME': 'https://yt3.ggpht.com/um3YIBhoIZj1gLD-5vtZAT5L4Spxc-0F7-3d2sj50pX4jjG_1aaQK_qJJmudNJKOmf5bsWul=s88-c-k-c0x00ffffff-no-rj',
+  'enuG-w5gIKY': 'https://yt3.ggpht.com/YFBafnLQCpkLyrHnvDkZQ096A99A6Otb6lYtlz-_LCMYXT8eUPZ3u9OMZFyhbCX5YyQjTiT85r0=s88-c-k-c0x00ffffff-no-rj',
+  'YBS6nErI85o': 'https://yt3.ggpht.com/0fjsHgfwIbdIoH623BCkkmny2mb1tI2lQ_mVTbZqotEx5Ik_5bC7fZxgGW128Dp6FH_MqwoZqZw=s88-c-k-c0x00ffffff-no-rj',
+  'hqFF3MXXDFI': 'https://yt3.ggpht.com/Ft3bhEuXlur8_YfRLvoP5LbLnwCsVa_LAzis0cuRdvelhMWLQaB9mpIDL6PuXxBMyrolNjSfvw=s88-c-k-c0x00ffffff-no-rj',
+  'NohUe97XcBk': 'https://yt3.ggpht.com/N7pJ2o7iX805PqFWYVZ0XX5tgJbGcixTkKBN8mWtkw9MVNUiccq04Z60VA45h4b27weUXCiIqA=s88-c-k-c0x00ffffff-no-rj',
+  'riEM8jUeuEU': 'https://yt3.ggpht.com/-XtCegocHf5phWoOGdN3AtAQCM0luW_igu_IEjkFQUmtDytRs1lBL21__Z8r_-1LNLYKdOwKHA=s88-c-k-c0x00ffffff-no-rj',
+  '3u0jql0u8MA': 'https://yt3.ggpht.com/RBJb6Q4IrFRAQchffpPqlkdBGkmllpOE5HiQ33GawmO8TKo-xcsmN2yLAscu-rATZzIXQ9cL6mo=s88-c-k-c0x00ffffff-no-rj',
 };
 
 function realList(): BuzzVideo[] {
@@ -152,6 +166,13 @@ const SCIFI = [
   M('Edge of Tomorrow', 2014, 137113, ['Science Fiction']),
 ];
 
+const TIME_TRAVEL = [
+  M('Back to the Future', 1985, 105, ['Science Fiction']),
+  M('Looper', 2012, 59967, ['Science Fiction']),
+  M('About Time', 2013, 122906, ['Romance']),
+  M('Primer', 2004, 14337, ['Science Fiction']),
+];
+
 const day = 86_400_000;
 let n = 0;
 function vid(
@@ -201,6 +222,8 @@ function baseList(): BuzzVideo[] {
     vid('psych_thriller', 'Psychological thrillers that mess with you', 'Mind Bend', 'long', { score: 6, movies: SCIFI.slice(0, 1).concat(HORROR.slice(1, 5)) }),
     vid('scifi', 'Sci-fi movies to watch next', 'Orbit Film', 'short', { score: 7, movies: SCIFI }),
     vid('scifi', 'Mind-blowing sci-fi picks', 'Orbit Film', 'short', { score: 6, movies: [] }),
+    vid('time_travel', 'Time travel movies that bend your brain', 'Loop Lane', 'short', { score: 7, movies: TIME_TRAVEL }),
+    vid('time_travel', 'Best time travel films ranked', 'Loop Lane', 'long', { score: 6, movies: TIME_TRAVEL }),
   ];
 }
 

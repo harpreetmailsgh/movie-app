@@ -67,7 +67,7 @@ export default function BuzzAdminScreen() {
           value={link}
           onChangeText={(t) => { setLink(t); setCardKey((k) => k + 1); }}
           placeholder="Paste a YouTube link"
-          placeholderTextColor="rgba(255,255,255,0.4)"
+          placeholderTextColor="rgba(255,255,255,0.55)"
           autoCapitalize="none"
           autoCorrect={false}
           keyboardType="url"
@@ -131,8 +131,9 @@ const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 60 },
   label: { color: 'rgba(255,255,255,0.7)', fontSize: 13, fontWeight: '700', marginBottom: 6 },
   input: {
-    color: '#fff', fontSize: 15, backgroundColor: '#1c1c1e', borderRadius: 12,
-    paddingHorizontal: 12, paddingVertical: 12, marginBottom: 12,
+    color: '#fff', fontSize: 15, backgroundColor: '#3a3a3c', borderRadius: 12,
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)',
+    paddingHorizontal: 14, paddingVertical: 14, marginBottom: 12,
   },
   sectionTitle: { color: '#fff', fontSize: 19, fontWeight: '800', marginTop: 8, marginBottom: 6 },
   spinner: { marginTop: 20 },

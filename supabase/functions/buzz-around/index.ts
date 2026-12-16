@@ -23,7 +23,7 @@
 //    Returns { added, removed, failed, more } — more = true when the time
 //    budget ran out with slots still empty (call again to keep filling).
 //
-//  { "action": "summary" }   (pg_cron, needs x-buzz-cron, after the 6 genres)
+//  { "action": "summary" }   (pg_cron, needs x-buzz-cron, after the 7 genres)
 //    One push to the admin account's devices with the week's added /
 //    removed / failed counts, using the app's push_tokens table. When the
 //    week added at least one video, also one push to every user's device
@@ -71,7 +71,7 @@ const TMDB_BASE = "https://api.themoviedb.org/3";
 const YT_API = "https://www.googleapis.com/youtube/v3";
 const EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send";
 
-export const GENRES = ["horror", "comedy", "action", "romance", "psych_thriller", "scifi"] as const;
+export const GENRES = ["horror", "comedy", "action", "romance", "psych_thriller", "scifi", "time_travel"] as const;
 export type BuzzGenre = typeof GENRES[number];
 
 /** Fixed searches per genre (plan section 1: "about 12 searches a week"). */
@@ -82,6 +82,7 @@ const SEARCHES: Record<BuzzGenre, string[]> = {
   romance: ["top 10 romance movies", "best romantic movies to watch"],
   psych_thriller: ["top 10 psychological thriller movies", "best psychological thrillers to watch"],
   scifi: ["top 10 sci-fi movies", "best sci-fi movies to watch"],
+  time_travel: ["top 10 time travel movies", "best time travel movies to watch"],
 };
 
 /** Fresh finds (automatic) per genre, separate from Handpicked. */

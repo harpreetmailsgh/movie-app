@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Animated, LayoutChangeEvent, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, LayoutChangeEvent, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 export type DiscoverView = 'buzz' | 'trending';
 
@@ -17,8 +17,12 @@ export default function DiscoverSwitch({
 
 /** A two-sided switch with a red pill that slides under the chosen side. */
 export function SlideSwitch<T extends string>({
-  options, value, onChange, small = false,
-}: { options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; small?: boolean }) {
+  options, value, onChange, small = false, style,
+}: {
+  options: { id: T; label: string }[]; value: T; onChange: (v: T) => void; small?: boolean;
+  /** Extra style for the track, e.g. to sit beside another control in a row. */
+  style?: StyleProp<ViewStyle>;
+}) {
   const first = options[0].id;
   const [width, setWidth] = useState(0);
   const [x] = useState(() => new Animated.Value(value === first ? 0 : 1));
@@ -36,7 +40,7 @@ export function SlideSwitch<T extends string>({
   const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
 
   return (
-    <View style={[styles.track, small && styles.trackSmall]} onLayout={onLayout} accessibilityRole="tablist">
+    <View style={[styles.track, small && styles.trackSmall, style]} onLayout={onLayout} accessibilityRole="tablist">
       {width > 0 && (
         <Animated.View
           pointerEvents="none"
@@ -57,7 +61,7 @@ export function SlideSwitch<T extends string>({
             accessibilityState={{ selected: on }}
             accessibilityLabel={o.label}
           >
-            <Text style={[styles.label, small && styles.labelSmall, on && styles.labelOn]}>{o.label}</Text>
+            <Text style={[styles.label, small && styles.labelSmall, on && styles.labelOn]} numberOfLines={1}>{o.label}</Text>
           </Pressable>
         );
       })}

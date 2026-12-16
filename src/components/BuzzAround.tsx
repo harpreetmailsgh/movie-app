@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, AppState, FlatList, Image, Linking, Pressable, RefreshControl, ScrollView,
+  ActivityIndicator, AppState, FlatList, Image, Linking, Modal, Pressable, RefreshControl,
   StyleSheet, Text, useWindowDimensions, View,
 } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
@@ -40,6 +40,8 @@ export default function BuzzAround() {
   const [filter, setFilter] = useState<BuzzFilter>('all');
   /** Handpicked or Fresh finds; always opens on Handpicked. */
   const [list, setList] = useState<BuzzList>('handpicked');
+  /** The genre list is open. */
+  const [picking, setPicking] = useState(false);
   const { session } = useAuth();
   // The admin account sees the Admin button; test builds show it to anyone so it can be tried.
   const showAdmin = isBuzzAdmin(session) || isBuzzFixture();
@@ -91,7 +93,10 @@ export default function BuzzAround() {
   const total = sections[list].length;
   const rows = useMemo(() => feedRows(sections, list, count), [sections, list, count]);
 
+  const filterLabel = filter === 'all' ? 'All genres' : BUZZ_FILTERS.find((f) => f.id === filter)?.label ?? 'All genres';
+
   const chooseFilter = (f: BuzzFilter) => {
+    setPicking(false);
     setFilter(f);
     setCount(PAGE_SIZE);
   };
@@ -137,24 +142,19 @@ export default function BuzzAround() {
           </Pressable>
         )}
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-        {BUZZ_FILTERS.map((f) => {
-          const on = f.id === filter;
-          return (
-            <Pressable
-              key={f.id}
-              onPress={() => chooseFilter(f.id)}
-              style={[styles.chip, on && styles.chipOn]}
-              accessibilityRole="button"
-              accessibilityState={{ selected: on }}
-              accessibilityLabel={`${f.label} genre`}
-            >
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{f.label}</Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
-      <SlideSwitch options={LISTS} value={list} onChange={chooseList} small />
+      <View style={styles.controls}>
+        <Pressable
+          onPress={() => setPicking(true)}
+          style={styles.genreBtn}
+          accessibilityRole="button"
+          accessibilityLabel={`Genre: ${filterLabel}`}
+          testID="buzz-genre-button"
+        >
+          <Text style={styles.genreBtnText} numberOfLines={1}>{filterLabel}</Text>
+          <Text style={styles.genreCaret}>▾</Text>
+        </Pressable>
+        <SlideSwitch options={LISTS} value={list} onChange={chooseList} small style={styles.listSwitch} />
+      </View>
       <View style={styles.panelTop} />
     </View>
   );
@@ -174,22 +174,17 @@ export default function BuzzAround() {
           {isNewVideo(v) && <View style={styles.newBadge}><Text style={styles.newText}>New</Text></View>}
         </Pressable>
         <Text style={styles.title} numberOfLines={tall ? 1 : 2}>{v.title}</Text>
-        <View style={styles.metaRow}>
-          <View style={styles.channelBox}>
-            <ChannelLogo name={v.channelName} uri={v.channelLogoUrl} />
-            <Text style={styles.channel} numberOfLines={1}>{v.channelName}</Text>
-          </View>
-          {!!v.channelUrl && (
-            <Pressable
-              onPress={() => { void Linking.openURL(v.channelUrl); }}
-              hitSlop={6}
-              accessibilityRole="link"
-              accessibilityLabel={`Visit channel ${v.channelName}`}
-            >
-              <Text style={styles.visit}>Visit channel</Text>
-            </Pressable>
-          )}
-        </View>
+        <Pressable
+          style={styles.channelBox}
+          onPress={() => { if (v.channelUrl) void Linking.openURL(v.channelUrl); }}
+          disabled={!v.channelUrl}
+          hitSlop={{ top: 6, bottom: 6 }}
+          accessibilityRole="link"
+          accessibilityLabel={`Open ${v.channelName} on YouTube`}
+        >
+          <ChannelLogo name={v.channelName} uri={v.channelLogoUrl} />
+          <Text style={styles.channel} numberOfLines={1}>{v.channelName}</Text>
+        </Pressable>
         {!!ago && <Text style={styles.ago}>{ago}</Text>}
       </View>
     );
@@ -213,7 +208,35 @@ export default function BuzzAround() {
     );
   }
 
+  const genreSheet = (
+    <Modal visible={picking} transparent animationType="fade" onRequestClose={() => setPicking(false)}>
+      <Pressable style={styles.backdrop} onPress={() => setPicking(false)} accessibilityLabel="Close genres">
+        <Pressable style={styles.sheet} onPress={() => {}} accessible={false}>
+          <Text style={styles.sheetTitle}>Choose a genre</Text>
+          {BUZZ_FILTERS.map((f) => {
+            const on = f.id === filter;
+            return (
+              <Pressable
+                key={f.id}
+                onPress={() => chooseFilter(f.id)}
+                style={[styles.sheetRow, on && styles.sheetRowOn]}
+                accessibilityRole="button"
+                accessibilityState={{ selected: on }}
+                accessibilityLabel={`${f.label} genre`}
+              >
+                <Text style={[styles.sheetText, on && styles.sheetTextOn]}>{f.id === 'all' ? 'All genres' : f.label}</Text>
+                {on && <Text style={styles.sheetCheck}>✓</Text>}
+              </Pressable>
+            );
+          })}
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+
   return (
+    <>
+    {genreSheet}
     <FlatList
       data={rows}
       keyExtractor={(r) => r.key}
@@ -228,6 +251,7 @@ export default function BuzzAround() {
       onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
       testID="buzz-feed"
     />
+    </>
   );
 }
 
@@ -250,14 +274,29 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 16, borderBottomRightRadius: 16,
   },
   emptyBox: { marginHorizontal: PANEL_M, backgroundColor: PANEL, paddingBottom: 40 },
-  chips: { paddingHorizontal: H_PAD, gap: 8, paddingVertical: 12 },
-  chip: {
-    paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16,
-    borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)',
+  controls: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: H_PAD, paddingTop: 12, paddingBottom: 12 },
+  genreBtn: {
+    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6,
+    paddingHorizontal: 14, paddingVertical: 11, borderRadius: 22,
+    backgroundColor: '#2c2c2e', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)',
   },
-  chipOn: { backgroundColor: '#ff453a', borderColor: '#ff453a' },
-  chipText: { color: '#fff', fontSize: 14, fontWeight: '600' },
-  chipTextOn: { color: '#fff' },
+  genreBtnText: { color: '#fff', fontSize: 14, fontWeight: '700', flexShrink: 1 },
+  genreCaret: { color: '#ff453a', fontSize: 14, fontWeight: '800' },
+  listSwitch: { flex: 1.25, marginHorizontal: 0, marginBottom: 0 },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
+  sheet: {
+    backgroundColor: '#1c1c1e', borderTopLeftRadius: 20, borderTopRightRadius: 20,
+    paddingTop: 16, paddingBottom: 34, paddingHorizontal: 12,
+  },
+  sheetTitle: { color: 'rgba(255,255,255,0.6)', fontSize: 13, fontWeight: '700', marginBottom: 6, paddingHorizontal: 12 },
+  sheetRow: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+    paddingVertical: 13, paddingHorizontal: 12, borderRadius: 12,
+  },
+  sheetRowOn: { backgroundColor: 'rgba(255,69,58,0.16)' },
+  sheetText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  sheetTextOn: { color: '#ff453a', fontWeight: '800' },
+  sheetCheck: { color: '#ff453a', fontSize: 16, fontWeight: '800' },
   row: {
     flexDirection: 'row', marginHorizontal: PANEL_M, paddingBottom: 14,
     alignItems: 'flex-start', backgroundColor: PANEL,
@@ -275,13 +314,11 @@ const styles = StyleSheet.create({
   },
   newText: { color: '#000', fontSize: 12, fontWeight: '800' },
   title: { color: '#fff', fontSize: 14, fontWeight: '700', marginTop: 8, lineHeight: 19 },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3, flexWrap: 'wrap' },
-  channelBox: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
+  channelBox: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3, alignSelf: 'flex-start', maxWidth: '100%' },
   logo: { width: 18, height: 18, borderRadius: 9, backgroundColor: '#48484a' },
   logoLetter: { alignItems: 'center', justifyContent: 'center' },
   logoLetterText: { color: '#fff', fontSize: 10, fontWeight: '800' },
-  channel: { color: 'rgba(255,255,255,0.7)', fontSize: 12, flexShrink: 1 },
-  visit: { color: '#64d2ff', fontSize: 12, fontWeight: '600' },
+  channel: { color: 'rgba(255,255,255,0.8)', fontSize: 12, fontWeight: '600', flexShrink: 1 },
   ago: { color: 'rgba(255,255,255,0.5)', fontSize: 12, marginTop: 2 },
   empty: { color: 'rgba(255,255,255,0.6)', fontSize: 15, textAlign: 'center', marginTop: 28, paddingHorizontal: 24 },
 });
