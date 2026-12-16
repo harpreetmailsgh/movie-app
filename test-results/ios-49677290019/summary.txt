@@ -1,0 +1,2 @@
+22-buzz-admin-card: PASS (287s)
+25-buzz-admin-no: PASS (154s)
