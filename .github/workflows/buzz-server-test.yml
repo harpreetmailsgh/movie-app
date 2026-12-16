@@ -17,6 +17,8 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: latest
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Start a local Supabase
         run: |
           mkdir -p /tmp/sb && cd /tmp/sb && supabase --version && (supabase init 2>&1 | tail -3); ls -R supabase | head
