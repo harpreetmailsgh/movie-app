@@ -227,7 +227,7 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
-          npx -y eas-cli@latest update --branch discover-test --platform ios --non-interactive --json --message "Discover admin: keyboard put away after Add" > upd.json || { cat upd.json; exit 1; }
+          npx -y eas-cli@latest update --branch discover-test --platform ios --non-interactive --json --message "Discover: Time travel, genre dropdown, tappable channel name, link box colour" > upd.json || { cat upd.json; exit 1; }
           node -e "const u=require('./upd.json');for(const x of (Array.isArray(u)?u:[u]))console.log('UPDATE',x.id,x.group,x.branch,x.runtimeVersion,x.platform,x.message)"
           grep -q discover-test upd.json && ! grep -qi '"production"' upd.json
       - name: Bundle has the real videos
