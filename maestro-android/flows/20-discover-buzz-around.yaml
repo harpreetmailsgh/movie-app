@@ -12,10 +12,10 @@ appId: com.harpreetmails.moviedeck
     timeout: 15000
 - assertVisible: "Buzz Around"
 - assertVisible: "Trending"
-- assertVisible: "All genre"
+- assertVisible: "Genre: All genres"
 - assertVisible: "Handpicked"
 - assertVisible: "New"
-- assertVisible: "Visit channel.*"
+- assertVisible: "Open .* on YouTube"
 - assertVisible: "Posted .* ago"
 - waitForAnimationToEnd:
     timeout: 5000
@@ -38,16 +38,15 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "5 horror movies that ruined my sleep"
     timeout: 5000
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "Horror genre"
 - waitForAnimationToEnd:
     timeout: 3000
 - assertVisible: "Handpicked"
 - takeScreenshot: 20c-horror
-- scrollUntilVisible:
-    element: "Romance genre"
-    direction: RIGHT
-    timeout: 10000
-    centerElement: false
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "Romance genre"
 - extendedWaitUntil:
     visible: "No handpicked videos yet"
@@ -59,11 +58,8 @@ appId: com.harpreetmails.moviedeck
     timeout: 5000
 - takeScreenshot: 20d2-romance-fresh-empty
 - tapOn: "Handpicked"
-- scrollUntilVisible:
-    element: "All genre"
-    direction: LEFT
-    timeout: 10000
-    centerElement: false
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "All genre"
 # Save all lives in the player now, not on the grid
 - assertNotVisible: "Save all movies to my watchlist"

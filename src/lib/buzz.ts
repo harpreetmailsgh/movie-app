@@ -15,7 +15,7 @@ import type { Movie } from './types';
  * next open, with no app update. There is no weekly cache like Trending's.
  */
 
-export type BuzzGenre = 'horror' | 'comedy' | 'action' | 'romance' | 'psych_thriller' | 'scifi';
+export type BuzzGenre = 'horror' | 'comedy' | 'action' | 'romance' | 'psych_thriller' | 'scifi' | 'time_travel';
 export type BuzzFilter = 'all' | BuzzGenre;
 
 export const BUZZ_GENRES: { id: BuzzGenre; label: string }[] = [
@@ -25,6 +25,7 @@ export const BUZZ_GENRES: { id: BuzzGenre; label: string }[] = [
   { id: 'romance', label: 'Romance' },
   { id: 'psych_thriller', label: 'Psychological thriller' },
   { id: 'scifi', label: 'Sci-fi' },
+  { id: 'time_travel', label: 'Time travel' },
 ];
 
 export const BUZZ_FILTERS: { id: BuzzFilter; label: string }[] = [

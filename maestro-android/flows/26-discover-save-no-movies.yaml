@@ -7,18 +7,8 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Top picks from top YouTubers"
     timeout: 15000
-# Swipe the genre row itself (scrollUntilVisible swipes mid-screen)
-- swipe:
-    start: "85%, 19%"
-    end: "15%, 19%"
-    duration: 500
-- swipe:
-    start: "85%, 19%"
-    end: "15%, 19%"
-    duration: 500
-- extendedWaitUntil:
-    visible: "Sci-fi genre"
-    timeout: 5000
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "Sci-fi genre"
 - tapOn: "Fresh finds"
 - extendedWaitUntil:

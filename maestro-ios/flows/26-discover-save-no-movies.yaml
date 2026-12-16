@@ -7,20 +7,8 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Top picks from top YouTubers"
     timeout: 15000
-# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
-- swipe:
-    from: "Action genre"
-    direction: LEFT
-- runFlow:
-    when:
-      notVisible: "Sci-fi genre"
-    commands:
-      - swipe:
-          from: "Romance genre"
-          direction: LEFT
-- extendedWaitUntil:
-    visible: "Sci-fi genre"
-    timeout: 5000
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "Sci-fi genre"
 - tapOn: "Fresh finds"
 - extendedWaitUntil:

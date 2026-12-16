@@ -17,7 +17,8 @@
 --      curl -X POST https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around \
 --        -H "Authorization: Bearer <ANON_KEY>" -H "x-buzz-cron: <BUZZ_CRON_SECRET>" \
 --        -H "Content-Type: application/json" -d '{"action":"weekly","genre":"horror"}'
---    once per genre (horror, comedy, action, romance, psych_thriller, scifi),
+--    once per genre (horror, comedy, action, romance, psych_thriller, scifi,
+--    time_travel),
 --    then look through: select genre, title, channel_name from buzz_videos;
 -- If `create extension` errors, enable pg_cron and pg_net in
 -- Dashboard → Database → Extensions, then re-run from the cron lines.
@@ -71,7 +72,7 @@ create table if not exists public.buzz_videos (
   youtube_id text not null check (youtube_id ~ '^[A-Za-z0-9_-]{11}$'),
   youtube_url text not null,
   format text not null check (format in ('short', 'long')),
-  genre text not null check (genre in ('horror', 'comedy', 'action', 'romance', 'psych_thriller', 'scifi')),
+  genre text not null check (genre in ('horror', 'comedy', 'action', 'romance', 'psych_thriller', 'scifi', 'time_travel')),
   title text not null,
   channel_id text,
   channel_name text not null default '',
@@ -96,6 +97,10 @@ create table if not exists public.buzz_videos (
   unique (youtube_id, genre)
 );
 alter table public.buzz_videos add column if not exists channel_logo_url text not null default '';
+-- Time travel genre (Dec 16): widen the genre check on an existing table too.
+alter table public.buzz_videos drop constraint if exists buzz_videos_genre_check;
+alter table public.buzz_videos add constraint buzz_videos_genre_check
+  check (genre in ('horror', 'comedy', 'action', 'romance', 'psych_thriller', 'scifi', 'time_travel'));
 -- Spoken language from YouTube (e.g. 'en'); the app shows English only for now.
 alter table public.buzz_videos add column if not exists language text not null default '';
 
@@ -319,6 +324,14 @@ select cron.schedule('buzz-weekly-scifi', '50 14 * * 1', $$
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
     headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
     body := '{"action":"weekly","genre":"scifi"}'::jsonb,
+    timeout_milliseconds := 150000
+  );
+$$);
+select cron.schedule('buzz-weekly-time-travel', '0 15 * * 1', $$
+  select net.http_post(
+    url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
+    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    body := '{"action":"weekly","genre":"time_travel"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);

@@ -12,11 +12,11 @@ appId: com.harpreetmails.moviedeck
     timeout: 15000
 - assertVisible: "Buzz Around"
 - assertVisible: "Trending"
-- assertVisible: "All genre"
+- assertVisible: "Genre: All genres"
 - assertVisible: "Handpicked"
 # The "New" badge sits inside the play card, which iOS reads as one label;
 # it is checked by screenshot instead.
-- assertVisible: "Visit channel.*"
+- assertVisible: "Open .* on YouTube"
 - assertVisible: "Posted .* ago"
 - waitForAnimationToEnd:
     timeout: 5000
@@ -39,25 +39,15 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "5 horror movies that ruined my sleep"
     timeout: 5000
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "Horror genre"
 - waitForAnimationToEnd:
     timeout: 3000
 - assertVisible: "Handpicked"
 - takeScreenshot: 20c-horror
-# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
-- swipe:
-    from: "Action genre"
-    direction: LEFT
-- runFlow:
-    when:
-      notVisible: "Romance genre"
-    commands:
-      - swipe:
-          from: "Romance genre"
-          direction: LEFT
-- extendedWaitUntil:
-    visible: "Romance genre"
-    timeout: 5000
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "Romance genre"
 - extendedWaitUntil:
     visible: "No handpicked videos yet"
@@ -69,20 +59,8 @@ appId: com.harpreetmails.moviedeck
     timeout: 5000
 - takeScreenshot: 20d2-romance-fresh-empty
 - tapOn: "Handpicked"
-# Swipe the genre row itself, from a chip (scrollUntilVisible swipes mid-screen)
-- swipe:
-    from: "Romance genre"
-    direction: RIGHT
-- runFlow:
-    when:
-      notVisible: "All genre"
-    commands:
-      - swipe:
-          from: "Comedy genre"
-          direction: RIGHT
-- extendedWaitUntil:
-    visible: "All genre"
-    timeout: 5000
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "All genre"
 # Save all lives in the player now, not on the grid
 - assertNotVisible: "Save all movies to my watchlist"

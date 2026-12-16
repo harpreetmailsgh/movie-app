@@ -21,6 +21,8 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Top picks from top YouTubers"
     timeout: 10000
+- tapOn:
+    id: "buzz-genre-button"
 - tapOn: "Horror genre"
 # The long video is an automatic pick, so it is under Fresh finds
 - tapOn: "Fresh finds"
