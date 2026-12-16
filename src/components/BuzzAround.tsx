@@ -210,8 +210,10 @@ export default function BuzzAround() {
 
   const genreSheet = (
     <Modal visible={picking} transparent animationType="fade" onRequestClose={() => setPicking(false)}>
-      <Pressable style={styles.backdrop} onPress={() => setPicking(false)} accessibilityLabel="Close genres">
-        <Pressable style={styles.sheet} onPress={() => {}} accessible={false}>
+      <View style={styles.backdrop}>
+        {/* A sibling, not a parent, so iOS still lists each genre row on its own. */}
+        <Pressable style={StyleSheet.absoluteFill} onPress={() => setPicking(false)} accessibilityLabel="Close genres" />
+        <View style={styles.sheet}>
           <Text style={styles.sheetTitle}>Choose a genre</Text>
           {BUZZ_FILTERS.map((f) => {
             const on = f.id === filter;
@@ -229,8 +231,8 @@ export default function BuzzAround() {
               </Pressable>
             );
           })}
-        </Pressable>
-      </Pressable>
+        </View>
+      </View>
     </Modal>
   );
 
@@ -282,7 +284,7 @@ const styles = StyleSheet.create({
   },
   genreBtnText: { color: '#fff', fontSize: 14, fontWeight: '700', flexShrink: 1 },
   genreCaret: { color: '#ff453a', fontSize: 14, fontWeight: '800' },
-  listSwitch: { flex: 1.25, marginHorizontal: 0, marginBottom: 0 },
+  listSwitch: { flex: 1.4, marginHorizontal: 0, marginBottom: 0 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   sheet: {
     backgroundColor: '#1c1c1e', borderTopLeftRadius: 20, borderTopRightRadius: 20,
