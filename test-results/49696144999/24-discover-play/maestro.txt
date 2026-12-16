@@ -1,0 +1,38 @@
+Running on test
+ > Flow 24-discover-play
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Tap on "Play 5 horror movies that ruined my sleep"... COMPLETED
+Assert that "✕ Done" is visible... COMPLETED
+Assert that "Buzz Around" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 24a-short-player... COMPLETED
+Tap on "✕ Done"... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Horror genre"... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Scrolling DOWN until "Play Top 10 horror films of the decade" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Play Top 10 horror films of the decade"... COMPLETED
+Assert that "✕ Done" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 24b-long-player... COMPLETED
+Tap on "✕ Done"... COMPLETED
+Assert that "✕ Done" is not visible... COMPLETED
+Assert that "Buzz Around" is visible... COMPLETED
+Scrolling DOWN until "Top 10 horror films of the decade" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Assert that "Buzz Around" is visible... COMPLETED
+Take screenshot 24c-back-on-feed... COMPLETED

@@ -1,0 +1,400 @@
+12-16 02:14:57.621 W/ReactNativeJS( 6235): source.uri should not be an empty string
+12-16 02:14:57.622 W/ReactNativeJS( 6235): source.uri should not be an empty string
+12-16 02:14:57.622 W/ReactNativeJS( 6235): source.uri should not be an empty string
+12-16 02:14:57.622 W/ReactNativeJS( 6235): source.uri should not be an empty string
+12-16 02:14:59.839 E/FrameTracker( 6235): force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@0@com.harpreetmails.moviedeck>
+12-16 02:14:59.887 W/.apps.wellbeing( 5860): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:15:07.486 W/ActivityTaskManager(  576): Force removing ActivityRecord{e8321b7 u0 com.harpreetmails.moviedeck/.MainActivity t21 f}}: app died, no saved state
+12-16 02:15:07.497 W/WindowManager(  576): removeAppToken: Attempted to remove non-existing token: Token{dbb008d ActivityRecord{e8321b7 u0 com.harpreetmails.moviedeck/.MainActivity t21 f} isExiting}}
+12-16 02:15:07.515 W/InputManager-JNI(  576): Input channel object 'cbf4afa com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:15:07.525 W/ActivityTaskManager(  576): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-16 02:15:07.634 W/WindowManager(  576): Exception thrown during dispatchAppVisibility Window{cbf4afa u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-16 02:15:08.373 E/PermissionService(  576): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:15:08.435 E/PermissionService(  576): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:15:08.845 W/mails.moviedeck( 6927): Unexpected CPU variant for x86: x86_64.
+12-16 02:15:08.845 W/mails.moviedeck( 6927): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-16 02:15:08.850 E/mails.moviedeck( 6927): Not starting debugger since process cannot load the jdwp agent.
+12-16 02:15:08.984 W/SoLoader( 6927): Recording new base apk path: /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk
+12-16 02:15:09.582 W/InputManager-JNI(  576): Input channel object '6f9e23f Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-16 02:15:09.588 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:15:09.779 W/unknown:ReactNative( 6927): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:15:09.779 W/unknown:ReactNative( 6927): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:15:09.824 W/mails.moviedeck( 6927): Entry not found
+12-16 02:15:10.705 W/mails.moviedeck( 6927): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-16 02:15:11.287 W/ProcessStats(  576): Tracking association SourceState{208b93e com.harpreetmails.moviedeck/10210 BTop #4633} whose proc state 2 is better than process ProcessState{cbca078 com.google.android.webview:webview_service/10152 pkg=com.google.android.webview} proc state 14 (327 skipped)
+12-16 02:15:11.690 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:15:13.402 W/unknown:ReactNative( 6927): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:15:18.355 W/gle.android.gms( 1529): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:15:29.489 W/InputManager-JNI(  576): Input channel object '32d3ce1 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:15:29.969 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:19.878 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:21.925 W/InputManager-JNI(  576): Input channel object 'e615fc8 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:18:21.995 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:25.092 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:27.023 W/InputManager-JNI(  576): Input channel object 'be9184b com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:18:27.121 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:30.370 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:32.507 W/InputManager-JNI(  576): Input channel object 'e76287a com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:18:32.555 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:34.952 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:36.932 W/InputManager-JNI(  576): Input channel object 'ccb6bda com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:18:36.991 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:39.633 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:41.850 W/InputManager-JNI(  576): Input channel object 'adcf665 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:18:41.895 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:44.436 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:18:46.404 W/InputManager-JNI(  576): Input channel object '43c5cf9 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:18:46.458 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:19:02.288 W/.apps.wellbeing( 5860): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:19:09.924 W/ActivityTaskManager(  576): Force removing ActivityRecord{f158312 u0 com.harpreetmails.moviedeck/.MainActivity t22 f}}: app died, no saved state
+12-16 02:19:09.933 W/WindowManager(  576): removeAppToken: Attempted to remove non-existing token: Token{9ebace0 ActivityRecord{f158312 u0 com.harpreetmails.moviedeck/.MainActivity t22 f} isExiting}}
+12-16 02:19:09.961 W/InputManager-JNI(  576): Input channel object '57cfb1 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:19:09.973 W/ActivityTaskManager(  576): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-16 02:19:10.154 W/ActivityTaskManager(  576): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-16 02:19:10.196 W/WindowManager(  576): Exception thrown during dispatchAppVisibility Window{57cfb1 u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-16 02:19:10.771 E/PermissionService(  576): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:19:10.817 E/PermissionService(  576): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:19:11.199 W/mails.moviedeck( 7586): Unexpected CPU variant for x86: x86_64.
+12-16 02:19:11.199 W/mails.moviedeck( 7586): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-16 02:19:11.202 E/mails.moviedeck( 7586): Not starting debugger since process cannot load the jdwp agent.
+12-16 02:19:11.364 W/SoLoader( 7586): Recording new base apk path: /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk
+12-16 02:19:11.909 W/InputManager-JNI(  576): Input channel object '42e1b63 Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-16 02:19:11.918 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:19:12.154 W/unknown:ReactNative( 7586): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:19:12.154 W/unknown:ReactNative( 7586): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:19:12.265 W/mails.moviedeck( 7586): Entry not found
+12-16 02:19:12.587 W/mails.moviedeck( 7586): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-16 02:19:14.241 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:19:15.843 W/unknown:ReactNative( 7586): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:19:17.717 W/gle.android.gms( 1529): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:19:28.430 W/InputManager-JNI(  576): Input channel object 'e463c96 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:19:28.809 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:22:09.683 W/ProcessStats(  576): Tracking association SourceState{6189457 com.harpreetmails.moviedeck/10210 BTop #5128} whose proc state 2 is better than process ProcessState{cbca078 com.google.android.webview:webview_service/10152 pkg=com.google.android.webview} proc state 14 (1 skipped)
+12-16 02:22:17.479 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:22:19.591 W/InputManager-JNI(  576): Input channel object 'eceef04 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:22:19.659 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:22:22.464 W/mails.moviedeck( 7586): Cleared Reference was only reachable from finalizer (only reported once)
+12-16 02:22:32.501 W/.apps.wellbeing( 5860): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:22:40.292 W/ActivityTaskManager(  576): Force removing ActivityRecord{3781348 u0 com.harpreetmails.moviedeck/.MainActivity t23 f}}: app died, no saved state
+12-16 02:22:40.299 W/WindowManager(  576): removeAppToken: Attempted to remove non-existing token: Token{f454f06 ActivityRecord{3781348 u0 com.harpreetmails.moviedeck/.MainActivity t23 f} isExiting}}
+12-16 02:22:40.320 W/ActivityTaskManager(  576): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-16 02:22:40.330 W/InputManager-JNI(  576): Input channel object '636d49f com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:22:40.456 W/WindowManager(  576): Exception thrown during dispatchAppVisibility Window{636d49f u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-16 02:22:41.155 E/PermissionService(  576): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:22:41.199 E/PermissionService(  576): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:22:41.570 W/mails.moviedeck( 8347): Unexpected CPU variant for x86: x86_64.
+12-16 02:22:41.570 W/mails.moviedeck( 8347): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-16 02:22:41.572 E/mails.moviedeck( 8347): Not starting debugger since process cannot load the jdwp agent.
+12-16 02:22:41.673 W/SoLoader( 8347): Recording new base apk path: /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk
+12-16 02:22:42.167 W/InputManager-JNI(  576): Input channel object 'af16a6b Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-16 02:22:42.183 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:22:42.391 W/unknown:ReactNative( 8347): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:22:42.391 W/unknown:ReactNative( 8347): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:22:42.461 W/mails.moviedeck( 8347): Entry not found
+12-16 02:22:43.693 W/ProcessStats(  576): Tracking association SourceState{208b93e com.harpreetmails.moviedeck/10210 BTop #5475} whose proc state 2 is better than process ProcessState{cbca078 com.google.android.webview:webview_service/10152 pkg=com.google.android.webview} proc state 14 (17 skipped)
+12-16 02:22:43.988 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:22:44.516 W/mails.moviedeck( 8347): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-16 02:22:46.107 W/unknown:ReactNative( 8347): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:22:46.835 W/ndroid.systemui(  832): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:22:47.996 W/gle.android.gms( 1529): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:23:00.631 W/InputManager-JNI(  576): Input channel object 'ecd00fc com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:23:00.840 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:25:59.047 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:25:59.048 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:25:59.098 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:02.057 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:26:02.198 W/InteractionJankMonitor( 8347): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.harpreetmails.moviedeck
+12-16 02:26:03.016 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.020 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.021 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.310 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.310 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.310 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.447 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.447 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.447 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.612 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.612 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.612 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.839 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.840 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:03.840 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.059 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.060 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.060 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.191 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.192 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.193 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.415 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.419 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.419 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.598 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.599 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.599 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.765 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.765 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.766 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.957 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.957 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:04.957 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.197 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.198 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.198 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.419 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.419 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.419 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.639 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.639 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.640 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.826 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.827 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:05.827 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.064 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.065 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.065 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.264 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.266 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.266 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.492 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.493 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.493 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.646 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.647 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.647 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.804 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.805 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.805 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.957 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.957 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:06.957 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.178 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.178 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.179 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.374 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.374 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.374 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.693 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.693 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.693 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.928 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.928 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:07.928 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:16.879 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:16.880 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:16.880 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:16.971 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:16.971 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:16.971 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.266 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.267 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.268 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.530 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.531 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.531 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.747 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.749 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.750 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.933 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.933 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:17.934 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.147 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.152 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.152 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.301 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.302 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.302 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.459 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.459 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.459 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.663 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.663 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.667 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.805 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.806 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:18.806 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.087 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.088 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.088 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.213 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.213 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.213 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.367 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.367 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.367 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.569 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.569 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.569 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.725 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.725 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.726 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.949 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.950 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:19.950 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.176 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.176 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.177 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.387 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.387 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.387 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.579 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.580 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.586 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.858 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.858 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:20.860 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.041 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.045 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.046 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.301 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.301 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.301 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.478 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.478 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:21.478 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:23.753 E/FrameTracker( 8347): force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@0@com.harpreetmails.moviedeck>
+12-16 02:26:24.605 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:24.606 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:24.607 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:24.811 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:24.821 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:24.821 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.042 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.042 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.042 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.251 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.251 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.251 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.461 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.462 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.462 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.676 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.677 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.690 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.865 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.865 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:25.866 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.058 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.060 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.060 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.297 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.298 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.298 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.468 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.469 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.469 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.682 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.683 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.683 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.848 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.848 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:26.849 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.096 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.096 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.097 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.274 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.274 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.282 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.451 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.451 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.452 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.698 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.698 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.699 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.907 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.907 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:27.908 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.188 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.188 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.188 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.312 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.317 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.317 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.523 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.523 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.524 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.691 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.700 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.700 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.953 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.954 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:28.954 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.110 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.111 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.111 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.324 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.325 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.325 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.523 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.529 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.536 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.746 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.746 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:29.746 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.065 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.068 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.068 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.292 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.294 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.294 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.470 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.470 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.470 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.693 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.693 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.704 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.875 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.876 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:30.876 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.096 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.097 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.098 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.371 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.371 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.372 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.623 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.624 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.624 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.845 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.845 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:31.845 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.113 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.114 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.156 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.287 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.287 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.288 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.548 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.548 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:32.549 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:38.238 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:38.238 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:38.238 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:38.239 W/ReactNativeJS( 8347): source.uri should not be an empty string
+12-16 02:26:43.303 W/.apps.wellbeing( 5860): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:26:48.280 E/FrameTracker( 8347): force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@0@com.harpreetmails.moviedeck>
+12-16 02:26:51.089 W/ActivityTaskManager(  576): Force removing ActivityRecord{e026262 u0 com.harpreetmails.moviedeck/.MainActivity t24 f}}: app died, no saved state
+12-16 02:26:51.095 W/WindowManager(  576): removeAppToken: Attempted to remove non-existing token: Token{80964b0 ActivityRecord{e026262 u0 com.harpreetmails.moviedeck/.MainActivity t24 f} isExiting}}
+12-16 02:26:51.124 W/ActivityTaskManager(  576): Unable to send transaction to client proc com.harpreetmails.moviedeck: no app thread
+12-16 02:26:51.247 W/InputManager-JNI(  576): Input channel object 'd15d41 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:26:51.339 W/WindowManager(  576): Exception thrown during dispatchAppVisibility Window{d15d41 u0 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity EXITING}
+12-16 02:26:51.989 E/PermissionService(  576): Permission android.permission.READ_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:26:52.038 E/PermissionService(  576): Permission android.permission.WRITE_EXTERNAL_STORAGE isn't requested by package com.harpreetmails.moviedeck
+12-16 02:26:52.419 W/mails.moviedeck( 8968): Unexpected CPU variant for x86: x86_64.
+12-16 02:26:52.419 W/mails.moviedeck( 8968): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-16 02:26:52.420 E/mails.moviedeck( 8968): Not starting debugger since process cannot load the jdwp agent.
+12-16 02:26:52.496 W/SoLoader( 8968): Recording new base apk path: /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk
+12-16 02:26:53.024 W/InputManager-JNI(  576): Input channel object '9c6bc7c Splash Screen com.harpreetmails.moviedeck (client)' was disposed without first being removed with the input manager!
+12-16 02:26:53.052 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:26:53.278 W/unknown:ReactNative( 8968): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:26:53.278 W/unknown:ReactNative( 8968): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:26:53.481 W/mails.moviedeck( 8968): Entry not found
+12-16 02:26:54.930 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:26:57.009 W/unknown:ReactNative( 8968): StatusBarModule: Ignored status bar change, current activity is edge-to-edge.
+12-16 02:26:58.790 W/gle.android.gms( 1529): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
+12-16 02:27:01.367 W/mails.moviedeck( 8968): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~MBIubWxRKqSuacK-Dyc-Pg==/com.google.android.webview-AhSrQPoD6Gqfi8FyDjk58Q==/WebViewGoogle.apk' with 2 weak references
+12-16 02:27:09.979 W/InputManager-JNI(  576): Input channel object 'f7d2b2b com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:27:10.505 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:29:12.963 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:29:14.931 W/InputManager-JNI(  576): Input channel object '7eded6 com.harpreetmails.moviedeck/com.harpreetmails.moviedeck.MainActivity (client)' was disposed without first being removed with the input manager!
+12-16 02:29:14.980 W/PackageConfigPersister(  576): App-specific configuration not found for packageName: com.harpreetmails.moviedeck and userId: 0
+12-16 02:29:39.293 W/.apps.wellbeing( 5860): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~gblroLi5lJnKsF6KpAwpKw==/com.harpreetmails.moviedeck-SA7-xiZ_YNUi8OxRNpUdxw==/base.apk' with 1 weak references
