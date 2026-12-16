@@ -1,0 +1,53 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 20-discover-buzz-around
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Assert that "Buzz Around" is visible... COMPLETED
+Assert that "Trending" is visible... COMPLETED
+Assert that "Genre: All genres" is visible... COMPLETED
+Assert that "Handpicked" is visible... COMPLETED
+Assert that "Open .* on YouTube" is visible... COMPLETED
+Assert that "Posted .* ago" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 20a-buzz-around-all... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is not visible... COMPLETED
+Scrolling DOWN until "Comedies that never get old" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Take screenshot 20b-fresh-finds... COMPLETED
+Scrolling UP until "Top picks from top YouTubers" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Handpicked"... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is visible... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Horror genre"... FAILED
+
+Element not found: Text matching regex: Horror genre
+
+Element with Text matching regex: Horror genre not found. Check the UI hierarchy in debug artifacts to verify if the element exists.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state.
+- This could be a real regression that needs to be addressed.
+
+==== Debug output (logs & screenshots) ====
+
+/Users/runner/work/movie-app/movie-app/ios-results/20-discover-buzz-around/debug/.maestro/tests/2026-12-16_021418

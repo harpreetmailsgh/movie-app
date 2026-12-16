@@ -1,0 +1,48 @@
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 21-discover-refresh
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Assert that "5 horror movies that ruined my sleep" is visible... COMPLETED
+Assert that "Test video added after load 1" is not visible... COMPLETED
+Take screenshot 21a-first-load... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Run flow when ".*Watchlist, tab.*" is visible...
+    Tap on ".*Watchlist, tab.*"... COMPLETED
+  Run flow when ".*Watchlist, tab.*" is visible... COMPLETED
+  Run flow when ".*Watchlist, tab.*" is not visible...
+  Run flow when ".*Watchlist, tab.*" is not visible... SKIPPED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Test video added after load 1" is visible... COMPLETED
+Take screenshot 21b-after-tab-reopen... COMPLETED
+Press Home key... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Launch app "com.harpreetmails.moviedeck" without stopping app... COMPLETED
+Assert that "Test video added after load 2" is visible... COMPLETED
+Take screenshot 21c-after-foreground... COMPLETED
+Swipe from (50%, 35%) to (50%, 85%) in 800 ms... COMPLETED
+Assert that "Test video added after load 3" is visible... COMPLETED
+Take screenshot 21d-after-pull-to-refresh... COMPLETED
