@@ -1,7 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase } from './supabase';
-import { fixtureAddHandpicked, fixtureBuzzVideos, fixtureRemoveHandpicked, isBuzzFixture } from './buzzFixture';
+import {
+  fixtureAddHandpicked, fixtureBuzzVideos, fixtureFindMovies, fixtureRemoveHandpicked, isBuzzFixture,
+} from './buzzFixture';
 import type { Movie } from './types';
 
 /**
@@ -15,7 +17,9 @@ import type { Movie } from './types';
  * next open, with no app update. There is no weekly cache like Trending's.
  */
 
-export type BuzzGenre = 'horror' | 'comedy' | 'action' | 'romance' | 'psych_thriller' | 'scifi' | 'time_travel';
+export type BuzzGenre =
+  | 'horror' | 'comedy' | 'action' | 'romance' | 'psych_thriller' | 'scifi' | 'time_travel'
+  | 'mystery' | 'family' | 'suspense';
 export type BuzzFilter = 'all' | BuzzGenre;
 
 export const BUZZ_GENRES: { id: BuzzGenre; label: string }[] = [
@@ -26,6 +30,9 @@ export const BUZZ_GENRES: { id: BuzzGenre; label: string }[] = [
   { id: 'psych_thriller', label: 'Psychological thriller' },
   { id: 'scifi', label: 'Sci-fi' },
   { id: 'time_travel', label: 'Time travel' },
+  { id: 'mystery', label: 'Mystery' },
+  { id: 'family', label: 'Family' },
+  { id: 'suspense', label: 'Suspense' },
 ];
 
 export const BUZZ_FILTERS: { id: BuzzFilter; label: string }[] = [
@@ -229,6 +236,31 @@ export async function addHandpicked(youtubeUrl: string, genre: BuzzGenre): Promi
     return { ok: true, id: d.id, title: d.title ?? '', movies: d.movies ?? 0 };
   } catch {
     return { ok: false, message: 'The server couldn\'t add this video. Please try again.' };
+  }
+}
+
+export type FindMoviesResult =
+  | { ok: true; movies: BuzzMovie[] }
+  | { ok: false; reason: 'no_movies' | 'failed' };
+
+/**
+ * The first "Save all movies to my watchlist" tap on a video with no movie
+ * list: the server reads that one video with Gemini (about 20-40 seconds),
+ * keeps the list on the video and returns it. Later taps, by anyone, get the
+ * kept list straight back.
+ */
+export async function findMovies(video: BuzzVideo): Promise<FindMoviesResult> {
+  if (isBuzzFixture()) return fixtureFindMovies(video);
+  const sb = getSupabase();
+  if (!sb) return { ok: false, reason: 'failed' };
+  try {
+    const { data, error } = await sb.functions.invoke('buzz-around', { body: { action: 'movies', videoId: video.id } });
+    const d = (data ?? {}) as { ok?: boolean; movies?: unknown; error?: string };
+    if (error || !d.ok) return { ok: false, reason: d.error === 'no_movies' ? 'no_movies' : 'failed' };
+    const movies = Array.isArray(d.movies) ? (d.movies as BuzzMovie[]) : [];
+    return movies.length > 0 ? { ok: true, movies } : { ok: false, reason: 'no_movies' };
+  } catch {
+    return { ok: false, reason: 'failed' };
   }
 }
 

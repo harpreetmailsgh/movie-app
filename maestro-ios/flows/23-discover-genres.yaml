@@ -1,5 +1,5 @@
 # T23 Every genre in the genre dropdown on Fresh finds: Comedy, Action,
-# Psychological thriller (one long video, full width), Sci-fi, Time travel; then back to All, and
+# Psychological thriller (one long video, full width), Sci-fi, Time travel, Suspense; then back to All, and
 # Handpicked again shows the handpicked videos. The list choice stays
 # when the genre changes.
 appId: com.harpreetmails.moviedeck
@@ -53,6 +53,14 @@ appId: com.harpreetmails.moviedeck
     timeout: 5000
 - assertVisible: "Genre: Time travel"
 - takeScreenshot: 23d3-time-travel
+- tapOn:
+    id: "buzz-genre-button"
+- tapOn: "Suspense genre"
+- extendedWaitUntil:
+    visible: "Suspense movies that keep you guessing"
+    timeout: 5000
+- assertVisible: "Genre: Suspense"
+- takeScreenshot: 23d4-suspense
 - tapOn:
     id: "buzz-genre-button"
 - tapOn: "All genre"

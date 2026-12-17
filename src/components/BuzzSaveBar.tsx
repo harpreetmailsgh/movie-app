@@ -1,26 +1,25 @@
 import React, { useState } from 'react';
-import { Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useStore } from '../lib/store';
-import { BuzzVideo, buzzMovieToInput, recordBuzzEvent } from '../lib/buzz';
+import { BuzzMovie, BuzzVideo, buzzMovieToInput, findMovies, recordBuzzEvent } from '../lib/buzz';
 
 /**
- * Shown under the player when a Buzz Around video is open: which movies the
- * video is about, and the button that saves them all to the watchlist.
+ * Shown under the player when a Buzz Around video is open: the title, the
+ * creator's channel and the button that saves the video's movies to the
+ * watchlist. The first tap on a video asks the server to find its movies
+ * ("Finding movies…"); the list is then kept, so later taps are instant.
  */
 export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; bottomInset: number }) {
   const { addMovie, hasMovie } = useStore();
   const [line, setLine] = useState<string | null>(null);
-  const n = video.movies.length;
+  const [finding, setFinding] = useState(false);
+  // Movies the server found on this screen's first tap (the feed's copy is older).
+  const [found, setFound] = useState<BuzzMovie[] | null>(null);
 
-  const saveAll = () => {
-    if (n === 0) {
-      // No stored list: fall back to the app's usual YouTube import.
-      router.push({ pathname: '/import', params: { sharedUrl: video.youtubeUrl, fromBuzz: '1' } });
-      return;
-    }
+  const saveList = (movies: BuzzMovie[]) => {
     let added = 0;
-    for (const m of video.movies) {
+    for (const m of movies) {
       if (hasMovie({ title: m.title, year: m.year, mediaType: m.mediaType, tmdbID: m.tmdbID })) continue;
       addMovie(buzzMovieToInput(m, video));
       added++;
@@ -33,14 +32,23 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
     );
   };
 
+  const saveAll = async () => {
+    if (finding) return;
+    const known = found ?? video.movies;
+    if (known.length > 0) { saveList(known); return; }
+    setLine(null);
+    setFinding(true);
+    const r = await findMovies(video);
+    setFinding(false);
+    if (r.ok) { setFound(r.movies); saveList(r.movies); return; }
+    if (r.reason === 'no_movies') { setLine('No movies were found in this video.'); return; }
+    // The server couldn't read it: fall back to the app's usual YouTube import.
+    router.push({ pathname: '/import', params: { sharedUrl: video.youtubeUrl, fromBuzz: '1' } });
+  };
+
   return (
     <View style={[styles.bar, { paddingBottom: Math.max(bottomInset, 12) }]}>
       <Text style={styles.title} numberOfLines={2}>{video.title}</Text>
-      {n > 0 && (
-        <Text style={styles.movies} numberOfLines={2}>
-          {`${n} ${n === 1 ? 'movie' : 'movies'}: ${video.movies.map((m) => m.title).join(', ')}`}
-        </Text>
-      )}
       {!!video.channelName && (
         <Pressable
           style={({ pressed }) => [styles.channelRow, pressed && styles.channelRowPressed]}
@@ -62,13 +70,23 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
         </Pressable>
       )}
       <Pressable
-        style={styles.saveBtn}
-        onPress={saveAll}
+        style={[styles.saveBtn, finding && styles.saveBtnBusy]}
+        onPress={() => void saveAll()}
+        disabled={finding}
         accessibilityRole="button"
-        accessibilityLabel="Save all movies to my watchlist"
+        accessibilityLabel={finding ? 'Finding movies…' : 'Save all movies to my watchlist'}
+        accessibilityState={{ busy: finding, disabled: finding }}
       >
-        <Text style={styles.saveText}>Save all movies to my watchlist</Text>
+        {finding ? (
+          <View style={styles.busyRow}>
+            <ActivityIndicator color="#000" size="small" />
+            <Text style={styles.saveText}>Finding movies…</Text>
+          </View>
+        ) : (
+          <Text style={styles.saveText}>Save all movies to my watchlist</Text>
+        )}
       </Pressable>
+      {finding && <Text style={styles.findingLine}>This can take up to a minute the first time.</Text>}
       {!!line && <Text style={styles.savedLine}>{line}</Text>}
     </View>
   );
@@ -104,10 +122,12 @@ const styles = StyleSheet.create({
   ytText: { color: '#fff', fontSize: 13, fontWeight: '700' },
   bar: { paddingHorizontal: 16, paddingTop: 12, backgroundColor: '#000' },
   title: { color: '#fff', fontSize: 15, fontWeight: '700', lineHeight: 20 },
-  movies: { color: 'rgba(255,255,255,0.7)', fontSize: 13, marginTop: 4, lineHeight: 18 },
   saveBtn: {
     marginTop: 10, backgroundColor: '#30d158', borderRadius: 12, paddingVertical: 12, alignItems: 'center',
   },
+  saveBtnBusy: { opacity: 0.75 },
+  busyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   saveText: { color: '#000', fontSize: 15, fontWeight: '700' },
+  findingLine: { color: 'rgba(255,255,255,0.7)', fontSize: 13, marginTop: 8, textAlign: 'center' },
   savedLine: { color: '#30d158', fontSize: 13, marginTop: 8, textAlign: 'center' },
 });
