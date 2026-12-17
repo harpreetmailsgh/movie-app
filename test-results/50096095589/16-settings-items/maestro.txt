@@ -1,0 +1,34 @@
+Running on test
+ > Flow 16-settings-items
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Tap on ".*Settings, tab.*"... COMPLETED
+Run ../shared/tab-settings.yaml... COMPLETED
+Assert that "Sign in with Apple" is not visible... COMPLETED
+Scrolling DOWN until "Read Privacy Policy" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... COMPLETED
+Take screenshot 16a-settings-bottom... COMPLETED
+Tap on "Read Privacy Policy"... COMPLETED
+Assert that "Privacy Policy" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 16b-privacy-policy... COMPLETED
+Press back... COMPLETED
+Assert that "Send feedback" is visible... COMPLETED
+Tap on "Send feedback"... COMPLETED
+Assert that "Tell us what.*" is visible... COMPLETED
+Take screenshot 16c-feedback... COMPLETED
+Tap on "Done"... COMPLETED
+Assert that "Tell us what.*" is not visible... COMPLETED
+Tap on "Replay guide"... COMPLETED
+Assert that "Guide enabled.*" is visible... COMPLETED
+Tap on "(?i)ok"... COMPLETED
+Assert that "Settings" is visible... COMPLETED

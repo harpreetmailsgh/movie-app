@@ -1,0 +1,16 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+20-discover-buzz-around: PASS (649s)
+23-discover-genres: PASS (341s)
+24-discover-play: PASS (334s)
+27-ui-refresh: PASS (391s)
+04-detail-trailer-seen: PASS (318s)
+07-search-add: PASS (710s)
+16-settings-items: PASS (259s)
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+15
+sdk_gphone64_x86_64
+Physical size: 1080x2400
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.6.33

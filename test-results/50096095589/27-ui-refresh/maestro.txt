@@ -1,0 +1,49 @@
+Running on test
+ > Flow 27-ui-refresh
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Assert that ".*The Shawshank Redemption.*" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Assert that "Swipe up: Seen" is visible... COMPLETED
+Assert that "Swipe down: Trash" is visible... COMPLETED
+Assert that "Watch trailer" is visible... COMPLETED
+Take screenshot 27a-watchlist-guide-tabs... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Tap on "The Dark Knight"... COMPLETED
+Assert that "Watch trailer" is visible... COMPLETED
+Assert that "Mark as seen" is visible... COMPLETED
+Assert that "Remove" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 27b-movie-details... COMPLETED
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Assert that "Tiles view" is visible... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Add by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Assert that "Movies from your links show up here." is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 27c-add-movie... COMPLETED
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Assert that "Tiles view" is visible... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 27d-discover-tab-selected... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Tap on ".*Settings, tab.*"... COMPLETED
+Run ../shared/tab-settings.yaml... COMPLETED
+Scrolling DOWN until "Read Privacy Policy" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... COMPLETED
+Assert that "Diagnostics" is not visible... COMPLETED
+Assert that "Share-extension log" is not visible... COMPLETED
+Take screenshot 27e-settings-bottom... COMPLETED
