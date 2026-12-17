@@ -131,9 +131,10 @@ const LIST_WORD = new RegExp(
 );
 /** Not a list of movies: one short film, or a whole movie uploaded. */
 const NOT_A_LIST = /\b(short(?:[- ]?\w+){0,2}[- ]?films?|shortfilms?|horror shorts?|full[\w\s]{0,30}\b(movies?|films?))\b/i;
-/** Lists of Indian-language movies, or titles in Hindi written in English letters. */
-const NOT_ENGLISH_WORDS =
-  /\b(bollywood|tollywood|kollywood|hindi|tamil|telugu|malayalam|kannada|punjabi|bengali|marathi|dubbed|mein|hai|bhi|jaoge|dekho|zaroor|wali|sabse|kahani)\b/i;
+/** Lists of Indian-language movies, also inside hashtags (#hindidubbed). */
+const NOT_ENGLISH_ANYWHERE = /(bollywood|tollywood|kollywood|hindi|tamil|telugu|malayalam|kannada|punjabi|bengali|marathi|dubbed)/i;
+/** Titles in Hindi written in English letters. */
+const NOT_ENGLISH_WORDS = /\b(mein|hai|bhi|jaoge|dekho|zaroor|wali|sabse|kahani)\b/i;
 /** Any letter outside the Latin alphabet (emoji and punctuation are fine). */
 const NON_LATIN_LETTER = /(?!\p{Script=Latin})\p{L}/u;
 
@@ -146,6 +147,7 @@ export function titleFitsGenre(title: string, genre: BuzzGenre): boolean {
 export function titleIsEnglishList(title: string): boolean {
   if (!LIST_WORD.test(title)) return false;
   if (NOT_A_LIST.test(title)) return false;
+  if (NOT_ENGLISH_ANYWHERE.test(title)) return false;
   if (NOT_ENGLISH_WORDS.test(title)) return false;
   if (NON_LATIN_LETTER.test(title)) return false;
   return true;
