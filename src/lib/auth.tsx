@@ -7,6 +7,21 @@ import * as WebBrowser from 'expo-web-browser';
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase, isSupabaseConfigured } from './supabase';
 
+/**
+ * Automated test builds (emulator and simulator runs in CI) set
+ * EXPO_PUBLIC_TEST_ACCOUNT=1, so the anonymous accounts they create carry
+ * user metadata test_run=true and user counts can leave them out:
+ *   where coalesce(raw_user_meta_data->>'test_run', '') <> 'true'
+ * Store and TestFlight builds never set it.
+ */
+const TEST_RUN = process.env.EXPO_PUBLIC_TEST_ACCOUNT === '1';
+
+function signInAnonymously(sb: SupabaseClient) {
+  return TEST_RUN
+    ? sb.auth.signInAnonymously({ options: { data: { test_run: true } } })
+    : sb.auth.signInAnonymously();
+}
+
 WebBrowser.maybeCompleteAuthSession();
 
 interface SignInOptions {
@@ -181,7 +196,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!sb) return;
     const { data } = await sb.auth.getSession();
     if (data.session) return;
-    const { error } = await sb.auth.signInAnonymously();
+    const { error } = await signInAnonymously(sb);
     if (error) console.warn('ensureAnonymousSession: could not start a cloud session', error);
   }, []);
 
@@ -206,7 +221,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // message: the user is still not signed in.
       if (data.session && !data.session.user?.is_anonymous) setAuthMessage(null);
       if (!data.session) {
-        const { error } = await sb.auth.signInAnonymously();
+        const { error } = await signInAnonymously(sb);
         if (error) setAuthMessage('Could not start a cloud session.');
       }
       const { data: sub } = sb.auth.onAuthStateChange((_event, s) => {
