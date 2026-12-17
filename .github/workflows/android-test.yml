@@ -55,6 +55,7 @@ jobs:
           # Test builds only: Buzz Around reads its built-in test videos
           # (the buzz_videos table isn't live yet). Store builds never set this.
           echo 'EXPO_PUBLIC_BUZZ_FIXTURE=1' >> .env.production
+          echo 'EXPO_PUBLIC_TEST_ACCOUNT=1' >> .env.production
           grep -c '=.\+' .env.production || true
 
       - name: Test build only - turn off OTA updates so the repo code is what runs
@@ -124,6 +125,7 @@ jobs:
           # Test builds only: Buzz Around reads its built-in test videos
           # (the buzz_videos table isn't live yet). Store builds never set this.
           echo 'EXPO_PUBLIC_BUZZ_FIXTURE=1' >> .env.production
+          echo 'EXPO_PUBLIC_TEST_ACCOUNT=1' >> .env.production
       - name: EAS build (Android preview APK)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
