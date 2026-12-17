@@ -31,6 +31,7 @@ jobs:
           cache: npm
       - name: Install dependencies
         if: steps.appcache.outputs.cache-hit != 'true'
+        timeout-minutes: 10
         run: npm ci
       - name: Write .env.production (same keys as the store builds, plus test videos)
         if: steps.appcache.outputs.cache-hit != 'true'
