@@ -1,0 +1,34 @@
+Running on test
+ > Flow 04-detail-trailer-seen
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Tap on "The Dark Knight"... COMPLETED
+Assert that "Watch trailer" is visible... COMPLETED
+Assert that "Remove" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 04a-details... COMPLETED
+Tap on "Watch trailer"... COMPLETED
+Assert that "(✕ Done|We couldn't find a trailer.*)" is visible... COMPLETED
+Assert that "✕ Done" is visible... COMPLETED
+Wait for animation to end within 10000 ms... COMPLETED
+Take screenshot 04b-trailer... COMPLETED
+Tap on "✕ Done"... COMPLETED
+Assert that "Watch trailer" is visible... COMPLETED
+Tap on "Mark as seen"... COMPLETED
+Assert that "Watch trailer" is not visible... COMPLETED
+Assert that "The Dark Knight" is not visible... COMPLETED
+Run ../shared/tab-seen.yaml...
+  Tap on ".*Seen, tab.*"... COMPLETED
+Run ../shared/tab-seen.yaml... COMPLETED
+Assert that "The Dark Knight" is visible... COMPLETED
+Take screenshot 04c-seen-has-it... COMPLETED
