@@ -11,5 +11,6 @@ for F in $FLOWS; do
   ( cd "$D" && $TO 900 maestro test "$F" --debug-output "$D/debug" > "$D/maestro.txt" 2>&1 ); RC=$?
   xcrun simctl io booted screenshot "$D/end-screen.png" >/dev/null 2>&1
   R=$([ $RC -eq 0 ] && echo PASS || echo FAIL)
+  [ $RC -ne 0 ] && find "$D/debug" -name "maestro.log" -exec tail -80 {} \; > "$D/maestro-debug.txt" 2>/dev/null
   echo "$NAME: $R ($(( $(date +%s)-START ))s)$( [ $RC -ne 0 ] && grep -m1 -E 'FAILED|Assertion|Error' "$D/maestro.txt" | cut -c1-160 | sed 's/^/ — /')" | tee -a "$SUMMARY"
 done
