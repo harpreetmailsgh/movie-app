@@ -11,6 +11,8 @@ appId: com.harpreetmails.moviedeck
     timeout: 8000
 - assertVisible: "Swipe up: Seen"
 - assertVisible: "Swipe down: Trash"
+# Full-width red trailer row across the swipe card
+- assertVisible: "Watch trailer"
 # "Tap to switch views" sits above the card, outside the overlay, so
 # Maestro cannot see it; the 27a screenshot shows it.
 - takeScreenshot: 27a-watchlist-guide-tabs
