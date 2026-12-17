@@ -1,0 +1,31 @@
+Running on test
+ > Flow 27-ui-refresh
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Assert that ".*The Shawshank Redemption.*" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Assert that "Swipe up: Seen" is visible... COMPLETED
+Assert that "Swipe down: Trash" is visible... COMPLETED
+Assert that "Watch trailer" is visible... FAILED
+
+Assertion is false: "Watch trailer" is visible
+
+Assertion '"Watch trailer" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/home/runner/work/movie-app/movie-app/test-results/27-ui-refresh/2026-12-17_153513
