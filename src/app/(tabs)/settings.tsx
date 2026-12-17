@@ -11,6 +11,7 @@ import { useQueue } from '../../lib/queue';
 import { useAuth } from '../../lib/auth';
 import { getSupabase } from '../../lib/supabase';
 import { readShareLog } from '../../lib/shareLog';
+import { isBuzzAdmin } from '../../lib/buzz';
 import { loadGeminiFailure, describeGeminiFailure, GeminiDiagnostic } from '../../lib/geminiDiagnostics';
 import { loadMirrorFailure, describeMirrorFailure, MirrorDiagnostic } from '../../lib/mirrorDiagnostics';
 
@@ -367,6 +368,8 @@ export default function SettingsScreen() {
         </Text>
       </View>
 
+      {/* Technical details for the admin account only (Dec 17). */}
+      {isBuzzAdmin(session) && (
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Diagnostics</Text>
         <Text style={styles.dim}>
@@ -393,6 +396,7 @@ export default function SettingsScreen() {
           <Text style={styles.feedbackText}>Share-extension log</Text>
         </Pressable>
       </View>
+      )}
 
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Support</Text>
