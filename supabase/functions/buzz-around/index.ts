@@ -23,16 +23,20 @@
 //    Returns { added, removed, failed, more } — more = true when the time
 //    budget ran out with slots still empty (call again to keep filling).
 //
-//  { "action": "summary" }   (pg_cron, needs x-buzz-cron, after the 7 genres)
+//  { "action": "summary" }   (pg_cron, needs x-buzz-cron, Friday morning)
 //    One push to the admin account's devices with the week's added /
-//    removed / failed counts, using the app's push_tokens table. When the
-//    week added at least one video, also one push to every user's device
-//    ("New videos in Discover"); none when nothing was added.
+//    removed / failed counts, using the app's push_tokens table. Users hear
+//    about Fresh finds only in the one Friday 5 PM notification that
+//    trending-push sends (Harpreet, Dec 17); this sends them nothing.
 //
 //  { "action": "notify", "videoId": "<buzz_videos.id>" }
 //    Admin only: after a handpicked add, the app asks the admin "Send a
 //    notification to users?" and calls this only on Yes. One push to every
 //    user's device about that video.
+//
+//  User pushes are OFF until the app version with Discover is in the
+//  stores (store users have no Discover screen). Set the secret
+//  BUZZ_USER_PUSH=on to turn them on; until then notify answers off: true.
 //
 //  Daily limit (Harpreet's choice, Dec 13): at most one Discover push to
 //  users per day (Toronto day). A push over the limit is skipped and
@@ -48,8 +52,13 @@
 //
 // Env: SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY (built in),
 //      TMDB_API_KEY (already set for process-queue), YOUTUBE_API_KEY (new,
-//      YouTube Data API v3), BUZZ_CRON_SECRET (new, any random text; the
-//      pg_cron calls send it in the x-buzz-cron header).
+//      YouTube Data API v3), BUZZ_USER_PUSH (optional, "on" to allow user
+//      pushes). The pg_cron calls send a secret in the x-buzz-cron header;
+//      it is made inside the database's Vault by the migration and checked
+//      with buzz_cron_ok(), so nobody ever types or sees it.
+// Deploy with JWT checking off (supabase functions deploy buzz-around
+// --no-verify-jwt): the cron calls carry no sign-in, and the admin actions
+// check the caller's sign-in token themselves.
 // Never throws: every failure path returns HTTP 200 with an error field.
 
 // @ts-ignore - Deno-only specifier; the app's tsc cannot resolve `npm:` imports.
@@ -527,7 +536,7 @@ interface Env {
   anonKey: string;
   tmdbKey: string;
   ytKey: string;
-  cronSecret: string;
+  userPush: boolean;
   dailyCap: boolean;
 }
 
@@ -538,7 +547,7 @@ function readEnv(): Env {
     anonKey: Deno.env.get("SUPABASE_ANON_KEY") ?? "",
     tmdbKey: Deno.env.get("TMDB_API_KEY") ?? "",
     ytKey: Deno.env.get("YOUTUBE_API_KEY") ?? "",
-    cronSecret: Deno.env.get("BUZZ_CRON_SECRET") ?? "",
+    userPush: (Deno.env.get("BUZZ_USER_PUSH") ?? "off").toLowerCase() === "on",
     dailyCap: (Deno.env.get("BUZZ_DAILY_PUSH_CAP") ?? "on").toLowerCase() !== "off",
   };
 }
@@ -689,7 +698,10 @@ async function sendExpo(messages: Record<string, unknown>[]): Promise<number> {
 /** One push to every user's device, unless the daily cap is on and today's push already went. */
 async function pushAllUsers(
   sb: Sb, env: Env, kind: "weekly" | "handpicked", title: string, body: string, videoId: string | null,
-): Promise<{ sent: number; capped: boolean }> {
+): Promise<{ sent: number; capped: boolean; off?: boolean }> {
+  // Off until the app version with Discover is in the stores (store users
+  // have no Discover screen to open). Turn on with BUZZ_USER_PUSH=on.
+  if (!env.userPush) return { sent: 0, capped: false, off: true };
   if (env.dailyCap) {
     const { data: today } = await sb.from("buzz_pushes").select("id").gt("sent", 0).gte("sent_at", torontoDayStartUtc()).limit(1);
     if ((today ?? []).length > 0) return { sent: 0, capped: true };
@@ -726,17 +738,12 @@ async function runSummary(env: Env) {
       to: t.token, sound: "default", title: "Buzz Around this week", body, data: { screen: "discover" },
     })));
   }
-  // Users hear about the week only when something new was added.
-  let users = { sent: 0, capped: false };
-  const alreadyToldUsers = list.length === 0;
-  if (!alreadyToldUsers && sum.added > 0) {
-    users = await pushAllUsers(sb, env, "weekly", "New videos in Discover",
-      sum.added === 1 ? "A new top-movie video is in Buzz Around." : `${sum.added} new top-movie videos are in Buzz Around.`, null);
-  }
+  // Users hear about Fresh finds only in the one Friday 5 PM notification
+  // that trending-push sends (Harpreet, Dec 17): no separate push here.
   if (list.length > 0) {
     await sb.from("buzz_runs").update({ summarized_at: new Date().toISOString() }).in("id", list.map((r) => r.id));
   }
-  return { ...sum, runs: list.length, adminSent: sent, usersSent: users.sent, usersCapped: users.capped };
+  return { ...sum, runs: list.length, adminSent: sent };
 }
 
 async function oembed(id: string): Promise<{ title: string; author: string; authorUrl: string; thumb: string } | null> {
@@ -830,6 +837,13 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
   return { ok: true, id: saved.id, title: meta.title, movies: check.movies.length, expiresAt: expires };
 }
 
+async function cronSecretOk(secret: string, env: Env): Promise<boolean> {
+  if (secret.length < 32) return false;
+  const sb = createClient(env.supabaseUrl, env.serviceKey);
+  const { data, error } = await sb.rpc("buzz_cron_ok", { p_secret: secret });
+  return !error && data === true;
+}
+
 async function isAdminCaller(req: Request, env: Env): Promise<boolean> {
   const auth = req.headers.get("Authorization") ?? "";
   const asUser = createClient(env.supabaseUrl, env.anonKey, { global: { headers: { Authorization: auth } } });
@@ -876,8 +890,10 @@ Deno.serve(async (req: Request): Promise<Response> => {
     if (body.action === "notify") return jsonResponse(await runNotify(req, body, env));
     if (body.action === "remove") return jsonResponse(await runRemove(req, body, env));
     // Weekly and summary only for the scheduled calls.
+    // The secret lives only in the database's Vault (made there, never
+    // typed anywhere); the cron jobs read it from Vault and this checks it.
     const secret = req.headers.get("x-buzz-cron") ?? "";
-    if (!env.cronSecret || secret !== env.cronSecret) return jsonResponse({ ok: false, error: "forbidden" });
+    if (!(await cronSecretOk(secret, env))) return jsonResponse({ ok: false, error: "forbidden" });
     if (body.action === "summary") return jsonResponse({ ok: true, ...(await runSummary(env)) });
     if (body.action === "weekly") {
       const genre = String(body.genre ?? "") as BuzzGenre;

@@ -2,24 +2,24 @@
 -- and the weekly / daily pg_cron schedules.
 -- Run this in Supabase Dashboard → SQL Editor → New Query → Run.
 --
--- MANUAL STEPS (Harpreet), in this order:
--- 1. Create a YouTube Data API v3 key (Google Cloud Console → APIs &
---    Services → enable "YouTube Data API v3" → Credentials → API key).
--- 2. Set the function secrets (Dashboard → Edge Functions → Secrets):
---      YOUTUBE_API_KEY   = the key from step 1
---      BUZZ_CRON_SECRET  = any long random text (it only protects the
---                          weekly job from being started by anyone else)
+-- MANUAL STEPS (Harpreet):
+-- 1. Set the YouTube key as a function secret (Dashboard → Edge Functions
+--    → Secrets): YOUTUBE_API_KEY = your YouTube Data API v3 key.
 --    TMDB_API_KEY and GEMINI_API_KEY are already set for process-queue /
 --    gemini-titles and are reused.
--- 3. Deploy the function: supabase functions deploy buzz-around
--- 4. Replace <ANON_KEY> and <BUZZ_CRON_SECRET> below, then run this SQL.
--- 5. Fill every genre once (launch step from the plan), e.g.
---      curl -X POST https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around \
---        -H "Authorization: Bearer <ANON_KEY>" -H "x-buzz-cron: <BUZZ_CRON_SECRET>" \
---        -H "Content-Type: application/json" -d '{"action":"weekly","genre":"horror"}'
---    once per genre (horror, comedy, action, romance, psych_thriller, scifi,
---    time_travel),
---    then look through: select genre, title, channel_name from buzz_videos;
+-- Everything else needs no key typed anywhere:
+-- 2. Deploy the function with JWT checking off:
+--      supabase functions deploy buzz-around --no-verify-jwt
+-- 3. Run this SQL. It makes the cron secret inside Vault by itself.
+-- 4. Fill every genre once (launch step), from the SQL editor:
+--      select net.http_post(
+--        url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
+--        headers := public.buzz_cron_headers(),
+--        body := '{"action":"weekly","genre":"horror"}'::jsonb,
+--        timeout_milliseconds := 150000);
+--    once per genre, then look through:
+--      select genre, title, channel_name from buzz_videos;
+-- User pushes stay off until the secret BUZZ_USER_PUSH=on is set.
 -- If `create extension` errors, enable pg_cron and pg_net in
 -- Dashboard → Database → Extensions, then re-run from the cron lines.
 
@@ -276,69 +276,116 @@ create extension if not exists pg_net;
 -- Daily at 08:00 UTC (3 AM Toronto in winter): score + expiry, in SQL only.
 select cron.schedule('buzz-score-daily', '0 8 * * *', $$ select public.refresh_buzz_scores(); $$);
 
--- Weekly on Monday: one genre per call, 10 minutes apart (each call has to
--- finish inside an Edge Function's time limit), then the summary push to
--- the admin account at 16:00 UTC (11 AM Toronto in winter).
-select cron.schedule('buzz-weekly-horror', '0 14 * * 1', $$
+-- The secret that lets only these schedules start the weekly job. It is
+-- made here, inside the database's Vault, from random bytes: nobody types,
+-- sees or copies it. The cron jobs read it from Vault; the function checks
+-- it with buzz_cron_ok() (service role only).
+create extension if not exists pgcrypto with schema extensions;
+do $$
+begin
+  if not exists (select 1 from vault.secrets where name = 'buzz_cron_secret') then
+    perform vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'buzz_cron_secret',
+      'x-buzz-cron header for the buzz-around weekly job');
+  end if;
+end $$;
+
+create or replace function public.buzz_cron_headers()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, vault
+as $$
+  select jsonb_build_object(
+    'Content-Type', 'application/json',
+    'x-buzz-cron', (select decrypted_secret from vault.decrypted_secrets where name = 'buzz_cron_secret')
+  );
+$$;
+revoke all on function public.buzz_cron_headers() from public, anon, authenticated;
+
+create or replace function public.buzz_cron_ok(p_secret text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, vault
+as $$
+  select coalesce(p_secret, '') <> '' and exists (
+    select 1 from vault.decrypted_secrets
+    where name = 'buzz_cron_secret' and decrypted_secret = p_secret
+  );
+$$;
+revoke all on function public.buzz_cron_ok(text) from public, anon, authenticated;
+grant execute on function public.buzz_cron_ok(text) to service_role;
+
+-- Weekly on Thursday night, Toronto time (Harpreet, Dec 17): one genre per
+-- call, 10 minutes apart (each call has to finish inside an Edge Function's
+-- time limit), Friday 02:00-03:00 UTC = Thursday 9-10 PM Toronto in winter,
+-- 10-11 PM in summer. Fresh finds are then ready before the one Friday
+-- 5 PM notification (sent by trending-push, not here).
+select cron.schedule('buzz-weekly-horror', '0 2 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"horror"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);
-select cron.schedule('buzz-weekly-comedy', '10 14 * * 1', $$
+select cron.schedule('buzz-weekly-comedy', '10 2 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"comedy"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);
-select cron.schedule('buzz-weekly-action', '20 14 * * 1', $$
+select cron.schedule('buzz-weekly-action', '20 2 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"action"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);
-select cron.schedule('buzz-weekly-romance', '30 14 * * 1', $$
+select cron.schedule('buzz-weekly-romance', '30 2 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"romance"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);
-select cron.schedule('buzz-weekly-psych-thriller', '40 14 * * 1', $$
+select cron.schedule('buzz-weekly-psych-thriller', '40 2 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"psych_thriller"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);
-select cron.schedule('buzz-weekly-scifi', '50 14 * * 1', $$
+select cron.schedule('buzz-weekly-scifi', '50 2 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"scifi"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);
-select cron.schedule('buzz-weekly-time-travel', '0 15 * * 1', $$
+select cron.schedule('buzz-weekly-time-travel', '0 3 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"time_travel"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);
-select cron.schedule('buzz-weekly-summary', '0 16 * * 1', $$
+
+-- The weekly counts to the admin account only, Friday 14:00 UTC
+-- (9 AM Toronto in winter, 10 AM in summer).
+select cron.schedule('buzz-weekly-summary', '0 14 * * 5', $$
   select net.http_post(
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
-    headers := '{"Content-Type":"application/json","apikey":"<ANON_KEY>","Authorization":"Bearer <ANON_KEY>","x-buzz-cron":"<BUZZ_CRON_SECRET>"}'::jsonb,
+    headers := public.buzz_cron_headers(),
     body := '{"action":"summary"}'::jsonb
   );
 $$);
