@@ -18,10 +18,12 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 27a-watchlist-guide-tabs
 - tapOn: "Tiles view"
 - tapOn: ".*The Dark Knight.*"
+# The swipe card also shows "Watch trailer" now, so wait for a
+# details-only button instead
 - extendedWaitUntil:
-    visible: "Watch trailer"
+    visible: "Mark as seen"
     timeout: 15000
-- assertVisible: "Mark as seen"
+- assertVisible: "Watch trailer"
 - assertVisible: "Remove"
 - waitForAnimationToEnd:
     timeout: 5000

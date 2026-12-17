@@ -18,7 +18,6 @@ appId: com.harpreetmails.moviedeck
     timeout: 8000
 # The full-width row that opens the creator's channel sits above the save button
 - assertVisible: "Visit .*channel on YouTube"
-- assertVisible: "Visit creator's channel"
 - takeScreenshot: 24a-short-player
 - tapOn: "✕ Done"
 - extendedWaitUntil:
@@ -39,7 +38,7 @@ appId: com.harpreetmails.moviedeck
     timeout: 10000
 - waitForAnimationToEnd:
     timeout: 8000
-- assertVisible: "Visit creator's channel"
+- assertVisible: "Visit .*channel on YouTube"
 - takeScreenshot: 24b-long-player
 - tapOn: "✕ Done"
 # Back on the feed: returning re-reads the list (test data adds a video on

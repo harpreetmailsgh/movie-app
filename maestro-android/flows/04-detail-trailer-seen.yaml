@@ -6,7 +6,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Tiles view"
 - tapOn: "The Dark Knight"
 - extendedWaitUntil:
-    visible: "Watch trailer"
+    visible: "Mark as seen"
     timeout: 15000
 - assertVisible: "Remove"
 - waitForAnimationToEnd:
@@ -22,11 +22,11 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 04b-trailer
 - tapOn: "✕ Done"
 - extendedWaitUntil:
-    visible: "Watch trailer"
+    visible: "Mark as seen"
     timeout: 10000
 - tapOn: "Mark as seen"
 - extendedWaitUntil:
-    notVisible: "Watch trailer"
+    notVisible: "Mark as seen"
     timeout: 10000
 - assertNotVisible: "The Dark Knight"
 - runFlow: ../shared/tab-seen.yaml
