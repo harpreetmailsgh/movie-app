@@ -23,6 +23,6 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 02d-add-movie
 - back
 - extendedWaitUntil:
-    notVisible: "Search by title"
+    notVisible: "Add by title"
     timeout: 10000
 - assertVisible: "Save My Movie v1\\.6\\.33"

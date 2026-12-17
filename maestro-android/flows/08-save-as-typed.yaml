@@ -13,7 +13,7 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 08a-no-matches
 - tapOn: ".*Save .Qwzx Placeholder Film. exactly as typed.*"
 - extendedWaitUntil:
-    notVisible: "Search by title"
+    notVisible: "Add by title"
     timeout: 15000
 - runFlow: ../shared/tab-watchlist.yaml
 - tapOn: "List view"

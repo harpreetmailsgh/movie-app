@@ -1,1 +1,5 @@
+20-discover-buzz-around
+23-discover-genres
+24-discover-play
 27-ui-refresh
+03-watchlist-views
