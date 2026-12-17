@@ -1,0 +1,5 @@
+20-discover-buzz-around: PASS (553s)
+23-discover-genres: PASS (227s)
+24-discover-play: FAIL (201s) — Assert that "Visit .*channel on YouTube" is visible... FAILED
+27-ui-refresh: FAIL (244s) — Assert that "Watch trailer" is visible... FAILED
+03-watchlist-views: PASS (303s)
