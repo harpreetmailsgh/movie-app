@@ -480,7 +480,7 @@ export default function ImportScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <SheetGrabber />
       <View style={[styles.section, styles.firstSection]}>
-        <Text style={styles.heading}>Search by title</Text>
+        <Text style={styles.heading}>Add by title</Text>
         <View style={styles.sectionCard}>
           <View style={styles.inputWrap}>
           <Ionicons name="search" size={18} color="rgba(255,255,255,0.55)" />
