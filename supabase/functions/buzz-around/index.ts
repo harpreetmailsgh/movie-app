@@ -122,9 +122,33 @@ const GENRE_WORDS: Record<BuzzGenre, RegExp> = {
 };
 const MOVIE_WORD = /\b(movies?|films?)\b/i;
 
+/** A word that shows the video is a list of picks (Harpreet, Dec 17: "Tighten it"). */
+const LIST_WORD = new RegExp(
+  "\\b(top|best|must[- ]?(watch|see)|ranked|ranking|to watch|watch alone|underrated|hidden gems?|" +
+    "recommendations?|you haven'?t seen|you need to (see|watch)|you should (see|watch))\\b" +
+    "|\\b([2-9]|[1-4][0-9]|50)\\b",
+  "i",
+);
+/** Not a list of movies: one short film, or a whole movie uploaded. */
+const NOT_A_LIST = /\b(short(?:[- ]?\w+){0,2}[- ]?films?|shortfilms?|horror shorts?|full[\w\s]{0,30}\b(movies?|films?))\b/i;
+/** Lists of Indian-language movies, or titles in Hindi written in English letters. */
+const NOT_ENGLISH_WORDS =
+  /\b(bollywood|tollywood|kollywood|hindi|tamil|telugu|malayalam|kannada|punjabi|bengali|marathi|dubbed|mein|hai|bhi|jaoge|dekho|zaroor|wali|sabse|kahani)\b/i;
+/** Any letter outside the Latin alphabet (emoji and punctuation are fine). */
+const NON_LATIN_LETTER = /(?!\p{Script=Latin})\p{L}/u;
+
 /** The title names the genre and says movie(s) or film(s). Pure, for tests. */
 export function titleFitsGenre(title: string, genre: BuzzGenre): boolean {
   return GENRE_WORDS[genre].test(title) && MOVIE_WORD.test(title);
+}
+
+/** The title reads like an English list of movies. Pure, for tests. */
+export function titleIsEnglishList(title: string): boolean {
+  if (!LIST_WORD.test(title)) return false;
+  if (NOT_A_LIST.test(title)) return false;
+  if (NOT_ENGLISH_WORDS.test(title)) return false;
+  if (NON_LATIN_LETTER.test(title)) return false;
+  return true;
 }
 
 /** Fresh finds (automatic) per genre, separate from Handpicked. */
@@ -293,6 +317,7 @@ export function passesFilters(v: YtVideo, genre: BuzzGenre, blocked: Set<string>
   if (blocked.has(v.channelId)) return false;
   if (SKIP_TITLE.test(v.title)) return false;
   if (!titleFitsGenre(v.title, genre)) return false;
+  if (!titleIsEnglishList(v.title)) return false;
   if (v.language && !v.language.toLowerCase().startsWith("en")) return false;
   if (v.views < MIN_VIEWS) return false;
   return true;
