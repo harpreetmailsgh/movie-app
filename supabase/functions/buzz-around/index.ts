@@ -8,20 +8,20 @@
 //    inside the Edge Function time limit):
 //      1. Find: fixed YouTube searches for the genre (Shorts + long videos,
 //         English, safe search, posted in the last 60 days).
-//      2. Filter: embeddable, not age-restricted, channel 5k-2M subscribers,
-//         enough views for the channel's size, not a blocked channel, no
-//         reaction / recap / spoiler videos, at most 2 videos per channel per
-//         genre and 3 per channel in Buzz Around overall.
-//      3. Check the movies: the same movie lookup the app's import uses
-//         (gemini-titles -> TMDB). Keep only videos with at least 5 movies.
-//         The movie list is stored, so the app's "Save all movies to my
-//         watchlist" button is instant.
-//      4. Add and retire: add the best new candidates, then retire the
-//         lowest-scoring automatic videos (never one added in the last 14
-//         days) so the genre stays at 20 including handpicked videos.
+//      2. Filter: embeddable, not age-restricted, at least 1,000 views, not a
+//         blocked channel, no reaction / recap / spoiler videos, the title
+//         names the genre and says "movies" or "films", at most 2 videos per
+//         channel per genre and 3 per channel in Buzz Around overall. No
+//         channel-size filter (Harpreet, Dec 17).
+//      3. No movie check here: YouTube search and filters only (Harpreet,
+//         Dec 17: "Gemini should only be engaged when I click on save all
+//         movies"). The movie list is found by the "movies" action below on
+//         the first Save all tap, then kept on the row.
+//      4. Add and retire: add the best new candidates by views per day, then
+//         retire the lowest-scoring automatic videos (never one added in the
+//         last 14 days) so Fresh finds stay at 20 per genre.
 //      5. Log the counts in buzz_runs for the weekly summary.
-//    Returns { added, removed, failed, more } — more = true when the time
-//    budget ran out with slots still empty (call again to keep filling).
+//    Returns { added, removed, failed }.
 //
 //  { "action": "summary" }   (pg_cron, needs x-buzz-cron, Friday morning)
 //    One push to the admin account's devices with the week's added /
@@ -44,8 +44,15 @@
 //  the secret BUZZ_DAILY_PUSH_CAP=off to turn it off. Every user push that
 //  reached at least one device is logged in buzz_pushes.
 //
+//  { "action": "movies", "videoId": "<buzz_videos.id>" }
+//    Any app user: the first "Save all movies to my watchlist" tap on a video.
+//    Gemini reads that one video (gemini-titles -> TMDB, the same lookup as
+//    the app's import), the list is kept on the row, and every later tap is
+//    instant. Runs Gemini at most once per video.
+//
 //  { "action": "add", "youtubeUrl": "...", "genre": "<genre>" }
-//    Handpicked add from the app's share screen. Only for the admin account
+//    Handpicked add from the app's admin panel (no movie check: the list is
+//    found on the first Save all tap, like Fresh finds). Only for the admin account
 //    (checked from the caller's sign-in token, server side). Stores the
 //    video as handpicked with a 10-day expiry; adding it again renews the
 //    10 days.
@@ -80,7 +87,7 @@ const TMDB_BASE = "https://api.themoviedb.org/3";
 const YT_API = "https://www.googleapis.com/youtube/v3";
 const EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send";
 
-export const GENRES = ["horror", "comedy", "action", "romance", "psych_thriller", "scifi", "time_travel"] as const;
+export const GENRES = ["horror", "comedy", "action", "romance", "psych_thriller", "scifi", "time_travel", "mystery", "family", "suspense"] as const;
 export type BuzzGenre = typeof GENRES[number];
 
 /** Fixed searches per genre (plan section 1: "about 12 searches a week"). */
@@ -92,24 +99,45 @@ const SEARCHES: Record<BuzzGenre, string[]> = {
   psych_thriller: ["top 10 psychological thriller movies", "best psychological thrillers to watch"],
   scifi: ["top 10 sci-fi movies", "best sci-fi movies to watch"],
   time_travel: ["top 10 time travel movies", "best time travel movies to watch"],
+  mystery: ["top 10 mystery movies", "best mystery movies to watch"],
+  family: ["top 10 family movies", "best family movies to watch"],
+  suspense: ["top 10 suspense movies", "best suspense movies to watch"],
 };
+
+/**
+ * Words that count as naming the genre in a video's title (Harpreet, Dec 17:
+ * the title must name the genre and say "movies" or "films").
+ */
+const GENRE_WORDS: Record<BuzzGenre, RegExp> = {
+  horror: /\bhorror\b/i,
+  comedy: /\b(comedy|comedies)\b/i,
+  action: /\baction\b/i,
+  romance: /\b(romance|romantic|rom-?coms?)\b/i,
+  psych_thriller: /\b(psychological|thrillers?)\b/i,
+  scifi: /\b(sci-?fi|science fiction)\b/i,
+  time_travel: /\btime[- ]travel\b/i,
+  mystery: /\b(mystery|mysteries)\b/i,
+  family: /\bfamily\b/i,
+  suspense: /\b(suspense|suspenseful)\b/i,
+};
+const MOVIE_WORD = /\b(movies?|films?)\b/i;
+
+/** The title names the genre and says movie(s) or film(s). Pure, for tests. */
+export function titleFitsGenre(title: string, genre: BuzzGenre): boolean {
+  return GENRE_WORDS[genre].test(title) && MOVIE_WORD.test(title);
+}
 
 /** Fresh finds (automatic) per genre, separate from Handpicked. */
 export const PER_GENRE = 20;
 /** Handpicked videos per genre (Harpreet, Dec 15: 10 handpicked, 20 fresh finds). */
 export const HANDPICKED_LIMIT = 10;
-const MIN_MOVIES = 5;
 const MAX_PER_CHANNEL_PER_GENRE = 2;
 const MAX_PER_CHANNEL_OVERALL = 3;
-const MIN_SUBS = 5_000;
-const MAX_SUBS = 2_000_000;
+const MIN_VIEWS = 1_000;
 const POSTED_WITHIN_DAYS = 60;
 const WEEKLY_TURNOVER = 5;
 const PROTECT_NEW_DAYS = 14;
 const HANDPICKED_DAYS = 10;
-/** Stop starting new movie checks after this long (Edge Function limit is 150 s). */
-const TIME_BUDGET_MS = 95_000;
-const CHECK_CONCURRENCY = 2;
 const SKIP_TITLE = /\b(reacts?|reaction|recap|ending explained|explained|spoilers?|trailer)\b/i;
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -238,7 +266,7 @@ async function ytVideos(ids: string[], key: string): Promise<YtVideo[]> {
 
 interface YtChannel { subs: number | null; logo: string }
 
-/** Subscriber count and small logo for each channel (1 quota unit per 50 channels). */
+/** Small logo for each channel (1 quota unit per 50 channels). */
 async function ytChannels(ids: string[], key: string): Promise<Map<string, YtChannel>> {
   const out = new Map<string, YtChannel>();
   for (let i = 0; i < ids.length; i += 50) {
@@ -260,19 +288,13 @@ async function ytChannels(ids: string[], key: string): Promise<Map<string, YtCha
 }
 
 /** Plan section 1 "Filter" + section 6 "Skip a video when". Pure, for tests. */
-export function passesFilters(
-  v: YtVideo,
-  subs: number | null | undefined,
-  blocked: Set<string>,
-): boolean {
+export function passesFilters(v: YtVideo, genre: BuzzGenre, blocked: Set<string>): boolean {
   if (!v.embeddable || v.ageRestricted || v.madeForKids) return false;
   if (blocked.has(v.channelId)) return false;
   if (SKIP_TITLE.test(v.title)) return false;
+  if (!titleFitsGenre(v.title, genre)) return false;
   if (v.language && !v.language.toLowerCase().startsWith("en")) return false;
-  if (subs === null || subs === undefined) return false; // hidden count: can't judge size
-  if (subs < MIN_SUBS || subs > MAX_SUBS) return false;
-  // "Enough views for the channel's size": at least 2% of subscribers, and 1,000.
-  if (v.views < Math.max(1_000, subs * 0.02)) return false;
+  if (v.views < MIN_VIEWS) return false;
   return true;
 }
 
@@ -508,7 +530,7 @@ export interface ActiveRow {
 export function slotsToFill(active: ActiveRow[], now = Date.now()): { target: number; wantAdd: number } {
   // Fresh finds keep their own 20, whatever Handpicked holds.
   const auto = active.filter((r) => !r.handpicked).length;
-  const target = PER_GENRE;
+  const target: number = PER_GENRE;
   const empty = Math.max(0, target - auto);
   // Weekly turnover only when there is something old enough to retire.
   const retirable = active.filter((r) => !r.handpicked && now - Date.parse(r.added_at) > PROTECT_NEW_DAYS * 86_400_000).length;
@@ -553,11 +575,9 @@ function readEnv(): Env {
 }
 
 async function runWeekly(genre: BuzzGenre, env: Env) {
-  const started = Date.now();
   const sb = createClient(env.supabaseUrl, env.serviceKey);
   let added = 0, removed = 0, failed = 0;
   const notes: string[] = [];
-  let more = false;
   try {
     if (!env.ytKey) throw new Error("YOUTUBE_API_KEY not set");
 
@@ -577,7 +597,7 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
       if (r.channel_id) perChannelAll.set(r.channel_id, (perChannelAll.get(r.channel_id) ?? 0) + 1);
     }
 
-    const { target, wantAdd } = slotsToFill(active);
+    const { wantAdd } = slotsToFill(active);
     if (wantAdd > 0) {
       // 1. Find
       const publishedAfter = new Date(Date.now() - POSTED_WITHIN_DAYS * 86_400_000).toISOString();
@@ -589,39 +609,27 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
       }
       // 2. Filter
       const videos = await ytVideos([...ids], env.ytKey);
-      const channels = await ytChannels([...new Set(videos.map((v) => v.channelId))], env.ytKey);
       const pool = videos
-        .filter((v) => passesFilters(v, channels.get(v.channelId)?.subs, blocked))
+        .filter((v) => passesFilters(v, genre, blocked))
         .sort((a, b) => viewsPerDay(b.views, b.publishedAt) - viewsPerDay(a.views, a.publishedAt));
 
-      // 3. Check the movies, a few at a time, inside the time budget.
-      const accepted: { v: YtVideo; movies: StoredMovie[] }[] = [];
-      let next = 0;
-      const worker = async () => {
-        while (accepted.length < wantAdd && next < pool.length) {
-          if (Date.now() - started > TIME_BUDGET_MS) { more = true; return; }
-          const v = pool[next++];
-          const chG = perChannelGenre.get(v.channelId) ?? 0;
-          const chA = perChannelAll.get(v.channelId) ?? 0;
-          if (chG >= MAX_PER_CHANNEL_PER_GENRE || chA >= MAX_PER_CHANNEL_OVERALL) continue;
-          // Reserve the channel slot before the slow check so two workers can't overfill it.
-          perChannelGenre.set(v.channelId, chG + 1);
-          perChannelAll.set(v.channelId, chA + 1);
-          const r = await checkMovies(v.id, env);
-          if (r.ok && r.movies.length >= MIN_MOVIES) {
-            accepted.push({ v, movies: r.movies });
-          } else {
-            perChannelGenre.set(v.channelId, chG);
-            perChannelAll.set(v.channelId, chA);
-            if (!r.ok) { failed += 1; notes.push(`${v.id}: ${r.reason}`); }
-          }
-        }
-      };
-      await Promise.all(Array.from({ length: CHECK_CONCURRENCY }, worker));
-      if (accepted.length < Math.max(0, target - active.filter((r) => !r.handpicked).length) && next < pool.length) more = true;
+      // 3. Pick: best views per day first, channel limits kept. No movie check.
+      const accepted: YtVideo[] = [];
+      for (const v of pool) {
+        if (accepted.length >= wantAdd) break;
+        const chG = perChannelGenre.get(v.channelId) ?? 0;
+        const chA = perChannelAll.get(v.channelId) ?? 0;
+        if (chG >= MAX_PER_CHANNEL_PER_GENRE || chA >= MAX_PER_CHANNEL_OVERALL) continue;
+        perChannelGenre.set(v.channelId, chG + 1);
+        perChannelAll.set(v.channelId, chA + 1);
+        accepted.push(v);
+      }
+      const channels = accepted.length > 0
+        ? await ytChannels([...new Set(accepted.map((v) => v.channelId))], env.ytKey)
+        : new Map<string, YtChannel>();
 
       // 4. Add
-      for (const { v, movies } of accepted.slice(0, wantAdd)) {
+      for (const v of accepted) {
         const format = await videoFormat(v.id, v.seconds);
         const { error } = await sb.from("buzz_videos").insert({
           youtube_id: v.id,
@@ -636,7 +644,7 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
           thumbnail_url: v.thumbnail,
           youtube_posted_at: v.publishedAt || null,
           youtube_views: v.views,
-          movies,
+          movies: [],
           handpicked: false,
           active: true,
           // Starts with the New boost; the daily score job refines it.
@@ -662,7 +670,7 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
     notes.push(e instanceof Error ? e.message : String(e));
   }
   await sb.from("buzz_runs").insert({ genre, added, removed, failed, note: notes.join("; ").slice(0, 2000) });
-  return { genre, added, removed, failed, more };
+  return { genre, added, removed, failed };
 }
 
 /** Start of today in Toronto, as a UTC timestamp (for the daily cap). */
@@ -807,10 +815,6 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
     };
   }
 
-  const check = await checkMovies(id, env);
-  if (!check.ok) return { ok: false, error: "check_failed", reason: check.reason };
-  if (check.movies.length === 0) return { ok: false, error: "no_movies" };
-
   const format = /\/shorts\//.test(url) ? "short" : await videoFormat(id, meta.seconds);
   const expires = new Date(Date.now() + HANDPICKED_DAYS * 86_400_000).toISOString();
   const { data: saved, error } = await sb.from("buzz_videos").upsert({
@@ -826,7 +830,7 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
     thumbnail_url: meta.thumb,
     youtube_posted_at: meta.postedAt,
     youtube_views: meta.views,
-    movies: check.movies,
+    movies: [],
     handpicked: true,
     active: true,
     retired_at: null,
@@ -834,7 +838,7 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
     expires_at: expires,
   }, { onConflict: "youtube_id,genre" }).select("id").single();
   if (error || !saved) return { ok: false, error: "save_failed" };
-  return { ok: true, id: saved.id, title: meta.title, movies: check.movies.length, expiresAt: expires };
+  return { ok: true, id: saved.id, title: meta.title, movies: 0, expiresAt: expires };
 }
 
 async function cronSecretOk(secret: string, env: Env): Promise<boolean> {
@@ -865,6 +869,28 @@ async function runRemove(req: Request, body: { videoId?: unknown }, env: Env) {
   return { ok: true };
 }
 
+/**
+ * First Save all tap on a video: Gemini reads that one video, the list is
+ * kept on the row, and later taps get it straight back. Any app user; only
+ * live videos; Gemini runs at most once per video (a failure keeps nothing,
+ * so the next tap tries again).
+ */
+async function runMovies(body: { videoId?: unknown }, env: Env) {
+  const videoId = String(body.videoId ?? "");
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(videoId)) return { ok: false, error: "no_video" };
+  const sb = createClient(env.supabaseUrl, env.serviceKey);
+  const { data: v } = await sb.from("buzz_videos").select("id,youtube_id,movies,active,expires_at")
+    .eq("id", videoId).maybeSingle();
+  if (!v || !v.active || (v.expires_at && Date.parse(v.expires_at) <= Date.now())) return { ok: false, error: "no_video" };
+  const stored = Array.isArray(v.movies) ? v.movies as StoredMovie[] : [];
+  if (stored.length > 0) return { ok: true, movies: stored };
+  const check = await checkMovies(String(v.youtube_id), env);
+  if (!check.ok) return { ok: false, error: "check_failed" };
+  if (check.movies.length === 0) return { ok: false, error: "no_movies" };
+  await sb.from("buzz_videos").update({ movies: check.movies }).eq("id", videoId);
+  return { ok: true, movies: check.movies };
+}
+
 async function runNotify(req: Request, body: { videoId?: unknown }, env: Env) {
   if (!(await isAdminCaller(req, env))) return { ok: false, error: "not_admin" };
   const sb = createClient(env.supabaseUrl, env.serviceKey);
@@ -889,6 +915,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     if (body.action === "add") return jsonResponse(await runAdd(req, body, env));
     if (body.action === "notify") return jsonResponse(await runNotify(req, body, env));
     if (body.action === "remove") return jsonResponse(await runRemove(req, body, env));
+    if (body.action === "movies") return jsonResponse(await runMovies(body, env));
     // Weekly and summary only for the scheduled calls.
     // The secret lives only in the database's Vault (made there, never
     // typed anywhere); the cron jobs read it from Vault and this checks it.

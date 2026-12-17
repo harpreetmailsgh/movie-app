@@ -72,7 +72,8 @@ create table if not exists public.buzz_videos (
   youtube_id text not null check (youtube_id ~ '^[A-Za-z0-9_-]{11}$'),
   youtube_url text not null,
   format text not null check (format in ('short', 'long')),
-  genre text not null check (genre in ('horror', 'comedy', 'action', 'romance', 'psych_thriller', 'scifi', 'time_travel')),
+  genre text not null check (genre in ('horror', 'comedy', 'action', 'romance', 'psych_thriller', 'scifi', 'time_travel',
+                    'mystery', 'family', 'suspense')),
   title text not null,
   channel_id text,
   channel_name text not null default '',
@@ -97,10 +98,11 @@ create table if not exists public.buzz_videos (
   unique (youtube_id, genre)
 );
 alter table public.buzz_videos add column if not exists channel_logo_url text not null default '';
--- Time travel genre (Dec 16): widen the genre check on an existing table too.
+-- Time travel (Dec 16), Mystery, Family and Suspense (Dec 17): widen the genre check on an existing table too.
 alter table public.buzz_videos drop constraint if exists buzz_videos_genre_check;
 alter table public.buzz_videos add constraint buzz_videos_genre_check
-  check (genre in ('horror', 'comedy', 'action', 'romance', 'psych_thriller', 'scifi', 'time_travel'));
+  check (genre in ('horror', 'comedy', 'action', 'romance', 'psych_thriller', 'scifi', 'time_travel',
+                    'mystery', 'family', 'suspense'));
 -- Spoken language from YouTube (e.g. 'en'); the app shows English only for now.
 alter table public.buzz_videos add column if not exists language text not null default '';
 
@@ -320,8 +322,8 @@ grant execute on function public.buzz_cron_ok(text) to service_role;
 
 -- Weekly on Thursday night, Toronto time (Harpreet, Dec 17): one genre per
 -- call, 10 minutes apart (each call has to finish inside an Edge Function's
--- time limit), Friday 02:00-03:00 UTC = Thursday 9-10 PM Toronto in winter,
--- 10-11 PM in summer. Fresh finds are then ready before the one Friday
+-- time limit), Friday 02:00-03:30 UTC = Thursday 9-10:30 PM Toronto in winter,
+-- 10-11:30 PM in summer. Fresh finds are then ready before the one Friday
 -- 5 PM notification (sent by trending-push, not here).
 select cron.schedule('buzz-weekly-horror', '0 2 * * 5', $$
   select net.http_post(
@@ -376,6 +378,31 @@ select cron.schedule('buzz-weekly-time-travel', '0 3 * * 5', $$
     url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
     headers := public.buzz_cron_headers(),
     body := '{"action":"weekly","genre":"time_travel"}'::jsonb,
+    timeout_milliseconds := 150000
+  );
+$$);
+
+select cron.schedule('buzz-weekly-mystery', '10 3 * * 5', $$
+  select net.http_post(
+    url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
+    headers := public.buzz_cron_headers(),
+    body := '{"action":"weekly","genre":"mystery"}'::jsonb,
+    timeout_milliseconds := 150000
+  );
+$$);
+select cron.schedule('buzz-weekly-family', '20 3 * * 5', $$
+  select net.http_post(
+    url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
+    headers := public.buzz_cron_headers(),
+    body := '{"action":"weekly","genre":"family"}'::jsonb,
+    timeout_milliseconds := 150000
+  );
+$$);
+select cron.schedule('buzz-weekly-suspense', '30 3 * * 5', $$
+  select net.http_post(
+    url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/buzz-around',
+    headers := public.buzz_cron_headers(),
+    body := '{"action":"weekly","genre":"suspense"}'::jsonb,
     timeout_milliseconds := 150000
   );
 $$);

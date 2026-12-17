@@ -43,7 +43,7 @@ echo "== Admin adds a Short and a long video"
 R=$(call "$ADMIN" '{"action":"add","genre":"horror","youtubeUrl":"https://youtube.com/shorts/jbYNrTUlf1U?si=x"}'); echo "  add Short: $R"
 check "admin adds a Short" "$(echo "$R" | jq -r .ok)" "true"
 SHORT_ID=$(echo "$R" | jq -r .id)
-[ "$(echo "$R" | jq -r '.movies // 0')" -ge 1 ] && ok "Short has movies ($(echo "$R" | jq -r .movies))" || bad "Short has movies" "$R"
+check "add does no movie check (found on the first Save all tap)" "$(sql "select jsonb_array_length(movies) from buzz_videos where id='$SHORT_ID'")" "0"
 check "Short saved as handpicked, short, active" "$(sql "select handpicked||','||format||','||active from buzz_videos where id='$SHORT_ID'")" "true,short,true"
 check "Short expires in 10 days" "$(sql "select (expires_at between now()+interval '9 days 23 hours' and now()+interval '10 days 1 hour') from buzz_videos where id='$SHORT_ID'")" "t"
 R=$(call "$ADMIN" '{"action":"add","genre":"horror","youtubeUrl":"https://www.youtube.com/watch?v=EEo6wzOlNyQ"}'); echo "  add long: $R"
@@ -52,6 +52,19 @@ LONG_ID=$(echo "$R" | jq -r .id)
 check "long video saved as long, handpicked" "$(sql "select format||','||handpicked from buzz_videos where id='$LONG_ID'")" "long,true"
 echo "  movies saved with the long video: $(sql "select jsonb_array_length(movies) from buzz_videos where id='$LONG_ID'")"
 R=$(call "$ADMIN" '{"action":"add","genre":"comedy","youtubeUrl":"https://www.youtube.com/watch?v=IvR6nJu8030"}'); echo "  add second long: $(echo "$R" | jq -c '{ok,movies,error,reason}')"
+
+echo "== Save all tap: movies found once, then kept"
+T0=$(date +%s); R=$(call "$USER" "{\"action\":\"movies\",\"videoId\":\"$SHORT_ID\"}"); T1=$(date +%s)
+echo "  first tap ($((T1-T0)) s): $(echo "$R" | jq -c '{ok,error,n:(.movies|length?)}')"
+check "first Save all tap finds the movies" "$(echo "$R" | jq -r '.ok and ((.movies|length) >= 1)')" "true"
+N1=$(echo "$R" | jq -r '.movies|length')
+check "movie list kept on the video" "$(sql "select jsonb_array_length(movies) from buzz_videos where id='$SHORT_ID'")" "$N1"
+echo "  first movie: $(echo "$R" | jq -c '.movies[0]|{title,year,tmdbID}')"
+T0=$(date +%s); R=$(call "$ANON" "{\"action\":\"movies\",\"videoId\":\"$SHORT_ID\"}"); T1=$(date +%s)
+check "second tap (signed out) gets the kept list" "$(echo "$R" | jq -r '.movies|length')" "$N1"
+[ $((T1-T0)) -le 5 ] && ok "second tap is instant ($((T1-T0)) s)" || bad "second tap is instant" "$((T1-T0)) s"
+check "Save all with a bad id is refused" "$(call "$USER" '{"action":"movies","videoId":"nope"}' | jq -r .error)" "no_video"
+check "Save all with an unknown id is refused" "$(call "$USER" '{"action":"movies","videoId":"00000000-0000-0000-0000-000000000000"}' | jq -r .error)" "no_video"
 
 echo "== Handpicked limit (10 per genre), duplicates and Delete"
 check "same video again is refused" "$(call "$ADMIN" '{"action":"add","genre":"horror","youtubeUrl":"https://youtube.com/shorts/jbYNrTUlf1U"}' | jq -r .error)" "already_added"
@@ -117,8 +130,8 @@ check "long video still shows" "$(curl -s "$API/rest/v1/buzz_videos?select=id&id
 
 echo "== Schedules"
 echo "  $(sql "select string_agg(jobname||' '||schedule, '; ' order by jobname) from cron.job where jobname like 'buzz%'")"
-check "9 Buzz schedules exist (daily score, 7 genres, summary)" "$(sql "select count(*) from cron.job where jobname like 'buzz%'")" "9"
-check "7 genre runs on Thursday night Toronto (Fri 02:00-03:00 UTC)" "$(sql "select count(*) from cron.job where jobname like 'buzz-weekly-%' and jobname <> 'buzz-weekly-summary' and schedule ~ '^[0-9]+ [23] \* \* 5$'")" "7"
+check "12 Buzz schedules exist (daily score, 10 genres, summary)" "$(sql "select count(*) from cron.job where jobname like 'buzz%'")" "12"
+check "10 genre runs on Thursday night Toronto (Fri 02:00-03:30 UTC)" "$(sql "select count(*) from cron.job where jobname like 'buzz-weekly-%' and jobname <> 'buzz-weekly-summary' and schedule ~ '^[0-9]+ [23] \* \* 5$'")" "10"
 check "admin summary Friday 14:00 UTC" "$(sql "select schedule from cron.job where jobname='buzz-weekly-summary'")" "0 14 * * 5"
 check "one cron secret in Vault after running the SQL twice" "$(sql "select count(*) from vault.secrets where name='buzz_cron_secret'")" "1"
 check "cron secret is long and random" "$(sql "select length(decrypted_secret) from vault.decrypted_secrets where name='buzz_cron_secret'")" "64"
@@ -130,6 +143,11 @@ check "time travel genre accepted by the table" "$(sql "insert into buzz_videos 
 check "unknown genre still refused by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fakeWestern','https://youtube.com/shorts/fakeWestern','short','western','x') returning genre" 2>/dev/null || echo refused)" "refused"
 R=$(call "$ANON" '{"action":"weekly","genre":"time_travel"}' "$CRON"); echo "  weekly time travel with no YouTube key: $R"
 echo "$R" | jq -e '.ok==true' >/dev/null && ok "weekly job accepts time_travel" || bad "weekly time_travel" "$R"
+for g in mystery family suspense; do
+  check "$g genre accepted by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fake_$g','https://youtube.com/shorts/fake_$g','short','$g','$g test') returning genre")" "$g"
+  R=$(call "$ANON" "{\"action\":\"weekly\",\"genre\":\"$g\"}" "$CRON")
+  echo "$R" | jq -e '.ok==true' >/dev/null && ok "weekly job accepts $g" || bad "weekly $g" "$R"
+done
 
 echo "== RESULT: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]
