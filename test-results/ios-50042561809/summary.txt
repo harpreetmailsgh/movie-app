@@ -1,0 +1,5 @@
+20-discover-buzz-around: PASS (384s)
+23-discover-genres: PASS (201s)
+24-discover-play: PASS (282s)
+27-ui-refresh: FAIL (186s) — Tap on "The Dark Knight"... FAILED
+03-watchlist-views: PASS (256s)
