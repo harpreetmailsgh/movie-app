@@ -1,0 +1,7 @@
+Running on iPhone 16e - iOS 26.2 - F44E0745-27DF-4470-AF55-AD2ACEDB136E
+ > Flow 03-watchlist-views
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state...
+==== Debug output (logs & screenshots) ====
+
+/Users/runner/work/movie-app/movie-app/ios-results/03-watchlist-views/debug/.maestro/tests/2026-12-17_112352

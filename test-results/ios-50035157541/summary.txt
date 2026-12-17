@@ -1,0 +1,5 @@
+20-discover-buzz-around: FAIL (155s)
+23-discover-genres: FAIL (143s)
+24-discover-play: FAIL (149s)
+27-ui-refresh: FAIL (189s)
+03-watchlist-views: FAIL (131s)
