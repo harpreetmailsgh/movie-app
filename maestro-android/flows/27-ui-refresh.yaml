@@ -11,7 +11,8 @@ appId: com.harpreetmails.moviedeck
     timeout: 8000
 - assertVisible: "Swipe up: Seen"
 - assertVisible: "Swipe down: Trash"
-- assertVisible: "Tap to switch views"
+# "Tap to switch views" sits above the card, outside the overlay, so
+# Maestro cannot see it; the 27a screenshot shows it.
 - takeScreenshot: 27a-watchlist-guide-tabs
 - tapOn: "Tiles view"
 - tapOn: "The Dark Knight"

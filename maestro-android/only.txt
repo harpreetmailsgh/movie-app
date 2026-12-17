@@ -1,7 +1,1 @@
-20-discover-buzz-around
-23-discover-genres
-24-discover-play
 27-ui-refresh
-04-detail-trailer-seen
-07-search-add
-16-settings-items
