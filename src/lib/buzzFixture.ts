@@ -173,6 +173,43 @@ const TIME_TRAVEL = [
   M('Primer', 2004, 14337, ['Science Fiction']),
 ];
 
+const MYSTERY = [
+  M('Knives Out', 2019, 546554, ['Mystery']),
+  M('Gone Girl', 2014, 210577, ['Mystery']),
+  M('Zodiac', 2007, 1949, ['Mystery']),
+  M('Shutter Island', 2010, 11324, ['Mystery']),
+  M('Prisoners', 2013, 146233, ['Mystery']),
+];
+const FAMILY = [
+  M('Paddington 2', 2017, 346648, ['Family']),
+  M('Coco', 2017, 354912, ['Family']),
+  M('Up', 2009, 14160, ['Family']),
+  M('Finding Nemo', 2003, 12, ['Family']),
+  M('The Incredibles', 2004, 9806, ['Family']),
+];
+const SUSPENSE = [
+  M('Rear Window', 1954, 567, ['Thriller']),
+  M('Se7en', 1995, 807, ['Thriller']),
+  M('No Country for Old Men', 2007, 6977, ['Thriller']),
+  M('Sicario', 2015, 273481, ['Thriller']),
+  M('Nightcrawler', 2014, 242582, ['Thriller']),
+];
+
+/** Test builds: what the server would find in a video, after a short wait. */
+const FIND_LISTS: Partial<Record<BuzzGenre, BuzzMovie[]>> = {
+  horror: HORROR, comedy: COMEDY, scifi: SCIFI, time_travel: TIME_TRAVEL,
+  mystery: MYSTERY, family: FAMILY, suspense: SUSPENSE,
+};
+export async function fixtureFindMovies(
+  video: BuzzVideo,
+): Promise<{ ok: true; movies: BuzzMovie[] } | { ok: false; reason: 'no_movies' | 'failed' }> {
+  // TestFlight's real videos have no server row to read: use the app's usual import.
+  if (isRealFixture()) return { ok: false, reason: 'failed' };
+  await new Promise((r) => setTimeout(r, 1500));
+  const movies = FIND_LISTS[video.genre] ?? [];
+  return movies.length > 0 ? { ok: true, movies } : { ok: false, reason: 'no_movies' };
+}
+
 const day = 86_400_000;
 let n = 0;
 function vid(
@@ -224,6 +261,9 @@ function baseList(): BuzzVideo[] {
     vid('scifi', 'Mind-blowing sci-fi picks', 'Orbit Film', 'short', { score: 6, movies: [] }),
     vid('time_travel', 'Time travel movies that bend your brain', 'Loop Lane', 'short', { score: 7, movies: TIME_TRAVEL }),
     vid('time_travel', 'Best time travel films ranked', 'Loop Lane', 'long', { score: 6, movies: TIME_TRAVEL }),
+    vid('mystery', 'Top 10 mystery movies with killer twists', 'Clue Cut', 'short', { score: 2 }),
+    vid('family', 'Best family movies for movie night', 'Couch Crew', 'short', { score: 2 }),
+    vid('suspense', 'Suspense movies that keep you guessing', 'Edge Seat', 'long', { score: 2 }),
   ];
 }
 

@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, AppState, FlatList, Image, Linking, Modal, Pressable, RefreshControl,
+  ActivityIndicator, AppState, FlatList, Image, Linking, Modal, Pressable, RefreshControl, ScrollView,
   StyleSheet, Text, useWindowDimensions, View,
 } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
@@ -215,22 +215,24 @@ export default function BuzzAround() {
         <Pressable style={StyleSheet.absoluteFill} onPress={() => setPicking(false)} accessibilityLabel="Close genres" />
         <View style={styles.sheet}>
           <Text style={styles.sheetTitle}>Choose a genre</Text>
-          {BUZZ_FILTERS.map((f) => {
-            const on = f.id === filter;
-            return (
-              <Pressable
-                key={f.id}
-                onPress={() => chooseFilter(f.id)}
-                style={[styles.sheetRow, on && styles.sheetRowOn]}
-                accessibilityRole="button"
-                accessibilityState={{ selected: on }}
-                accessibilityLabel={`${f.label} genre`}
-              >
-                <Text style={[styles.sheetText, on && styles.sheetTextOn]}>{f.id === 'all' ? 'All genres' : f.label}</Text>
-                {on && <Text style={styles.sheetCheck}>✓</Text>}
-              </Pressable>
-            );
-          })}
+          <ScrollView bounces={false}>
+            {BUZZ_FILTERS.map((f) => {
+              const on = f.id === filter;
+              return (
+                <Pressable
+                  key={f.id}
+                  onPress={() => chooseFilter(f.id)}
+                  style={[styles.sheetRow, on && styles.sheetRowOn]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: on }}
+                  accessibilityLabel={`${f.label} genre`}
+                >
+                  <Text style={[styles.sheetText, on && styles.sheetTextOn]}>{f.id === 'all' ? 'All genres' : f.label}</Text>
+                  {on && <Text style={styles.sheetCheck}>✓</Text>}
+                </Pressable>
+              );
+            })}
+          </ScrollView>
         </View>
       </View>
     </Modal>
@@ -288,12 +290,12 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   sheet: {
     backgroundColor: '#1c1c1e', borderTopLeftRadius: 20, borderTopRightRadius: 20,
-    paddingTop: 16, paddingBottom: 34, paddingHorizontal: 12,
+    paddingTop: 16, paddingBottom: 34, paddingHorizontal: 12, maxHeight: '85%',
   },
   sheetTitle: { color: 'rgba(255,255,255,0.6)', fontSize: 13, fontWeight: '700', marginBottom: 6, paddingHorizontal: 12 },
   sheetRow: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingVertical: 13, paddingHorizontal: 12, borderRadius: 12,
+    paddingVertical: 11, paddingHorizontal: 12, borderRadius: 12,
   },
   sheetRowOn: { backgroundColor: 'rgba(255,69,58,0.16)' },
   sheetText: { color: '#fff', fontSize: 16, fontWeight: '600' },
