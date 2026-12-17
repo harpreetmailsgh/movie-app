@@ -15,7 +15,7 @@ appId: com.harpreetmails.moviedeck
 # Maestro cannot see it; the 27a screenshot shows it.
 - takeScreenshot: 27a-watchlist-guide-tabs
 - tapOn: "Tiles view"
-- tapOn: "The Dark Knight"
+- tapOn: ".*The Dark Knight.*"
 - extendedWaitUntil:
     visible: "Watch trailer"
     timeout: 15000
