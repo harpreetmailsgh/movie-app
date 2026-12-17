@@ -206,7 +206,6 @@ jobs:
       EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
       EXPO_PUBLIC_TMDB_API_KEY: ${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}
       EXPO_PUBLIC_GEMINI_API_KEY: ${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}
-      EXPO_PUBLIC_BUZZ_FIXTURE: real
     steps:
       - uses: actions/checkout@v4
         with:
@@ -219,7 +218,7 @@ jobs:
       - name: Runner-only config (same as build 9) and checks
         run: |
           node -e "const fs=require('fs');const a=JSON.parse(fs.readFileSync('app.json'));a.expo.version='1.6.34';a.expo.runtimeVersion='1.6.33';a.expo.ios.buildNumber='9';fs.writeFileSync('app.json',JSON.stringify(a,null,2))"
-          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_BUZZ_FIXTURE=real\n' "$EXPO_PUBLIC_SUPABASE_URL" "$EXPO_PUBLIC_SUPABASE_ANON_KEY" "$EXPO_PUBLIC_TMDB_API_KEY" "$EXPO_PUBLIC_GEMINI_API_KEY" > .env.production
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\n' "$EXPO_PUBLIC_SUPABASE_URL" "$EXPO_PUBLIC_SUPABASE_ANON_KEY" "$EXPO_PUBLIC_TMDB_API_KEY" "$EXPO_PUBLIC_GEMINI_API_KEY" > .env.production
           cp .env.production .env
           grep -c EXPO_PUBLIC .env
           npx expo config --type public --json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const c=JSON.parse(s);console.log('runtime',c.runtimeVersion);if(c.runtimeVersion!=='1.6.33')process.exit(1)})"
@@ -227,7 +226,7 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
-          npx -y eas-cli@latest update --branch discover-test --platform ios --non-interactive --json --message "Add by title, creator channel row in the video view, full-width Watch trailer on cards" > upd.json || { cat upd.json; exit 1; }
+          npx -y eas-cli@latest update --branch discover-test --platform ios --non-interactive --json --message "Live server: real Fresh finds, Finding movies on Save all, Mystery/Family/Suspense" > upd.json || { cat upd.json; exit 1; }
           node -e "const u=require('./upd.json');for(const x of (Array.isArray(u)?u:[u]))console.log('UPDATE',x.id,x.group,x.branch,x.runtimeVersion,x.platform,x.message)"
           grep -q discover-test upd.json && ! grep -qi '"production"' upd.json
       - name: Bundle has the real videos
