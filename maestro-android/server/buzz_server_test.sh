@@ -144,7 +144,7 @@ check "unknown genre still refused by the table" "$(sql "insert into buzz_videos
 R=$(call "$ANON" '{"action":"weekly","genre":"time_travel"}' "$CRON"); echo "  weekly time travel with no YouTube key: $R"
 echo "$R" | jq -e '.ok==true' >/dev/null && ok "weekly job accepts time_travel" || bad "weekly time_travel" "$R"
 for g in mystery family suspense; do
-  check "$g genre accepted by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fake_$g','https://youtube.com/shorts/fake_$g','short','$g','$g test') returning genre")" "$g"
+  check "$g genre accepted by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('$(printf 'fk%-9.9s' "$g" | tr ' ' 0)','https://youtube.com/shorts/x$g','short','$g','$g test') returning genre")" "$g"
   R=$(call "$ANON" "{\"action\":\"weekly\",\"genre\":\"$g\"}" "$CRON")
   echo "$R" | jq -e '.ok==true' >/dev/null && ok "weekly job accepts $g" || bad "weekly $g" "$R"
 done
