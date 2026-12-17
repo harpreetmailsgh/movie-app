@@ -1,0 +1,28 @@
+Running on iPhone 16e - iOS 26.2 - 9BCEBB3C-0C28-41F3-AB47-A863C2F4A483
+ > Flow 03-watchlist-views
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Assert that ".*12 Angry Men.*" is visible... COMPLETED
+Assert that ".*The Dark Knight.*" is visible... COMPLETED
+Assert that ".*The Godfather.*" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 03a-tiles... COMPLETED
+Scrolling DOWN until ".*The Shawshank Redemption.*" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that ".*12 Angry Men.*" is visible... COMPLETED
+Assert that ".*The Godfather Part II.*" is visible... COMPLETED
+Scrolling DOWN until ".*The Shawshank Redemption.*" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... COMPLETED
+Take screenshot 03b-list... COMPLETED
+Tap on "Cards view"... COMPLETED
+Assert that ".*The Shawshank Redemption.*" is visible... COMPLETED
+Take screenshot 03c-cards... COMPLETED

@@ -1,0 +1,5 @@
+20-discover-buzz-around: PASS (358s)
+23-discover-genres: PASS (276s)
+24-discover-play: PASS (239s)
+27-ui-refresh: PASS (239s)
+03-watchlist-views: PASS (228s)
