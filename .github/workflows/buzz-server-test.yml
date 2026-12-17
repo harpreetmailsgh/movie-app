@@ -24,7 +24,8 @@ jobs:
           mkdir -p /tmp/sb && cd /tmp/sb && supabase --version && (supabase init 2>&1 | tail -3); ls -R supabase | head
           for c in supabase/config.toml supabase/config.jsonc; do [ -f $c ] && sed -i -E 's/("?enable_anonymous_sign_ins"?[ ]*[=:][ ]*)false/\1true/' $c && grep -n 'enable_anonymous' $c; done
           mkdir -p supabase/functions
-          cp -r "$GITHUB_WORKSPACE/supabase/functions/buzz-around" supabase/functions/
+          cp -r "$GITHUB_WORKSPACE/supabase/functions/buzz-around" "$GITHUB_WORKSPACE/supabase/functions/trending-push" supabase/functions/
+          sed -i 's#"https://exp.host/--/api/v2/push/send"#"http://expostub:9999/push"#' supabase/functions/trending-push/index.ts
           # Test copy only: pushes go to a local stand-in for Expo, and the
           # movie check uses the live movie finder (not deployed locally).
           python3 - <<'PY'
@@ -48,15 +49,33 @@ jobs:
           psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$GITHUB_WORKSPACE/supabase/migrations/trending_push.sql" 2>&1 | tail -3
           echo "--- buzz_around.sql (first run)"; psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$GITHUB_WORKSPACE/supabase/migrations/buzz_around.sql" 2>&1 | tail -5
           echo "--- buzz_around.sql (second run, must also work)"; psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$GITHUB_WORKSPACE/supabase/migrations/buzz_around.sql" 2>&1 | tail -5
+          echo "--- weekly_push.sql (twice)"; for i in 1 2; do psql "$DB_URL" -v ON_ERROR_STOP=1 -q -f "$GITHUB_WORKSPACE/supabase/migrations/weekly_push.sql" 2>&1 | tail -5; done
       - name: Serve the function and run the checks
         run: |
           cd /tmp/sb; set -a; . ./status.env; set +a
-          printf 'TMDB_API_KEY=%s\nTITLES_URL=%s\nTITLES_KEY=%s\nBUZZ_CRON_SECRET=local-test-secret\n' \
+          printf 'TMDB_API_KEY=%s\nTITLES_URL=%s\nTITLES_KEY=%s\nBUZZ_USER_PUSH=on\n' \
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" > fn.env
-          (supabase functions serve buzz-around --env-file fn.env > /tmp/serve.log 2>&1 &)
+          (supabase functions serve buzz-around --no-verify-jwt --env-file fn.env > /tmp/serve.log 2>&1 &)
           for i in $(seq 1 60); do curl -s -o /dev/null -X OPTIONS "$API_URL/functions/v1/buzz-around" && break; sleep 2; done; sleep 5
-          API="$API_URL" ANON="$ANON_KEY" SERVICE="$SERVICE_ROLE_KEY" DB="$DB_URL" OUT=/tmp/out CRON=local-test-secret \
+          API="$API_URL" ANON="$ANON_KEY" SERVICE="$SERVICE_ROLE_KEY" DB="$DB_URL" OUT=/tmp/out \
             FN="$API_URL/functions/v1/buzz-around" bash "$GITHUB_WORKSPACE/maestro-android/server/buzz_server_test.sh"
+      - name: Again with user pushes off (the live default)
+        run: |
+          cd /tmp/sb; set -a; . ./status.env; set +a
+          pkill -f "functions serve" || true; sleep 5
+          grep -v BUZZ_USER_PUSH fn.env > fn-off.env
+          (supabase functions serve buzz-around --no-verify-jwt --env-file fn-off.env > /tmp/serve-off.log 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null -X OPTIONS "$API_URL/functions/v1/buzz-around" && break; sleep 2; done; sleep 5
+          API="$API_URL" ANON="$ANON_KEY" DB="$DB_URL" OUT=/tmp/out \
+            FN="$API_URL/functions/v1/buzz-around" bash "$GITHUB_WORKSPACE/maestro-android/server/buzz_push_off_test.sh"
+      - name: Friday 5 PM notification (trending-push)
+        run: |
+          cd /tmp/sb; set -a; . ./status.env; set +a
+          pkill -f "functions serve" || true; sleep 5
+          (supabase functions serve --env-file fn-off.env > /tmp/serve-tp.log 2>&1 &)
+          for i in $(seq 1 60); do curl -s -o /dev/null -X OPTIONS "$API_URL/functions/v1/trending-push" && break; sleep 2; done; sleep 5
+          API="$API_URL" ANON="$ANON_KEY" DB="$DB_URL" OUT=/tmp/out \
+            FN="$API_URL/functions/v1/trending-push" bash "$GITHUB_WORKSPACE/maestro-android/server/weekly_push_test.sh"
       - name: Function log
         if: always()
-        run: tail -60 /tmp/serve.log || true
+        run: tail -60 /tmp/serve.log || true; tail -30 /tmp/serve-off.log || true; tail -30 /tmp/serve-tp.log || true

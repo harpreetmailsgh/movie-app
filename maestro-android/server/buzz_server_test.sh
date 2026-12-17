@@ -17,6 +17,9 @@ token() {
     --data "{\"email\":\"$1\",\"password\":\"Test-pass-123\"}" | jq -r .access_token
 }
 pushes() { [ -f "$OUT/pushes.jsonl" ] && wc -l < "$OUT/pushes.jsonl" | tr -d ' ' || echo 0; }
+# The cron secret is made inside Vault by the migration; read it here only
+# on this throwaway database, never printed.
+CRON=$(sql "select decrypted_secret from vault.decrypted_secrets where name='buzz_cron_secret'")
 
 ADMIN_ID=$(mkuser aitbconsulting@gmail.com); USER_ID=$(mkuser viewer@example.test); USER2_ID=$(mkuser viewer2@example.test)
 ADMIN=$(token aitbconsulting@gmail.com); USER=$(token viewer@example.test)
@@ -95,18 +98,13 @@ echo "== Weekly summary"
 check "summary without the secret is refused" "$(call "$ANON" '{"action":"summary"}' | jq -r .error)" "forbidden"
 check "summary with a wrong secret is refused" "$(call "$ANON" '{"action":"summary"}' wrong | jq -r .error)" "forbidden"
 sql "insert into buzz_runs (genre, added, removed, failed) values ('horror',2,1,0)"
+sql "delete from buzz_pushes"
 before=$(pushes)
-R=$(call "$ANON" '{"action":"summary"}' "$CRON"); echo "  summary (limit already used today): $R"
+R=$(call "$ANON" '{"action":"summary"}' "$CRON"); echo "  summary: $R"
 check "admin gets the weekly summary" "$(echo "$R" | jq -r .adminSent)" "1"
-check "users skipped: today's push already went" "$(echo "$R" | jq -r '"\(.usersSent),\(.usersCapped)"')" "0,true"
+check "summary reaches the admin's device only" "$(tail -1 "$OUT/pushes.jsonl" | jq -r '[.[].to]|join(",")')" "ExponentPushToken[admin-test]"
+check "summary sends users nothing (they hear on Friday 5 PM)" "$(( $(pushes) - before )),$(sql "select count(*) from buzz_pushes")" "1,0"
 echo "  admin summary text: $(tail -1 "$OUT/pushes.jsonl" | jq -r '.[0].title + " / " + .[0].body')"
-sql "delete from buzz_pushes"; sql "insert into buzz_runs (genre, added, removed, failed) values ('comedy',3,0,1)"
-R=$(call "$ANON" '{"action":"summary"}' "$CRON"); echo "  summary next day: $R"
-check "users get one push when the week added videos" "$(echo "$R" | jq -r '"\(.usersSent),\(.usersCapped)"')" "3,false"
-echo "  user push text: $(tail -1 "$OUT/pushes.jsonl" | jq -r '.[0].title + " / " + .[0].body')"
-sql "delete from buzz_pushes"; sql "insert into buzz_runs (genre, added, removed, failed) values ('action',0,0,0)"
-R=$(call "$ANON" '{"action":"summary"}' "$CRON"); echo "  summary with nothing added: $R"
-check "no user push when nothing was added" "$(echo "$R" | jq -r .usersSent)" "0"
 R=$(call "$ANON" '{"action":"weekly","genre":"horror"}' "$CRON"); echo "  weekly with no YouTube key: $R"
 echo "$R" | jq -e '.ok==true and (.failed>=0)' >/dev/null && ok "weekly job without a YouTube key ends cleanly" || bad "weekly without key" "$R"
 
@@ -120,6 +118,14 @@ check "long video still shows" "$(curl -s "$API/rest/v1/buzz_videos?select=id&id
 echo "== Schedules"
 echo "  $(sql "select string_agg(jobname||' '||schedule, '; ' order by jobname) from cron.job where jobname like 'buzz%'")"
 check "9 Buzz schedules exist (daily score, 7 genres, summary)" "$(sql "select count(*) from cron.job where jobname like 'buzz%'")" "9"
+check "7 genre runs on Thursday night Toronto (Fri 02:00-03:00 UTC)" "$(sql "select count(*) from cron.job where jobname like 'buzz-weekly-%' and jobname <> 'buzz-weekly-summary' and schedule ~ '^[0-9]+ [23] \* \* 5$'")" "7"
+check "admin summary Friday 14:00 UTC" "$(sql "select schedule from cron.job where jobname='buzz-weekly-summary'")" "0 14 * * 5"
+check "one cron secret in Vault after running the SQL twice" "$(sql "select count(*) from vault.secrets where name='buzz_cron_secret'")" "1"
+check "cron secret is long and random" "$(sql "select length(decrypted_secret) from vault.decrypted_secrets where name='buzz_cron_secret'")" "64"
+check "secret is not written in any schedule" "$(sql "select count(*) from cron.job c, vault.decrypted_secrets v where v.name='buzz_cron_secret' and position(v.decrypted_secret in c.command) > 0")" "0"
+check "schedules send the Vault secret" "$(sql "select (public.buzz_cron_headers()->>'x-buzz-cron') = decrypted_secret from vault.decrypted_secrets where name='buzz_cron_secret'")" "t"
+check "app users can't read the cron headers" "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/rpc/buzz_cron_headers" -H "apikey: $ANON" -H "Authorization: Bearer $USER" -H "Content-Type: application/json" --data '{}')" "404"
+check "app users can't test cron secrets" "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/rpc/buzz_cron_ok" -H "apikey: $ANON" -H "Authorization: Bearer $USER" -H "Content-Type: application/json" --data '{"p_secret":"x"}')" "404"
 check "time travel genre accepted by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fakeTimeTr1','https://youtube.com/shorts/fakeTimeTr1','short','time_travel','Time travel test') returning genre")" "time_travel"
 check "unknown genre still refused by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fakeWestern','https://youtube.com/shorts/fakeWestern','short','western','x') returning genre" 2>/dev/null || echo refused)" "refused"
 R=$(call "$ANON" '{"action":"weekly","genre":"time_travel"}' "$CRON"); echo "  weekly time travel with no YouTube key: $R"
