@@ -1,7 +1,5 @@
 20-discover-buzz-around
-21-discover-refresh
-22-buzz-admin-card
 23-discover-genres
 24-discover-play
-25-buzz-admin-no
-26-discover-save-no-movies
+27-ui-refresh
+03-watchlist-views

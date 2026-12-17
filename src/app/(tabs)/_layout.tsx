@@ -1,18 +1,18 @@
 import React from 'react';
-import { Text, View } from 'react-native';
+import type { ColorValue } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Tabs, router } from 'expo-router';
 import GlossTabBar from '../../components/GlossTabBar';
 
-function Emoji({ children }: { children: string }) {
-  return <Text style={{ fontSize: 22 }}>{children}</Text>;
-}
+type IconName = React.ComponentProps<typeof MaterialCommunityIcons>['name'];
 
-function PlusIcon() {
-  return (
-    <View style={{ height: 28, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ color: '#fff', fontSize: 30, fontWeight: '500', lineHeight: 30 }}>+</Text>
-    </View>
-  );
+// Cinema-style line icons (Harpreet's pick, Dec 17). Colour comes from the
+// tab bar: #F09595 on the selected tab's red pill, grey otherwise.
+function tabIcon(name: IconName) {
+  function TabIcon({ color }: { color: ColorValue }) {
+    return <MaterialCommunityIcons name={name} size={24} color={color} />;
+  }
+  return TabIcon;
 }
 
 export default function TabsLayout() {
@@ -24,24 +24,24 @@ export default function TabsLayout() {
         headerTintColor: '#fff',
         headerTitleStyle: { fontWeight: '700' },
         tabBarStyle: { backgroundColor: '#000', borderTopColor: '#222' },
-        tabBarActiveTintColor: '#fff',
-        tabBarInactiveTintColor: '#8e8e93',
+        tabBarActiveTintColor: '#F09595',
+        tabBarInactiveTintColor: '#B3B3B3',
       }}
       tabBar={(props) => <GlossTabBar {...props} />}
     >
       <Tabs.Screen
         name="index"
-        options={{ title: 'Watchlist', tabBarIcon: () => <Emoji>🔖</Emoji> }}
+        options={{ title: 'Watchlist', tabBarIcon: tabIcon('movie-open-outline') }}
       />
       <Tabs.Screen
         name="discover"
-        options={{ title: 'Discover', tabBarIcon: () => <Emoji>🔥</Emoji> }}
+        options={{ title: 'Discover', tabBarIcon: tabIcon('creation') }}
       />
       <Tabs.Screen
         name="add"
         options={{
           title: 'Add Movie',
-          tabBarIcon: () => <PlusIcon />,
+          tabBarIcon: tabIcon('clipboard-plus-outline'),
         }}
         listeners={{
           tabPress: (e) => {
@@ -52,11 +52,11 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="seen"
-        options={{ title: 'Seen', tabBarIcon: () => <Emoji>👁️</Emoji> }}
+        options={{ title: 'Seen', tabBarIcon: tabIcon('ticket-outline') }}
       />
       <Tabs.Screen
         name="settings"
-        options={{ title: 'Settings', tabBarIcon: () => <Emoji>⚙️</Emoji> }}
+        options={{ title: 'Settings', tabBarIcon: tabIcon('tune-variant') }}
       />
     </Tabs>
   );

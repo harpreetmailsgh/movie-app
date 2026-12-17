@@ -6,13 +6,13 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Tiles view"
 - tapOn: "The Dark Knight"
 - extendedWaitUntil:
-    visible: "Trailer ▶"
+    visible: "Watch trailer"
     timeout: 15000
-- assertVisible: "Trash"
+- assertVisible: "Remove"
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 04a-details
-- tapOn: "Trailer ▶"
+- tapOn: "Watch trailer"
 - extendedWaitUntil:
     visible: "(✕ Done|We couldn't find a trailer.*)"
     timeout: 30000
@@ -22,14 +22,11 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 04b-trailer
 - tapOn: "✕ Done"
 - extendedWaitUntil:
-    visible: "Trailer ▶"
+    visible: "Watch trailer"
     timeout: 10000
-- tapOn:
-    text: "Seen"
-    rightOf:
-      text: "Trailer ▶"
+- tapOn: "Mark as seen"
 - extendedWaitUntil:
-    notVisible: "Trailer ▶"
+    notVisible: "Watch trailer"
     timeout: 10000
 - assertNotVisible: "The Dark Knight"
 - runFlow: ../shared/tab-seen.yaml

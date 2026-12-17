@@ -8,7 +8,6 @@ import {
   View,
 } from 'react-native';
 import type { ColorValue } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
 import type { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs/types';
 
 type DescriptorOptions = BottomTabBarProps['descriptors'][string]['options'];
@@ -34,9 +33,8 @@ function getLabel(
 
 /**
  * Custom tab bar for the (tabs) navigator: replicates the stock look exactly
- * (black bar, #222 top border, emoji icons, labels) and adds a static glossy
- * glass pill behind the focused tab that springs to the newly selected tab.
- * The pill has no looping animation — it just sits there, glossy.
+ * (black bar, #222 top border, icons, labels) and adds a dark red pill
+ * behind the focused tab that springs to the newly selected tab.
  */
 export default function GlossTabBar({ state, descriptors, navigation, insets }: BottomTabBarProps) {
   const [layouts, setLayouts] = useState<Record<string, { x: number; width: number }>>({});
@@ -166,15 +164,7 @@ export default function GlossTabBar({ state, descriptors, navigation, insets }: 
             },
           ]}
         >
-          {/* Diagonal frosted-glass sheen — strengthened so the pill pops
-              against the black bar. Static: no animation. */}
-          <LinearGradient
-            colors={['rgba(255,255,255,0.38)', 'rgba(255,255,255,0.06)']}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={StyleSheet.absoluteFill}
-          />
-        </Animated.View>
+</Animated.View>
 
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
@@ -196,8 +186,8 @@ export default function GlossTabBar({ state, descriptors, navigation, insets }: 
               onLayout={handleItemLayout(route.key)}
               style={styles.item}
             >
-              {options.tabBarIcon?.({ focused, color, size: 22 })}
-              <Text style={[styles.label, { color }]}>{label}</Text>
+              {options.tabBarIcon?.({ focused, color, size: 24 })}
+              <Text style={[styles.label, { color }, focused && styles.labelFocused]}>{label}</Text>
             </Pressable>
           );
         })}
@@ -226,15 +216,19 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 10,
   },
+  labelFocused: {
+    fontWeight: '600',
+  },
   pill: {
     position: 'absolute',
     left: 0,
     top: (BAR_CONTENT_HEIGHT - PILL_HEIGHT) / 2,
     height: PILL_HEIGHT,
     borderRadius: PILL_HEIGHT / 2,
-    backgroundColor: 'rgba(255,255,255,0.22)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.30)',
+    // Dark red pill behind the selected tab (Harpreet's pick, Dec 17).
+    backgroundColor: '#501313',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(240,149,149,0.35)',
     overflow: 'hidden',
   },
 });

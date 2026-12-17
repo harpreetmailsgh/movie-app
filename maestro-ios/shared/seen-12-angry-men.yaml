@@ -4,12 +4,9 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Tiles view"
 - tapOn: "12 Angry Men"
 - extendedWaitUntil:
-    visible: "Trailer ▶"
+    visible: "Watch trailer"
     timeout: 15000
-- tapOn:
-    text: "Seen"
-    rightOf:
-      text: "Trailer ▶"
+- tapOn: "Mark as seen"
 - extendedWaitUntil:
-    notVisible: "Trailer ▶"
+    notVisible: "Watch trailer"
     timeout: 10000

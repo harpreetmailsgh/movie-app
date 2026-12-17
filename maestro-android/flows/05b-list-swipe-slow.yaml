@@ -14,7 +14,7 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 05b-1-after-slow-swipe
-- assertNotVisible: "Trailer ▶"
+- assertNotVisible: "Watch trailer"
 - assertVisible: "✓ Seen"
 - tapOn: "✓ Seen"
 - extendedWaitUntil:

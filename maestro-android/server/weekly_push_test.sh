@@ -20,7 +20,7 @@ check "both calls are the same request" "$(sql "select count(distinct command) f
 check "15 titles stored (5 per case), after running the SQL twice" "$(sql "select string_agg(scenario||':'||n, ',' order by scenario) from (select scenario, count(*) n from push_titles group by 1) x")" "both:5,fresh:5,trending:5"
 check "titles stored exactly as approved" "$(title both 3)" "🛋 Couch plans? We've got you"
 check "app users can't read the titles table" "$(curl -s "$API/rest/v1/push_titles?select=title" -H "apikey: $ANON" -H "Authorization: Bearer $ANON" | jq -r 'if type=="array" then length else "err" end')" "0"
-check "app users can't move the title counter" "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/rpc/next_push_title" -H "apikey: $ANON" -H "Authorization: Bearer $ANON" -H "Content-Type: application/json" --data '{"p_scenario":"both"}')" "404"
+check "app users can't move the title counter" "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/rpc/next_push_title" -H "apikey: $ANON" -H "Authorization: Bearer $ANON" -H "Content-Type: application/json" --data '{"p_scenario":"both"}')" "403"
 
 echo "== Only the 5 PM Toronto call sends"
 H=$(TZ=America/Toronto date +%H)
