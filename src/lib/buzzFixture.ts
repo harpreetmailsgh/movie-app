@@ -205,7 +205,8 @@ export async function fixtureFindMovies(
 ): Promise<{ ok: true; movies: BuzzMovie[] } | { ok: false; reason: 'no_movies' | 'failed' }> {
   // TestFlight's real videos have no server row to read: use the app's usual import.
   if (isRealFixture()) return { ok: false, reason: 'failed' };
-  await new Promise((r) => setTimeout(r, 1500));
+  // Long enough for the iOS test tool to see "Finding movies…" (it is slow to read the screen).
+  await new Promise((r) => setTimeout(r, 5000));
   const movies = FIND_LISTS[video.genre] ?? [];
   return movies.length > 0 ? { ok: true, movies } : { ok: false, reason: 'no_movies' };
 }
