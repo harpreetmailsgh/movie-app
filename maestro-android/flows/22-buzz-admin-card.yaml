@@ -15,7 +15,16 @@ appId: com.harpreetmails.moviedeck
 - extendedWaitUntil:
     visible: "Handpicked videos"
     timeout: 10000
-- assertVisible: "Comedy \\(0 of 10\\)"
+# The Pull Fresh finds card sits above the list, so scroll down to it.
+- scrollUntilVisible:
+    element: "Comedy \\(0 of 10\\)"
+    direction: DOWN
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: "buzz-admin-link"
+    direction: UP
+    timeout: 15000
 - takeScreenshot: 22a-admin-panel
 - tapOn:
     id: "buzz-admin-link"
