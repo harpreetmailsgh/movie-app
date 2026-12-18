@@ -350,3 +350,11 @@ export async function fixtureAddHandpicked(
   });
   return { ok: true, id: `added-${ytId}`, title, movies: 0 };
 }
+
+/** Test builds: a manual Fresh finds pull "adds" 2 videos after a short wait (nothing changes). */
+export async function fixturePullFreshFinds(
+  _genre: BuzzGenre,
+): Promise<{ ok: true; added: number; removed: number }> {
+  await new Promise((r) => setTimeout(r, 1500));
+  return { ok: true, added: 2, removed: 0 };
+}

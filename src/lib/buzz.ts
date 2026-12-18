@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase } from './supabase';
 import {
-  fixtureAddHandpicked, fixtureBuzzVideos, fixtureFindMovies, fixtureRemoveHandpicked, isBuzzFixture,
+  fixtureAddHandpicked, fixtureBuzzVideos, fixtureFindMovies, fixturePullFreshFinds, fixtureRemoveHandpicked, isBuzzFixture,
 } from './buzzFixture';
 import type { Movie } from './types';
 
@@ -236,6 +236,33 @@ export async function addHandpicked(youtubeUrl: string, genre: BuzzGenre): Promi
     return { ok: true, id: d.id, title: d.title ?? '', movies: d.movies ?? 0 };
   } catch {
     return { ok: false, message: 'The server couldn\'t add this video. Please try again.' };
+  }
+}
+
+export type PullResult =
+  | { ok: true; added: number; removed: number }
+  | { ok: false; message: string };
+
+/**
+ * Admin only: runs the weekly Fresh finds search for one genre now (same
+ * search and title rule, fills the genre up to 20). The server checks the
+ * admin. "All genres" calls this once per genre, one after another, so each
+ * call stays inside the server's time limit.
+ */
+export async function pullFreshFinds(genre: BuzzGenre): Promise<PullResult> {
+  if (isBuzzFixture()) return fixturePullFreshFinds(genre);
+  const sb = getSupabase();
+  if (!sb) return { ok: false, message: 'The app isn\'t connected to the server.' };
+  try {
+    const { data, error } = await sb.functions.invoke('buzz-around', { body: { action: 'pull', genre } });
+    const d = (data ?? {}) as { ok?: boolean; added?: number; removed?: number; failed?: number; error?: string };
+    if (error || !d.ok) {
+      return { ok: false, message: d.error === 'not_admin' ? ADD_ERRORS.not_admin : 'The pull didn\'t finish. Please try again.' };
+    }
+    if ((d.failed ?? 0) > 0 && (d.added ?? 0) === 0) return { ok: false, message: 'YouTube didn\'t answer. Please try again later.' };
+    return { ok: true, added: d.added ?? 0, removed: d.removed ?? 0 };
+  } catch {
+    return { ok: false, message: 'The pull didn\'t finish. Please try again.' };
   }
 }
 
