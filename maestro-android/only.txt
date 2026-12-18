@@ -1,4 +1,2 @@
-20-discover-buzz-around
-23-discover-genres
-24-discover-play
-26-discover-save-no-movies
+22-buzz-admin-card
+28-buzz-admin-pull

@@ -50,6 +50,10 @@
 //    the app's import), the list is kept on the row, and every later tap is
 //    instant. Runs Gemini at most once per video.
 //
+//  { "action": "pull", "genre": "<genre>" }
+//    Admin only: the Pull Fresh finds button. The weekly job for one genre,
+//    run now (same search, title rule and limits).
+//
 //  { "action": "add", "youtubeUrl": "...", "genre": "<genre>" }
 //    Handpicked add from the app's admin panel (no movie check: the list is
 //    found on the first Save all tap, like Fresh finds). Only for the admin account
@@ -165,7 +169,7 @@ const MAX_PER_CHANNEL_PER_GENRE = 2;
 const MAX_PER_CHANNEL_OVERALL = 3;
 const MIN_VIEWS = 1_000;
 const POSTED_WITHIN_DAYS = 60;
-const WEEKLY_TURNOVER = 5;
+const WEEKLY_TURNOVER = 10; // Harpreet, Dec 18: "Make that 10"
 const PROTECT_NEW_DAYS = 14;
 const HANDPICKED_DAYS = 10;
 const SKIP_TITLE = /\b(reacts?|reaction|recap|ending explained|explained|spoilers?|trailer)\b/i;
@@ -922,6 +926,18 @@ async function runMovies(body: { videoId?: unknown }, env: Env) {
   return { ok: true, movies: check.movies };
 }
 
+/**
+ * Admin Pull Fresh finds button (Harpreet, Dec 18): the weekly job for one
+ * genre, run now. Admin only, checked from the caller's sign-in token. The
+ * app pulls "All genres" one genre per call, to stay inside the time limit.
+ */
+async function runPull(req: Request, body: { genre?: unknown }, env: Env) {
+  if (!(await isAdminCaller(req, env))) return { ok: false, error: "not_admin" };
+  const genre = String(body.genre ?? "") as BuzzGenre;
+  if (!GENRES.includes(genre)) return { ok: false, error: "bad_genre" };
+  return { ok: true, ...(await runWeekly(genre, env)) };
+}
+
 async function runNotify(req: Request, body: { videoId?: unknown }, env: Env) {
   if (!(await isAdminCaller(req, env))) return { ok: false, error: "not_admin" };
   const sb = createClient(env.supabaseUrl, env.serviceKey);
@@ -947,6 +963,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     if (body.action === "notify") return jsonResponse(await runNotify(req, body, env));
     if (body.action === "remove") return jsonResponse(await runRemove(req, body, env));
     if (body.action === "movies") return jsonResponse(await runMovies(body, env));
+    if (body.action === "pull") return jsonResponse(await runPull(req, body, env));
     // Weekly and summary only for the scheduled calls.
     // The secret lives only in the database's Vault (made there, never
     // typed anywhere); the cron jobs read it from Vault and this checks it.

@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import BuzzAdminCard from '../components/BuzzAdminCard';
+import BuzzPullCard from '../components/BuzzPullCard';
 import {
   BUZZ_GENRES, BuzzVideo, HANDPICKED_LIMIT, fetchBuzzVideos, handpickedDaysLeft, removeHandpicked,
 } from '../lib/buzz';
@@ -12,7 +13,8 @@ import {
 /**
  * Discover admin (admin account only; the server checks it again):
  * paste a YouTube link to add it to Handpicked, and see or delete the
- * handpicked videos of each genre (up to 10 per genre, each for 10 days).
+ * handpicked videos of each genre (up to 10 per genre, each for 10 days),
+ * and pull Fresh finds now for one genre or all of them.
  */
 export default function BuzzAdminScreen() {
   const [link, setLink] = useState('');
@@ -83,6 +85,8 @@ export default function BuzzAdminScreen() {
             onClear={() => { setLink(''); setCardKey((k) => k + 1); }}
           />
         )}
+
+        <BuzzPullCard onPulled={() => { void load(); }} />
 
         <Text style={styles.sectionTitle}>Handpicked videos</Text>
         {videos === null ? (

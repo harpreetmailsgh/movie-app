@@ -1,0 +1,32 @@
+# T28 Admin panel: Pull Fresh finds. Pick one genre and pull; then pick
+# All genres and pull (one genre at a time, with progress).
+# (Test builds: each genre "adds" 2 videos and nothing changes.)
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 15000
+- tapOn: "Admin"
+- extendedWaitUntil:
+    visible: "Handpicked videos"
+    timeout: 10000
+- assertVisible: "Runs the Thursday night search now and fills the genre up to 20 videos\\."
+- takeScreenshot: 28a-pull-card
+- tapOn: "Pull genre Horror"
+- tapOn: "Pull Fresh finds now"
+- extendedWaitUntil:
+    visible: "Added 2 videos to Horror\\."
+    timeout: 15000
+- takeScreenshot: 28b-pulled-one
+- tapOn: "Pull genre All genres"
+- tapOn: "Pull Fresh finds now"
+- extendedWaitUntil:
+    visible: "Pulling .* \\(\\d+ of 10\\)…"
+    timeout: 10000
+- takeScreenshot: 28c-pulling-all
+- extendedWaitUntil:
+    visible: "Added 20 videos across all genres\\."
+    timeout: 60000
+- takeScreenshot: 28d-pulled-all
