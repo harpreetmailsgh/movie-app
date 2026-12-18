@@ -121,6 +121,15 @@ echo "  admin summary text: $(tail -1 "$OUT/pushes.jsonl" | jq -r '.[0].title + 
 R=$(call "$ANON" '{"action":"weekly","genre":"horror"}' "$CRON"); echo "  weekly with no YouTube key: $R"
 echo "$R" | jq -e '.ok==true and (.failed>=0)' >/dev/null && ok "weekly job without a YouTube key ends cleanly" || bad "weekly without key" "$R"
 
+echo "== Admin Pull Fresh finds button"
+check "normal user can't pull" "$(call "$USER" '{"action":"pull","genre":"horror"}' | jq -r .error)" "not_admin"
+check "signed-out caller can't pull" "$(call "$ANON" '{"action":"pull","genre":"horror"}' | jq -r .error)" "not_admin"
+check "admin pull with unknown genre refused" "$(call "$ADMIN" '{"action":"pull","genre":"western"}' | jq -r .error)" "bad_genre"
+RUNS0=$(sql "select count(*) from buzz_runs where genre='comedy'")
+R=$(call "$ADMIN" '{"action":"pull","genre":"comedy"}'); echo "  admin pull comedy (no YouTube key): $R"
+check "admin pull runs the weekly search for that genre" "$(echo "$R" | jq -r '"\(.ok),\(.genre)"')" "true,comedy"
+check "admin pull is logged like a weekly run" "$(sql "select count(*) from buzz_runs where genre='comedy'")" "$((RUNS0 + 1))"
+
 echo "== Handpicked expiry after 10 days"
 sql "update buzz_videos set expires_at = now() - interval '1 minute' where id='$SHORT_ID'"
 check "expired video hidden from users right away" "$(curl -s "$API/rest/v1/buzz_videos?select=id&id=eq.$SHORT_ID" -H "apikey: $ANON" -H "Authorization: Bearer $USER" | jq -r length)" "0"
