@@ -148,6 +148,15 @@ check "secret is not written in any schedule" "$(sql "select count(*) from cron.
 check "schedules send the Vault secret" "$(sql "select (public.buzz_cron_headers()->>'x-buzz-cron') = decrypted_secret from vault.decrypted_secrets where name='buzz_cron_secret'")" "t"
 check "app users can't read the cron headers" "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/rpc/buzz_cron_headers" -H "apikey: $ANON" -H "Authorization: Bearer $USER" -H "Content-Type: application/json" --data '{}')" "403"
 check "app users can't test cron secrets" "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/rpc/buzz_cron_ok" -H "apikey: $ANON" -H "Authorization: Bearer $USER" -H "Content-Type: application/json" --data '{"p_secret":"x"}')" "403"
+rpc_code() { curl -s -o /dev/null -w '%{http_code}' -X POST "$API/rest/v1/rpc/$2" -H "apikey: $ANON" -H "Authorization: Bearer $1" -H "Content-Type: application/json" --data "$3"; }
+check "signed-out caller can't run the score refresh" "$(rpc_code "$ANON" refresh_buzz_scores '{}')" "401"
+check "signed-in user can't run the score refresh" "$(rpc_code "$USER" refresh_buzz_scores '{}')" "403"
+check "signed-out caller can't record a save or play" "$(rpc_code "$ANON" record_buzz_event "{\"p_video_id\":\"$LONG_ID\",\"p_kind\":\"play\"}")" "401"
+C=$(rpc_code "$USER" record_buzz_event "{\"p_video_id\":\"$LONG_ID\",\"p_kind\":\"play\"}")
+check "signed-in user can still record a play" "$(case $C in 200|204) echo ok;; *) echo "$C";; esac)" "ok"
+check "the play is on record" "$(sql "select count(*) > 0 from buzz_events where video_id='$LONG_ID' and kind='play'")" "t"
+psql "$DB" -v ON_ERROR_STOP=1 -q -f "$(dirname "$0")/../../supabase/migrations/buzz_lockdown.sql" && ok "buzz_lockdown.sql runs on top (twice)" && psql "$DB" -v ON_ERROR_STOP=1 -q -f "$(dirname "$0")/../../supabase/migrations/buzz_lockdown.sql"
+check "is_buzz_admin still answers signed-out callers (false)" "$(curl -s -X POST "$API/rest/v1/rpc/is_buzz_admin" -H "apikey: $ANON" -H "Authorization: Bearer $ANON" -H "Content-Type: application/json" --data '{}')" "false"
 check "time travel genre accepted by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fakeTimeTr1','https://youtube.com/shorts/fakeTimeTr1','short','time_travel','Time travel test') returning genre")" "time_travel"
 check "unknown genre still refused by the table" "$(sql "insert into buzz_videos (youtube_id, youtube_url, format, genre, title) values ('fakeWestern','https://youtube.com/shorts/fakeWestern','short','western','x') returning genre" 2>/dev/null || echo refused)" "refused"
 R=$(call "$ANON" '{"action":"weekly","genre":"time_travel"}' "$CRON"); echo "  weekly time travel with no YouTube key: $R"
