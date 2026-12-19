@@ -198,7 +198,9 @@ begin
 end;
 $$;
 revoke all on function public.record_buzz_event(uuid, text) from public;
-grant execute on function public.record_buzz_event(uuid, text) to anon, authenticated;
+-- Signed-in users only (guest sign-ins count); signed out it did nothing anyway.
+revoke all on function public.record_buzz_event(uuid, text) from anon;
+grant execute on function public.record_buzz_event(uuid, text) to authenticated;
 
 -- ------------------------------------------------------------------
 -- Weekly run log (one row per genre per run), read by the summary push.
@@ -270,7 +272,8 @@ begin
    where v.id = a.id;
 end;
 $$;
-revoke all on function public.refresh_buzz_scores() from public;
+-- Only the daily schedule runs it, never the app.
+revoke all on function public.refresh_buzz_scores() from public, anon, authenticated;
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
