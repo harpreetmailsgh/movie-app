@@ -31,3 +31,15 @@ Or set the secret in the Supabase Dashboard → Edge Functions → gemini-titles
 The app calls it at `/functions/v1/gemini-titles` (i.e.
 `<SUPABASE_URL>/functions/v1/gemini-titles`) with the app's usual
 `apikey`/`Authorization` headers.
+
+## Saved lists and quota skip (Dec 19 2026)
+
+- Each video's Gemini answer is saved in the `gemini_cache` table (see
+  `supabase/migrations/gemini_cache.sql`) and reused for every user and
+  caller without calling Gemini; those answers carry `"cached": true`.
+- A list lives 7 days after its last use; a Discover video's list also
+  lives while the video is in Discover and 7 days after it leaves (daily
+  `cleanup_gemini_cache()` job). "No movies" and failures are not saved.
+- Once the main model reports its quota used up, scans skip it until
+  midnight Pacific and go straight to the backup model.
+- Models now: `gemini-flash-latest` (main), `gemini-3.5-flash-lite` (backup).
