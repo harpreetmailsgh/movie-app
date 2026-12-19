@@ -14,11 +14,11 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+      # Direct download: the setup action's release lookup kept hitting a GitHub rate limit.
+      - name: Install Supabase CLI
+        run: |
+          mkdir -p "$HOME/sbcli" && curl -fsSL --retry 5 https://github.com/supabase/cli/releases/latest/download/supabase_linux_amd64.tar.gz | tar xz -C "$HOME/sbcli"
+          echo "$HOME/sbcli" >> "$GITHUB_PATH"
       - name: Start a local Supabase
         run: |
           mkdir -p /tmp/sb && cd /tmp/sb && supabase --version && (supabase init 2>&1 | tail -3); ls -R supabase | head
