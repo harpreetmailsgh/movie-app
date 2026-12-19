@@ -1,0 +1,133 @@
+import React, { useState } from 'react';
+import { ActivityIndicator, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { useStore } from '../lib/store';
+import { BuzzMovie, BuzzVideo, buzzMovieToInput, findMovies, recordBuzzEvent } from '../lib/buzz';
+
+/**
+ * Shown under the player when a Buzz Around video is open: the title, the
+ * creator's channel and the button that saves the video's movies to the
+ * watchlist. The first tap on a video asks the server to find its movies
+ * ("Finding movies…"); the list is then kept, so later taps are instant.
+ */
+export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; bottomInset: number }) {
+  const { addMovie, hasMovie } = useStore();
+  const [line, setLine] = useState<string | null>(null);
+  const [finding, setFinding] = useState(false);
+  // Movies the server found on this screen's first tap (the feed's copy is older).
+  const [found, setFound] = useState<BuzzMovie[] | null>(null);
+
+  const saveList = (movies: BuzzMovie[]) => {
+    let added = 0;
+    for (const m of movies) {
+      if (hasMovie({ title: m.title, year: m.year, mediaType: m.mediaType, tmdbID: m.tmdbID })) continue;
+      addMovie(buzzMovieToInput(m, video));
+      added++;
+    }
+    if (added > 0) void recordBuzzEvent(video.id, 'save');
+    setLine(
+      added === 0
+        ? 'These movies are already in your watchlist.'
+        : `Saved ${added} ${added === 1 ? 'movie' : 'movies'} to your watchlist.`,
+    );
+  };
+
+  const saveAll = async () => {
+    if (finding) return;
+    const known = found ?? video.movies;
+    if (known.length > 0) { saveList(known); return; }
+    setLine(null);
+    setFinding(true);
+    const r = await findMovies(video);
+    setFinding(false);
+    if (r.ok) { setFound(r.movies); saveList(r.movies); return; }
+    if (r.reason === 'no_movies') { setLine('No movies were found in this video.'); return; }
+    // The server couldn't read it: fall back to the app's usual YouTube import.
+    router.push({ pathname: '/import', params: { sharedUrl: video.youtubeUrl, fromBuzz: '1' } });
+  };
+
+  return (
+    <View style={[styles.bar, { paddingBottom: Math.max(bottomInset, 12) }]}>
+      <Text style={styles.title} numberOfLines={2}>{video.title}</Text>
+      {!!video.channelName && (
+        <Pressable
+          style={({ pressed }) => [styles.channelRow, pressed && styles.channelRowPressed]}
+          onPress={() => { if (video.channelUrl) void Linking.openURL(video.channelUrl); }}
+          disabled={!video.channelUrl}
+          accessibilityRole="link"
+          accessibilityLabel={`Visit ${video.channelName}'s channel on YouTube`}
+        >
+          <RowLogo name={video.channelName} uri={video.channelLogoUrl} />
+          <View style={styles.channelText}>
+            <Text style={styles.channelName} numberOfLines={1}>{video.channelName}</Text>
+            <Text style={styles.channelSub}>Visit creator&apos;s channel</Text>
+          </View>
+          {!!video.channelUrl && (
+            <View style={styles.ytPill}>
+              <Text style={styles.ytText}>▶ YouTube</Text>
+            </View>
+          )}
+        </Pressable>
+      )}
+      <Pressable
+        style={[styles.saveBtn, finding && styles.saveBtnBusy]}
+        onPress={() => void saveAll()}
+        disabled={finding}
+        accessibilityRole="button"
+        accessibilityLabel={finding ? 'Finding movies…' : 'Save all movies to my watchlist'}
+        accessibilityState={{ busy: finding, disabled: finding }}
+      >
+        {finding ? (
+          <View style={styles.busyRow}>
+            <ActivityIndicator color="#000" size="small" />
+            <Text style={styles.saveText}>Finding movies…</Text>
+          </View>
+        ) : (
+          <Text style={styles.saveText}>Save all movies to my watchlist</Text>
+        )}
+      </Pressable>
+      {finding && <Text style={styles.findingLine}>This can take up to a minute the first time.</Text>}
+      {!!line && <Text style={styles.savedLine}>{line}</Text>}
+    </View>
+  );
+}
+
+/** The channel's round logo; its first letter when there is no logo or it fails to load. */
+function RowLogo({ name, uri }: { name: string; uri: string }) {
+  const [failed, setFailed] = useState(false);
+  if (uri && !failed) {
+    return <Image source={{ uri }} style={styles.logo} onError={() => setFailed(true)} accessible={false} />;
+  }
+  return (
+    <View style={[styles.logo, styles.logoLetter]} accessible={false}>
+      <Text style={styles.logoLetterText}>{(name.trim()[0] ?? '?').toUpperCase()}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  // Full-width row that opens the creator's YouTube channel (above the save button).
+  channelRow: {
+    marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 12,
+    backgroundColor: '#2c2c2e', borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12,
+  },
+  channelRowPressed: { opacity: 0.7 },
+  logo: { width: 36, height: 36, borderRadius: 18 },
+  logoLetter: { backgroundColor: '#5a5a5e', alignItems: 'center', justifyContent: 'center' },
+  logoLetterText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  channelText: { flex: 1 },
+  channelName: { color: '#fff', fontSize: 15, fontWeight: '700' },
+  channelSub: { color: 'rgba(255,255,255,0.7)', fontSize: 12.5, marginTop: 2 },
+  ytPill: { backgroundColor: '#ff0000', borderRadius: 15, paddingHorizontal: 12, paddingVertical: 6 },
+  ytText: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  bar: { paddingHorizontal: 16, paddingTop: 12, backgroundColor: '#000' },
+  title: { color: '#fff', fontSize: 15, fontWeight: '700', lineHeight: 20 },
+  saveBtn: {
+    marginTop: 10, backgroundColor: '#30d158', borderRadius: 12, paddingVertical: 12, alignItems: 'center',
+  },
+  saveBtnBusy: { opacity: 0.75 },
+  busyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  saveText: { color: '#000', fontSize: 15, fontWeight: '700' },
+  findingLine: { color: 'rgba(255,255,255,0.7)', fontSize: 13, marginTop: 8, textAlign: 'center' },
+  savedLine: { color: '#30d158', fontSize: 13, marginTop: 8, textAlign: 'center' },
+});

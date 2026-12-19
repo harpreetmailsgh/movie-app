@@ -8,6 +8,7 @@ import { searchTitles, searchTitlesKeyless, fetchImdbRating, fetchKeylessMeta, T
 import { posterUrl } from '../lib/types';
 import ClapboardPoster from '../components/ClapboardPoster';
 import SheetGrabber from '../components/SheetGrabber';
+import { Ionicons } from '@expo/vector-icons';
 import QueueList from '../components/QueueList';
 import StageProgressBar from '../components/StageProgressBar';
 import { useQueue } from '../lib/queue';
@@ -19,7 +20,9 @@ import { describeGeminiFailure } from '../lib/geminiDiagnostics';
 import type { GeminiFailureReason } from '../lib/gemini';
 import { computeRetryAt, formatRetryMessage } from '../lib/retrySchedule';
 
-const FIELD_BG = '#C7C7CC';
+// Dark fields that match the rest of the app (Dec 17).
+const FIELD_BG = '#2c2c2e';
+const PLACEHOLDER = 'rgba(255,255,255,0.5)';
 const SEARCH_DEBOUNCE_MS = 500;
 
 /** Rejection line for non-YouTube links — Harpreet's exact wording,
@@ -121,6 +124,8 @@ function RecentVideoRow({ entry, expanded, onToggle, onRetry }: {
 export default function ImportScreen() {
   const { importReel, settings, addMovie, hasMovie } = useStore();
   // Deep link from the iOS share extension: movierecommender://import?sharedUrl=...
+  // Handpicked Discover videos are added on the Discover admin screen; a
+  // shared link is always a normal import, the admin account's too.
   const { sharedUrl } = useLocalSearchParams<{ sharedUrl?: string }>();
   /** One link field for YouTube — paste a YouTube link to add a movie.
    *  Only YouTube links are accepted (any watch / Shorts / youtu.be link
@@ -475,18 +480,21 @@ export default function ImportScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <SheetGrabber />
       <View style={[styles.section, styles.firstSection]}>
-        <Text style={styles.heading}>Search by title</Text>
+        <Text style={styles.heading}>Add by title</Text>
         <View style={styles.sectionCard}>
+          <View style={styles.inputWrap}>
+          <Ionicons name="search" size={18} color="rgba(255,255,255,0.55)" />
           <TextInput
             style={styles.input}
             value={query}
             onChangeText={onQueryChange}
             accessibilityLabel="Search movies"
             placeholder="e.g. Predestination"
-            placeholderTextColor="#8E8E93"
+            placeholderTextColor={PLACEHOLDER}
             onSubmitEditing={submitSearch}
             returnKeyType="search"
           />
+          </View>
           {searching && <ActivityIndicator color="#fff" style={styles.loader} />}
           {!searching && query.trim().length > 0 && results.length === 0 && (
             <Text style={styles.body}>No matches — check the spelling, or try the original title.</Text>
@@ -532,16 +540,19 @@ export default function ImportScreen() {
         <Text style={styles.heading}>Paste a link from YouTube</Text>
         <View style={styles.sectionCard}>
           <View style={styles.fetchRow}>
+            <View style={[styles.inputWrap, styles.inputFlex]}>
+            <Ionicons name="link" size={18} color="rgba(255,255,255,0.55)" />
             <TextInput
-              style={[styles.input, styles.inputFlex]}
+              style={styles.input}
               value={link}
               onChangeText={onLinkChange}
               accessibilityLabel="Paste link"
               placeholder="Paste a link here"
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor={PLACEHOLDER}
               autoCapitalize="none"
               autoCorrect={false}
             />
+            </View>
             <Pressable
               style={[styles.fetchButton, !link.trim() && styles.fetchButtonDisabled]}
               onPress={submitLink}
@@ -651,9 +662,13 @@ const styles = StyleSheet.create({
   headingRow: { flexDirection: 'row', justifyContent: 'flex-start', alignItems: 'center', gap: 10 },
   body: { color: 'rgba(255,255,255,0.7)', fontSize: 14, lineHeight: 21, marginTop: 8, marginBottom: 10 },
   emptyText: { color: 'rgba(255,255,255,0.55)', fontSize: 14, lineHeight: 21, marginTop: 4 },
+  inputWrap: {
+    flexDirection: 'row', alignItems: 'center', gap: 8,
+    backgroundColor: FIELD_BG, borderRadius: 12, paddingLeft: 12,
+    borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)',
+  },
   input: {
-    backgroundColor: FIELD_BG, color: '#111', borderRadius: 12,
-    paddingHorizontal: 14, paddingVertical: 13, fontSize: 15,
+    flex: 1, color: '#fff', paddingRight: 14, paddingVertical: 13, fontSize: 15,
   },
   inputFlex: { flex: 1 },
   fetchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },

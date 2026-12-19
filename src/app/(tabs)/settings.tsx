@@ -11,6 +11,7 @@ import { useQueue } from '../../lib/queue';
 import { useAuth } from '../../lib/auth';
 import { getSupabase } from '../../lib/supabase';
 import { readShareLog } from '../../lib/shareLog';
+import { isBuzzAdmin } from '../../lib/buzz';
 import { loadGeminiFailure, describeGeminiFailure, GeminiDiagnostic } from '../../lib/geminiDiagnostics';
 import { loadMirrorFailure, describeMirrorFailure, MirrorDiagnostic } from '../../lib/mirrorDiagnostics';
 
@@ -166,6 +167,15 @@ function FeedbackModal({ visible, onClose }: { visible: boolean; onClose: () => 
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<'sent' | 'failed' | null>(null);
+  // Android: the Modal draws edge-to-edge (full screen, under the status
+  // bar), so the header needs the status-bar inset or the title and Done
+  // sit under the clock and Done can't be tapped. iOS shows this Modal as
+  // a pageSheet below the status bar, so it keeps its original padding.
+  const insets = useSafeAreaInsets();
+  const androidInsets =
+    Platform.OS === 'android'
+      ? { paddingTop: 16 + insets.top, paddingBottom: 20 + insets.bottom }
+      : null;
 
   const close = () => {
     setMessage('');
@@ -200,7 +210,7 @@ function FeedbackModal({ visible, onClose }: { visible: boolean; onClose: () => 
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={close}>
-      <View style={styles.modalRoot}>
+      <View style={[styles.modalRoot, androidInsets]}>
         <View style={styles.modalHeader}>
           <Text style={styles.modalTitle}>Send feedback</Text>
           <Pressable hitSlop={12} onPress={close}>
@@ -358,6 +368,8 @@ export default function SettingsScreen() {
         </Text>
       </View>
 
+      {/* Technical details for the admin account only (Dec 17). */}
+      {isBuzzAdmin(session) && (
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Diagnostics</Text>
         <Text style={styles.dim}>
@@ -384,6 +396,7 @@ export default function SettingsScreen() {
           <Text style={styles.feedbackText}>Share-extension log</Text>
         </Pressable>
       </View>
+      )}
 
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Support</Text>

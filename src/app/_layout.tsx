@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Platform } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { Stack, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
@@ -91,6 +93,18 @@ function PushSetup() {
   return null;
 }
 
+// Android: react-native-gesture-handler only receives touches inside a
+// GestureHandlerRootView. Without it the List view's row swipe (Swipeable)
+// never starts on Android, and the swipe falls through to the row's tap,
+// which opened Details instead of showing Seen / Delete. iOS keeps the
+// exact tree it has always had (a plain Fragment), so nothing changes there.
+const GestureRoot = ({ children }: { children: React.ReactNode }) =>
+  Platform.OS === 'android' ? (
+    <GestureHandlerRootView style={{ flex: 1 }}>{children}</GestureHandlerRootView>
+  ) : (
+    <>{children}</>
+  );
+
 export default function RootLayout() {
   // Animated launch intro (docs/splash-spec-save-my-movie.md). The deck
   // (Stack) is mounted beneath it from t = 0; the intro unmounts itself
@@ -98,6 +112,7 @@ export default function RootLayout() {
   // store, fonts, or data.
   const [introDone, setIntroDone] = useState(false);
   return (
+    <GestureRoot>
     <AuthProvider>
       <StoreProvider>
       <StatusBar style="light" />
@@ -121,10 +136,12 @@ export default function RootLayout() {
         />
         <Stack.Screen name="trailer" options={{ headerShown: false }} />
         <Stack.Screen name="privacy" options={{ title: 'Privacy Policy' }} />
+        <Stack.Screen name="buzz-admin" options={{ title: 'Discover admin' }} />
       </Stack>
       <PrivacyGate />
       {!introDone && <SplashIntro onDone={() => setIntroDone(true)} />}
       </StoreProvider>
     </AuthProvider>
+    </GestureRoot>
   );
 }

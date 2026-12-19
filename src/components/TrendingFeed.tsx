@@ -3,17 +3,17 @@ import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useStore } from '../../lib/store';
-import { Movie } from '../../lib/types';
-import { fetchTrending, trendingToInput, getTrendingMeta } from '../../lib/trending';
-import { cacheFeedItem } from '../../lib/feedCache';
-import SwipeDeck, { SwipeDir } from '../../components/SwipeDeck';
-import ViewHeader from '../../components/ViewHeader';
-import { useSharedFilters, applyFilters } from '../../lib/sharedFilters';
-import FilterBar, { filtersActive } from '../../components/FilterBar';
-import TilesView from '../../components/TilesView';
-import ListView from '../../components/ListView';
-import GuideOverlay, { GuideOverlayHandle, GuideMark } from '../../components/GuideOverlay';
+import { useStore } from '../lib/store';
+import { Movie } from '../lib/types';
+import { fetchTrending, trendingToInput, getTrendingMeta } from '../lib/trending';
+import { cacheFeedItem } from '../lib/feedCache';
+import SwipeDeck, { SwipeDir } from './SwipeDeck';
+import ViewHeader from './ViewHeader';
+import { useSharedFilters, applyFilters } from '../lib/sharedFilters';
+import FilterBar, { filtersActive } from './FilterBar';
+import TilesView from './TilesView';
+import ListView from './ListView';
+import GuideOverlay, { GuideOverlayHandle, GuideMark } from './GuideOverlay';
 
 // Coach-mark arrows for Trending's first-time guide: → + Watchlist,
 // ← Next. Rendered by GuideOverlay; hidden once this tab's guide flag flips.
@@ -22,7 +22,13 @@ const TRENDING_GUIDE_MARKS: GuideMark[] = [
   { dir: 'left', label: 'Next', color: '#ff9f0a' },
 ];
 
-export default function TrendingScreen() {
+/**
+ * The Trending feed (formerly its own tab), now shown inside the Discover
+ * tab under the Buzz Around | Trending switch. Content and behaviour are
+ * unchanged. `embedded` drops the top safe-area padding, because the
+ * Discover screen above it already applies it.
+ */
+export default function TrendingFeed({ embedded = false }: { embedded?: boolean }) {
   const {
     movies, ready, settings, addMovie, setTrendingView, setGuideSeen,
   } = useStore();
@@ -169,7 +175,7 @@ export default function TrendingScreen() {
   }
 
   return (
-    <View style={[styles.container, { paddingTop: insets.top }]}>
+    <View style={[styles.container, { paddingTop: embedded ? 0 : insets.top }]}>
       <ViewHeader
         title={headerTitle}
         value={view}
