@@ -1,46 +1,138 @@
-# Movie Recommender (React Native + Expo)
+# Save My Movie
 
-Your personal movie-recommendation app, built with Expo so it runs on your
-iPhone with **no Mac and no Xcode** — just the free **Expo Go** app.
+An Expo / React Native app (iOS and Android) that saves the movies from
+YouTube videos to your watchlist. Share or paste a YouTube link and the app
+finds the movies in it and adds them, with poster, year, genres and
+description from TMDB.
 
-## Run it on your iPhone
+This is the only README in the repo. `AGENTS.md` holds the coding rules for
+AI agents; `docs/` holds specs and the privacy and support pages.
 
-1. Install **Expo Go** from the App Store.
-2. On a computer with Node.js, run in this folder:
-   ```sh
-   npm install
-   npx expo start --tunnel
-   ```
-3. Scan the QR code with your iPhone camera → opens in Expo Go.
+## What the app does
 
-(`--tunnel` lets the phone reach the dev server over the internet; on the
-same Wi-Fi you can drop it.)
+Tabs: **Watchlist**, **Trending**, **+** (Add), **Seen**, **Settings**.
 
-## What it does
+- **Watchlist**: movies you saved. Swipe up to move one to Seen, down to
+  Trash, left or right for the next card. Tap a movie for its detail page
+  and trailer.
+- **Trending**: what's popular in Canada this week, from the Netflix Canada
+  top 10 and Apple's Canadian iTunes movie and TV charts.
+- **+ Add**: paste a YouTube link (regular video or Shorts), or search by
+  title. Any other link gets "Only YouTube videos supported". On iOS you can
+  also share a link to the app from the share sheet.
+- **Seen**: movies you've watched.
+- **Settings**: sign in with Apple or Google, send feedback, diagnostics
+  (including the last movie-lookup failure), and delete your account and
+  data.
 
-- **Discover** — your Inbox as a Tinder-style swipe deck on a dark
-  background. Each card shows the poster, title, year, genre chips and a
-  short description. First launch shows a tutorial overlay.
-  - Swipe **right** → Watch List (keep)
-  - Swipe **left** → Trash (remove)
-  - Swipe **up** → Seen (already seen)
-  - Swipe **down** → Skip (stays in the Inbox for later)
-- **＋ Add from a reel** — copy a Facebook reel's link (Share → Copy link),
-  paste it here; the app reads the reel's public caption and identifies the
-  movie via TMDB. You can also add by title search.
-- **Watch List / Seen / Trash** — plain lists; trash restores or deletes forever.
-- **Settings** — paste your free TMDB API key (themoviedb.org → Settings →
-  API). Saving it also fills in missing posters/descriptions for your list.
+Accounts: the app starts with an anonymous account; signing in with Apple or
+Google keeps your list. Lists sync to Supabase (`movie_cache` +
+`user_movies`).
 
-Your list is stored on the phone (AsyncStorage) — private to you.
+Discover / Buzz Around (curated YouTube movie lists by genre) is being built
+on branch `feature/discover-buzz-around`. Its server function `buzz-around`
+is already live, but its app screens are not on `master` yet.
 
-## Notes
+On that branch, the **Discover admin** screen (admins only) has a
+**Pull Fresh finds** card: pick a genre (or "All genres") from the genre
+dropdown and tap **Pull Fresh finds**, which sits in the same row. It runs
+the Thursday night search now and fills each genre up to 20 videos; "All
+genres" pulls one genre at a time.
 
-- Only **public** reels can be read automatically. Private/friends-only
-  reels must be added by title.
-- Expo Go includes every native module this app uses
-  (router, linear gradient, async storage, clipboard), so no dev build
-  is needed.
-- For a permanent install (own app icon, no dev server), use EAS Build:
-  `npx eas-cli@latest build` — builds in the cloud, no Mac required.
-  An Apple Developer account ($99/yr) is needed for iOS distribution.
+## How a YouTube video becomes movies
+
+1. **Title first (no AI):** the video's title (from YouTube oEmbed) is
+   matched against TMDB. A confident match is saved and nothing else runs.
+2. **Gemini only when the title doesn't match:** the app refuses videos
+   over 5 minutes ("Share a video up to 5 mins long."). Otherwise the
+   `gemini-titles` function lists the movies in the video, each title is
+   matched on TMDB, and titles TMDB can't match are saved as unverified.
+3. **Queue:** imports go into `fetch_queue`. The app works through it while
+   open; if the app is closed, the `process-queue` function picks up the
+   rows (see below) and sends a push when they're done.
+
+## Server (Supabase project `movie-app`)
+
+Edge functions live in `supabase/functions/`. Two live functions are not on
+`master` yet: `buzz-around` (on the Discover branch) and `notify-feedback`.
+
+### gemini-titles
+
+Lists the movie titles mentioned, shown or discussed in a YouTube video.
+
+- `POST { "youtubeUrl": "<watch, Shorts or youtu.be link>" }`, with the
+  app's usual `apikey` / `Authorization` headers.
+- Reply (always HTTP 200):
+  `{ "titles": "Inception (2010)\nThe Matrix (1999)" | null,
+  "reason": "ok" | "no_movies" | "transient" | "permanent" | "deadline",
+  "status"?: number, "retryAfterMs"?: number, "cached": boolean }`.
+  `no_movies` means Gemini found none; the other reasons mean Gemini failed.
+- Models: `gemini-flash-latest` (main, one 10 s try), then
+  `gemini-3.5-flash-lite` (backup, up to 3 tries). 30 s cap per call.
+- **Saved lists:** each video's answer is kept in the `gemini_cache` table
+  and reused for every user and caller (app import, `process-queue`,
+  Discover Save all) with no Gemini call; those replies have
+  `"cached": true`. A list lives 7 days after its last use; a Discover
+  video's list also lives while the video is in Discover and 7 days after
+  it leaves (daily `cleanup_gemini_cache()` job, 09:30 UTC = 4:30 AM
+  Toronto in winter). "No movies" and failures are not saved, so they're
+  tried again next time.
+- **Main-model skip:** once the main model says its quota is used up, scans
+  skip it until midnight Pacific (when Gemini's daily quota resets) and go
+  straight to the backup.
+- Secret: `GEMINI_API_KEY`. `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`
+  are built in.
+- Deploy: `supabase functions deploy gemini-titles`.
+
+### process-queue
+
+Runs every minute (pg_cron) and handles `fetch_queue` rows the app hasn't
+finished within 90 seconds (app closed or in the background). YouTube links
+only.
+
+1. Claims up to 3 queued rows, oldest first. The claim is atomic, so the
+   app and the server never process the same row. Rows stuck in
+   `processing` for over 10 minutes are put back in the queue.
+2. Processes them 2 s apart with the same steps as the app (title → TMDB,
+   then `gemini-titles` → TMDB), and writes `movie_cache` and
+   `user_movies`.
+3. A Gemini outage, quota error or timeout re-queues the row up to 2 times:
+   a quota error waits for the midnight Pacific reset, other errors wait
+   15 then 30 minutes. Any other failure marks the row `failed`.
+4. Sends one push per user for finished rows:
+   `🎬 N movies found from M videos` / `Tap to view your watchlist`.
+   Rows that added nothing, or users with no push token, are marked
+   notified without a push.
+
+- Secret: `TMDB_API_KEY` (without it, every video falls through to Gemini
+  and is saved unverified).
+- Deploy: `supabase functions deploy process-queue`. The schedule and its
+  columns are in `supabase/migrations/process_queue_push.sql`.
+
+### trending-push
+
+Fridays at 13:00 UTC (8 AM Toronto in winter): compares this week's Trending
+titles (same sources as the app) with the last snapshot and sends one push
+to everyone if there are new ones.
+
+### delete-account
+
+Deletes the signed-in caller's data (watchlist, push token, queued videos,
+feedback), then the account itself.
+
+### Database files
+
+`supabase/migrations/` holds the SQL for the tables and schedules
+(`fetch_queue`, retries, push tokens, trending, `gemini_cache`).
+
+## Building and releasing
+
+- The app uses native modules (iOS share extension, on-device text
+  recognition), so it needs a development build, not Expo Go:
+  `npx eas-cli@latest build --profile development`, then `npx expo start`.
+- Every push to `master` publishes an over-the-air update to the
+  `production` channel (`.github/workflows/expo-update.yml`).
+- Store builds run only when the commit message contains `[build-ios]` or
+  `[build-android]`, or when started by hand from GitHub Actions.
+- Add `[skip ci]` to a commit message (docs or server-only changes) to skip
+  all of the above.
