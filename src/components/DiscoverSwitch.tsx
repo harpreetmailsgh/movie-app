@@ -27,10 +27,15 @@ export function SlideSwitch<T extends string>({
   const [width, setWidth] = useState(0);
   const [x] = useState(() => new Animated.Value(value === first ? 0 : 1));
 
+  // JS-driven (not the native driver): the Handpicked/Fresh finds switch sits
+  // in a list header, and there the native-driven pill could come up with no
+  // red background on first open (Harpreet, Dec 20). A JS-driven `left` is
+  // drawn from the current value on every render, so the chosen side always
+  // shows its pill.
   useEffect(() => {
     Animated.spring(x, {
       toValue: value === first ? 0 : 1,
-      useNativeDriver: true,
+      useNativeDriver: false,
       speed: 18,
       bounciness: 6,
     }).start();
@@ -46,7 +51,7 @@ export function SlideSwitch<T extends string>({
           pointerEvents="none"
           style={[
             styles.pill,
-            { width: half, transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, half] }) }] },
+            { width: half, left: x.interpolate({ inputRange: [0, 1], outputRange: [4, 4 + half] }) },
           ]}
         />
       )}
