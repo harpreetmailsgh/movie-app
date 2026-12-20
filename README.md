@@ -39,6 +39,13 @@ dropdown and tap **Pull Fresh finds**, which sits in the same row. It runs
 the Thursday night search now and fills each genre up to 20 videos; "All
 genres" pulls one genre at a time.
 
+Buzz Around's Handpicked / Fresh finds switch and the Buzz Around /
+Trending switch share one slide switch (`src/components/DiscoverSwitch.tsx`).
+Its red pill is animated on the JS side, not the native driver, so the
+chosen side always shows the pill, including when Discover first opens.
+Pulling Fresh finds sends no notification; the "Send a notification to
+users?" question only follows adding a handpicked video by link.
+
 ## How a YouTube video becomes movies
 
 1. **Title first (no AI):** the video's title (from YouTube oEmbed) is
