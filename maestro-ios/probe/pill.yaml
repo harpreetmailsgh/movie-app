@@ -47,3 +47,13 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: p8-relaunch-settled
+# Slide check (probe 5): the pill moves to Fresh finds and back, and the
+# top Buzz Around / Trending switch still slides.
+- tapOn: "Fresh finds"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: p9-fresh-after-relaunch
+- tapOn: "Trending"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: p10-trending

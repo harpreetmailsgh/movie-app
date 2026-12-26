@@ -24,7 +24,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: app.app
-          key: iosprobe-live-v2-${{ hashFiles('src/**', 'app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'assets/**', 'index.share.js', 'metro.config.js') }}
+          key: iosprobe-live-v3-${{ hashFiles('src/**', 'app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'assets/**', 'index.share.js', 'metro.config.js') }}
       - uses: actions/setup-node@v4
         if: steps.appcache.outputs.cache-hit != 'true'
         with:
@@ -42,7 +42,7 @@ jobs:
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
           node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
       - name: Runner-only debug line under the slide switch (probe only, never committed)
-        if: steps.appcache.outputs.cache-hit != 'true'
+        if: false
         run: |
           node -e "const fs=require('fs');const f='src/components/DiscoverSwitch.tsx';let s=fs.readFileSync(f,'utf8');const a='  return (\n    <View style={[styles.track';if(!s.includes(a))process.exit(1);s=s.replace(a,'  const dbg = \'w=\' + Math.round(width) + \' v=\' + String(value);\n  return (\n    <>\n    <View style={[styles.track');const b='      })}\n    </View>\n  );';if(!s.includes(b))process.exit(1);s=s.replace(b,'      })}\n    </View>\n    {small && <Text pointerEvents={\'none\'} style={{ position: \'absolute\', right: 0, top: -16, color: \'#0f0\', fontSize: 11 }}>{dbg}</Text>}\n    </>\n  );');fs.writeFileSync(f,s)"
           grep -n "dbg" src/components/DiscoverSwitch.tsx
