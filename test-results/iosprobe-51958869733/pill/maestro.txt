@@ -1,0 +1,35 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on iPhone 16e - iOS 26.2 - 9BCEBB3C-0C28-41F3-AB47-A863C2F4A483
+ > Flow pill
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Run flow when ".*Discover, tab.*" is visible...
+    Tap on ".*Discover, tab.*"... COMPLETED
+  Run flow when ".*Discover, tab.*" is visible... COMPLETED
+  Run flow when ".*Discover, tab.*" is not visible...
+  Run flow when ".*Discover, tab.*" is not visible... SKIPPED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Take screenshot p1-first-open-now... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot p2-first-open-settled... COMPLETED
+Swiping in DOWN direction in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot p3-after-scroll... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot p4-fresh... COMPLETED
+Tap on "Handpicked"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot p5-back-on-handpicked... COMPLETED
