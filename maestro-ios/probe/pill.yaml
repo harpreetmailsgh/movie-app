@@ -1,0 +1,28 @@
+# Probe (Dec 26): Discover first open against the LIVE server (same data as
+# the TestFlight test copy), to see whether the Handpicked pill shows.
+# The probe build shows a debug line under the switch (runner-only patch).
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 30000
+- takeScreenshot: p1-first-open-now
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: p2-first-open-settled
+- swipe:
+    direction: DOWN
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: p3-after-scroll
+- tapOn: "Fresh finds"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: p4-fresh
+- tapOn: "Handpicked"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: p5-back-on-handpicked
