@@ -275,6 +275,26 @@ jobs:
           name: ytlogo
           path: ytlogo.json
 
+  # [ytregion]: read-only (Dec 26). Reads each active Discover video's
+  # region restriction and duration with the YOUTUBEKEY secret (about 4
+  # quota units). Changes nothing.
+  ytregion:
+    if: contains(github.event.head_commit.message, '[ytregion]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - env:
+          YT_KEY: ${{ secrets.YOUTUBEKEY }}
+        run: node tools/ytregion.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ytregion
+          path: ytregion.json
+
   # [ytsearch]: read-only. Searches YouTube with the YOUTUBEKEY secret
   # (free quota, about 200 units) for time travel test videos.
   ytsearch:
