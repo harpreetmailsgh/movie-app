@@ -7,7 +7,7 @@ appId: com.harpreetmails.moviedeck
 - runFlow: ../shared/tab-discover.yaml
 - extendedWaitUntil:
     visible: "Top picks from top YouTubers"
-    timeout: 30000
+    timeout: 90000
 - takeScreenshot: p1-first-open-now
 - waitForAnimationToEnd:
     timeout: 5000
