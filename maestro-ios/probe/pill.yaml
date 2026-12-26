@@ -28,7 +28,7 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: p5-back-on-handpicked
 # Second open: same install, cached Discover list (the way the TestFlight
 # copy opens after the first time).
-- tapOn: "Watchlist"
+- tapOn: ".*Watchlist.*"
 - waitForAnimationToEnd:
     timeout: 5000
 - runFlow: ../shared/tab-discover.yaml
