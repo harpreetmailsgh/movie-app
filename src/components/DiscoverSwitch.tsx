@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Animated, LayoutChangeEvent, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 
 export type DiscoverView = 'buzz' | 'trending';
 
@@ -24,37 +24,43 @@ export function SlideSwitch<T extends string>({
   style?: StyleProp<ViewStyle>;
 }) {
   const first = options[0].id;
-  const [width, setWidth] = useState(0);
   const [x] = useState(() => new Animated.Value(value === first ? 0 : 1));
+  /** True only while the pill slides; at rest it is a plain View. */
+  const [moving, setMoving] = useState(false);
+  const mounted = useRef(false);
 
-  // JS-driven (not the native driver): the Handpicked/Fresh finds switch sits
-  // in a list header, and there the native-driven pill could come up with no
-  // red background on first open (Harpreet, Dec 20). A JS-driven `left` is
-  // drawn from the current value on every render, so the chosen side always
-  // shows its pill.
+  // Harpreet, Dec 26: on his iPhone the Handpicked pill still had no red
+  // background on first open and only showed after switching sides, even
+  // with a JS-driven animation. The pill used to wait for onLayout to
+  // measure the track, and its width sat in the same style as the animated
+  // position, so if the animated style isn't applied on the first frame the
+  // pill has no width and can't be seen. Now the pill is a plain View at
+  // rest, sized and placed by percentages inside a frame 4 px in from the
+  // track's edges: nothing to measure, nothing animated, drawn on the first
+  // frame. The Animated.View is used only while it slides.
   useEffect(() => {
-    Animated.spring(x, {
-      toValue: value === first ? 0 : 1,
-      useNativeDriver: false,
-      speed: 18,
-      bounciness: 6,
-    }).start();
+    const to = value === first ? 0 : 1;
+    if (!mounted.current) {
+      mounted.current = true;
+      x.setValue(to);
+      return;
+    }
+    setMoving(true);
+    Animated.spring(x, { toValue: to, useNativeDriver: false, speed: 18, bounciness: 6 })
+      .start(() => setMoving(false));
   }, [value, x, first]);
 
-  const half = Math.max(0, (width - 8) / 2);
-  const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
-
   return (
-    <View style={[styles.track, small && styles.trackSmall, style]} onLayout={onLayout} accessibilityRole="tablist">
-      {width > 0 && (
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            styles.pill,
-            { width: half, left: x.interpolate({ inputRange: [0, 1], outputRange: [4, 4 + half] }) },
-          ]}
-        />
-      )}
+    <View style={[styles.track, small && styles.trackSmall, style]} accessibilityRole="tablist">
+      <View pointerEvents="none" style={styles.pillFrame}>
+        {moving ? (
+          <Animated.View
+            style={[styles.pill, { left: x.interpolate({ inputRange: [0, 1], outputRange: ['0%', '50%'] }) }]}
+          />
+        ) : (
+          <View style={[styles.pill, value === first ? styles.pillFirst : styles.pillSecond]} />
+        )}
+      </View>
       {options.map((o) => {
         const on = o.id === value;
         return (
@@ -85,11 +91,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.18)',
   },
+  pillFrame: { position: 'absolute', top: 4, left: 4, right: 4, bottom: 4 },
+  pillFirst: { left: 0 },
+  pillSecond: { left: '50%' },
   pill: {
     position: 'absolute',
-    top: 4,
-    left: 4,
-    bottom: 4,
+    top: 0,
+    bottom: 0,
+    width: '50%',
     borderRadius: 18,
     backgroundColor: '#ff453a',
   },

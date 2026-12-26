@@ -41,8 +41,10 @@ genres" pulls one genre at a time.
 
 Buzz Around's Handpicked / Fresh finds switch and the Buzz Around /
 Trending switch share one slide switch (`src/components/DiscoverSwitch.tsx`).
-Its red pill is animated on the JS side, not the native driver, so the
-chosen side always shows the pill, including when Discover first opens.
+At rest its red pill is a plain view placed by percentages (nothing to
+measure, nothing animated), so the chosen side shows the pill from the
+first frame, including when Discover first opens; an animated copy is used
+only while the pill slides to the other side.
 Pulling Fresh finds sends no notification; the "Send a notification to
 users?" question only follows adding a handpicked video by link.
 
