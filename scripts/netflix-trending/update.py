@@ -13,13 +13,26 @@ Stdlib only (urllib / csv / json / os).
 """
 
 import csv
+import http.client
 import io
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 
 TSV_URL = "https://top10.netflix.com/data/all-weeks-countries.tsv"
+
+# Download resilience: 4 attempts total, waiting 2s / 5s / 10s between them.
+FETCH_TIMEOUT = 60  # seconds; without it a hung connection stalls the job
+RETRY_DELAYS = (2, 5, 10)
+RETRYABLE_ERRORS = (
+    http.client.IncompleteRead,
+    urllib.error.URLError,
+    ConnectionError,
+    TimeoutError,
+)
 
 # Expected header (verified against the real file, but resolved by name at
 # parse time so column order doesn't matter).
@@ -39,10 +52,24 @@ def fetch_tsv():
     # MUST start from top10.netflix.com — it 301s to www.netflix.com/tudum/...,
     # and fetching the www URL directly 302s to a NotFound page. urllib
     # follows redirects by default, which handles the 301 hop.
-    req = urllib.request.Request(TSV_URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req) as resp:
-        data = resp.read()
-    return data.decode("utf-8", errors="replace")
+    #
+    # The file is ~34MB and the download is sometimes cut off mid-transfer
+    # (IncompleteRead on Dec 18, 2026), so retry with backoff and a timeout.
+    attempts = len(RETRY_DELAYS) + 1
+    for attempt in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(TSV_URL, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as resp:
+                data = resp.read()
+            return data.decode("utf-8", errors="replace")
+        except RETRYABLE_ERRORS as e:
+            print(
+                f"fetch_tsv: attempt {attempt}/{attempts} failed: {type(e).__name__}: {e}",
+                file=sys.stderr,
+            )
+            if attempt < attempts:
+                time.sleep(RETRY_DELAYS[attempt - 1])
+    raise SystemExit(f"fetch_tsv: giving up after {attempts} attempts to download {TSV_URL}")
 
 
 def categorize(category):

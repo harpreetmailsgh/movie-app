@@ -11,6 +11,22 @@
 // hangs. The fallback model (gemini-3.5-flash-lite) gets up to 3 attempts with
 // retries on transient errors (1s -> 2s, plus jitter). A hard
 // 30s deadline caps the whole function from entry.
+//
+// Gemini-saving rules (Harpreet, Dec 18-19):
+//  - Saved lists: every video's Gemini answer is kept in the
+//    gemini_cache table, keyed by YouTube video id, and reused for every
+//    user and every caller (app import, process-queue, Discover Save all)
+//    without calling Gemini. The response then carries cached: true, so a
+//    future free-scan counter can count a saved-list hit. Silent to users.
+//  - Each use sets the list to expire 7 days later (manual import rule).
+//    The daily cleanup_gemini_cache() job also keeps a list while its
+//    video is in Discover and for 7 days after it leaves.
+//  - "No movies" answers and failures are never saved: retried next time.
+//  - Once the main model says its quota is used up, it is skipped until
+//    the daily reset (midnight Pacific) and scans go straight to the
+//    backup model. The skip is kept in gemini_cache under state:main_quota.
+//  - Every database step is best effort with a short timeout: a database
+//    problem never stops a scan.
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -136,7 +152,9 @@ async function attemptRequest(
       let errorExcerpt = "";
       try {
         const bodyText = await res.text();
-        errorExcerpt = bodyText.slice(0, 500);
+        // 4000, not 500: the quota id that says daily vs per-minute
+        // (e.g. "...PerDay...") sits after a long message.
+        errorExcerpt = bodyText.slice(0, 4000);
       } catch {
         // Body unreadable — keep the status, drop the excerpt.
       }
@@ -237,30 +255,47 @@ export type ExtractResult = {
   retryAfterMs?: number;
 };
 
-async function extractTitles(apiKey: string, youtubeUrl: string): Promise<ExtractResult> {
+async function extractTitles(
+  apiKey: string,
+  youtubeUrl: string,
+  opts: {
+    /** Main model's quota is known to be used up: go straight to the backup. */
+    skipPrimary: boolean;
+    /** Called when the main model answers 429 (quota used up). */
+    onPrimaryQuota: (errorExcerpt: string, retryAfterMs: number) => Promise<void>;
+  },
+): Promise<ExtractResult> {
   const deadlineMs = Date.now() + FUNCTION_DEADLINE_MS;
 
-  // Primary model: exactly one attempt, fail fast.
-  const primary = await attemptRequest(
-    apiKey,
-    youtubeUrl,
-    PRIMARY_MODEL,
-    PRIMARY_ATTEMPT_TIMEOUT_MS,
-    deadlineMs,
-  );
-  if (primary.status === "deadline") {
-    console.log("[gemini-titles] primary deadline — returning null");
-    return { titles: null, reason: "deadline" };
+  if (opts.skipPrimary) {
+    console.log(`[gemini-titles] primary ${PRIMARY_MODEL}: skipped (quota used up until reset) — using fallback`);
+  } else {
+    // Primary model: exactly one attempt, fail fast.
+    const primary = await attemptRequest(
+      apiKey,
+      youtubeUrl,
+      PRIMARY_MODEL,
+      PRIMARY_ATTEMPT_TIMEOUT_MS,
+      deadlineMs,
+    );
+    if (primary.status === "deadline") {
+      console.log("[gemini-titles] primary deadline — returning null");
+      return { titles: null, reason: "deadline" };
+    }
+    if (primary.status === "success") {
+      // A success with no titles is Gemini's NONE — genuinely no movies,
+      // not a failure. Thread that distinction out instead of collapsing
+      // it to a bare null.
+      return { titles: primary.titles, reason: primary.titles ? "ok" : "no_movies" };
+    }
+    console.log(`[gemini-titles] primary ${PRIMARY_MODEL}: ${primary.status}${"httpStatus" in primary && primary.httpStatus !== undefined ? ` (HTTP ${primary.httpStatus})` : ""}${primary.status === "transient" && primary.failureKind ? ` (${primary.failureKind})` : ""} — falling back`);
+    if (primary.status === "transient" && primary.httpStatus === 429) {
+      // Quota used up: remember it so later scans skip the main model.
+      await opts.onPrimaryQuota(primary.errorExcerpt ?? "", primary.retryAfterMs);
+    }
+    // Transient, permanent, or malformed on the primary: move on to fallback
+    // (the primary is never retried — one attempt by design).
   }
-  if (primary.status === "success") {
-    // A success with no titles is Gemini's NONE — genuinely no movies,
-    // not a failure. Thread that distinction out instead of collapsing
-    // it to a bare null.
-    return { titles: primary.titles, reason: primary.titles ? "ok" : "no_movies" };
-  }
-  console.log(`[gemini-titles] primary ${PRIMARY_MODEL}: ${primary.status}${"httpStatus" in primary && primary.httpStatus !== undefined ? ` (HTTP ${primary.httpStatus})` : ""}${primary.status === "transient" && primary.failureKind ? ` (${primary.failureKind})` : ""} — falling back`);
-  // Transient, permanent, or malformed on the primary: move on to fallback
-  // (the primary is never retried — one attempt by design).
 
   // Fallback model: up to 3 attempts with retries on transient errors.
   let lastTransient: { retryAfterMs: number; httpStatus?: number } | null = null;
@@ -317,6 +352,118 @@ async function extractTitles(apiKey: string, youtubeUrl: string): Promise<Extrac
   return { titles: null, reason: "transient" };
 }
 
+/* ------------------------------------------------------------------ */
+/* Saved lists + main-model quota skip (gemini_cache table)            */
+/* ------------------------------------------------------------------ */
+
+/** Days a saved list lives after its last use (manual import rule). */
+const KEEP_DAYS = 7;
+/** Budget for each database step: a slow database never stalls a scan. */
+const DB_TIMEOUT_MS = 3_000;
+const QUOTA_KEY = "state:main_quota";
+
+/** YouTube video id from a watch / Shorts / youtu.be URL, or null. */
+function youTubeId(url: string): string | null {
+  const m = canonicalYouTubeUrl(url).match(/^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/);
+  return m ? m[1] : null;
+}
+
+interface Db { url: string; key: string }
+
+function readDb(): Db | null {
+  const url = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/+$/, "");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  return url && key ? { url, key } : null;
+}
+
+/** One PostgREST call with a timeout. Returns parsed JSON, or null on any failure. */
+async function dbFetch(db: Db, path: string, init: RequestInit = {}): Promise<unknown> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), DB_TIMEOUT_MS);
+  try {
+    const res = await fetch(`${db.url}/rest/v1/${path}`, {
+      ...init,
+      headers: {
+        apikey: db.key,
+        Authorization: `Bearer ${db.key}`,
+        "Content-Type": "application/json",
+        ...(init.headers ?? {}),
+      },
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      console.log(`[gemini-titles] db ${init.method ?? "GET"} ${path.split("?")[0]}: HTTP ${res.status}`);
+      return null;
+    }
+    const text = await res.text();
+    return text ? JSON.parse(text) : [];
+  } catch (e) {
+    console.log(`[gemini-titles] db error: ${e instanceof Error ? e.name : "unknown"}`);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+interface CacheRow { key: string; titles: string | null; expires_at: string; hits: number }
+
+/** Saves (or refreshes) rows; on a clash the given columns replace the old ones. */
+async function upsertRows(db: Db, rows: Record<string, unknown>[]): Promise<void> {
+  await dbFetch(db, "gemini_cache?on_conflict=key", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify(rows),
+  });
+}
+
+function inDays(days: number, from = Date.now()): string {
+  return new Date(from + days * 86_400_000).toISOString();
+}
+
+/** UTC offset (ms) of a timezone at one instant. Same as process-queue. */
+function timeZoneOffsetMs(timeZone: string, utcMs: number): number {
+  const dtf = new Intl.DateTimeFormat("en-US", {
+    timeZone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+  });
+  const parts = dtf.formatToParts(new Date(utcMs));
+  const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  return Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second")) - utcMs;
+}
+
+/** Next midnight in America/Los_Angeles after fromMs: Gemini's daily
+ *  quota reset. Same calculation as process-queue's nextMidnightPacific. */
+export function nextMidnightPacific(fromMs: number): number {
+  const dtf = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+  });
+  const parts = dtf.formatToParts(new Date(fromMs));
+  const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  const nextDay = new Date(Date.UTC(get("year"), get("month") - 1, get("day") + 1));
+  const wallMidnightAsUtc = Date.UTC(nextDay.getUTCFullYear(), nextDay.getUTCMonth(), nextDay.getUTCDate());
+  let guess = wallMidnightAsUtc;
+  for (let i = 0; i < 3; i++) {
+    const next = wallMidnightAsUtc - timeZoneOffsetMs("America/Los_Angeles", guess);
+    if (next === guess) break;
+    guess = next;
+  }
+  return guess;
+}
+
+/**
+ * How long to skip the main model after its 429. A per-minute limit
+ * (quota id says PerMinute) waits out Gemini's retry delay, at least 60s;
+ * anything else is the daily quota and waits for midnight Pacific.
+ */
+export function primarySkipUntil(errorExcerpt: string, retryAfterMs: number, now = Date.now()): number {
+  if (/PerMinute/i.test(errorExcerpt)) {
+    const m = errorExcerpt.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/);
+    const delayMs = m ? Number(m[1]) * 1_000 : retryAfterMs;
+    return now + Math.max(60_000, Math.min(delayMs || 0, 3_600_000));
+  }
+  return nextMidnightPacific(now);
+}
+
 Deno.serve(async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: CORS_HEADERS });
@@ -342,8 +489,69 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return jsonResponse({ titles: null, reason: "permanent" });
   }
 
-  // Normalize to canonical watch form before Gemini: Shorts / youtu.be
+  const videoId = youTubeId(youtubeUrl);
+  const db = readDb();
+  const now = Date.now();
+
+  // 1. Saved list for this video, and the main model's quota state, in one read.
+  let skipPrimary = false;
+  if (db) {
+    const keys = [QUOTA_KEY, ...(videoId ? [`video:${videoId}`] : [])];
+    const rows = await dbFetch(
+      db,
+      `gemini_cache?select=key,titles,expires_at,hits&key=in.(${keys.map((k) => `"${k}"`).join(",")})`,
+    ) as CacheRow[] | null;
+    const saved = rows?.find((r) => r.key === `video:${videoId}`);
+    if (saved && typeof saved.titles === "string" && saved.titles.trim() !== "") {
+      // Reuse: no Gemini. Each use keeps the list 7 more days.
+      const keepUntil = Math.max(Date.parse(saved.expires_at) || 0, Date.parse(inDays(KEEP_DAYS, now)));
+      await upsertRows(db, [{
+        key: saved.key,
+        youtube_id: videoId,
+        titles: saved.titles,
+        hits: (saved.hits ?? 0) + 1,
+        last_used_at: new Date(now).toISOString(),
+        expires_at: new Date(keepUntil).toISOString(),
+      }]);
+      console.log(`[gemini-titles] saved list reused for ${videoId}`);
+      return jsonResponse({ titles: saved.titles, reason: "ok", cached: true });
+    }
+    const quota = rows?.find((r) => r.key === QUOTA_KEY);
+    skipPrimary = !!quota && Date.parse(quota.expires_at) > now;
+  }
+
+  // 2. Gemini. Normalize to canonical watch form first: Shorts / youtu.be
   // forms may not fetch the same as watch form (see canonicalYouTubeUrl).
-  const result = await extractTitles(apiKey, canonicalYouTubeUrl(youtubeUrl));
-  return jsonResponse(result);
+  const result = await extractTitles(apiKey, canonicalYouTubeUrl(youtubeUrl), {
+    skipPrimary,
+    onPrimaryQuota: async (errorExcerpt, retryAfterMs) => {
+      if (!db) return;
+      const until = primarySkipUntil(errorExcerpt, retryAfterMs);
+      console.log(`[gemini-titles] main model quota used up — skipping it until ${new Date(until).toISOString()}`);
+      await upsertRows(db, [{
+        key: QUOTA_KEY,
+        youtube_id: null,
+        titles: null,
+        hits: 0,
+        last_used_at: new Date().toISOString(),
+        expires_at: new Date(until).toISOString(),
+      }]);
+    },
+  });
+
+  // 3. Save a list only when movies were found ("no movies" and failures
+  // are retried next time).
+  if (db && videoId && result.reason === "ok" && result.titles) {
+    const savedAt = new Date().toISOString();
+    await upsertRows(db, [{
+      key: `video:${videoId}`,
+      youtube_id: videoId,
+      titles: result.titles,
+      hits: 0,
+      created_at: savedAt,
+      last_used_at: savedAt,
+      expires_at: inDays(KEEP_DAYS),
+    }]);
+  }
+  return jsonResponse({ ...result, cached: false });
 });
