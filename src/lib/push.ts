@@ -4,6 +4,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import { getSupabase } from './supabase';
+import { requestPaywall } from './paywallBus';
 
 const TOKEN_KEY = 'movieapp.pushToken.v1';
 
@@ -130,10 +131,15 @@ export function setupPushListeners(): void {
   // Around pushes) opens the Discover tab on Buzz Around; 'trending' (the
   // weekly Trending push) opens Discover on its Trending side, since
   // Trending now lives inside Discover; anything else (queue pushes send
-  // 'watchlist', older pushes send nothing) opens the Watchlist tab.
+  // 'watchlist', older pushes send nothing) opens the Watchlist tab;
+  // 'paywall' (Pro pushes) opens Settings with the Pro paywall on top.
   Notifications.addNotificationResponseReceivedListener((response) => {
     const screen = response?.notification?.request?.content?.data?.screen;
-    if (screen === 'trending') {
+    if (screen === 'paywall') {
+      // Save My Movie Pro pushes (launch day, early price ending soon).
+      router.replace('/(tabs)/settings');
+      requestPaywall();
+    } else if (screen === 'trending') {
       router.replace('/(tabs)/discover?view=trending');
     } else if (screen === 'discover') {
       router.replace('/(tabs)/discover');

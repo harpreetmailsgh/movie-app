@@ -38,6 +38,13 @@ export type WorkerResult = {
    *  or mirroring a failure to the server — a rejection is not a fetch
    *  failure, and a Retry button on it would only fail again. */
   rejected?: boolean;
+  /** Save My Movie Pro: movies found but not added because the free
+   *  watchlist is full (25). The Add screen opens the paywall for them. */
+  notAdded?: number;
+  /** The video is longer than the user's AI-scan limit (5 min free,
+   *  10 min Pro); durationSeconds says by how much. */
+  tooLong?: boolean;
+  durationSeconds?: number;
 };
 
 export type WorkerDeps = {
@@ -55,6 +62,12 @@ export type WorkerDeps = {
   hasMovie?: (m: { title: string; year: number; mediaType: string; tmdbID: number }) => boolean;
   /** Stage progress (0–1 fraction) for the determinate queue bar. */
   onProgress?: (fraction: number) => void;
+  /** Longest video for an AI scan, in seconds (Pro plan: 300 free, 600
+   *  Pro). Defaults to 300, the limit before Pro. */
+  maxVideoSeconds?: number;
+  /** How many more movies fit on the watchlist (Infinity for Pro).
+   *  Defaults to no limit. */
+  watchlistRoom?: number;
 };
 
 // Same iPhone Safari User-Agent pattern as fetchMp4Url in lib/frameOcr.ts.
@@ -150,6 +163,10 @@ async function fetchYouTube(target: string, deps: WorkerDeps): Promise<WorkerRes
     // after the server already added it lands here) — and don't count it
     // in `added`, so the push step counts only movies actually added.
     const alreadyHave = deps.hasMovie?.({ title: match.title, year: match.year, mediaType: match.mediaType, tmdbID: match.tmdbID }) ?? false;
+    // Free watchlist full (Pro plan): found, but not added.
+    if (!alreadyHave && (deps.watchlistRoom ?? Infinity) <= 0) {
+      return { ok: true, results: [], videoTitle, added: 0, notAdded: 1 };
+    }
     if (!alreadyHave) {
       deps.addMovie({
         title: match.title, year: match.year, mediaType: match.mediaType, genres: e.genres,
@@ -164,8 +181,12 @@ async function fetchYouTube(target: string, deps: WorkerDeps): Promise<WorkerRes
   // oEmbed title matched nothing — fall back to Gemini: ask which movie
   // titles the video mentions or shows, then match each through TMDB.
   const durationSeconds = await fetchYouTubeDurationSeconds(target);
-  if (durationSeconds !== null && durationSeconds > 300) {
-    return { ok: false, results: [], error: 'Share a video up to 5 mins long.', videoTitle };
+  const maxSeconds = deps.maxVideoSeconds ?? 300;
+  if (durationSeconds !== null && durationSeconds > maxSeconds) {
+    return {
+      ok: false, results: [], error: `Share a video up to ${Math.round(maxSeconds / 60)} mins long.`, videoTitle,
+      tooLong: true, durationSeconds,
+    };
   }
   // Gemini gets the canonical watch URL, not the raw shared/pasted form
   // (Shorts / youtu.be / ?si= links): Gemini fetches the URL verbatim,
@@ -214,12 +235,18 @@ async function fetchYouTube(target: string, deps: WorkerDeps): Promise<WorkerRes
     // Movies actually added (addMovie calls only — an already-have title
     // is reported in `results` but not counted in `added`).
     let added = 0;
+    // Free watchlist room (Pro plan): new titles past it are left out of
+    // the watchlist and of `results`, and counted in notAdded.
+    let room = deps.watchlistRoom ?? Infinity;
+    let notAdded = 0;
     for (const candidate of effectiveCandidates) {
       const match = matches.find((m) => !usedMatches.has(m) && norm(m.title) === norm(candidate));
       if (match) {
         usedMatches.add(match);
         const e = await enrichMatch(match, deps.tmdbKey);
         if (!deps.hasMovie?.({ title: match.title, year: match.year, mediaType: match.mediaType, tmdbID: match.tmdbID })) {
+          if (room <= 0) { notAdded += 1; continue; }
+          room -= 1;
           deps.addMovie({
             title: match.title, year: match.year, mediaType: match.mediaType, genres: e.genres,
             overview: e.overview, posterPath: match.posterPath, reelURL: target,
@@ -232,6 +259,8 @@ async function fetchYouTube(target: string, deps: WorkerDeps): Promise<WorkerRes
         results.push({ title: match.title, unverified: false });
       } else {
         if (!deps.hasMovie?.({ title: candidate, year: 0, mediaType: 'movie', tmdbID: 0 })) {
+          if (room <= 0) { notAdded += 1; continue; }
+          room -= 1;
           deps.addMovie({
             title: candidate, year: 0, mediaType: 'movie', genres: [],
             overview: '', posterPath: '', reelURL: target,
@@ -249,7 +278,7 @@ async function fetchYouTube(target: string, deps: WorkerDeps): Promise<WorkerRes
       ...results.filter((r) => !r.unverified),
       ...results.filter((r) => r.unverified),
     ];
-    return { ok: true, results: sortedResults, videoTitle, added };
+    return { ok: true, results: sortedResults, videoTitle, added, ...(notAdded > 0 ? { notAdded } : {}) };
   }
   // Locked copy stays the user-facing sentence for every Gemini failure
   // (the distinct outage wording needs Harpreet's approval first) — but

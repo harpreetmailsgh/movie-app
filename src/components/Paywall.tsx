@@ -1,0 +1,304 @@
+import React, { useState } from 'react';
+import { ActivityIndicator, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { PRODUCTS, PaywallRequest, priceLine, shortDate, usePro } from '../lib/pro';
+
+/**
+ * The Save My Movie Pro paywall (approved wording and look, Dec 27):
+ * the app's black theme with its red (#FF453A) on the button and the
+ * selected plan. During each user's first 3 months: "40% off Pro today",
+ * $4.99 crossed out next to $2.99/month, "Lock in this price forever.
+ * Limited time only." and "Your offer ends [date]". After that the
+ * regular prices, with no sale wording. Yearly is picked by default.
+ * Rendered once at the app root; ProProvider decides when it shows.
+ */
+const RED = '#FF453A';
+const APPLE_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
+
+function contextLine(req: PaywallRequest, p: ReturnType<typeof usePro>): string | null {
+  const free = p.plan.freeScansPerMonth;
+  switch (req.reason) {
+    case 'scan_limit':
+      return `You’ve used your ${p.scansLimit < free ? p.scansLimit : free} free AI scans this month`;
+    case 'video_length':
+      return `This video is longer than ${Math.round(p.plan.freeMaxVideoSeconds / 60)} minutes. Pro scans videos up to ${Math.round(p.plan.proMaxVideoSeconds / 60)} minutes.`;
+    case 'watchlist_full': {
+      const max = p.plan.freeWatchlistMax;
+      return `Your watchlist is full (${max} of ${max})`;
+    }
+    case 'watchlist_partial': {
+      const n = req.notAdded ?? 0;
+      return `Your watchlist is full. ${n} ${n === 1 ? 'movie wasn’t' : 'movies weren’t'} added.`;
+    }
+    default:
+      return null;
+  }
+}
+
+export default function Paywall() {
+  const pro = usePro();
+  const insets = useSafeAreaInsets();
+  const [choice, setChoice] = useState<'yearly' | 'monthly'>('yearly');
+  const [busy, setBusy] = useState<'buy' | 'restore' | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [boughtLine, setBoughtLine] = useState<string | null>(null);
+
+  const req = pro.paywall;
+  const visible = !!req;
+  const early = pro.plan.earlyPrice;
+  const offerEnds = shortDate(pro.plan.offerEndsAt);
+  const resetDay = shortDate(pro.plan.scansResetAt);
+
+  const monthly = pro.packages.monthly;
+  const yearly = pro.packages.yearly;
+  const monthlyPrice = monthly?.product.priceString ?? (early ? PRODUCTS.monthlyEarly.price : PRODUCTS.monthly.price);
+  const yearlyPrice = yearly?.product.priceString ?? (early ? PRODUCTS.yearlyEarly.price : PRODUCTS.yearly.price);
+  const regularMonthly = pro.packages.regularMonthly?.product.priceString ?? PRODUCTS.monthly.price;
+  const chosen = choice === 'yearly' ? yearly : monthly;
+  const chosenLine = choice === 'yearly' ? `${yearlyPrice} a year` : `${monthlyPrice} a month`;
+
+  const close = (result: 'closed' | 'bought') => {
+    setMessage(null);
+    setBoughtLine(null);
+    setBusy(null);
+    setChoice('yearly');
+    pro.closePaywall(result);
+  };
+
+  const buy = async () => {
+    if (!chosen || busy) return;
+    setBusy('buy');
+    setMessage(null);
+    const r = await pro.purchase(chosen);
+    setBusy(null);
+    if (r === 'bought') {
+      setBoughtLine(`Your price: ${priceLine(chosen.product.identifier, pro.packages) ?? chosenLine}, locked in.`);
+    } else if (r === 'failed') {
+      setMessage('The purchase didn’t go through. You haven’t been charged. Please try again.');
+    }
+  };
+
+  const restore = async () => {
+    if (busy) return;
+    setBusy('restore');
+    setMessage(null);
+    const r = await pro.restore();
+    setBusy(null);
+    if (r === 'restored') {
+      setBoughtLine('Your Pro plan is back on this phone.');
+    } else {
+      setMessage(r === 'none'
+        ? 'No Pro purchase was found for this Apple ID.'
+        : 'Couldn’t restore right now. Check your connection and try again.');
+    }
+  };
+
+  const line = req ? contextLine(req, pro) : null;
+
+  return (
+    <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => close(boughtLine ? 'bought' : 'closed')}>
+      <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }]}>
+        <Pressable
+          style={styles.close}
+          onPress={() => close(boughtLine ? 'bought' : 'closed')}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
+          testID="paywall-close"
+        >
+          <Ionicons name="close" size={26} color="rgba(255,255,255,0.8)" />
+        </Pressable>
+
+        {boughtLine ? (
+          <View style={styles.doneWrap}>
+            <Ionicons name="checkmark-circle" size={64} color={RED} />
+            <Text style={styles.doneTitle}>You’re Pro</Text>
+            <Text style={styles.doneText}>{boughtLine}</Text>
+            <Text style={styles.doneSub}>{pro.plan.proScansPerMonth} AI scans a month, videos up to {Math.round(pro.plan.proMaxVideoSeconds / 60)} minutes and an unlimited watchlist.</Text>
+            <Pressable style={styles.cta} onPress={() => close('bought')}>
+              <Text style={styles.ctaText}>Done</Text>
+            </Pressable>
+          </View>
+        ) : (
+          <ScrollView contentContainerStyle={styles.scroll} testID="paywall">
+            {!!line && (
+              <View style={styles.contextBox}>
+                <Text style={styles.contextText}>{line}</Text>
+              </View>
+            )}
+
+            {early ? (
+              <>
+                <Text style={styles.eyebrow}>SALE PRICE</Text>
+                <Text style={styles.headline}>40% off Pro today</Text>
+                <View style={styles.priceRow}>
+                  <Text style={styles.strike}>{regularMonthly}</Text>
+                  <Text style={styles.bigPrice}>{monthlyPrice}/month</Text>
+                </View>
+                <Text style={styles.sub}>Lock in this price forever. Limited time only.</Text>
+              </>
+            ) : (
+              <>
+                <Text style={styles.headline}>Save My Movie Pro</Text>
+                <Text style={styles.sub}>More AI scans, longer videos and room for every movie.</Text>
+              </>
+            )}
+
+            <View style={styles.benefits}>
+              <Benefit text={`${pro.plan.proScansPerMonth} AI scans a month (free: ${pro.plan.freeScansPerMonth})`} />
+              <Benefit text={`Scan videos up to ${Math.round(pro.plan.proMaxVideoSeconds / 60)} minutes, and your AI scans go first`} />
+              <Benefit text={`Unlimited watchlist (free: ${pro.plan.freeWatchlistMax} movies)`} />
+            </View>
+
+            {early && !!offerEnds && <Text style={styles.offerEnds}>Your offer ends {offerEnds}</Text>}
+
+            <PlanRow
+              selected={choice === 'yearly'}
+              onPress={() => setChoice('yearly')}
+              title="Yearly"
+              price={`${yearlyPrice} a year`}
+              badge="Save 25% more"
+              testID="paywall-yearly"
+            />
+            <PlanRow
+              selected={choice === 'monthly'}
+              onPress={() => setChoice('monthly')}
+              title="Monthly"
+              price={`${monthlyPrice} a month`}
+              badge={early ? 'Locked in' : null}
+              testID="paywall-monthly"
+            />
+
+            <Pressable
+              style={[styles.cta, (!chosen || busy !== null) && styles.ctaDisabled]}
+              onPress={() => void buy()}
+              disabled={!chosen || busy !== null}
+              accessibilityRole="button"
+              testID="paywall-buy"
+            >
+              {busy === 'buy' ? <ActivityIndicator color="#fff" /> : <Text style={styles.ctaText}>Go Pro</Text>}
+            </Pressable>
+            {!pro.storeAvailable && (
+              <Text style={styles.note}>Purchases aren’t available right now. Please try again later.</Text>
+            )}
+            {req?.reason === 'scan_limit' && !!resetDay && (
+              <Pressable style={styles.waitBtn} onPress={() => close('closed')} accessibilityRole="button">
+                <Text style={styles.waitText}>Wait until {resetDay}</Text>
+              </Pressable>
+            )}
+            {!!message && <Text style={styles.error}>{message}</Text>}
+
+            <Text style={styles.terms}>
+              {`Renews automatically at ${chosenLine} until you cancel. Cancel anytime in your ${Platform.OS === 'ios' ? 'iPhone Settings' : 'Google Play subscriptions'}.`}
+              {early && offerEnds ? ` If you cancel and subscribe again after ${offerEnds}, you’ll pay the regular price.` : ''}
+            </Text>
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Cancel anytime</Text>
+              <Text style={styles.dot}>·</Text>
+              <Pressable onPress={() => void restore()} disabled={busy !== null} hitSlop={8}>
+                <Text style={styles.footerLink}>{busy === 'restore' ? 'Restoring…' : 'Restore'}</Text>
+              </Pressable>
+              {Platform.OS === 'ios' && (
+                <>
+                  <Text style={styles.dot}>·</Text>
+                  <Pressable onPress={() => void Linking.openURL(APPLE_EULA)} hitSlop={8}>
+                    <Text style={styles.footerLink}>Terms</Text>
+                  </Pressable>
+                </>
+              )}
+              <Text style={styles.dot}>·</Text>
+              <Pressable onPress={() => { close('closed'); router.push('/privacy'); }} hitSlop={8}>
+                <Text style={styles.footerLink}>Privacy</Text>
+              </Pressable>
+            </View>
+          </ScrollView>
+        )}
+      </View>
+    </Modal>
+  );
+}
+
+function Benefit({ text }: { text: string }) {
+  return (
+    <View style={styles.benefitRow}>
+      <Ionicons name="checkmark" size={18} color={RED} />
+      <Text style={styles.benefitText}>{text}</Text>
+    </View>
+  );
+}
+
+function PlanRow({ selected, onPress, title, price, badge, testID }: {
+  selected: boolean; onPress: () => void; title: string; price: string; badge: string | null; testID: string;
+}) {
+  return (
+    <Pressable
+      style={[styles.plan, selected && styles.planSelected]}
+      onPress={onPress}
+      accessibilityRole="radio"
+      accessibilityState={{ selected }}
+      testID={testID}
+    >
+      <Ionicons name={selected ? 'radio-button-on' : 'radio-button-off'} size={22} color={selected ? RED : 'rgba(255,255,255,0.5)'} />
+      <View style={styles.planText}>
+        <Text style={styles.planTitle}>{title}</Text>
+        <Text style={styles.planPrice}>{price}</Text>
+      </View>
+      {!!badge && (
+        <View style={[styles.badge, selected && styles.badgeSelected]}>
+          <Text style={styles.badgeText}>{badge}</Text>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#000' },
+  close: { alignSelf: 'flex-end', paddingHorizontal: 16, paddingVertical: 4 },
+  scroll: { paddingHorizontal: 22, paddingBottom: 24 },
+  contextBox: {
+    backgroundColor: 'rgba(255,69,58,0.12)', borderRadius: 12, padding: 12, marginBottom: 18,
+    borderWidth: 1, borderColor: 'rgba(255,69,58,0.4)',
+  },
+  contextText: { color: '#fff', fontSize: 15, fontWeight: '700', lineHeight: 21, textAlign: 'center' },
+  eyebrow: { color: RED, fontSize: 13, fontWeight: '800', letterSpacing: 1.2, textAlign: 'center' },
+  headline: { color: '#fff', fontSize: 30, fontWeight: '800', textAlign: 'center', marginTop: 6 },
+  priceRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', gap: 10, marginTop: 10 },
+  strike: { color: 'rgba(255,255,255,0.5)', fontSize: 20, textDecorationLine: 'line-through' },
+  bigPrice: { color: '#fff', fontSize: 26, fontWeight: '800' },
+  sub: { color: 'rgba(255,255,255,0.75)', fontSize: 15, textAlign: 'center', marginTop: 8, lineHeight: 21 },
+  benefits: { marginTop: 22, marginBottom: 6, gap: 10 },
+  benefitRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
+  benefitText: { color: '#fff', fontSize: 15, lineHeight: 21, flex: 1 },
+  offerEnds: { color: RED, fontSize: 14, fontWeight: '700', textAlign: 'center', marginTop: 16 },
+  plan: {
+    flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 12,
+    backgroundColor: '#1c1c1e', borderRadius: 14, padding: 14,
+    borderWidth: 2, borderColor: 'transparent',
+  },
+  planSelected: { borderColor: RED },
+  planText: { flex: 1 },
+  planTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  planPrice: { color: 'rgba(255,255,255,0.75)', fontSize: 14, marginTop: 2 },
+  badge: { backgroundColor: '#2c2c2e', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4 },
+  badgeSelected: { backgroundColor: RED },
+  badgeText: { color: '#fff', fontSize: 12, fontWeight: '800' },
+  cta: { backgroundColor: RED, borderRadius: 14, paddingVertical: 15, alignItems: 'center', marginTop: 20 },
+  ctaDisabled: { opacity: 0.45 },
+  ctaText: { color: '#fff', fontSize: 17, fontWeight: '800' },
+  waitBtn: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
+  waitText: { color: 'rgba(255,255,255,0.8)', fontSize: 15, fontWeight: '700' },
+  note: { color: 'rgba(255,255,255,0.6)', fontSize: 13, textAlign: 'center', marginTop: 10 },
+  error: { color: '#ff9f0a', fontSize: 13, textAlign: 'center', marginTop: 10 },
+  terms: { color: 'rgba(255,255,255,0.5)', fontSize: 12, lineHeight: 17, textAlign: 'center', marginTop: 14 },
+  footer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginTop: 10, gap: 6 },
+  footerText: { color: 'rgba(255,255,255,0.5)', fontSize: 12 },
+  footerLink: { color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
+  dot: { color: 'rgba(255,255,255,0.4)', fontSize: 12 },
+  doneWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
+  doneTitle: { color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 14 },
+  doneText: { color: '#fff', fontSize: 17, fontWeight: '700', marginTop: 10, textAlign: 'center' },
+  doneSub: { color: 'rgba(255,255,255,0.7)', fontSize: 14, marginTop: 10, textAlign: 'center', lineHeight: 20 },
+});

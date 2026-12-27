@@ -3,7 +3,7 @@ import {
   ActivityIndicator, Alert, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView,
   StyleSheet, Text, TextInput, View,
 } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import BuzzAdminCard from '../components/BuzzAdminCard';
 import BuzzPullCard from '../components/BuzzPullCard';
 import {
@@ -64,6 +64,9 @@ export default function BuzzAdminScreen() {
   return (
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled" testID="buzz-admin-screen">
+        <Pressable style={styles.proLink} onPress={() => router.push('/pro-admin')} accessibilityRole="button">
+          <Text style={styles.proLinkText}>Give Pro free →</Text>
+        </Pressable>
         <Text style={styles.label}>YouTube video link</Text>
         <TextInput
           value={link}
@@ -152,4 +155,6 @@ const styles = StyleSheet.create({
   delete: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, borderWidth: 1, borderColor: '#ff453a' },
   deleteText: { color: '#ff453a', fontSize: 13, fontWeight: '700' },
   error: { color: '#ff453a', fontSize: 14, marginTop: 12 },
+  proLink: { backgroundColor: '#1c1c1e', borderRadius: 12, paddingVertical: 12, paddingHorizontal: 14, marginBottom: 14 },
+  proLinkText: { color: '#FF453A', fontSize: 15, fontWeight: '800' },
 });

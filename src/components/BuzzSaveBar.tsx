@@ -3,15 +3,22 @@ import { ActivityIndicator, Image, Linking, Pressable, StyleSheet, Text, View } 
 import { router } from 'expo-router';
 import { useStore } from '../lib/store';
 import { BuzzMovie, BuzzVideo, buzzMovieToInput, findMovies, recordBuzzEvent } from '../lib/buzz';
+import { usePro } from '../lib/pro';
 
 /**
  * Shown under the player when a Buzz Around video is open: the title, the
  * creator's channel and the button that saves the video's movies to the
  * watchlist. The first tap on a video asks the server to find its movies
  * ("Finding movies…"); the list is then kept, so later taps are instant.
+ *
+ * Save My Movie Pro: each video's Save all uses one AI scan (checked
+ * before it runs, counted only when movies were added), and a free
+ * watchlist takes movies until it holds 25; the paywall says how many
+ * weren't added.
  */
 export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; bottomInset: number }) {
   const { addMovie, hasMovie } = useStore();
+  const pro = usePro();
   const [line, setLine] = useState<string | null>(null);
   const [finding, setFinding] = useState(false);
   // Movies the server found on this screen's first tap (the feed's copy is older).
@@ -19,21 +26,37 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
 
   const saveList = (movies: BuzzMovie[]) => {
     let added = 0;
+    let notAdded = 0;
+    let room = pro.watchlistRoom();
     for (const m of movies) {
       if (hasMovie({ title: m.title, year: m.year, mediaType: m.mediaType, tmdbID: m.tmdbID })) continue;
+      if (room <= 0) { notAdded++; continue; }
       addMovie(buzzMovieToInput(m, video));
+      room--;
       added++;
     }
-    if (added > 0) void recordBuzzEvent(video.id, 'save');
+    if (added > 0) {
+      void recordBuzzEvent(video.id, 'save');
+      void pro.recordScan(video.youtubeId, 'save_all');
+      pro.logEvent('scan_done', 'save_all');
+    }
+    if (notAdded > 0) pro.openPaywall({ reason: 'watchlist_partial', notAdded });
     setLine(
       added === 0
-        ? 'These movies are already in your watchlist.'
+        ? notAdded > 0 ? 'Your watchlist is full.' : 'These movies are already in your watchlist.'
         : `Saved ${added} ${added === 1 ? 'movie' : 'movies'} to your watchlist.`,
     );
   };
 
   const saveAll = async () => {
     if (finding) return;
+    // Nothing fits: the paywall, before an AI scan is used.
+    if (pro.watchlistRoom() <= 0) { pro.openPaywall({ reason: 'watchlist_full' }); return; }
+    setFinding(true);
+    const allowed = await pro.checkScan(video.youtubeId);
+    setFinding(false);
+    if (!allowed) return;
+    pro.logEvent('video_added', 'save_all');
     const known = found ?? video.movies;
     if (known.length > 0) { saveList(known); return; }
     setLine(null);
@@ -41,7 +64,12 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
     const r = await findMovies(video);
     setFinding(false);
     if (r.ok) { setFound(r.movies); saveList(r.movies); return; }
-    if (r.reason === 'no_movies') { setLine('No movies were found in this video.'); return; }
+    if (r.reason === 'no_movies') {
+      pro.logEvent('scan_failed', 'no_movies');
+      setLine('No movies were found in this video.');
+      return;
+    }
+    pro.logEvent('scan_failed', 'failed');
     // The server couldn't read it: fall back to the app's usual YouTube import.
     router.push({ pathname: '/import', params: { sharedUrl: video.youtubeUrl, fromBuzz: '1' } });
   };
@@ -74,7 +102,7 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
         onPress={() => void saveAll()}
         disabled={finding}
         accessibilityRole="button"
-        accessibilityLabel={finding ? 'Finding movies…' : 'Save all movies to my watchlist'}
+        accessibilityLabel={finding ? 'Finding movies…' : 'Save all movies with AI, uses 1 AI scan'}
         accessibilityState={{ busy: finding, disabled: finding }}
       >
         {finding ? (
@@ -83,7 +111,7 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
             <Text style={styles.saveText}>Finding movies…</Text>
           </View>
         ) : (
-          <Text style={styles.saveText}>Save all movies to my watchlist</Text>
+          <Text style={styles.saveText}>✨ Save all movies with AI (uses 1 AI scan)</Text>
         )}
       </Pressable>
       {finding && <Text style={styles.findingLine}>This can take up to a minute the first time.</Text>}

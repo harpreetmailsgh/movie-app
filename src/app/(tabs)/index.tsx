@@ -13,6 +13,7 @@ import { useSharedFilters, applyFilters } from '../../lib/sharedFilters';
 import FilterBar from '../../components/FilterBar';
 import MovieProgressBar from '../../components/MovieProgressBar';
 import GuideOverlay, { GuideOverlayHandle, GuideMark } from '../../components/GuideOverlay';
+import ScansLeftBanner from '../../components/ScansLeftBanner';
 
 // Coach-mark arrows for the Watchlist's first-time guide: ↑ Seen, ↓ Trash,
 // ← → Next. Rendered by GuideOverlay; hidden once this tab's guide flag flips.
@@ -142,6 +143,7 @@ export default function WatchlistScreen() {
         onChange={changeView}
       />
       <FilterBar values={filters} onChange={setFilters} />
+      <ScansLeftBanner />
 
       {view === 'cards' && (
         <View style={styles.deckArea}>

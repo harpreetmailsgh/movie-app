@@ -12,7 +12,7 @@ export default function Onboarding({ visible, onDone }: { visible: boolean; onDo
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
-          <Text style={styles.heading}>How it works</Text>
+          <Text style={styles.heading}>Share any YouTube video. AI finds every movie in it.</Text>
           <Text style={styles.sub}>Your Watchlist is a deck of cards.{'\n'}Swipe each movie to file it away.</Text>
           {HINTS.map((h) => (
             <View key={h.title} style={styles.row}>

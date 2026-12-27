@@ -30,8 +30,8 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Add Movie"
 - scrollUntilVisible:
     element:
-      text: ".*Paste a link from.*"
+      text: ".*Scan a YouTube video with AI.*"
     direction: DOWN
     timeout: 30000
 - assertVisible:
-    text: ".*Paste a link from.*"
+    text: ".*Scan a YouTube video with AI.*"

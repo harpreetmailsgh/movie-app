@@ -17,11 +17,13 @@ Tabs: **Watchlist**, **Trending**, **+** (Add), **Seen**, **Settings**.
   and trailer.
 - **Trending**: what's popular in Canada this week, from the Netflix Canada
   top 10 and Apple's Canadian iTunes movie and TV charts.
-- **+ Add**: paste a YouTube link (regular video or Shorts), or search by
+- **+ Add**: paste a YouTube link (regular video or Shorts) under "Scan a
+  YouTube video with AI" and tap **✨ Scan with AI**, or search by
   title. Any other link gets "Only YouTube videos supported". On iOS you can
   also share a link to the app from the share sheet.
 - **Seen**: movies you've watched.
-- **Settings**: sign in with Apple or Google, send feedback, diagnostics
+- **Settings**: the Pro plan row ("Current Plan: Free / Pro", AI scans
+  left, Upgrade button, Restore purchases), sign in with Apple or Google, send feedback, diagnostics
   (including the last movie-lookup failure), and delete your account and
   data.
 
@@ -53,12 +55,123 @@ users?" question only follows adding a handpicked video by link.
 1. **Title first (no AI):** the video's title (from YouTube oEmbed) is
    matched against TMDB. A confident match is saved and nothing else runs.
 2. **Gemini only when the title doesn't match:** the app refuses videos
-   over 5 minutes ("Share a video up to 5 mins long."). Otherwise the
+   over the plan's limit ("Share a video up to 5 mins long."; 10 minutes
+   for Pro, and a free user's 5–10 minute video opens the Pro paywall). Otherwise the
    `gemini-titles` function lists the movies in the video, each title is
    matched on TMDB, and titles TMDB can't match are saved as unverified.
 3. **Queue:** imports go into `fetch_queue`. The app works through it while
    open; if the app is closed, the `process-queue` function picks up the
    rows (see below) and sends a push when they're done.
+
+## Save My Movie Pro (branch `feature/pro`, not live)
+
+Paywall and free/Pro limits, built from the Claude Doc "Save My Movie
+paywall and freemium plan" (approved Dec 26–27, 2026). Nothing here is
+live until the PR is merged, the server files below are applied and a new
+store build (version / runtime **1.7.0**) ships.
+
+| | Free | Pro |
+|---|---|---|
+| AI scans a month | 7 (first month prorated) | 30 (fair-use cap) |
+| Longest video for an AI scan | 5 min | 10 min |
+| Watchlist | 25 movies | unlimited |
+| Scan queue | normal | goes first |
+
+- **AI scan** = one YouTube video the user adds movies from (paste, share
+  or Discover **✨ Save all movies with AI**), whether or not Gemini runs.
+  Checked on the server before the scan (`scan_check`), counted after it
+  adds at least one movie (`record_scan`, or `process-queue` for videos
+  the server finishes). A video that adds nothing doesn't count; the same
+  video twice in a month counts once. Videos already waiting in the queue
+  count as pending. Counts reset on the 1st (Toronto time).
+- **Watchlist limit:** adding the 26th movie opens the paywall ("Your
+  watchlist is full (25 of 25)"); Save all and video scans add movies
+  until the list is full, then the paywall says how many weren't added.
+  Moving a movie to Seen or deleting it frees a spot. The 5 guide movies
+  count until removed. Discover Save all has no video-length limit (the
+  list comes from Discover).
+- **Paywall** (`src/components/Paywall.tsx`): black, red `#FF453A`. During
+  each user's first 3 months: "SALE PRICE / 40% off Pro today", $4.99
+  crossed out next to $2.99/month, "Lock in this price forever. Limited
+  time only.", "Your offer ends [date]", Yearly (picked by default, "Save
+  25% more") and Monthly ("Locked in"), renewal terms, "Cancel anytime ·
+  Restore · Terms · Privacy". After the 3 months: regular prices, no sale
+  wording. Shows at the scan limit (with "Wait until [the 1st]"), on a
+  free user's 5–10 minute video, when the watchlist is full, from
+  Settings, from the scans-left banner, from the one-time "Pro gives you
+  unlimited scans" card (after a scan that added 5+ movies) and from a
+  Pro push. Never at first open. After buying: "You're Pro" with "Your
+  price: $2.99 a month, locked in."
+- **Early price window:** 3 months from the account's first open of a
+  Pro build (`pro_users.first_open_at`); accounts from before go-live
+  count from `pro_settings.pro_live_at`. A reinstall without sign-in
+  starts a new window.
+- **Purchases:** RevenueCat `react-native-purchases` 11.1.x (the 12.x
+  line needs React Native 0.88). RevenueCat user id = Supabase user id, so
+  Pro follows a signed-in account; anonymous users keep it on that phone
+  and can Restore. Offerings `early` and `regular`, entitlement `pro`,
+  products `smm_pro_monthly_early` ($2.99), `smm_pro_yearly_early`
+  ($26.99), `smm_pro_monthly` ($4.99), `smm_pro_yearly` ($44.99). Keys come
+  from `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
+  Without a key (Expo Go, test builds) the app runs on the free plan and
+  the paywall's button is disabled.
+- **Settings plan row:** "Current Plan: Free" + "N of 7 AI scans left this
+  month" + red **Upgrade to Pro - 40% discount** (just "Upgrade to Pro"
+  after the 3 months); "Current Plan: Pro" + "Your price: …"; free grants
+  show "Pro (free until [date])" or "Pro (free forever)". **Restore
+  purchases** under it. No Manage subscription button.
+- **Watchlist banner:** "2 AI scans left this month" (and 1) for free users.
+- **Give Pro free** (admin only; Settings and Discover admin link to it,
+  screen `src/app/pro-admin.tsx`): email or name search, 1 month / 1 year /
+  forever, a list of grants with Remove, and the one-time **Send "Pro is
+  here" notification** button.
+- **Usage events** (`app_events`, anonymous id only, no third-party
+  analytics): `first_open`, `app_open` (one a day), `paywall_shown` (where
+  from), `paywall_result` (closed / bought), `scan_done`, `scan_failed`,
+  `video_added` (share / paste / save_all). Test runs: leave out users with
+  `raw_user_meta_data->>'test_run' = 'true'`.
+- **AI wording** (approved Dec 27): Add screen heading, button, help line
+  ("Uses 1 AI scan. 5 of 7 left this month."), "AI is finding the
+  movies…", "AI found 4 movies", share sheet "Scanning with AI…", Discover
+  button, onboarding first line "Share any YouTube video. AI finds every
+  movie in it."
+- Automated test builds (`EXPO_PUBLIC_TEST_ACCOUNT=1`) skip the scan and
+  watchlist limits so emulator runs don't hit the paywall.
+
+### Server files for Pro (not applied, not deployed)
+
+1. `supabase/migrations/pro.sql`: tables `pro_settings` (every number
+   above; change them any time in the Table Editor), `pro_users`,
+   `scan_usage`, `pro_grants`, `app_events`; functions `pro_status`,
+   `scan_check`, `record_scan` (app), `pro_plan_for` and admin helpers
+   (service role only); daily cron `pro-offer-reminder-daily` (15:00 UTC).
+   Safe to run twice.
+2. `supabase functions deploy pro --no-verify-jwt` (plan status, grants,
+   launch push, reminder push) and
+   `supabase functions deploy revenuecat-webhook --no-verify-jwt`.
+3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
+   limits, scan counting) and `delete-account` (also deletes Discover
+   activity and Pro data). Both run exactly as before until step 1 is in.
+4. Secrets: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH`.
+5. On release day: `update pro_settings set pro_live_at = now();`, then
+   the launch push from the Give Pro free screen.
+
+### pro
+
+`POST { action }`: `status` (the caller's plan; also gives a waiting
+free-Pro grant to an email's first sign-in), `admin_list`,
+`admin_search`, `admin_grant`, `admin_revoke`, `admin_launch_push`
+(admin account only, checked with `is_buzz_admin()`), and
+`offer_reminders` (daily cron, `x-buzz-cron` secret): one push to free
+users whose early price ends within 7 days, "Your early Pro price ends in
+a week". Pushes carry `screen: "paywall"`, which opens the paywall.
+
+### revenuecat-webhook
+
+RevenueCat's webhook (Authorization header = `REVENUECAT_WEBHOOK_AUTH`).
+For each account an event names it reads the customer back from
+RevenueCat and writes `pro_users` (Pro or not, purchase or grant, product,
+expiry).
 
 ## Server (Supabase project `movie-app`)
 
@@ -115,6 +228,11 @@ only.
 
 - Secret: `TMDB_API_KEY` (without it, every video falls through to Gemini
   and is saved unverified).
+- Pro (once `pro.sql` is applied): Pro users' rows are claimed first; a
+  video over the user's limit (5 min free, 10 min Pro) fails with "Share a
+  video up to N mins long." before Gemini runs; a free watchlist gets only
+  as many movies as fit under 25; a video that added movies counts one AI
+  scan.
 - Deploy: `supabase functions deploy process-queue`. The schedule and its
   columns are in `supabase/migrations/process_queue_push.sql`.
 
@@ -127,7 +245,8 @@ to everyone if there are new ones.
 ### delete-account
 
 Deletes the signed-in caller's data (watchlist, push token, queued videos,
-feedback), then the account itself.
+feedback; on `feature/pro` also Discover activity, usage events, AI scans
+and the Pro plan row), then the account itself.
 
 ### Database files
 
@@ -139,6 +258,13 @@ feedback), then the account itself.
 - The app uses native modules (iOS share extension, on-device text
   recognition), so it needs a development build, not Expo Go:
   `npx eas-cli@latest build --profile development`, then `npx expo start`.
+- `feature/pro` moves the app to version and runtime **1.7.0**, because
+  RevenueCat adds native code: over-the-air updates for 1.7.0 reach only
+  builds made from it, never the 1.6.33 store build. Store builds read the
+  RevenueCat public keys from the GitHub secrets
+  `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`;
+  over-the-air updates read the committed `.env.production`, so the iOS
+  key line goes there too (public by design, like the Supabase anon key).
 - Every push to `master` publishes an over-the-air update to the
   `production` channel (`.github/workflows/expo-update.yml`).
 - Store builds run only when the commit message contains `[build-ios]` or

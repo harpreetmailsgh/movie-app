@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useStore } from '../lib/store';
+import { usePro } from '../lib/pro';
 import { Movie } from '../lib/types';
 import { fetchTrending, trendingToInput, getTrendingMeta } from '../lib/trending';
 import { cacheFeedItem } from '../lib/feedCache';
@@ -32,6 +33,7 @@ export default function TrendingFeed({ embedded = false }: { embedded?: boolean 
   const {
     movies, ready, settings, addMovie, setTrendingView, setGuideSeen,
   } = useStore();
+  const pro = usePro();
   const insets = useSafeAreaInsets();
   const [items, setItems] = useState<Movie[] | null>(null);
   const [hiddenIds, setHiddenIds] = useState<string[]>([]);
@@ -124,6 +126,8 @@ export default function TrendingFeed({ embedded = false }: { embedded?: boolean 
 
   const addToWatchlist = (t: Movie) => {
     if (addedIds.has(t.id)) return;
+    // Free watchlist limit (Pro plan): the paywall opens instead.
+    if (!pro.guardWatchlistAdd()) return;
     addMovie(trendingToInput(t));
   };
 

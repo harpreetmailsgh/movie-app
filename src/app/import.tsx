@@ -19,6 +19,7 @@ import type { RecentVideoEntry } from '../lib/recentVideos';
 import { describeGeminiFailure } from '../lib/geminiDiagnostics';
 import type { GeminiFailureReason } from '../lib/gemini';
 import { computeRetryAt, formatRetryMessage } from '../lib/retrySchedule';
+import { usePro } from '../lib/pro';
 
 // Dark fields that match the rest of the app (Dec 17).
 const FIELD_BG = '#2c2c2e';
@@ -123,6 +124,9 @@ function RecentVideoRow({ entry, expanded, onToggle, onRetry }: {
 
 export default function ImportScreen() {
   const { importReel, settings, addMovie, hasMovie } = useStore();
+  const pro = usePro();
+  /** One-time "Pro gives you unlimited scans" card after a big scan. */
+  const [goodMoment, setGoodMoment] = useState(false);
   // Deep link from the iOS share extension: movierecommender://import?sharedUrl=...
   // Handpicked Discover videos are added on the Discover admin screen; a
   // shared link is always a normal import, the admin account's too.
@@ -201,6 +205,8 @@ export default function ImportScreen() {
   };
 
   const addManual = async (m: TmdbMatch) => {
+    // Free watchlist limit (25): the paywall opens instead.
+    if (!pro.guardWatchlistAdd()) return;
     let imdbRating = 0, overview = m.overview, genres = m.genres;
     let cast: string[] = [];
     if (m.cinemetaId) {
@@ -231,6 +237,7 @@ export default function ImportScreen() {
   const saveAsTyped = () => {
     const t = query.trim();
     if (!t) return;
+    if (!pro.guardWatchlistAdd()) return;
     addMovie({
       title: t, year: 0, mediaType: 'movie', genres: [],
       overview: '', posterPath: '', reelURL: '',
@@ -254,6 +261,17 @@ export default function ImportScreen() {
    *  YouTube-only gate: a link with no parseable video id is rejected in
    *  the error card — no queue row, no Recent entry, no Retry (failedUrl
    *  stays null), and the field is cleared, as on a successful fetch. */
+  /** Save My Movie Pro: every video uses one AI scan, checked on the
+   *  server before it is queued (the paywall opens at the limit). Videos
+   *  already waiting in the queue count as pending scans. */
+  const startScan = async (url: string, via: 'paste' | 'share'): Promise<boolean> => {
+    const pending = queueItems.filter((i) => i.status !== 'failed').length;
+    if (!(await pro.checkScan(parseYouTubeId(url), pending))) return false;
+    await enqueue(url, via);
+    pro.logEvent('video_added', via);
+    return true;
+  };
+
   const submitLink = () => {
     const trimmed = link.trim();
     if (!trimmed) return;
@@ -265,8 +283,11 @@ export default function ImportScreen() {
       setLink('');
       return;
     }
-    void enqueue(trimmed);
     setLink('');
+    void startScan(trimmed, 'paste').then((started) => {
+      // Out of scans: put the link back so it isn't lost.
+      if (!started) setLink(trimmed);
+    });
   };
 
   // ---- Share-extension deep link --------------------------------------------
@@ -299,7 +320,7 @@ export default function ImportScreen() {
     // Share-extension URLs go through the fetch queue now — no auto-run.
     // Don't seed the text field: the queue shows the item, and leaving the
     // URL in the field would let one Fetch tap enqueue it a second time.
-    void enqueue(incoming);
+    void startScan(incoming, 'share');
     // The guard ref above keeps this a one-shot, so no dependency tracking is needed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sharedUrl]);
@@ -341,6 +362,9 @@ export default function ImportScreen() {
           importReel,
           addMovie,
           hasMovie,
+          // Save My Movie Pro limits: 5 / 10-minute videos, 25-movie free watchlist.
+          maxVideoSeconds: pro.maxVideoSeconds,
+          watchlistRoom: pro.watchlistRoom(),
           // Progress ticks skip AsyncStorage (persist: false) — they fire
           // every 250ms for up to 45s and only feed the in-memory bar.
           onProgress: (f) => { void updateItem(next.id, { progress: f }, { persist: false }); },
@@ -351,6 +375,16 @@ export default function ImportScreen() {
           await updateItem(next.id, { videoTitle: result.videoTitle });
         }
         if (result.ok) {
+          // One AI scan for a video that added movies (Pro plan).
+          if ((result.added ?? 0) > 0) {
+            void pro.recordScan(parseYouTubeId(next.url), next.via);
+            pro.logEvent('scan_done', next.via);
+          }
+          if ((result.notAdded ?? 0) > 0) {
+            pro.openPaywall({ reason: 'watchlist_partial', notAdded: result.notAdded });
+          } else if ((result.added ?? 0) >= 5 && await pro.takeGoodMoment()) {
+            setGoodMoment(true);
+          }
           // Record first, then auto-dismiss — failure path mirrors this order.
           await recordVideo({
             url: next.url,
@@ -420,6 +454,12 @@ export default function ImportScreen() {
           });
         } else {
           const error = result.error ?? 'Something went wrong.';
+          pro.logEvent('scan_failed', result.tooLong ? 'too_long' : (result.failureReason ?? 'error'));
+          // A free user's video over 5 minutes but within Pro's 10: that's a
+          // Pro feature, so the paywall opens over the error.
+          if (result.tooLong && !pro.isPro && (result.durationSeconds ?? 0) <= pro.plan.proMaxVideoSeconds) {
+            pro.openPaywall({ reason: 'video_length' });
+          }
           // Mirror the failure BEFORE removing the item: updateItem with
           // status 'failed' runs mirrorFail, so the server row reads
           // 'failed' (with the error) instead of 'done'. removeItem
@@ -459,7 +499,7 @@ export default function ImportScreen() {
         queueProcessingRef.current = false;
       }
     })();
-  }, [queueItems, retryTick, updateItem, removeItem, completeItem, settings.tmdbKey, importReel, addMovie, hasMovie, recordVideo]);
+  }, [queueItems, retryTick, updateItem, removeItem, completeItem, settings.tmdbKey, importReel, addMovie, hasMovie, recordVideo, pro]);
 
   const confirmClearVideos = () => {
     Alert.alert(
@@ -537,7 +577,7 @@ export default function ImportScreen() {
       </View>
 
       <View style={styles.section}>
-        <Text style={styles.heading}>Paste a link from YouTube</Text>
+        <Text style={styles.heading}>Scan a YouTube video with AI</Text>
         <View style={styles.sectionCard}>
           <View style={styles.fetchRow}>
             <View style={[styles.inputWrap, styles.inputFlex]}>
@@ -558,15 +598,17 @@ export default function ImportScreen() {
               onPress={submitLink}
               disabled={!link.trim()}
             >
-              <Text style={styles.fetchButtonText}>Fetch</Text>
+              <Text style={styles.fetchButtonText}>✨ Scan with AI</Text>
             </Pressable>
           </View>
-          <Text style={styles.body}>Paste a link from YouTube to add a movie</Text>
+          <Text style={styles.body}>
+            Paste a link and AI finds the movies. Uses 1 AI scan. {pro.scansLeft} of {pro.scansLimit} left this month.
+          </Text>
           {isProcessing && (
             <View style={styles.progressWrap}>
               <View style={styles.progressRow}>
                 <ActivityIndicator size="small" color="#fff" />
-                <Text style={styles.progressText}>Finding the movies in this video…</Text>
+                <Text style={styles.progressText}>AI is finding the movies…</Text>
               </View>
               <StageProgressBar
                 progress={queueItems.find((i) => i.status === 'processing')?.progress ?? 0}
@@ -577,9 +619,7 @@ export default function ImportScreen() {
           {fetchResults && fetchResults.length > 0 && (
             <View style={styles.resultsCard}>
               <Text style={styles.resultsHeader}>
-                {fetchResults.length === 1
-                  ? 'Added to your watchlist — 1 title'
-                  : `Added to your watchlist — ${fetchResults.length} titles`}
+                {fetchResults.length === 1 ? 'AI found 1 movie' : `AI found ${fetchResults.length} movies`}
               </Text>
               {fetchResults.map((r, i) => (
                 r.unverified ? (
@@ -597,6 +637,17 @@ export default function ImportScreen() {
               ))}
             </View>
           )}
+          {goodMoment && !pro.isPro && (
+            <View style={styles.goodMoment}>
+              <Text style={styles.goodMomentText}>Pro gives you unlimited scans.</Text>
+              <Pressable onPress={() => { setGoodMoment(false); pro.openPaywall({ reason: 'good_moment' }); }} hitSlop={8}>
+                <Text style={styles.goodMomentLink}>See Pro</Text>
+              </Pressable>
+              <Pressable onPress={() => setGoodMoment(false)} hitSlop={8} accessibilityLabel="Dismiss">
+                <Ionicons name="close" size={18} color="rgba(255,255,255,0.6)" />
+              </Pressable>
+            </View>
+          )}
           {fetchError && (
             <View style={styles.errorCard}>
               <Text style={styles.errorText}>{fetchError}</Text>
@@ -611,7 +662,7 @@ export default function ImportScreen() {
                 </Text>
               )}
               {!!failedUrl && (
-                <Pressable style={styles.retryButton} onPress={() => { void enqueue(failedUrl); }}>
+                <Pressable style={styles.retryButton} onPress={() => { void startScan(failedUrl, 'paste'); }}>
                   <Text style={styles.retryButtonText}>Retry</Text>
                 </Pressable>
               )}
@@ -640,7 +691,7 @@ export default function ImportScreen() {
                 entry={entry}
                 expanded={expandedVideoId === entry.id}
                 onToggle={() => setExpandedVideoId((cur) => (cur === entry.id ? null : entry.id))}
-                onRetry={(url) => { void enqueue(url); }}
+                onRetry={(url) => { void startScan(url, 'paste'); }}
               />
             ))
           )}
@@ -690,6 +741,13 @@ const styles = StyleSheet.create({
     marginTop: 14, paddingTop: 14,
     borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.15)',
   },
+  goodMoment: {
+    flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14,
+    backgroundColor: 'rgba(255,69,58,0.12)', borderRadius: 12, padding: 12,
+    borderWidth: 1, borderColor: 'rgba(255,69,58,0.4)',
+  },
+  goodMomentText: { color: '#fff', fontSize: 14, fontWeight: '700', flex: 1 },
+  goodMomentLink: { color: '#FF453A', fontSize: 14, fontWeight: '800' },
   resultsHeader: { color: '#34C759', fontSize: 16, fontWeight: '800', marginBottom: 10 },
   resultsRow: { color: 'rgba(255,255,255,0.85)', fontSize: 14, lineHeight: 24 },
   errorCard: {

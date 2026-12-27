@@ -29,7 +29,7 @@ export default function ShareExtension({ url, text }: InitialProps) {
       {link ? (
         <>
           <ActivityIndicator color="#fff" style={styles.spinner} />
-          <Text style={styles.message} allowFontScaling={false}>Saving your reel…</Text>
+          <Text style={styles.message} allowFontScaling={false}>Scanning with AI…</Text>
         </>
       ) : (
         <>

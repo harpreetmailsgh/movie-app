@@ -10,6 +10,8 @@ import { getPushToken, getQueueIdentity, registerPushToken, setupPushListeners, 
 import { flushPendingDoneMirrors } from '../lib/queue';
 import PrivacySheet from '../components/PrivacySheet';
 import SplashIntro from '../components/SplashIntro';
+import Paywall from '../components/Paywall';
+import { ProProvider } from '../lib/pro';
 
 // Keep the native splash screen visible until the animated intro has
 // mounted and its first frame (the static splash PNG itself) is on
@@ -115,6 +117,7 @@ export default function RootLayout() {
     <GestureRoot>
     <AuthProvider>
       <StoreProvider>
+      <ProProvider>
       <StatusBar style="light" />
       <PushSetup />
       <Stack
@@ -137,9 +140,12 @@ export default function RootLayout() {
         <Stack.Screen name="trailer" options={{ headerShown: false }} />
         <Stack.Screen name="privacy" options={{ title: 'Privacy Policy' }} />
         <Stack.Screen name="buzz-admin" options={{ title: 'Discover admin' }} />
+        <Stack.Screen name="pro-admin" options={{ title: 'Give Pro free' }} />
       </Stack>
       <PrivacyGate />
+      <Paywall />
       {!introDone && <SplashIntro onDone={() => setIntroDone(true)} />}
+      </ProProvider>
       </StoreProvider>
     </AuthProvider>
     </GestureRoot>
