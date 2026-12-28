@@ -12,13 +12,20 @@ permissions:
 jobs:
   ios:
     if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[sim-build]')"
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - name: Pick the newest Xcode
         run: |
           X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Use the EAS simulator build when one is named (skips the local build)
+        id: easapp
+        run: |
+          if [ -f tools/eas-sim-app-url.txt ]; then
+            curl -fsSL "$(cat tools/eas-sim-app-url.txt)" -o app.tar.gz && mkdir -p easapp && tar -xzf app.tar.gz -C easapp
+            A=$(find easapp -maxdepth 3 -name '*.app' -type d | head -1); echo "$A"; cp -R "$A" app.app && echo "ok=true" >> $GITHUB_OUTPUT
+          fi
       - name: App cache (skips the build when app code is unchanged)
         id: appcache
         uses: actions/cache@v4
@@ -26,23 +33,23 @@ jobs:
           path: app.app
           key: proscreens-v1-${{ hashFiles('src/**', 'app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'assets/**', 'index.share.js', 'metro.config.js') }}
       - uses: actions/setup-node@v4
-        if: steps.appcache.outputs.cache-hit != 'true'
+        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
         with:
           node-version: "22"
           cache: npm
       - name: Install dependencies
-        if: steps.appcache.outputs.cache-hit != 'true'
+        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
         timeout-minutes: 10
         run: npm ci
       - name: Write .env.production (same keys as the store builds, plus test videos)
-        if: steps.appcache.outputs.cache-hit != 'true'
+        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
         run: |
           printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\n' \
             "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
           node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
       - name: Runner-only plan switch for screenshots (never in the app)
-        if: steps.appcache.outputs.cache-hit != 'true'
+        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
         run: node tools/pro-screens-patch.js
       - name: Old probe debug line (off)
         if: false
@@ -50,10 +57,10 @@ jobs:
           node -e "const fs=require('fs');const f='src/components/DiscoverSwitch.tsx';let s=fs.readFileSync(f,'utf8');const a='  return (\n    <View style={[styles.track';if(!s.includes(a))process.exit(1);s=s.replace(a,'  const dbg = \'w=\' + Math.round(width) + \' v=\' + String(value);\n  return (\n    <>\n    <View style={[styles.track');const b='      })}\n    </View>\n  );';if(!s.includes(b))process.exit(1);s=s.replace(b,'      })}\n    </View>\n    {small && <Text pointerEvents={\'none\'} style={{ position: \'absolute\', right: 0, top: -16, color: \'#0f0\', fontSize: 11 }}>{dbg}</Text>}\n    </>\n  );');fs.writeFileSync(f,s)"
           grep -n "dbg" src/components/DiscoverSwitch.tsx
       - name: Expo prebuild (iOS)
-        if: steps.appcache.outputs.cache-hit != 'true'
+        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
         run: npx expo prebuild --platform ios --clean
       - name: Build for the iOS Simulator (Release, unsigned)
-        if: steps.appcache.outputs.cache-hit != 'true'
+        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
         working-directory: ios
         env:
           NODE_ENV: production
