@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { getSupabase } from './supabase';
+import { getCountryCode } from './trending';
 import {
   fixtureAddHandpicked, fixtureBuzzVideos, fixtureFindMovies, fixturePullFreshFinds, fixtureRemoveHandpicked, isBuzzFixture,
 } from './buzzFixture';
@@ -83,13 +84,17 @@ export interface BuzzVideo {
   handpicked: boolean;
   /** The video's language from YouTube ('en', 'hi', ...); empty when unknown. */
   language: string;
+  /** YouTube: only these countries may play it (null = no allow list). Optional: older cached lists lack it. */
+  regionAllowed?: string[] | null;
+  /** YouTube: these countries may not play it (null = none). */
+  regionBlocked?: string[] | null;
 }
 
 export type BuzzList = 'handpicked' | 'fresh';
 
 const CACHE_KEY = 'buzz.cache.v1';
 const COLUMNS =
-  'id,youtube_id,youtube_url,format,genre,title,channel_name,channel_url,channel_logo_url,thumbnail_url,youtube_posted_at,added_at,movies,score,handpicked,language';
+  'id,youtube_id,youtube_url,format,genre,title,channel_name,channel_url,channel_logo_url,thumbnail_url,youtube_posted_at,added_at,movies,score,handpicked,language,region_allowed,region_blocked';
 
 // A row as PostgREST returns it.
 type Row = Record<string, unknown>;
@@ -112,6 +117,8 @@ function fromRow(r: Row): BuzzVideo {
     score: Number(r.score ?? 0),
     handpicked: r.handpicked === true,
     language: String(r.language ?? ''),
+    regionAllowed: Array.isArray(r.region_allowed) ? (r.region_allowed as string[]) : null,
+    regionBlocked: Array.isArray(r.region_blocked) ? (r.region_blocked as string[]) : null,
   };
 }
 
@@ -137,9 +144,25 @@ export async function fetchBuzzVideos(): Promise<BuzzVideo[]> {
     .order('added_at', { ascending: false })
     .limit(1000);
   if (error) throw error;
-  const list = ((data ?? []) as Row[]).map(fromRow).filter(inShownLanguage);
+  // Same country check as Trending (Harpreet, Dec 27: "I don't want 2
+  // different logics"; no country found = show every video).
+  const country = await getCountryCode();
+  const list = ((data ?? []) as Row[]).map(fromRow).filter(inShownLanguage).filter((v) => playableIn(v, country));
   void AsyncStorage.setItem(CACHE_KEY, JSON.stringify(list)).catch(() => {});
   return list;
+}
+
+/**
+ * YouTube lets this video play in the country (Harpreet, Dec 26: "the app
+ * should not show any video blocked in users country"). No country found, or
+ * no lists from YouTube, = shown.
+ */
+export function playableIn(v: { regionAllowed?: string[] | null; regionBlocked?: string[] | null }, country: string | null): boolean {
+  if (!country) return true;
+  const c = country.toUpperCase();
+  if (v.regionBlocked && v.regionBlocked.includes(c)) return false;
+  if (v.regionAllowed && !v.regionAllowed.includes(c)) return false;
+  return true;
 }
 
 /** English only for now: a video in another language is left out; unknown language is kept. */

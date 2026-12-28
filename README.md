@@ -48,6 +48,17 @@ only while the pill slides to the other side.
 Pulling Fresh finds sends no notification; the "Send a notification to
 users?" question only follows adding a handpicked video by link.
 
+Discover hides a video in a country YouTube blocks it in. `buzz-around`
+saves YouTube's country lists on each video (`buzz_videos.region_allowed` /
+`region_blocked`, migration `buzz_region.sql`) when the weekly fill, Pull
+Fresh finds or a handpicked add brings it in, and the weekly job refreshes
+them for its genre. Its `regions` action (cron secret only) refreshes every
+live video; it was run once on Dec 28, 2026 to fill the lists for the
+videos already in Discover. The app uses the same country check as Trending
+(`getCountryCode()` in `src/lib/trending.ts`, from the internet connection)
+and `playableIn()` in `src/lib/buzz.ts`; when no country is found, every
+video is shown.
+
 ## How a YouTube video becomes movies
 
 1. **Title first (no AI):** the video's title (from YouTube oEmbed) is
@@ -132,7 +143,8 @@ feedback), then the account itself.
 ### Database files
 
 `supabase/migrations/` holds the SQL for the tables and schedules
-(`fetch_queue`, retries, push tokens, trending, `gemini_cache`).
+(`fetch_queue`, retries, push tokens, trending, `gemini_cache`, Discover's
+country lists in `buzz_region.sql`).
 
 ## Building and releasing
 
