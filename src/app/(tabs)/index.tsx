@@ -143,7 +143,8 @@ export default function WatchlistScreen() {
         onChange={changeView}
       />
       <FilterBar values={filters} onChange={setFilters} />
-      <ScansLeftBanner />
+      {/* Not while the first-time guide shows: its "Tap to switch views" hint sits on the same spot. */}
+      {!showGuide && <ScansLeftBanner />}
 
       {view === 'cards' && (
         <View style={styles.deckArea}>
