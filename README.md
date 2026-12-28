@@ -118,8 +118,12 @@ users only when the PR is merged and a new store build (version / runtime
   line needs React Native 0.88). RevenueCat user id = Supabase user id, so
   Pro follows a signed-in account; anonymous users keep it on that phone
   and can Restore. Offerings `early` and `regular`, entitlement `pro`,
-  products `smm_pro_monthly_early` ($2.99), `smm_pro_yearly_early`
-  ($26.99), `smm_pro_monthly` ($4.99), `smm_pro_yearly` ($44.99). Keys come
+  products `smm_pro_monthly_early` (US$2.99), `smm_pro_yearly_early`
+  (US$26.99), `smm_pro_monthly` (US$4.99), `smm_pro_yearly` (US$44.99).
+  All prices are US dollars (Harpreet, Dec 28); Apple sets the rest, e.g.
+  Canada CA$3.99 / CA$39.99 / CA$6.99 / CA$59.99. Made in App Store Connect
+  on Dec 28 in subscription group "Pro" (id 22773728), all 175 countries;
+  billing grace period 16 days (all renewals) turned on. Keys come
   from `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
   Without a key (Expo Go, test builds) the app runs on the free plan and
   the paywall's button is disabled.
