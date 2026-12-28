@@ -1,0 +1,22 @@
+# Test-only (branch test/pro-screens, never merged): reads the status of the
+# TestFlight upload of the Pro test build. Runs on [tf-check] pushes only.
+name: EAS submission check (test)
+on:
+  push:
+    branches: [test/pro-screens]
+jobs:
+  check:
+    if: contains(github.event.head_commit.message, '[tf-check]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submission status
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          for i in $(seq 1 20); do
+            R=$(curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
+              -d '{"query":"{ submissions { byId(submissionId: \"10a111f6-c240-4714-ba98-6957ced76403\") { status error { errorCode message } } } }"}')
+            echo "$R"
+            echo "$R" | grep -qE '"(FINISHED|ERRORED|CANCELED)"' && break
+            sleep 30
+          done

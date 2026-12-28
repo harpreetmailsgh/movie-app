@@ -11,7 +11,7 @@ permissions:
   contents: write
 jobs:
   ios:
-    if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[sim-build]') && !contains(github.event.head_commit.message, '[tf-build]')"
+    if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[sim-build]') && !contains(github.event.head_commit.message, '[tf-build]') && !contains(github.event.head_commit.message, '[tf-check]')"
     runs-on: macos-15-intel
     timeout-minutes: 150
     steps:
