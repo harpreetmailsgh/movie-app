@@ -12,7 +12,7 @@ import { PRODUCTS, PaywallRequest, priceLine, shortDate, usePro } from '../lib/p
  * $4.99 crossed out next to $2.99/month, "Lock in this price forever.
  * Limited time only." and "This offer is available for a very limited
  * time" (no date, Harpreet Dec 28; the date stays in the renewal terms).
- * After that the
+ * "Cancel anytime" sits under the Go Pro button (Dec 28). After that the
  * regular prices, with no sale wording. Yearly is picked by default.
  * Rendered once at the app root; ProProvider decides when it shows.
  */
@@ -186,6 +186,8 @@ export default function Paywall() {
             >
               {busy === 'buy' ? <ActivityIndicator color="#fff" /> : <Text style={styles.ctaText}>Go Pro</Text>}
             </Pressable>
+            {/* Fixed text under the button (Harpreet, Dec 28). */}
+            <Text style={styles.cancelAnytime}>Cancel anytime</Text>
             {!pro.storeAvailable && (
               <Text style={styles.note}>Purchases aren’t available right now. Please try again later.</Text>
             )}
@@ -201,8 +203,6 @@ export default function Paywall() {
               {early && offerEnds ? ` If you cancel and subscribe again after ${offerEnds}, you’ll pay the regular price.` : ''}
             </Text>
             <View style={styles.footer}>
-              <Text style={styles.footerText}>Cancel anytime</Text>
-              <Text style={styles.dot}>·</Text>
               <Pressable onPress={() => void restore()} disabled={busy !== null} hitSlop={8}>
                 <Text style={styles.footerLink}>{busy === 'restore' ? 'Restoring…' : 'Restore'}</Text>
               </Pressable>
@@ -298,11 +298,11 @@ const styles = StyleSheet.create({
   ctaText: { color: '#fff', fontSize: 17, fontWeight: '800' },
   waitBtn: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
   waitText: { color: 'rgba(255,255,255,0.8)', fontSize: 15, fontWeight: '700' },
+  cancelAnytime: { color: 'rgba(255,255,255,0.85)', fontSize: 14, fontWeight: '600', textAlign: 'center', marginTop: 10 },
   note: { color: 'rgba(255,255,255,0.6)', fontSize: 13, textAlign: 'center', marginTop: 10 },
   error: { color: '#ff9f0a', fontSize: 13, textAlign: 'center', marginTop: 10 },
   terms: { color: 'rgba(255,255,255,0.5)', fontSize: 12, lineHeight: 17, textAlign: 'center', marginTop: 14 },
   footer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginTop: 10, gap: 6 },
-  footerText: { color: 'rgba(255,255,255,0.5)', fontSize: 12 },
   footerLink: { color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
   dot: { color: 'rgba(255,255,255,0.4)', fontSize: 12 },
   doneWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },

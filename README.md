@@ -100,8 +100,8 @@ store build (version / runtime **1.7.0**) ships.
   time only.", "This offer is available for a very limited time" (no date,
   Dec 28; the renewal terms still say that after [date] a new subscription
   costs the regular price), Yearly (picked by default, "Save
-  25% more") and Monthly ("Locked in"), renewal terms, "Cancel anytime ·
-  Restore · Terms · Privacy". After the 3 months: regular prices, no sale
+  25% more") and Monthly ("Locked in"), renewal terms, "Cancel anytime" under the Go Pro button (Dec 28), and
+  "Restore · Terms · Privacy". After the 3 months: regular prices, no sale
   wording. Shows at the scan limit (with "Wait until [the 1st]"), on a
   free user's 5–10 minute video, when the watchlist is full, from
   Settings, from the scans-left banner, from the one-time "Pro gives you
