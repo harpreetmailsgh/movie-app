@@ -23,3 +23,15 @@ export function onPaywallRequest(listener: Listener): () => void {
   }
   return () => { listeners.delete(listener); };
 }
+
+/** "You've got Pro" push tapped: the ProProvider asks the server for the plan again. */
+const refreshListeners = new Set<Listener>();
+
+export function requestProRefresh(): void {
+  refreshListeners.forEach((l) => l());
+}
+
+export function onProRefresh(listener: Listener): () => void {
+  refreshListeners.add(listener);
+  return () => { refreshListeners.delete(listener); };
+}

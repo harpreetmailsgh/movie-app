@@ -26,7 +26,7 @@ import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-nativ
 import { getSupabase } from './supabase';
 import { useAuth } from './auth';
 import { useStore } from './store';
-import { onPaywallRequest } from './paywallBus';
+import { onPaywallRequest, onProRefresh } from './paywallBus';
 
 export const PRO_ENTITLEMENT = 'pro';
 export const EARLY_OFFERING = 'early';
@@ -290,6 +290,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   // Deferred a tick so the effect body itself sets no state
   // (react-hooks/set-state-in-effect); same pattern as import.tsx.
   useEffect(() => { void Promise.resolve().then(refresh); }, [refresh]);
+  useEffect(() => onProRefresh(() => { void refresh(); }), [refresh]);
 
   // ---- RevenueCat -------------------------------------------------------
   const loadOfferings = useCallback(async () => {

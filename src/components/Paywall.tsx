@@ -17,17 +17,21 @@ import { PRODUCTS, PaywallRequest, priceLine, shortDate, usePro } from '../lib/p
 const RED = '#FF453A';
 const APPLE_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
-function contextLine(req: PaywallRequest, p: ReturnType<typeof usePro>): string | null {
+function contextLine(req: PaywallRequest, p: ReturnType<typeof usePro>): React.ReactNode {
   const free = p.plan.freeScansPerMonth;
   switch (req.reason) {
     case 'scan_limit':
       return `You’ve used your ${p.scansLimit < free ? p.scansLimit : free} free AI scans this month`;
     case 'video_length':
       return `This video is longer than ${Math.round(p.plan.freeMaxVideoSeconds / 60)} minutes. Pro scans videos up to ${Math.round(p.plan.proMaxVideoSeconds / 60)} minutes.`;
-    case 'watchlist_full': {
-      const max = p.plan.freeWatchlistMax;
-      return `Your watchlist is full (${max} of ${max})`;
-    }
+    case 'watchlist_full':
+      // Harpreet's wording (Dec 28), with "Pro" in bold.
+      return (
+        <Text style={styles.regular}>
+          Your Watchlist is full (Limit: {p.plan.freeWatchlistMax}). Delete some to add more or Go{' '}
+          <Text style={styles.bold}>Pro</Text>
+        </Text>
+      );
     case 'watchlist_partial': {
       const n = req.notAdded ?? 0;
       return `Your watchlist is full. ${n} ${n === 1 ? 'movie wasn’t' : 'movies weren’t'} added.`;
@@ -149,7 +153,7 @@ export default function Paywall() {
             <View style={styles.benefits}>
               <Benefit text={`${pro.plan.proScansPerMonth} AI scans a month (free: ${pro.plan.freeScansPerMonth})`} />
               <Benefit text={`Scan videos up to ${Math.round(pro.plan.proMaxVideoSeconds / 60)} minutes, and your AI scans go first`} />
-              <Benefit text={`Unlimited watchlist (free: ${pro.plan.freeWatchlistMax} movies)`} />
+              <Benefit text="Add unlimited movies in watchlist" />
             </View>
 
             {early && !!offerEnds && <Text style={styles.offerEnds}>Your offer ends {offerEnds}</Text>}
@@ -263,6 +267,8 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: 'rgba(255,69,58,0.4)',
   },
   contextText: { color: '#fff', fontSize: 15, fontWeight: '700', lineHeight: 21, textAlign: 'center' },
+  regular: { fontWeight: '500' },
+  bold: { fontWeight: '900' },
   eyebrow: { color: RED, fontSize: 13, fontWeight: '800', letterSpacing: 1.2, textAlign: 'center' },
   headline: { color: '#fff', fontSize: 30, fontWeight: '800', textAlign: 'center', marginTop: 6 },
   priceRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', gap: 10, marginTop: 10 },

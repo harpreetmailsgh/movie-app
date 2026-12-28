@@ -10,14 +10,12 @@
 //                     scans used and allowed this month, video and
 //                     watchlist limits, and when the early price ends.
 //   admin_list        Admin only. Free-Pro grants, newest first.
-//   admin_search      Admin only. { query } → signed-in accounts whose
-//                     email or name contains it (for "Hide My Email"
-//                     relay addresses).
-//   admin_grant       Admin only. { email | userId, duration: month |
-//                     year | forever } → saves the grant; if the account
-//                     exists, asks RevenueCat for a promotional "pro"
-//                     entitlement and marks the account Pro now. If not,
-//                     the grant waits for that email's first sign-in.
+//   admin_grant       Admin only. { email, duration: month | year |
+//                     forever } → saves the grant; if the account exists,
+//                     asks RevenueCat for a promotional "pro" entitlement,
+//                     marks the account Pro now and sends it a push ("You've
+//                     got Save My Movie Pro"). If not, the grant (and the
+//                     push) waits for that email's first sign-in.
 //   admin_revoke      Admin only. { grantId } → takes the free Pro back
 //                     (RevenueCat revoke_promotionals) unless the account
 //                     also pays.
@@ -172,7 +170,22 @@ async function rcRevoke(env: Env, userId: string): Promise<boolean> {
   }
 }
 
-/** Gives one saved grant to an account: RevenueCat + pro_users. */
+/** "You've got Pro" push to every device of the account. Returns how many devices. */
+async function notifyGranted(sb: Sb, userId: string, endsAt: Date | null): Promise<number> {
+  const { data: tokens } = await sb.from("push_tokens").select("token").eq("user_id", userId);
+  const unique = [...new Set(((tokens ?? []) as { token: string }[]).map((t) => t.token).filter(Boolean))];
+  if (unique.length === 0) return 0;
+  const until = endsAt ? `until ${offerDate(endsAt.toISOString())}, ${endsAt.getFullYear()}` : "forever";
+  return await sendExpo(unique.map((to) => ({
+    to,
+    sound: "default",
+    title: "You’ve got Save My Movie Pro",
+    body: `Pro is yours free ${until}: 30 AI scans a month, 10-minute videos and unlimited movies in your watchlist.`,
+    data: { screen: "pro" },
+  })));
+}
+
+/** Gives one saved grant to an account: RevenueCat + pro_users + a push. */
 async function applyGrant(sb: Sb, env: Env, grant: { id: string; duration: string }, userId: string) {
   const endsAt = endsAtFor(grant.duration);
   const rcOk = await rcGrant(env, userId, endsAt);
@@ -193,7 +206,8 @@ async function applyGrant(sb: Sb, env: Env, grant: { id: string; duration: strin
       pro_updated_at: now,
     }, { onConflict: "user_id" });
   }
-  return { rcOk, endsAt: endsAt?.toISOString() ?? null };
+  const notified = await notifyGranted(sb, userId, endsAt);
+  return { rcOk, endsAt: endsAt?.toISOString() ?? null, notified: notified > 0 };
 }
 
 async function actionStatus(req: Request, env: Env, sb: Sb) {
@@ -224,36 +238,20 @@ async function actionAdminList(sb: Sb) {
   return { ok: true, grants: data ?? [] };
 }
 
-async function actionAdminSearch(sb: Sb, query: unknown) {
-  const q = typeof query === "string" ? query.trim() : "";
-  if (q.length < 2) return { ok: true, users: [] };
-  const { data, error } = await sb.rpc("pro_admin_find_users", { p_query: q });
-  if (error) return { ok: false, error: "search_failed" };
-  return { ok: true, users: data ?? [] };
-}
-
 async function actionAdminGrant(sb: Sb, env: Env, body: Record<string, unknown>) {
   const duration = String(body.duration ?? "");
   if (!["month", "year", "forever"].includes(duration)) return { ok: false, error: "bad_duration" };
-  let userId = typeof body.userId === "string" ? body.userId : "";
-  let email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
-  if (userId) {
-    const { data } = await sb.auth.admin.getUserById(userId);
-    if (!data?.user) return { ok: false, error: "no_user" };
-    email = (data.user.email ?? email).toLowerCase();
-  } else {
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "bad_email" };
-    const { data } = await sb.rpc("pro_admin_user_by_email", { p_email: email });
-    userId = typeof data === "string" ? data : "";
-  }
-  if (!email) return { ok: false, error: "bad_email" };
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "bad_email" };
+  const { data: found } = await sb.rpc("pro_admin_user_by_email", { p_email: email });
+  const userId = typeof found === "string" ? found : "";
   const { data: grant, error } = await sb.from("pro_grants")
     .insert({ email, duration }).select("id,duration").single();
   if (error || !grant) return { ok: false, error: "save_failed" };
   if (!userId) return { ok: true, applied: false };
   await sb.from("pro_users").upsert({ user_id: userId }, { onConflict: "user_id", ignoreDuplicates: true });
   const r = await applyGrant(sb, env, grant, userId);
-  return { ok: true, applied: true, revenueCat: r.rcOk, endsAt: r.endsAt };
+  return { ok: true, applied: true, revenueCat: r.rcOk, endsAt: r.endsAt, notified: r.notified };
 }
 
 async function actionAdminRevoke(sb: Sb, env: Env, grantId: unknown) {
@@ -370,7 +368,6 @@ async function run(req: Request): Promise<Response> {
     if (!caller || !(await isAdmin(caller.asUser))) return jsonResponse({ ok: false, error: "not_admin" });
     switch (action) {
       case "admin_list": return jsonResponse(await actionAdminList(sb));
-      case "admin_search": return jsonResponse(await actionAdminSearch(sb, body.query));
       case "admin_grant": return jsonResponse(await actionAdminGrant(sb, env, body));
       case "admin_revoke": return jsonResponse(await actionAdminRevoke(sb, env, body.grantId));
       case "admin_launch_push": return jsonResponse(await actionLaunchPush(sb));
