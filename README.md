@@ -129,7 +129,12 @@ users only when the PR is merged and a new store build (version / runtime
   `_yearly`); needs 1 paid month, once per 12 months. Retention message
   "Pro cancel message" (draft, not yet added for review) shows it, with
   header "Your next favorite movie could be in the very next video you
-  save" and a 3840x2160 picture. Keys come
+  save" and a 3840x2160 picture. RevenueCat (set up Dec 28): project
+  "Save My Movie", App Store app for com.harpreetmails.moviedeck with
+  Apple in-app purchase key UQUXZHFLL4 (valid), entitlement `pro` with all
+  4 products, offerings `regular` (current; $rc_monthly smm_pro_monthly,
+  $rc_annual smm_pro_yearly) and `early` ($rc_monthly smm_pro_monthly_early,
+  $rc_annual smm_pro_yearly_early). Keys come
   from `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
   Without a key (Expo Go, test builds) the app runs on the free plan and
   the paywall's button is disabled.
