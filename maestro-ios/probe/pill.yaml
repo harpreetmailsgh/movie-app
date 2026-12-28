@@ -1,3 +1,4 @@
+# probe 6b: rerun after Maestro could not reach the simulator (Dec 28)
 # Probe (Dec 26): Discover first open against the LIVE server (same data as
 # the TestFlight test copy), to see whether the Handpicked pill shows.
 # The probe build shows a debug line under the switch (runner-only patch).
