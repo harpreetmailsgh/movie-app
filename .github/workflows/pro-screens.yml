@@ -12,7 +12,7 @@ permissions:
 jobs:
   ios:
     if: "!contains(github.event.head_commit.message, '[skip ci]') && !contains(github.event.head_commit.message, '[sim-build]')"
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +25,7 @@ jobs:
           if [ -f tools/eas-sim-app-url.txt ]; then
             curl -fsSL "$(cat tools/eas-sim-app-url.txt)" -o app.tar.gz && mkdir -p easapp && tar -xzf app.tar.gz -C easapp
             A=$(find easapp -maxdepth 3 -name '*.app' -type d | head -1); echo "$A"; cp -R "$A" app.app && echo "ok=true" >> $GITHUB_OUTPUT
+            lipo -info "app.app/$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' app.app/Info.plist)" || true
           fi
       - name: App cache (skips the build when app code is unchanged)
         id: appcache
