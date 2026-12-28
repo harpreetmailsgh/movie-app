@@ -78,6 +78,10 @@ jobs:
           curl -Ls "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
       - name: Run flows
+        env:
+          # Maestro's iOS driver missed its default start-up window twice on
+          # Dec 28 ("iOS driver not ready in time"); give it 4 minutes.
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
         run: |
           xcrun simctl spawn booted log stream --level error --predicate 'process == "SaveMyMovie" OR processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 &
           OUT="$GITHUB_WORKSPACE/ios-results/screens"; mkdir -p "$OUT"
