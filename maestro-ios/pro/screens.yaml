@@ -59,7 +59,7 @@ appId: com.harpreetmails.moviedeck
     commands:
       - tapOn: "Open"
 - extendedWaitUntil:
-    visible: ".*watchlist is full.*"
+    visible: ".*Watchlist is full.*"
     timeout: 20000
 - waitForAnimationToEnd:
     timeout: 3000
