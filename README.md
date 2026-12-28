@@ -244,7 +244,12 @@ only.
   video over the user's limit (5 min free, 10 min Pro) fails with "Share a
   video up to N mins long." before Gemini runs; a free watchlist gets only
   as many movies as fit under 25; a video that added movies counts one AI
-  scan.
+  scan, and each scan is recorded in `app_events` (`scan_done` "queue", or
+  `scan_failed` "queue_no_movies" / "queue_too_long" / "queue_error").
+  All of this applies only to accounts that have opened version 1.7.0 or
+  later (they have a `pro_users` row). Accounts that haven't, such as App
+  Store users on 1.6.33, are processed exactly as before: no limits, no
+  scan counts, no usage events.
 - Deploy: `supabase functions deploy process-queue`. The schedule and its
   columns are in `supabase/migrations/process_queue_push.sql`.
 

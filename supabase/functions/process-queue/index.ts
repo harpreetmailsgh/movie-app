@@ -358,10 +358,32 @@ interface UserPlan {
 
 async function planFor(sb: ReturnType<typeof createClient>, userId: string): Promise<UserPlan | null> {
   // Before the Pro migration is applied the function doesn't exist: no
-  // plan, so the row is processed exactly as before.
+  // plan, so the row is processed exactly as before. The same for anyone
+  // who has never opened version 1.7.0 or later (no pro_users row, so no
+  // first_open_at): App Store users on 1.6.33 keep today's behaviour, with
+  // no video length limit, no watchlist limit and no scan counting.
   const { data, error } = await sb.rpc("pro_plan_for", { p_user: userId });
   if (error || !data) return null;
-  return data as UserPlan;
+  const plan = data as UserPlan & { first_open_at?: string | null };
+  if (!plan.first_open_at) return null;
+  return plan;
+}
+
+/** Usage event for a scan this function ran (Save My Movie Pro, approved
+ *  Dec 27): only for users on version 1.7.0 or later (a plan exists), so
+ *  App Store users on 1.6.33 are not recorded. Never throws. */
+async function logQueueEvent(
+  sb: ReturnType<typeof createClient>,
+  userId: string,
+  event: "scan_done" | "scan_failed",
+  detail: string,
+): Promise<void> {
+  try {
+    const { error } = await sb.from("app_events").insert({ user_id: userId, event, detail: detail.slice(0, 40) });
+    if (error) console.error(`process-queue: usage event failed: ${error.message}`);
+  } catch (e) {
+    console.error(`process-queue: usage event failed: ${e instanceof Error ? e.message : e}`);
+  }
 }
 
 /**
@@ -993,6 +1015,7 @@ async function run(): Promise<number> {
           );
           if (scanError) console.error(`process-queue: scan count failed: ${scanError.message}`);
         }
+        await logQueueEvent(sb, row.user_id, found.length > 0 ? "scan_done" : "scan_failed", found.length > 0 ? "queue" : "queue_no_movies");
       }
       const titles = [...new Set(items.map((x) => x.title))];
       await sb
@@ -1034,6 +1057,9 @@ async function run(): Promise<number> {
         }
       } else {
         await sb.from("fetch_queue").update({ status: "failed", error: message }).eq("id", row.id);
+        if (plans.get(row.user_id)) {
+          await logQueueEvent(sb, row.user_id, "scan_failed", message.startsWith("Share a video up to") ? "queue_too_long" : "queue_error");
+        }
       }
     }
   }
