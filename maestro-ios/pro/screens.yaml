@@ -76,6 +76,14 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 3000
 - runFlow: ../shared/tab-watchlist.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+# The banner waits for the first-time guide: one Next swipe ends it.
+- swipe:
+    direction: LEFT
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
 - extendedWaitUntil:
     visible: ".*AI scans left this month.*"
     timeout: 15000
