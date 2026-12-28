@@ -1,8 +1,7 @@
 -- Save My Movie Pro: plan, AI scan counts, free-Pro grants and usage events.
 --
--- NOT applied yet. Run it in Supabase Dashboard → SQL Editor once the
--- Pro build is approved (see README "Save My Movie Pro" for the order:
--- this file first, then deploy the functions, then set the secrets).
+-- Applied to the live project on Dec 28, 2026 (Harpreet's go-ahead), as
+-- migration "pro", before deploying the functions.
 -- Safe to run twice: everything is "if not exists" / "or replace".
 --
 -- What it adds

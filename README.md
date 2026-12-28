@@ -63,12 +63,14 @@ users?" question only follows adding a handpicked video by link.
    open; if the app is closed, the `process-queue` function picks up the
    rows (see below) and sends a push when they're done.
 
-## Save My Movie Pro (branch `feature/pro`, not live)
+## Save My Movie Pro (app on branch `feature/pro`; server parts live since Dec 28)
 
 Paywall and free/Pro limits, built from the Claude Doc "Save My Movie
-paywall and freemium plan" (approved Dec 26–27, 2026). Nothing here is
-live until the PR is merged, the server files below are applied and a new
-store build (version / runtime **1.7.0**) ships.
+paywall and freemium plan" (approved Dec 26–27, 2026). The server
+parts went live on Dec 28, 2026 (Harpreet's go-ahead); they change nothing
+for App Store users on 1.6.33 (see process-queue). The app side reaches
+users only when the PR is merged and a new store build (version / runtime
+**1.7.0**) ships.
 
 | | Free | Pro |
 |---|---|---|
@@ -149,21 +151,25 @@ store build (version / runtime **1.7.0**) ships.
 - Automated test builds (`EXPO_PUBLIC_TEST_ACCOUNT=1`) skip the scan and
   watchlist limits so emulator runs don't hit the paywall.
 
-### Server files for Pro (not applied, not deployed)
+### Server files for Pro (live since Dec 28, 2026)
 
 1. `supabase/migrations/pro.sql`: tables `pro_settings` (every number
    above; change them any time in the Table Editor), `pro_users`,
    `scan_usage`, `pro_grants`, `app_events`; functions `pro_status`,
    `scan_check`, `record_scan` (app), `pro_plan_for` and admin helpers
    (service role only); daily cron `pro-offer-reminder-daily` (15:00 UTC).
-   Safe to run twice.
+   Safe to run twice. Applied Dec 28 as migration `pro`.
 2. `supabase functions deploy pro --no-verify-jwt` (plan status, grants,
    launch push, reminder push) and
    `supabase functions deploy revenuecat-webhook --no-verify-jwt`.
+   Deployed Dec 28 (pro v1, revenuecat-webhook v1).
 3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
    limits, scan counting) and `delete-account` (also deletes Discover
-   activity and Pro data). Both run exactly as before until step 1 is in.
-4. Secrets: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH`.
+   activity and Pro data). Deployed Dec 28 (process-queue v8,
+   delete-account v3).
+4. Secrets: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (not set
+   yet: they come with the RevenueCat setup. Until then grants still work
+   in the app and the webhook answers 401).
 5. On release day: `update pro_settings set pro_live_at = now();`, then
    the launch push from the Give Pro free screen.
 
@@ -282,11 +288,12 @@ and the Pro plan row), then the account itself.
   `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`;
   over-the-air updates read the committed `.env.production`, so the iOS
   key line goes there too (public by design, like the Supabase anon key).
-- Test copy on TestFlight (Dec 28): **1.7.0 (10)**, built from `feature/pro`
-  at b0684d2 on update channel `pro-test` (no update from `master` or
+- Test copies on TestFlight (Dec 28): **1.7.0 (10)** from `feature/pro`
+  at b0684d2, then **1.7.0 (11)** at e8ca7eb (no-date offer line, "Cancel
+  anytime"), both on update channel `pro-test` (no update from `master` or
   `production` reaches it), by a workflow on the never-merged branch
-  `test/pro-screens`. Build numbers 8 (a simulator build) and 10 are used,
-  so the next 1.7.0 store build needs 11 or higher. Buying shows as
+  `test/pro-screens`. Build numbers 8 (a simulator build), 10 and 11 are
+  used, so the next 1.7.0 store build needs 12 or higher. Buying shows as
   unavailable until the App Store products and RevenueCat are set up.
 - Every push to `master` publishes an over-the-air update to the
   `production` channel (`.github/workflows/expo-update.yml`).
