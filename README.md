@@ -97,7 +97,9 @@ store build (version / runtime **1.7.0**) ships.
   watchlist". During
   each user's first 3 months: "SALE PRICE / 40% off Pro today", $4.99
   crossed out next to $2.99/month, "Lock in this price forever. Limited
-  time only.", "Your offer ends [date]", Yearly (picked by default, "Save
+  time only.", "This offer is available for a very limited time" (no date,
+  Dec 28; the renewal terms still say that after [date] a new subscription
+  costs the regular price), Yearly (picked by default, "Save
   25% more") and Monthly ("Locked in"), renewal terms, "Cancel anytime ·
   Restore · Terms · Privacy". After the 3 months: regular prices, no sale
   wording. Shows at the scan limit (with "Wait until [the 1st]"), on a
@@ -275,6 +277,12 @@ and the Pro plan row), then the account itself.
   `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`;
   over-the-air updates read the committed `.env.production`, so the iOS
   key line goes there too (public by design, like the Supabase anon key).
+- Test copy on TestFlight (Dec 28): **1.7.0 (10)**, built from `feature/pro`
+  at b0684d2 on update channel `pro-test` (no update from `master` or
+  `production` reaches it), by a workflow on the never-merged branch
+  `test/pro-screens`. Build numbers 8 (a simulator build) and 10 are used,
+  so the next 1.7.0 store build needs 11 or higher. Buying shows as
+  unavailable until the App Store products and RevenueCat are set up.
 - Every push to `master` publishes an over-the-air update to the
   `production` channel (`.github/workflows/expo-update.yml`).
 - Store builds run only when the commit message contains `[build-ios]` or

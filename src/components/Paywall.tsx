@@ -10,7 +10,9 @@ import { PRODUCTS, PaywallRequest, priceLine, shortDate, usePro } from '../lib/p
  * the app's black theme with its red (#FF453A) on the button and the
  * selected plan. During each user's first 3 months: "40% off Pro today",
  * $4.99 crossed out next to $2.99/month, "Lock in this price forever.
- * Limited time only." and "Your offer ends [date]". After that the
+ * Limited time only." and "This offer is available for a very limited
+ * time" (no date, Harpreet Dec 28; the date stays in the renewal terms).
+ * After that the
  * regular prices, with no sale wording. Yearly is picked by default.
  * Rendered once at the app root; ProProvider decides when it shows.
  */
@@ -156,7 +158,7 @@ export default function Paywall() {
               <Benefit text="Add unlimited movies in watchlist" />
             </View>
 
-            {early && !!offerEnds && <Text style={styles.offerEnds}>Your offer ends {offerEnds}</Text>}
+            {early && <Text style={styles.offerEnds}>This offer is available for a very limited time</Text>}
 
             <PlanRow
               selected={choice === 'yearly'}
