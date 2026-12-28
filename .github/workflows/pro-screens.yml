@@ -1,0 +1,99 @@
+# Test-only (branch test/pro-screens): builds the Save My Movie Pro code
+# for the iOS Simulator on a GitHub macOS runner (no Expo credits, no Apple
+# account, no signing) and takes screenshots of the Pro screens with
+# maestro-ios/pro/screens.yaml. Screenshots are committed to
+# test-results/pro-screens-<run id>/ on this branch. Never merged.
+name: Pro screens (iOS Simulator)
+on:
+  push:
+    branches: [test/pro-screens]
+permissions:
+  contents: write
+jobs:
+  ios:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: macos-26
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version
+      - name: App cache (skips the build when app code is unchanged)
+        id: appcache
+        uses: actions/cache@v4
+        with:
+          path: app.app
+          key: proscreens-v1-${{ hashFiles('src/**', 'app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'assets/**', 'index.share.js', 'metro.config.js') }}
+      - uses: actions/setup-node@v4
+        if: steps.appcache.outputs.cache-hit != 'true'
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        if: steps.appcache.outputs.cache-hit != 'true'
+        timeout-minutes: 10
+        run: npm ci
+      - name: Write .env.production (same keys as the store builds, plus test videos)
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: |
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\n' \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
+          node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
+      - name: Runner-only plan switch for screenshots (never in the app)
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: node tools/pro-screens-patch.js
+      - name: Old probe debug line (off)
+        if: false
+        run: |
+          node -e "const fs=require('fs');const f='src/components/DiscoverSwitch.tsx';let s=fs.readFileSync(f,'utf8');const a='  return (\n    <View style={[styles.track';if(!s.includes(a))process.exit(1);s=s.replace(a,'  const dbg = \'w=\' + Math.round(width) + \' v=\' + String(value);\n  return (\n    <>\n    <View style={[styles.track');const b='      })}\n    </View>\n  );';if(!s.includes(b))process.exit(1);s=s.replace(b,'      })}\n    </View>\n    {small && <Text pointerEvents={\'none\'} style={{ position: \'absolute\', right: 0, top: -16, color: \'#0f0\', fontSize: 11 }}>{dbg}</Text>}\n    </>\n  );');fs.writeFileSync(f,s)"
+          grep -n "dbg" src/components/DiscoverSwitch.tsx
+      - name: Expo prebuild (iOS)
+        if: steps.appcache.outputs.cache-hit != 'true'
+        run: npx expo prebuild --platform ios --clean
+      - name: Build for the iOS Simulator (Release, unsigned)
+        if: steps.appcache.outputs.cache-hit != 'true'
+        working-directory: ios
+        env:
+          NODE_ENV: production
+        run: |
+          WS=$(ls -d *.xcworkspace | head -1); SCHEME=$(basename "$WS" .xcworkspace); echo "$WS $SCHEME"
+          set -o pipefail
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; grep -A12 "The following build commands failed" ../xcodebuild.log; exit 1; }
+          grep -E "\*\* BUILD" ../xcodebuild.log
+          cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app
+      - name: Boot a simulator and install
+        run: |
+          xcrun simctl list devices available | grep -E "iPhone" | head -5
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for r,v in d.items() if 'iOS' in r for x in v if x['name'].startswith('iPhone 16') or x['name'].startswith('iPhone 17')];print(sorted(c,key=lambda x:x['name'])[0]['udid'])")
+          echo "UDID=$UDID" >> $GITHUB_ENV
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" app.app && echo "INSTALL: PASS"
+          xcrun simctl list devices booted
+      - name: Install Maestro
+        run: |
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+      - name: Run flows
+        run: |
+          xcrun simctl spawn booted log stream --level error --predicate 'process == "SaveMyMovie" OR processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 &
+          OUT="$GITHUB_WORKSPACE/ios-results/screens"; mkdir -p "$OUT"
+          ( cd "$OUT" && maestro test "$GITHUB_WORKSPACE/maestro-ios/pro/screens.yaml" --debug-output "$OUT/debug" > "$OUT/maestro.txt" 2>&1 ); RC=$?
+          xcrun simctl io booted screenshot "$OUT/end-screen.png" >/dev/null 2>&1
+          echo "screens: $([ $RC -eq 0 ] && echo PASS || echo FAIL)" | tee "$GITHUB_WORKSPACE/ios-results/summary.txt"
+          [ $RC -ne 0 ] && find "$OUT/debug" -name "maestro.log" -exec tail -80 {} \; > "$OUT/maestro-debug.txt" 2>/dev/null
+          tail -30 "$OUT/maestro.txt"
+      - name: Save results to the branch
+        if: always()
+        run: |
+          D="test-results/pro-screens-${{ github.run_id }}"; mkdir -p "$D"
+          [ -d ios-results ] && rsync -a --include='*/' --include='*.png' --include='*.txt' --exclude='*' ios-results/ "$D/"
+          find "$D" -path '*/debug/*' -name '*.png' -size +400k -delete 2>/dev/null || true
+          grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" 2>/dev/null || true
+          tail -200 /tmp/applog.txt > "$D/app-errors.txt" 2>/dev/null || true
+          git stash -q || true; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add "$D"; git commit -q -m "Pro screens for run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin test/pro-screens && git push -q origin HEAD:test/pro-screens && break; sleep 5; done

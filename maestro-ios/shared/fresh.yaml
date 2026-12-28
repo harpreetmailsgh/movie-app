@@ -1,0 +1,29 @@
+# Fresh install start: wipe app data, launch, get past the first-run
+# privacy sheet, wait for the seeded Watchlist (5 top IMDb movies).
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    clearState: true
+    permissions:
+      all: allow
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 8000
+- tapOn: "Continue"
+- extendedWaitUntil:
+    notVisible: "Your privacy"
+    timeout: 20000
+- extendedWaitUntil:
+    notVisible: "Loading posters…"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "Watchlist"
+    timeout: 30000
