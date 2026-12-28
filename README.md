@@ -84,13 +84,17 @@ store build (version / runtime **1.7.0**) ships.
   the server finishes). A video that adds nothing doesn't count; the same
   video twice in a month counts once. Videos already waiting in the queue
   count as pending. Counts reset on the 1st (Toronto time).
-- **Watchlist limit:** adding the 26th movie opens the paywall ("Your
-  watchlist is full (25 of 25)"); Save all and video scans add movies
-  until the list is full, then the paywall says how many weren't added.
-  Moving a movie to Seen or deleting it frees a spot. The 5 guide movies
+- **Watchlist limit:** adding the 26th movie opens the paywall with
+  "Your Watchlist is full (Limit: 25). Delete some to add more or Go
+  **Pro**" (Harpreet's wording, Dec 28); Save all and video scans add
+  movies until the list is full, then the paywall says how many weren't
+  added. Moving a movie to Seen or deleting it frees a spot. The 5 guide movies
   count until removed. Discover Save all has no video-length limit (the
   list comes from Discover).
-- **Paywall** (`src/components/Paywall.tsx`): black, red `#FF453A`. During
+- **Paywall** (`src/components/Paywall.tsx`): black, red `#FF453A`.
+  Three Pro lines: "30 AI scans a month (free: 7)", "Scan videos up to 10
+  minutes, and your AI scans go first", "Add unlimited movies in
+  watchlist". During
   each user's first 3 months: "SALE PRICE / 40% off Pro today", $4.99
   crossed out next to $2.99/month, "Lock in this price forever. Limited
   time only.", "Your offer ends [date]", Yearly (picked by default, "Save
@@ -123,9 +127,13 @@ store build (version / runtime **1.7.0**) ships.
 - **Watchlist banner:** "2 AI scans left this month" (and 1) for free users,
   hidden while the first-time Watchlist guide shows (same spot).
 - **Give Pro free** (admin only; Settings and Discover admin link to it,
-  screen `src/app/pro-admin.tsx`): email or name search, 1 month / 1 year /
-  forever, a list of grants with Remove, and the one-time **Send "Pro is
-  here" notification** button.
+  screen `src/app/pro-admin.tsx`): email, 1 month / 1 year / forever, a
+  list of grants with Remove, and the one-time **Send "Pro is here"
+  notification** button. No search by name (Harpreet, Dec 28). The person
+  gets a push, "You've got Save My Movie Pro" / "Pro is yours free until
+  [date]…" (or "forever"), straight away if they have an account, or when
+  that email first signs in; tapping it opens Settings with the new plan.
+  No push if their notifications are off.
 - **Usage events** (`app_events`, anonymous id only, no third-party
   analytics): `first_open`, `app_open` (one a day), `paywall_shown` (where
   from), `paywall_result` (closed / bought), `scan_done`, `scan_failed`,
@@ -160,8 +168,9 @@ store build (version / runtime **1.7.0**) ships.
 ### pro
 
 `POST { action }`: `status` (the caller's plan; also gives a waiting
-free-Pro grant to an email's first sign-in), `admin_list`,
-`admin_search`, `admin_grant`, `admin_revoke`, `admin_launch_push`
+free-Pro grant to an email's first sign-in), `admin_list`, `admin_grant`
+(also sends the "You've got Save My Movie Pro" push, `screen: "pro"`),
+`admin_revoke`, `admin_launch_push`
 (admin account only, checked with `is_buzz_admin()`), and
 `offer_reminders` (daily cron, `x-buzz-cron` secret): one push to free
 users whose early price ends within 7 days, "Your early Pro price ends in

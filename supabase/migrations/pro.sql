@@ -326,29 +326,8 @@ $$;
 revoke all on function public.record_scan(text, text) from public, anon;
 grant execute on function public.record_scan(text, text) to authenticated;
 
--- Admin screen search: signed-in accounts by email or name (service role
--- only; the pro function checks the admin first). Anonymous accounts
--- have no email, so they never show up.
-create or replace function public.pro_admin_find_users(p_query text)
-returns table (user_id uuid, email text, name text, created_at timestamptz)
-language sql
-stable
-security definer
-set search_path = public, auth
-as $$
-  select u.id, u.email,
-         coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name', ''),
-         u.created_at
-  from auth.users u
-  where coalesce(u.is_anonymous, false) = false
-    and length(trim(p_query)) >= 2
-    and (u.email ilike '%' || trim(p_query) || '%'
-      or coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name', '')
-         ilike '%' || trim(p_query) || '%')
-  order by u.created_at desc
-  limit 20;
-$$;
-revoke all on function public.pro_admin_find_users(text) from public, anon, authenticated;
+-- (Dec 28: search by name dropped from the admin screen, Harpreet.)
+drop function if exists public.pro_admin_find_users(text);
 
 -- Exact email lookup for a free-Pro grant (service role only).
 create or replace function public.pro_admin_user_by_email(p_email text)

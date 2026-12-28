@@ -15,8 +15,6 @@ export type ProGrant = {
   revoked_at: string | null;
 };
 
-export type FoundUser = { user_id: string; email: string | null; name: string; created_at: string };
-
 const ERRORS: Record<string, string> = {
   not_admin: 'Only the admin account can give Pro.',
   bad_email: 'That doesn’t look like an email address.',
@@ -39,8 +37,7 @@ async function call<T>(body: Record<string, unknown>): Promise<{ ok: true; data:
 }
 
 export const listGrants = () => call<{ grants: ProGrant[] }>({ action: 'admin_list' });
-export const searchUsers = (query: string) => call<{ users: FoundUser[] }>({ action: 'admin_search', query });
-export const grantPro = (target: { email?: string; userId?: string }, duration: ProGrant['duration']) =>
-  call<{ applied: boolean; revenueCat?: boolean; endsAt?: string | null }>({ action: 'admin_grant', ...target, duration });
+export const grantPro = (email: string, duration: ProGrant['duration']) =>
+  call<{ applied: boolean; revenueCat?: boolean; endsAt?: string | null; notified?: boolean }>({ action: 'admin_grant', email, duration });
 export const revokeGrant = (grantId: string) => call<object>({ action: 'admin_revoke', grantId });
 export const sendLaunchPush = () => call<{ devices: number; sent: number }>({ action: 'admin_launch_push' });

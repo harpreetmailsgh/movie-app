@@ -4,15 +4,15 @@ import {
   StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { FoundUser, ProGrant, grantPro, listGrants, revokeGrant, searchUsers, sendLaunchPush } from '../lib/proAdmin';
+import { ProGrant, grantPro, listGrants, revokeGrant, sendLaunchPush } from '../lib/proAdmin';
 import { shortDate } from '../lib/pro';
 
 /**
  * Give Pro free (admin account only; the server checks it again).
- * Type an email (or search by name, for "Hide My Email" accounts), pick
- * how long, and the server asks RevenueCat to grant Pro. An email with no
- * account yet is saved and applied the first time it signs in. The list
- * shows every grant with its dates and a Remove button.
+ * Type an email, pick how long, and the server asks RevenueCat to grant
+ * Pro and sends that person a notification. An email with no account yet
+ * is saved and applied (with the notification) the first time it signs
+ * in. The list shows every grant with its dates and a Remove button.
  */
 const DURATIONS: { id: ProGrant['duration']; label: string }[] = [
   { id: 'month', label: '1 month' },
@@ -26,8 +26,6 @@ export default function ProAdminScreen() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [grants, setGrants] = useState<ProGrant[] | null>(null);
-  const [query, setQuery] = useState('');
-  const [found, setFound] = useState<FoundUser[] | null>(null);
 
   const load = useCallback(async () => {
     const r = await listGrants();
@@ -37,26 +35,20 @@ export default function ProAdminScreen() {
 
   useFocusEffect(useCallback(() => { void load(); }, [load]));
 
-  const give = async (target: { email?: string; userId?: string }, label: string) => {
+  const give = async () => {
+    const label = email.trim();
     if (!duration) { setMessage('Pick how long first.'); return; }
     setBusy(true);
     setMessage(null);
-    const r = await grantPro(target, duration);
+    const r = await grantPro(label, duration);
     setBusy(false);
     if (!r.ok) { setMessage(r.message); return; }
     setMessage(r.data.applied
-      ? `${label} has Pro${r.data.revenueCat === false ? ' (saved here; RevenueCat didn’t answer, so it isn’t on RevenueCat yet)' : ''}.`
-      : `Saved. ${label} gets Pro the first time they sign in with that email.`);
+      ? `${label} has Pro${r.data.revenueCat === false ? ' (saved here; RevenueCat didn’t answer, so it isn’t on RevenueCat yet)' : ''}. ${
+        r.data.notified ? 'They’ve been sent a notification.' : 'No notification sent: their notifications are off.'}`
+      : `Saved. ${label} gets Pro, and a notification, the first time they sign in with that email.`);
     setEmail('');
-    setFound(null);
     await load();
-  };
-
-  const search = async () => {
-    setMessage(null);
-    const r = await searchUsers(query);
-    if (r.ok) setFound(r.data.users);
-    else setMessage(r.message);
   };
 
   const confirmRemove = (g: ProGrant) => {
@@ -122,48 +114,12 @@ export default function ProAdminScreen() {
         </View>
         <Pressable
           style={[styles.primary, (busy || !email.trim() || !duration) && styles.disabled]}
-          onPress={() => void give({ email: email.trim() }, email.trim())}
+          onPress={() => void give()}
           disabled={busy || !email.trim() || !duration}
         >
           {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.primaryText}>Give Pro free</Text>}
         </Pressable>
         {!!message && <Text style={styles.message}>{message}</Text>}
-
-        <Text style={styles.sectionTitle}>Find by name</Text>
-        <Text style={styles.hint}>
-          For people who used Apple’s Hide My Email: search their name, or ask them for the address shown in Settings.
-        </Text>
-        <View style={styles.searchRow}>
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Name or part of an email"
-            placeholderTextColor="rgba(255,255,255,0.55)"
-            autoCorrect={false}
-            style={[styles.input, styles.searchInput]}
-            onSubmitEditing={() => void search()}
-            returnKeyType="search"
-          />
-          <Pressable style={styles.secondary} onPress={() => void search()}>
-            <Text style={styles.secondaryText}>Search</Text>
-          </Pressable>
-        </View>
-        {found?.length === 0 && <Text style={styles.none}>No signed-in accounts match.</Text>}
-        {found?.map((u) => (
-          <View key={u.user_id} style={styles.row}>
-            <View style={styles.rowText}>
-              <Text style={styles.rowTitle}>{u.name || 'No name'}</Text>
-              <Text style={styles.rowMeta}>{u.email ?? 'No email'} · joined {shortDate(u.created_at)}</Text>
-            </View>
-            <Pressable
-              style={[styles.small, (!duration || busy) && styles.disabled]}
-              disabled={!duration || busy}
-              onPress={() => void give({ userId: u.user_id }, u.name || u.email || 'This account')}
-            >
-              <Text style={styles.smallText}>Give Pro</Text>
-            </Pressable>
-          </View>
-        ))}
 
         <Text style={styles.sectionTitle}>Given Pro free</Text>
         {grants === null ? (
@@ -206,7 +162,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: '#000' },
   page: { padding: 16, paddingBottom: 60 },
   label: { color: 'rgba(255,255,255,0.7)', fontSize: 13, fontWeight: '700', marginBottom: 6 },
-  hint: { color: 'rgba(255,255,255,0.55)', fontSize: 13, lineHeight: 18, marginBottom: 8 },
   input: {
     color: '#fff', fontSize: 15, backgroundColor: '#3a3a3c', borderRadius: 12,
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)',
@@ -221,9 +176,6 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.4 },
   message: { color: '#fff', fontSize: 14, marginTop: 10, lineHeight: 20 },
   sectionTitle: { color: '#fff', fontSize: 19, fontWeight: '800', marginTop: 24, marginBottom: 6 },
-  searchRow: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
-  searchInput: { flex: 1 },
-  secondary: { backgroundColor: '#2c2c2e', borderRadius: 12, paddingHorizontal: 16, paddingVertical: 15 },
   secondaryWide: { backgroundColor: '#2c2c2e', borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
   secondaryText: { color: '#fff', fontSize: 15, fontWeight: '700' },
   spinner: { marginTop: 16 },
@@ -232,8 +184,6 @@ const styles = StyleSheet.create({
   rowText: { flex: 1 },
   rowTitle: { color: '#fff', fontSize: 14, fontWeight: '700' },
   rowMeta: { color: 'rgba(255,255,255,0.55)', fontSize: 12, marginTop: 2 },
-  small: { backgroundColor: '#FF453A', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
-  smallText: { color: '#fff', fontSize: 13, fontWeight: '700' },
   remove: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, borderWidth: 1, borderColor: '#ff453a' },
   removeText: { color: '#ff453a', fontSize: 13, fontWeight: '700' },
 });
