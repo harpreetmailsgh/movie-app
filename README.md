@@ -123,7 +123,13 @@ users only when the PR is merged and a new store build (version / runtime
   All prices are US dollars (Harpreet, Dec 28); Apple sets the rest, e.g.
   Canada CA$3.99 / CA$39.99 / CA$6.99 / CA$59.99. Made in App Store Connect
   on Dec 28 in subscription group "Pro" (id 22773728), all 175 countries;
-  billing grace period 16 days (all renewals) turned on. Keys come
+  billing grace period 16 days (all renewals) turned on. Cancel offer
+  (Apple retention offer, Harpreet's pick Dec 28): first month free on all
+  4 plans (`smm_cancel_1m_free_monthly_early`, `_monthly`, `_yearly_early`,
+  `_yearly`); needs 1 paid month, once per 12 months. Retention message
+  "Pro cancel message" (draft, not yet added for review) shows it, with
+  header "Your next favorite movie could be in the very next video you
+  save" and a 3840x2160 picture. Keys come
   from `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
   Without a key (Expo Go, test builds) the app runs on the free plan and
   the paywall's button is disabled.
