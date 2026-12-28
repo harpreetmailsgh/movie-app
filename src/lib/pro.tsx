@@ -287,7 +287,9 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     }
   }, [userId, firstOpen]);
 
-  useEffect(() => { void refresh(); }, [refresh]);
+  // Deferred a tick so the effect body itself sets no state
+  // (react-hooks/set-state-in-effect); same pattern as import.tsx.
+  useEffect(() => { void Promise.resolve().then(refresh); }, [refresh]);
 
   // ---- RevenueCat -------------------------------------------------------
   const loadOfferings = useCallback(async () => {
@@ -337,7 +339,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   // Early vs regular products can switch while the app runs (the user's
   // 3 months end, or the server's answer arrives after the first load).
   useEffect(() => {
-    if (rcConfigured) void loadOfferings();
+    if (rcConfigured) void Promise.resolve().then(loadOfferings);
   }, [plan.earlyPrice, rcConfigured, loadOfferings]);
 
   // ---- limits -----------------------------------------------------------
