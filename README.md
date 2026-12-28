@@ -120,7 +120,8 @@ store build (version / runtime **1.7.0**) ships.
   after the 3 months); "Current Plan: Pro" + "Your price: …"; free grants
   show "Pro (free until [date])" or "Pro (free forever)". **Restore
   purchases** under it. No Manage subscription button.
-- **Watchlist banner:** "2 AI scans left this month" (and 1) for free users.
+- **Watchlist banner:** "2 AI scans left this month" (and 1) for free users,
+  hidden while the first-time Watchlist guide shows (same spot).
 - **Give Pro free** (admin only; Settings and Discover admin link to it,
   screen `src/app/pro-admin.tsx`): email or name search, 1 month / 1 year /
   forever, a list of grants with Remove, and the one-time **Send "Pro is
