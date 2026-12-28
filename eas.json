@@ -17,6 +17,14 @@
     },
     "production": {
       "channel": "production"
+    },
+    "simulator": {
+      "ios": {
+        "simulator": true
+      },
+      "env": {
+        "EXPO_PUBLIC_TEST_ACCOUNT": "1"
+      }
     }
   },
   "cli": {

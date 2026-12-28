@@ -20,7 +20,7 @@
  *   first open) and "regular" ($4.99 / $44.99). Entitlement: "pro".
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 import { getSupabase } from './supabase';
@@ -49,6 +49,10 @@ const RC_KEY = (Platform.OS === 'ios'
  *  TestFlight builds) skip the scan and watchlist limits, so emulator
  *  runs late in a month don't hit the paywall. */
 const TEST_BUILD = process.env.EXPO_PUBLIC_TEST_ACCOUNT === '1';
+
+// TEST BRANCH ONLY (test/pro-screens): screenshot buttons in Settings.
+let fakeHandler: ((url: string) => void) | null = null;
+export function fakePlan(query: string): void { fakeHandler?.(query); }
 
 const FIRST_OPEN_KEY = 'pro.firstOpen.v1';
 const LAST_OPEN_DAY_KEY = 'pro.lastOpenDay.v1';
@@ -407,6 +411,31 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
       // Best effort: an uncounted scan is the user's gain, never a block.
     }
   }, [userId]);
+
+  useEffect(() => {
+    const handle = (url: string | null) => {
+      if (!url) return;
+      const fp = /fakeplan=(\w+)/.exec(url)?.[1];
+      if (fp) {
+        const pro = fp === 'pro' || fp === 'grant';
+        setPlan((p) => ({
+          ...p,
+          plan: pro ? 'pro' : 'free',
+          proSource: fp === 'pro' ? 'purchase' : fp === 'grant' ? 'grant' : null,
+          proProduct: fp === 'pro' ? 'smm_pro_monthly_early' : null,
+          proExpiresAt: fp === 'grant' ? '2027-03-28T12:00:00Z' : null,
+          scansUsed: fp === 'low' ? 5 : fp === 'limit' ? 7 : fp === 'free' ? 2 : 3,
+          scansLimit: pro ? 30 : 7,
+          watchlistMax: pro ? null : 25,
+        }));
+      }
+      const pw = /fakepaywall=(\w+)/.exec(url)?.[1];
+      if (pw) setTimeout(() => openPaywall({ reason: pw as PaywallReason, notAdded: 3 }), 800);
+    };
+    fakeHandler = handle;
+    const sub = Linking.addEventListener('url', ({ url }) => handle(url));
+    return () => sub.remove();
+  }, [openPaywall]);
 
   // ---- purchases ----------------------------------------------------------
   const purchase = useCallback(async (pkg: PurchasesPackage) => {
