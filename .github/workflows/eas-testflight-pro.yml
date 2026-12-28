@@ -1,0 +1,52 @@
+# Test-only (branch test/pro-screens, never merged): one TestFlight build of
+# the Pro branch (feature/pro) for Harpreet's phone. Runs only on a push to
+# test/pro-screens whose message contains [tf-build].
+# - Builds feature/pro as it is; nothing is merged.
+# - Update channel "pro-test": no OTA from master/production ever reaches it,
+#   and nothing is published to the production channel.
+# - iOS build number 10 (the Discover test build used 9), set only here.
+name: EAS TestFlight build of Pro (test)
+on:
+  push:
+    branches: [test/pro-screens]
+jobs:
+  testflight:
+    if: contains(github.event.head_commit.message, '[tf-build]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/pro
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Write .env.production (store keys; no test-account flag)
+        run: |
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_REVENUECAT_IOS_KEY=%s\n' \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}" > .env.production
+          grep -c EXPO_PUBLIC .env.production
+      - name: TestFlight profile and build number (this run only, not committed)
+        run: |
+          node -e "
+          const fs=require('fs');
+          const e=JSON.parse(fs.readFileSync('eas.json'));
+          e.build.testflight={distribution:'store',channel:'pro-test',autoIncrement:false};
+          e.submit.testflight={ios:{ascAppId:e.submit.production.ios.ascAppId}};
+          fs.writeFileSync('eas.json',JSON.stringify(e,null,2));
+          const a=JSON.parse(fs.readFileSync('app.json'));
+          a.expo.ios.buildNumber='10';
+          fs.writeFileSync('app.json',JSON.stringify(a,null,2));
+          console.log(a.expo.version,a.expo.runtimeVersion,a.expo.ios.buildNumber);"
+          git -c user.name=ci -c user.email=ci@example.invalid commit -qam "TestFlight build settings (not pushed)"
+      - name: EAS build and submit to TestFlight (no wait)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx eas-cli build --platform ios --profile testflight --auto-submit --non-interactive --no-wait --json > build.json
+          cat build.json
+          echo "BUILD_ID=$(node -e "console.log(require('./build.json')[0].id)")"
