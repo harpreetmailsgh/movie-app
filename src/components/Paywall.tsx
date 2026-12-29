@@ -10,8 +10,13 @@ import { PRODUCTS, PaywallRequest, priceLine, shortDate, usePro } from '../lib/p
  * the app's black theme with its red (#FF453A) on the button and the
  * selected plan. During each user's first 3 months: "40% off Pro today",
  * $4.99 crossed out next to $2.99/month, "Lock in this price forever.
- * Limited time only." and "Your offer ends [date]". After that the
+ * Limited time only." and "This offer is available for a very limited
+ * time" (no date, Harpreet Dec 28; the date stays in the renewal terms).
+ * "Cancel anytime" sits under the Go Pro button (Dec 28). After that the
  * regular prices, with no sale wording. Yearly is picked by default.
+ * Yearly option (Dec 29): during the offer, "Get an additional 25% off with
+ * the yearly plan. That's 55% savings." (55% bold) under its price and no
+ * badge; after the offer, a "Save 25%" badge.
  * Rendered once at the app root; ProProvider decides when it shows.
  */
 const RED = '#FF453A';
@@ -79,6 +84,8 @@ export default function Paywall() {
     setBusy(null);
     if (r === 'bought') {
       setBoughtLine(`Your price: ${priceLine(chosen.product.identifier, pro.packages) ?? chosenLine}, locked in.`);
+    } else if (r === 'unconfirmed') {
+      setMessage('Your purchase went through, but Pro isn’t showing yet. Tap Restore in a minute.');
     } else if (r === 'failed') {
       setMessage('The purchase didn’t go through. You haven’t been charged. Please try again.');
     }
@@ -116,12 +123,27 @@ export default function Paywall() {
         </Pressable>
 
         {boughtLine ? (
-          <View style={styles.doneWrap}>
-            <Ionicons name="checkmark-circle" size={64} color={RED} />
-            <Text style={styles.doneTitle}>You’re Pro</Text>
-            <Text style={styles.doneText}>{boughtLine}</Text>
-            <Text style={styles.doneSub}>{pro.plan.proScansPerMonth} AI scans a month, videos up to {Math.round(pro.plan.proMaxVideoSeconds / 60)} minutes and an unlimited watchlist.</Text>
-            <Pressable style={styles.cta} onPress={() => close('bought')}>
+          <View style={styles.doneWrap} testID="paywall-done">
+            {/* Centred in the space above the button; the negative margin
+                makes up for the close button so it sits in the screen's middle. */}
+            <View style={styles.doneBody}>
+              <View style={styles.doneBadge}>
+                <Ionicons name="checkmark" size={44} color="#fff" />
+              </View>
+              <Text style={styles.doneTitle}>You’re Pro</Text>
+              <Text style={styles.doneText}>{boughtLine}</Text>
+              <View style={styles.doneBenefits}>
+                <Benefit text={`${pro.plan.proScansPerMonth} AI scans a month`} />
+                <Benefit text={`Videos up to ${Math.round(pro.plan.proMaxVideoSeconds / 60)} minutes, and your scans go first`} />
+                <Benefit text="Unlimited movies in your watchlist" />
+              </View>
+            </View>
+            <Pressable
+              style={[styles.cta, styles.doneCta]}
+              onPress={() => close('bought')}
+              accessibilityRole="button"
+              testID="paywall-done-button"
+            >
               <Text style={styles.ctaText}>Done</Text>
             </Pressable>
           </View>
@@ -156,14 +178,22 @@ export default function Paywall() {
               <Benefit text="Add unlimited movies in watchlist" />
             </View>
 
-            {early && !!offerEnds && <Text style={styles.offerEnds}>Your offer ends {offerEnds}</Text>}
+            {early && <Text style={styles.offerEnds}>This offer is available for a very limited time</Text>}
 
             <PlanRow
               selected={choice === 'yearly'}
               onPress={() => setChoice('yearly')}
               title="Yearly"
               price={`${yearlyPrice} a year`}
-              badge="Save 25% more"
+              // During the early offer the line below says it all (Harpreet's
+              // wording, Dec 29, 55% in bold): $26.99 a year vs $4.99 x 12 is
+              // 55% off. After the offer, yearly saves 25% against monthly.
+              badge={early ? null : 'Save 25%'}
+              note={early ? (
+                <Text style={styles.planNote}>
+                  Get an additional 25% off with the yearly plan. That’s <Text style={styles.planNoteBold}>55%</Text> savings.
+                </Text>
+              ) : null}
               testID="paywall-yearly"
             />
             <PlanRow
@@ -184,6 +214,8 @@ export default function Paywall() {
             >
               {busy === 'buy' ? <ActivityIndicator color="#fff" /> : <Text style={styles.ctaText}>Go Pro</Text>}
             </Pressable>
+            {/* Fixed text under the button (Harpreet, Dec 28). */}
+            <Text style={styles.cancelAnytime}>Cancel anytime</Text>
             {!pro.storeAvailable && (
               <Text style={styles.note}>Purchases aren’t available right now. Please try again later.</Text>
             )}
@@ -199,8 +231,6 @@ export default function Paywall() {
               {early && offerEnds ? ` If you cancel and subscribe again after ${offerEnds}, you’ll pay the regular price.` : ''}
             </Text>
             <View style={styles.footer}>
-              <Text style={styles.footerText}>Cancel anytime</Text>
-              <Text style={styles.dot}>·</Text>
               <Pressable onPress={() => void restore()} disabled={busy !== null} hitSlop={8}>
                 <Text style={styles.footerLink}>{busy === 'restore' ? 'Restoring…' : 'Restore'}</Text>
               </Pressable>
@@ -233,8 +263,9 @@ function Benefit({ text }: { text: string }) {
   );
 }
 
-function PlanRow({ selected, onPress, title, price, badge, testID }: {
-  selected: boolean; onPress: () => void; title: string; price: string; badge: string | null; testID: string;
+function PlanRow({ selected, onPress, title, price, badge, note, testID }: {
+  selected: boolean; onPress: () => void; title: string; price: string; badge: string | null;
+  note?: React.ReactNode; testID: string;
 }) {
   return (
     <Pressable
@@ -248,6 +279,7 @@ function PlanRow({ selected, onPress, title, price, badge, testID }: {
       <View style={styles.planText}>
         <Text style={styles.planTitle}>{title}</Text>
         <Text style={styles.planPrice}>{price}</Text>
+        {note}
       </View>
       {!!badge && (
         <View style={[styles.badge, selected && styles.badgeSelected]}>
@@ -288,6 +320,8 @@ const styles = StyleSheet.create({
   planText: { flex: 1 },
   planTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
   planPrice: { color: 'rgba(255,255,255,0.75)', fontSize: 14, marginTop: 2 },
+  planNote: { color: '#fff', fontSize: 14, lineHeight: 19, marginTop: 6 },
+  planNoteBold: { fontWeight: '900' },
   badge: { backgroundColor: '#2c2c2e', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4 },
   badgeSelected: { backgroundColor: RED },
   badgeText: { color: '#fff', fontSize: 12, fontWeight: '800' },
@@ -296,15 +330,26 @@ const styles = StyleSheet.create({
   ctaText: { color: '#fff', fontSize: 17, fontWeight: '800' },
   waitBtn: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
   waitText: { color: 'rgba(255,255,255,0.8)', fontSize: 15, fontWeight: '700' },
+  cancelAnytime: { color: 'rgba(255,255,255,0.85)', fontSize: 14, fontWeight: '600', textAlign: 'center', marginTop: 10 },
   note: { color: 'rgba(255,255,255,0.6)', fontSize: 13, textAlign: 'center', marginTop: 10 },
   error: { color: '#ff9f0a', fontSize: 13, textAlign: 'center', marginTop: 10 },
   terms: { color: 'rgba(255,255,255,0.5)', fontSize: 12, lineHeight: 17, textAlign: 'center', marginTop: 14 },
   footer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginTop: 10, gap: 6 },
-  footerText: { color: 'rgba(255,255,255,0.5)', fontSize: 12 },
   footerLink: { color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
   dot: { color: 'rgba(255,255,255,0.4)', fontSize: 12 },
-  doneWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
-  doneTitle: { color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 14 },
-  doneText: { color: '#fff', fontSize: 17, fontWeight: '700', marginTop: 10, textAlign: 'center' },
-  doneSub: { color: 'rgba(255,255,255,0.7)', fontSize: 14, marginTop: 10, textAlign: 'center', lineHeight: 20 },
+  // "You're Pro" screen: content centred, a full-width Done button like Go Pro.
+  doneWrap: { flex: 1, paddingHorizontal: 22 },
+  doneBody: { flex: 1, alignItems: 'center', justifyContent: 'center', marginTop: -38 },
+  doneBadge: {
+    width: 84, height: 84, borderRadius: 42, backgroundColor: RED,
+    alignItems: 'center', justifyContent: 'center',
+    shadowColor: RED, shadowOpacity: 0.55, shadowRadius: 24, shadowOffset: { width: 0, height: 0 },
+  },
+  doneTitle: { color: '#fff', fontSize: 30, fontWeight: '800', marginTop: 20, textAlign: 'center' },
+  doneText: { color: '#fff', fontSize: 17, fontWeight: '700', marginTop: 10, textAlign: 'center', lineHeight: 23 },
+  doneBenefits: {
+    alignSelf: 'stretch', gap: 10, marginTop: 24,
+    backgroundColor: '#1c1c1e', borderRadius: 14, padding: 16,
+  },
+  doneCta: { alignSelf: 'stretch', marginTop: 12 },
 });

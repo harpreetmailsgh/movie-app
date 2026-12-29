@@ -20,7 +20,7 @@
  *   first open) and "regular" ($4.99 / $44.99). Entitlement: "pro".
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
 import { getSupabase } from './supabase';
@@ -49,10 +49,6 @@ const RC_KEY = (Platform.OS === 'ios'
  *  TestFlight builds) skip the scan and watchlist limits, so emulator
  *  runs late in a month don't hit the paywall. */
 const TEST_BUILD = process.env.EXPO_PUBLIC_TEST_ACCOUNT === '1';
-
-// TEST BRANCH ONLY (test/pro-screens): screenshot buttons in Settings.
-let fakeHandler: ((url: string) => void) | null = null;
-export function fakePlan(query: string): void { fakeHandler?.(query); }
 
 const FIRST_OPEN_KEY = 'pro.firstOpen.v1';
 const LAST_OPEN_DAY_KEY = 'pro.lastOpenDay.v1';
@@ -192,10 +188,10 @@ interface ProApi {
   paywall: PaywallRequest | null;
   openPaywall: (req: PaywallRequest) => void;
   closePaywall: (result: 'closed' | 'bought') => void;
-  purchase: (pkg: PurchasesPackage) => Promise<'bought' | 'cancelled' | 'failed'>;
+  purchase: (pkg: PurchasesPackage) => Promise<'bought' | 'unconfirmed' | 'cancelled' | 'failed'>;
   restore: () => Promise<'restored' | 'none' | 'failed'>;
   logEvent: (event: AppEvent, detail?: string | null) => void;
-  /** The one-time "Pro gives you unlimited scans" card after a big scan. */
+  /** The one-time "Pro gives you 30 AI scans a month" card after a big scan. */
   takeGoodMoment: () => Promise<boolean>;
 }
 
@@ -209,6 +205,11 @@ export function usePro(): ProApi {
 
 function hasPro(info: CustomerInfo | null): boolean {
   return !!info?.entitlements?.active?.[PRO_ENTITLEMENT];
+}
+
+/** Pro given free from the admin screen shows in RevenueCat as a promo. */
+function hasPromoPro(info: CustomerInfo | null): boolean {
+  return info?.entitlements?.active?.[PRO_ENTITLEMENT]?.store === 'PROMOTIONAL';
 }
 
 export function ProProvider({ children }: { children: React.ReactNode }) {
@@ -369,10 +370,18 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     logEvent('paywall_result', result);
   }, [logEvent]);
 
-  // A tapped "Pro" push opens the paywall (see push.ts).
-  useEffect(() => onPaywallRequest(() => {
-    if (!isProRef.current) openPaywall({ reason: 'push' });
-  }), [openPaywall]);
+  // A tapped "Pro" push opens the paywall (see push.ts). On a cold start
+  // the tap arrives before the plan has loaded, so it waits for the plan:
+  // someone who is already Pro never sees the paywall.
+  const [pushWaiting, setPushWaiting] = useState(false);
+  useEffect(() => onPaywallRequest(() => { setPushWaiting(true); }), []);
+  useEffect(() => {
+    if (!pushWaiting || !ready) return;
+    void Promise.resolve().then(() => {
+      setPushWaiting(false);
+      if (!isProRef.current) openPaywall({ reason: 'push' });
+    });
+  }, [pushWaiting, ready, openPaywall]);
 
   const guardWatchlistAdd = useCallback(() => {
     if (watchlistRoom() > 0) return true;
@@ -412,31 +421,6 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     }
   }, [userId]);
 
-  useEffect(() => {
-    const handle = (url: string | null) => {
-      if (!url) return;
-      const fp = /fakeplan=(\w+)/.exec(url)?.[1];
-      if (fp) {
-        const pro = fp === 'pro' || fp === 'grant';
-        setPlan((p) => ({
-          ...p,
-          plan: pro ? 'pro' : 'free',
-          proSource: fp === 'pro' ? 'purchase' : fp === 'grant' ? 'grant' : null,
-          proProduct: fp === 'pro' ? 'smm_pro_monthly_early' : null,
-          proExpiresAt: fp === 'grant' ? '2027-03-28T12:00:00Z' : null,
-          scansUsed: fp === 'low' ? 5 : fp === 'limit' ? 7 : fp === 'free' ? 2 : 3,
-          scansLimit: pro ? 30 : 7,
-          watchlistMax: pro ? null : 25,
-        }));
-      }
-      const pw = /fakepaywall=(\w+)/.exec(url)?.[1];
-      if (pw) setTimeout(() => openPaywall({ reason: pw as PaywallReason, notAdded: 3 }), 800);
-    };
-    fakeHandler = handle;
-    const sub = Linking.addEventListener('url', ({ url }) => handle(url));
-    return () => sub.remove();
-  }, [openPaywall]);
-
   // ---- purchases ----------------------------------------------------------
   const purchase = useCallback(async (pkg: PurchasesPackage) => {
     try {
@@ -444,7 +428,9 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
       setCustomerInfo(info);
       // The webhook updates the server; ask again so the counts switch now.
       void refresh();
-      return hasPro(info) ? 'bought' : 'failed';
+      // Paid, but the entitlement isn't showing yet: never tell them they
+      // weren't charged (Dec 29 review).
+      return hasPro(info) ? 'bought' : 'unconfirmed';
     } catch (e) {
       const err = e as { userCancelled?: boolean };
       return err?.userCancelled ? 'cancelled' : 'failed';
@@ -479,7 +465,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   const value: ProApi = {
     ready,
     isPro,
-    isGranted: !rcPro && plan.plan === 'pro' && plan.proSource === 'grant',
+    isGranted: hasPromoPro(customerInfo) || (!rcPro && plan.plan === 'pro' && plan.proSource === 'grant'),
     plan,
     storeAvailable: rcConfigured && !!(packages.monthly || packages.yearly),
     packages,

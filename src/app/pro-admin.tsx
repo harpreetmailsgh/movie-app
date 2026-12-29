@@ -4,7 +4,7 @@ import {
   StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { ProGrant, grantPro, listGrants, revokeGrant, sendLaunchPush } from '../lib/proAdmin';
+import { ProGrant, grantPro, listGrants, revokeGrant } from '../lib/proAdmin';
 import { shortDate } from '../lib/pro';
 
 /**
@@ -66,23 +66,6 @@ export default function ProAdminScreen() {
     ]);
   };
 
-  const confirmLaunchPush = () => {
-    Alert.alert(
-      'Send “Pro is here” to everyone?',
-      'One notification to every device with notifications on. It can only be sent once.',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Send',
-          onPress: async () => {
-            const r = await sendLaunchPush();
-            Alert.alert(r.ok ? 'Sent' : 'Not sent', r.ok ? `Sent to ${r.data.sent} of ${r.data.devices} devices.` : r.message);
-          },
-        },
-      ],
-    );
-  };
-
   return (
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled" testID="pro-admin-screen">
@@ -142,10 +125,6 @@ export default function ProAdminScreen() {
           ))
         )}
 
-        <Text style={styles.sectionTitle}>Launch day</Text>
-        <Pressable style={styles.secondaryWide} onPress={confirmLaunchPush}>
-          <Text style={styles.secondaryText}>Send “Pro is here” notification</Text>
-        </Pressable>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -176,8 +155,6 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.4 },
   message: { color: '#fff', fontSize: 14, marginTop: 10, lineHeight: 20 },
   sectionTitle: { color: '#fff', fontSize: 19, fontWeight: '800', marginTop: 24, marginBottom: 6 },
-  secondaryWide: { backgroundColor: '#2c2c2e', borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
-  secondaryText: { color: '#fff', fontSize: 15, fontWeight: '700' },
   spinner: { marginTop: 16 },
   none: { color: 'rgba(255,255,255,0.5)', fontSize: 13 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#1c1c1e' },

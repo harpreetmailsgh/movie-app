@@ -14,7 +14,7 @@ import { readShareLog } from '../../lib/shareLog';
 import { isBuzzAdmin } from '../../lib/buzz';
 import { loadGeminiFailure, describeGeminiFailure, GeminiDiagnostic } from '../../lib/geminiDiagnostics';
 import { loadMirrorFailure, describeMirrorFailure, MirrorDiagnostic } from '../../lib/mirrorDiagnostics';
-import { PRODUCTS, fakePlan, priceLine, shortDate, usePro } from '../../lib/pro';
+import { PRODUCTS, priceLine, shortDate, usePro } from '../../lib/pro';
 
 // Version always comes from the running update's own manifest (app.json),
 // so the About screen can never go stale behind a hardcoded string again.
@@ -403,19 +403,6 @@ export default function SettingsScreen() {
       <Text style={styles.pageHeader}>Settings</Text>
 
       <PlanSection />
-
-      {/* TEST BRANCH ONLY (test/pro-screens): switch the plan shown, for screenshots. */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-        {[
-          ['dbg-free', 'fakeplan=free'], ['dbg-low', 'fakeplan=low'], ['dbg-pro', 'fakeplan=pro'], ['dbg-grant', 'fakeplan=grant'],
-          ['dbg-limit', 'fakeplan=limit&fakepaywall=scan_limit'], ['dbg-full', 'fakeplan=free&fakepaywall=watchlist_full'],
-          ['dbg-admin', 'admin'],
-        ].map(([id, q]) => (
-          <Pressable key={id} testID={id} onPress={() => (q === 'admin' ? router.push('/pro-admin') : fakePlan(q))} style={{ padding: 4, backgroundColor: '#111' }}>
-            <Text style={{ color: '#333', fontSize: 9 }}>{id}</Text>
-          </Pressable>
-        ))}
-      </View>
 
       <AccountSection />
 
