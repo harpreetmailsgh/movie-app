@@ -107,10 +107,17 @@ jobs:
           echo "screens: $([ $RC -eq 0 ] && echo PASS || echo FAIL)" | tee "$GITHUB_WORKSPACE/ios-results/summary.txt"
           [ $RC -ne 0 ] && find "$OUT/debug" -name "maestro.log" -exec tail -80 {} \; > "$OUT/maestro-debug.txt" 2>/dev/null
           tail -30 "$OUT/maestro.txt"
+      - name: Upload screenshots as a run artifact (backup)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ios-results/screens/debug/**/takeScreenshot/*.png
+          if-no-files-found: warn
       - name: Save results to the branch
         if: always()
         run: |
-          D="test-results/pro-screens-${{ github.run_id }}"; mkdir -p "$D"
+          D="test-results/pro-screens-${{ github.run_id }}-${{ github.run_attempt }}"; mkdir -p "$D"
           [ -d ios-results ] && rsync -a --include='*/' --include='*.png' --include='*.txt' --exclude='*' ios-results/ "$D/"
           find "$D" -path '*/debug/*' -name '*.png' -size +400k -delete 2>/dev/null || true
           grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" 2>/dev/null || true
