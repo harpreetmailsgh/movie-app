@@ -3,7 +3,7 @@
 appId: com.harpreetmails.moviedeck
 ---
 - runFlow: ../shared/fresh.yaml
-- tapOn: "Discover"
+- tapOn: ".*Discover, tab.*"
 - extendedWaitUntil:
     visible: "Top picks from top YouTubers"
     timeout: 20000
