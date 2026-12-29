@@ -17,11 +17,23 @@ appId: com.harpreetmails.moviedeck
 - scrollUntilVisible:
     element: "Play 5 horror movies that ruined my sleep"
     timeout: 15000
-- tapOn: "Play 5 horror movies that ruined my sleep"
+- tapOn:
+    point: "26%,40%"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 21b-after-play-tap
+- runFlow:
+    when:
+      notVisible: ".*Save all movies.*"
+    commands:
+      - tapOn: "Play 5 horror movies that ruined my sleep"
+      - waitForAnimationToEnd:
+          timeout: 5000
 - extendedWaitUntil:
-    visible: ".*Save all movies with AI.*"
-    timeout: 15000
-- tapOn: ".*Save all movies with AI.*"
+    visible: ".*Save all movies.*"
+    timeout: 30000
+- takeScreenshot: 21c-player
+- tapOn: ".*Save all movies.*"
 - extendedWaitUntil:
     visible: "Scan complete"
     timeout: 60000
@@ -38,7 +50,7 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 23-after-ok
-- tapOn: ".*Save all movies with AI.*"
+- tapOn: ".*Save all movies.*"
 - extendedWaitUntil:
     visible: ".*already in your watchlist.*"
     timeout: 30000
