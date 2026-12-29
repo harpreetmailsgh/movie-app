@@ -34,24 +34,33 @@ jobs:
           path: app.app
           key: proscreens-v1-${{ hashFiles('src/**', 'app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'assets/**', 'index.share.js', 'metro.config.js') }}
       - uses: actions/setup-node@v4
-        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
+        if: steps.appcache.outputs.cache-hit != 'true'
         with:
           node-version: "22"
           cache: npm
       - name: Install dependencies
-        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
+        if: steps.appcache.outputs.cache-hit != 'true'
         timeout-minutes: 10
         run: npm ci
       - name: Write .env.production (same keys as the store builds, plus test videos)
-        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
+        if: steps.appcache.outputs.cache-hit != 'true'
         run: |
           printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\n' \
             "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
           node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
       - name: Runner-only plan switch for screenshots (never in the app)
-        if: steps.easapp.outputs.ok != 'true' && steps.appcache.outputs.cache-hit != 'true'
+        if: steps.appcache.outputs.cache-hit != 'true'
         run: node tools/pro-screens-patch.js
+      - name: Put today's JS into the EAS simulator app (native code unchanged since that build)
+        if: steps.easapp.outputs.ok == 'true' && steps.appcache.outputs.cache-hit != 'true'
+        env:
+          NODE_ENV: production
+        run: |
+          npx expo export:embed --platform ios --dev false --minify true --reset-cache \
+            --bundle-output app.app/main.jsbundle --assets-dest app.app
+          ls -la app.app/main.jsbundle
+          grep -c "55%" app.app/main.jsbundle || true
       - name: Old probe debug line (off)
         if: false
         run: |
