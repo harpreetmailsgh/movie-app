@@ -113,13 +113,14 @@ jobs:
         with:
           name: screens-${{ github.run_id }}-${{ github.run_attempt }}
           path: ios-results/screens/debug/**/takeScreenshot/*.png
+          include-hidden-files: true
           if-no-files-found: warn
       - name: Save results to the branch
         if: always()
         run: |
           D="test-results/pro-screens-${{ github.run_id }}-${{ github.run_attempt }}"; mkdir -p "$D"
           [ -d ios-results ] && rsync -a --include='*/' --include='*.png' --include='*.txt' --exclude='*' ios-results/ "$D/"
-          find "$D" -path '*/debug/*' -name '*.png' -size +400k -delete 2>/dev/null || true
+          find "$D" -path '*/debug/*' -name '*.png' ! -path '*/takeScreenshot/*' -size +400k -delete 2>/dev/null || true
           grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" 2>/dev/null || true
           tail -200 /tmp/applog.txt > "$D/app-errors.txt" 2>/dev/null || true
           git stash -q || true; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
