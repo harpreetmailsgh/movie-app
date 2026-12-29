@@ -328,9 +328,9 @@ function versionAtLeast(a: string, b: string): boolean {
  */
 const BUNDLE_ID = "com.harpreetmails.moviedeck";
 const LAUNCH_VERSION = "1.7.0";
-// Wording proposed to Harpreet on Dec 29.
-const LAUNCH_TITLE = "Save My Movie Pro is here";
-const LAUNCH_BODY = "Update the app to get 30 AI scans a month, 10-minute videos and an unlimited watchlist, from $2.99 a month.";
+// Harpreet's wording, Dec 29 (typo fixed).
+const LAUNCH_TITLE = "New updates are here";
+const LAUNCH_BODY = "Handpicked YouTube Shorts with top movies, plus go Pro to get more from your app.";
 
 async function actionLaunchCheck(sb: Sb) {
   const { data: s } = await sb.from("pro_settings").select("launch_push_sent_at,pro_live_at").eq("id", 1).single();

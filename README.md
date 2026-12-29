@@ -243,9 +243,9 @@ Pro price ends in a week" (or "in N days" / "tomorrow"), and
 listing (itunes.apple.com lookup, bundle com.harpreetmails.moviedeck);
 the first time it shows 1.7.0 or later it sets `pro_live_at`, claims
 `launch_push_sent_at` and sends one push to every saved device, including
-phones still on 1.6.33 (they save tokens too): "Save My Movie Pro is
-here" / "Update the app to get 30 AI scans a month, 10-minute videos and
-an unlimited watchlist, from $2.99 a month." It never sends twice. Pushes
+phones still on 1.6.33 (they save tokens too): "New updates are here" /
+"Handpicked YouTube Shorts with top movies, plus go Pro to get more from
+your app." (Harpreet's wording, Dec 29). It never sends twice. Pushes
 carry `screen: "paywall"`, which opens the paywall (on 1.6.33 the tap
 just opens the app).
 
