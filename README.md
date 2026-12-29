@@ -312,9 +312,12 @@ and the Pro plan row), then the account itself.
   at b0684d2, then **1.7.0 (11)** at e8ca7eb (no-date offer line, "Cancel
   anytime"), both on update channel `pro-test` (no update from `master` or
   `production` reaches it), by a workflow on the never-merged branch
-  `test/pro-screens`. Build numbers 8 (a simulator build), 10 and 11 are
-  used, so the next 1.7.0 store build needs 12 or higher. Buying shows as
-  unavailable until the App Store products and RevenueCat are set up.
+  `test/pro-screens`. Then **1.7.0 (12)** (Dec 28, feature/pro at 587155e)
+  with the RevenueCat iOS key from the GitHub secret, so buying can be
+  tried (TestFlight purchases are free sandbox ones). Build numbers 8 (a
+  simulator build), 10, 11 and 12 are used, so the next 1.7.0 store build
+  needs 13 or higher. Before 1.7.0 ships, the iOS key line must also go
+  into the committed `.env.production` (see above).
 - Every push to `master` publishes an over-the-air update to the
   `production` channel (`.github/workflows/expo-update.yml`).
 - Store builds run only when the commit message contains `[build-ios]` or
