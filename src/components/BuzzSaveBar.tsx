@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useStore } from '../lib/store';
@@ -29,7 +29,12 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
   const pro = usePro();
   const [result, setResult] = useState<Result | null>(null);
   // Paywall to open once the dialog has gone (two modals at once can fail on iPhone).
-  const [pendingPaywall, setPendingPaywall] = useState<PaywallRequest | null>(null);
+  const pendingPaywall = useRef<PaywallRequest | null>(null);
+  const openPending = () => {
+    const next = pendingPaywall.current;
+    pendingPaywall.current = null;
+    if (next) pro.openPaywall(next);
+  };
   const [finding, setFinding] = useState(false);
   // Movies the server found on this screen's first tap (the feed's copy is older).
   const [found, setFound] = useState<BuzzMovie[] | null>(null);
@@ -62,9 +67,14 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
     const next = result?.after ?? null;
     setResult(null);
     if (!next) return;
-    // iOS: open the paywall when the dialog has finished closing (onDismiss).
-    if (Platform.OS === 'ios') setPendingPaywall(next);
-    else pro.openPaywall(next);
+    // iOS: open the paywall when the dialog has finished closing (onDismiss),
+    // with a timer as a backstop in case onDismiss doesn't fire.
+    if (Platform.OS === 'ios') {
+      pendingPaywall.current = next;
+      setTimeout(openPending, 700);
+    } else {
+      pro.openPaywall(next);
+    }
   };
 
   const saveAll = async () => {
@@ -139,9 +149,7 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
         transparent
         animationType="fade"
         onRequestClose={closeResult}
-        onDismiss={() => {
-          if (pendingPaywall) { pro.openPaywall(pendingPaywall); setPendingPaywall(null); }
-        }}
+        onDismiss={openPending}
       >
         <View style={styles.backdrop}>
           <View style={styles.dialog} testID="buzz-save-result" accessibilityViewIsModal>
