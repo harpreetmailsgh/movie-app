@@ -1,0 +1,28 @@
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    clearState: true
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 8000
+- tapOn: "Continue"
+- extendedWaitUntil:
+    notVisible: "Loading posters…"
+    timeout: 90000
+- extendedWaitUntil:
+    visible: "Watchlist"
+    timeout: 30000
+- swipe:
+    direction: LEFT
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 5000
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 8000
+    optional: true
+- takeScreenshot: wl-cards

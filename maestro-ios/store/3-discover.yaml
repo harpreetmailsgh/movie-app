@@ -1,0 +1,45 @@
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    stopApp: true
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn: ".*Discover, tab.*"
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 30000
+- tapOn: "Fresh finds"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 12000
+    optional: true
+- takeScreenshot: disc-all
+- tapOn:
+    id: "buzz-genre-button"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: disc-genres
+- tapOn: "Sci-fi genre"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 8000
+    optional: true
+- takeScreenshot: disc-scifi
+- tapOn:
+    id: "buzz-genre-button"
+- tapOn: "Time travel genre"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 8000
+    optional: true
+- takeScreenshot: disc-timetravel
+- scrollUntilVisible:
+    element: "Play 5 Top Notch Time Travel Movies.*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Play 5 Top Notch Time Travel Movies.*"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 15000
+    optional: true
+- takeScreenshot: disc-player

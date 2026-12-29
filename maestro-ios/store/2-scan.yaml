@@ -1,0 +1,26 @@
+appId: com.harpreetmails.moviedeck
+---
+- openLink: "movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY"
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible: ".*AI is finding the movies.*"
+    timeout: 20000
+    optional: true
+- takeScreenshot: scan-running
+- extendedWaitUntil:
+    visible: ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins|Not Now).*"
+    timeout: 240000
+- tapOn:
+    text: "Not Now"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: scan-result
+- tapOn:
+    text: ".*(1|2|3|4|5|6|7|8|9|10) titles.*"
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: scan-expanded

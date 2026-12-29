@@ -1,0 +1,23 @@
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    stopApp: true
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn: ".*Discover, tab.*"
+- tapOn: "Trending"
+- extendedWaitUntil:
+    notVisible: "Finding what's trending…"
+    timeout: 90000
+- tapOn: "Tiles view"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 12000
+    optional: true
+- takeScreenshot: trend-tiles
+- tapOn: "List view"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 5000
+    optional: true
+- takeScreenshot: trend-list

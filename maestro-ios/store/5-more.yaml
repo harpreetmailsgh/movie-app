@@ -1,0 +1,27 @@
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    stopApp: true
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn: "Tiles view"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 10000
+    optional: true
+- takeScreenshot: wl-tiles
+- tapOn: "List view"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 5000
+    optional: true
+- takeScreenshot: wl-list
+- tapOn: ".*The Dark Knight.*"
+- extendedWaitUntil:
+    visible: "Watch trailer"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 6000
+    optional: true
+- takeScreenshot: detail
