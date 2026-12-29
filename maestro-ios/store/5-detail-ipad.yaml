@@ -1,0 +1,19 @@
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    stopApp: true
+- waitForAnimationToEnd:
+    timeout: 15000
+- tapOn: "List view"
+- tapOn: ".*Edge of Tomorrow.*"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 6000
+    optional: true
+- swipe:
+    start: "50%,80%"
+    end: "50%,45%"
+    duration: 800
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: detail

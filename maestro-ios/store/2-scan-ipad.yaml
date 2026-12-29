@@ -1,0 +1,16 @@
+appId: com.harpreetmails.moviedeck
+---
+- openLink: "movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY"
+- tapOn:
+    text: "Open"
+    optional: true
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 45000
+    optional: true
+# iOS's own rating prompt isn't in the hierarchy on iPad: Not Now by position
+- tapOn:
+    point: "50%,59%"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: scan-result
