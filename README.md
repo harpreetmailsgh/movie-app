@@ -109,6 +109,11 @@ users only when the PR is merged and a new store build (version / runtime
   dialog (on iOS from the dialog's onDismiss). A full watchlist or the scan
   limit opens the paywall straight away; a video the server can't read goes
   to the Add screen as before. "Finding movies…" still shows while it works.
+  The store's rating request (`src/lib/reviewPrompt.ts`, milestones 5/20/50
+  saves, 30 days apart, 3 asks at most, unchanged) waits while this dialog
+  is up (`holdReviewPrompt`): Save all's movies still count, a due ask comes
+  after OK, and when the paywall opens next it's left for a later save.
+  Other save paths ask as before.
 - **Paywall** (`src/components/Paywall.tsx`): black, red `#FF453A`.
   Three Pro lines: "30 AI scans a month (free: 7)", "Scan videos up to 10
   minutes, and your AI scans go first", "Add unlimited movies in
