@@ -45,7 +45,7 @@ jobs:
       - name: Write .env.production (same keys as the store builds, plus test videos)
         if: steps.appcache.outputs.cache-hit != 'true'
         run: |
-          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\n' \
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\nEXPO_PUBLIC_BUZZ_FIXTURE=1\n' \
             "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
           node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
@@ -102,7 +102,7 @@ jobs:
         run: |
           xcrun simctl spawn booted log stream --level error --predicate 'process == "SaveMyMovie" OR processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 &
           OUT="$GITHUB_WORKSPACE/ios-results/screens"; mkdir -p "$OUT"
-          ( cd "$OUT" && maestro test "$GITHUB_WORKSPACE/maestro-ios/pro/screens.yaml" --debug-output "$OUT/debug" > "$OUT/maestro.txt" 2>&1 ); RC=$?
+          ( cd "$OUT" && maestro test "$GITHUB_WORKSPACE/maestro-ios/pro/save-dialog.yaml" --debug-output "$OUT/debug" > "$OUT/maestro.txt" 2>&1 ); RC=$?
           xcrun simctl io booted screenshot "$OUT/end-screen.png" >/dev/null 2>&1
           echo "screens: $([ $RC -eq 0 ] && echo PASS || echo FAIL)" | tee "$GITHUB_WORKSPACE/ios-results/summary.txt"
           [ $RC -ne 0 ] && find "$OUT/debug" -name "maestro.log" -exec tail -80 {} \; > "$OUT/maestro-debug.txt" 2>/dev/null

@@ -1,0 +1,47 @@
+# Discover Save all result dialog (Dec 29), with the runner-only fixture
+# videos (EXPO_PUBLIC_BUZZ_FIXTURE=1): saved, then already in the list.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- tapOn: "Discover"
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 20000
+- takeScreenshot: 20-discover
+- tapOn:
+    id: "buzz-genre-button"
+- tapOn: "Horror genre"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 21-discover-horror
+- scrollUntilVisible:
+    element: "Play 5 horror movies that ruined my sleep"
+    timeout: 15000
+- tapOn: "Play 5 horror movies that ruined my sleep"
+- extendedWaitUntil:
+    visible: ".*Save all movies with AI.*"
+    timeout: 15000
+- tapOn: ".*Save all movies with AI.*"
+- extendedWaitUntil:
+    visible: "Scan complete"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 22-dialog-saved
+- tapOn:
+    id: "buzz-save-ok"
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 23-after-ok
+- tapOn: ".*Save all movies with AI.*"
+- extendedWaitUntil:
+    visible: ".*already in your watchlist.*"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 24-dialog-already

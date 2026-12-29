@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { ActivityIndicator, Image, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useStore } from '../lib/store';
 import { BuzzMovie, BuzzVideo, buzzMovieToInput, findMovies, recordBuzzEvent } from '../lib/buzz';
-import { usePro } from '../lib/pro';
+import { PaywallRequest, usePro } from '../lib/pro';
 
 /**
  * Shown under the player when a Buzz Around video is open: the title, the
@@ -15,11 +15,21 @@ import { usePro } from '../lib/pro';
  * before it runs, counted only when movies were added), and a free
  * watchlist takes movies until it holds 25; the paywall says how many
  * weren't added.
+ *
+ * The result shows in a dialog with an OK button (Harpreet, Dec 29: the
+ * small line under the button was easy to miss): how many movies were
+ * saved, all already in the watchlist, or none found. When some movies
+ * didn't fit, the paywall opens after OK, never on top of the dialog. A
+ * full watchlist or the scan limit goes straight to the paywall, which
+ * says why; a video the server can't read goes to the Add screen.
  */
+type Result = { title: string; text: string; after?: PaywallRequest };
 export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; bottomInset: number }) {
   const { addMovie, hasMovie } = useStore();
   const pro = usePro();
-  const [line, setLine] = useState<string | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  // Paywall to open once the dialog has gone (two modals at once can fail on iPhone).
+  const [pendingPaywall, setPendingPaywall] = useState<PaywallRequest | null>(null);
   const [finding, setFinding] = useState(false);
   // Movies the server found on this screen's first tap (the feed's copy is older).
   const [found, setFound] = useState<BuzzMovie[] | null>(null);
@@ -40,12 +50,21 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
       void pro.recordScan(video.youtubeId, 'save_all');
       pro.logEvent('scan_done', 'save_all');
     }
-    if (notAdded > 0) pro.openPaywall({ reason: 'watchlist_partial', notAdded });
-    setLine(
-      added === 0
-        ? notAdded > 0 ? 'Your watchlist is full.' : 'These movies are already in your watchlist.'
-        : `Saved ${added} ${added === 1 ? 'movie' : 'movies'} to your watchlist.`,
-    );
+    const after: PaywallRequest | undefined = notAdded > 0 ? { reason: 'watchlist_partial', notAdded } : undefined;
+    // Nothing added and some didn't fit: the paywall says it all.
+    if (added === 0 && after) { pro.openPaywall(after); return; }
+    setResult(added > 0
+      ? { title: 'Scan complete', text: `Saved ${added} ${added === 1 ? 'movie' : 'movies'} to your watchlist.`, after }
+      : { title: 'Scan complete', text: 'These movies are already in your watchlist.' });
+  };
+
+  const closeResult = () => {
+    const next = result?.after ?? null;
+    setResult(null);
+    if (!next) return;
+    // iOS: open the paywall when the dialog has finished closing (onDismiss).
+    if (Platform.OS === 'ios') setPendingPaywall(next);
+    else pro.openPaywall(next);
   };
 
   const saveAll = async () => {
@@ -59,14 +78,14 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
     pro.logEvent('video_added', 'save_all');
     const known = found ?? video.movies;
     if (known.length > 0) { saveList(known); return; }
-    setLine(null);
+    setResult(null);
     setFinding(true);
     const r = await findMovies(video);
     setFinding(false);
     if (r.ok) { setFound(r.movies); saveList(r.movies); return; }
     if (r.reason === 'no_movies') {
       pro.logEvent('scan_failed', 'no_movies');
-      setLine('No movies were found in this video.');
+      setResult({ title: 'No movies found', text: 'No movies were found in this video.' });
       return;
     }
     pro.logEvent('scan_failed', 'failed');
@@ -115,7 +134,25 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
         )}
       </Pressable>
       {finding && <Text style={styles.findingLine}>This can take up to a minute the first time.</Text>}
-      {!!line && <Text style={styles.savedLine}>{line}</Text>}
+      <Modal
+        visible={!!result}
+        transparent
+        animationType="fade"
+        onRequestClose={closeResult}
+        onDismiss={() => {
+          if (pendingPaywall) { pro.openPaywall(pendingPaywall); setPendingPaywall(null); }
+        }}
+      >
+        <View style={styles.backdrop}>
+          <View style={styles.dialog} testID="buzz-save-result" accessibilityViewIsModal>
+            <Text style={styles.dialogTitle}>{result?.title}</Text>
+            <Text style={styles.dialogText}>{result?.text}</Text>
+            <Pressable style={styles.okBtn} onPress={closeResult} accessibilityRole="button" testID="buzz-save-ok">
+              <Text style={styles.okText}>OK</Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -157,5 +194,11 @@ const styles = StyleSheet.create({
   busyRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   saveText: { color: '#000', fontSize: 15, fontWeight: '700' },
   findingLine: { color: 'rgba(255,255,255,0.7)', fontSize: 13, marginTop: 8, textAlign: 'center' },
-  savedLine: { color: '#30d158', fontSize: 13, marginTop: 8, textAlign: 'center' },
+  // Result dialog: big, centred, one OK button.
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center', padding: 28 },
+  dialog: { width: '100%', maxWidth: 360, backgroundColor: '#1c1c1e', borderRadius: 18, paddingHorizontal: 22, paddingTop: 24, paddingBottom: 18 },
+  dialogTitle: { color: '#fff', fontSize: 22, fontWeight: '800', textAlign: 'center' },
+  dialogText: { color: 'rgba(255,255,255,0.85)', fontSize: 17, lineHeight: 23, textAlign: 'center', marginTop: 10 },
+  okBtn: { marginTop: 22, backgroundColor: '#30d158', borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
+  okText: { color: '#000', fontSize: 17, fontWeight: '800' },
 });
