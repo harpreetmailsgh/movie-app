@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useStore } from '../lib/store';
 import { BuzzMovie, BuzzVideo, buzzMovieToInput, findMovies, recordBuzzEvent } from '../lib/buzz';
 import { PaywallRequest, usePro } from '../lib/pro';
+import { holdReviewPrompt } from '../lib/reviewPrompt';
 
 /**
  * Shown under the player when a Buzz Around video is open: the title, the
@@ -22,6 +23,9 @@ import { PaywallRequest, usePro } from '../lib/pro';
  * didn't fit, the paywall opens after OK, never on top of the dialog. A
  * full watchlist or the scan limit goes straight to the paywall, which
  * says why; a video the server can't read goes to the Add screen.
+ * The store's rating request (src/lib/reviewPrompt.ts) waits while the
+ * dialog is up: these saves still count, and a due ask comes after OK,
+ * or at a later save when the paywall opens next.
  */
 type Result = { title: string; text: string; after?: PaywallRequest };
 export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; bottomInset: number }) {
@@ -30,16 +34,28 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
   const [result, setResult] = useState<Result | null>(null);
   // Paywall to open once the dialog has gone (two modals at once can fail on iPhone).
   const pendingPaywall = useRef<PaywallRequest | null>(null);
-  const openPending = () => {
+  // Releases the rating-request hold taken for this result (see saveList).
+  const releaseReview = useRef<((askNow: boolean) => void) | null>(null);
+  const release = (askNow: boolean) => {
+    const r = releaseReview.current;
+    releaseReview.current = null;
+    r?.(askNow);
+  };
+  useEffect(() => () => release(false), []);
+  // After the dialog has closed: the paywall if some movies didn't fit
+  // (no rating request then), otherwise a rating request if one is due.
+  const afterClose = () => {
     const next = pendingPaywall.current;
     pendingPaywall.current = null;
-    if (next) pro.openPaywall(next);
+    if (next) { release(false); pro.openPaywall(next); } else release(true);
   };
   const [finding, setFinding] = useState(false);
   // Movies the server found on this screen's first tap (the feed's copy is older).
   const [found, setFound] = useState<BuzzMovie[] | null>(null);
 
   const saveList = (movies: BuzzMovie[]) => {
+    release(false);
+    releaseReview.current = holdReviewPrompt();
     let added = 0;
     let notAdded = 0;
     let room = pro.watchlistRoom();
@@ -57,24 +73,19 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
     }
     const after: PaywallRequest | undefined = notAdded > 0 ? { reason: 'watchlist_partial', notAdded } : undefined;
     // Nothing added and some didn't fit: the paywall says it all.
-    if (added === 0 && after) { pro.openPaywall(after); return; }
+    if (added === 0 && after) { release(false); pro.openPaywall(after); return; }
     setResult(added > 0
       ? { title: 'Scan complete', text: `Saved ${added} ${added === 1 ? 'movie' : 'movies'} to your watchlist.`, after }
       : { title: 'Scan complete', text: 'These movies are already in your watchlist.' });
   };
 
   const closeResult = () => {
-    const next = result?.after ?? null;
+    pendingPaywall.current = result?.after ?? null;
     setResult(null);
-    if (!next) return;
-    // iOS: open the paywall when the dialog has finished closing (onDismiss),
-    // with a timer as a backstop in case onDismiss doesn't fire.
-    if (Platform.OS === 'ios') {
-      pendingPaywall.current = next;
-      setTimeout(openPending, 700);
-    } else {
-      pro.openPaywall(next);
-    }
+    // iOS: act when the dialog has finished closing (onDismiss), with a
+    // timer as a backstop in case onDismiss doesn't fire. Each runs once.
+    if (Platform.OS === 'ios') setTimeout(afterClose, 700);
+    else afterClose();
   };
 
   const saveAll = async () => {
@@ -149,7 +160,7 @@ export default function BuzzSaveBar({ video, bottomInset }: { video: BuzzVideo; 
         transparent
         animationType="fade"
         onRequestClose={closeResult}
-        onDismiss={openPending}
+        onDismiss={afterClose}
       >
         <View style={styles.backdrop}>
           <View style={styles.dialog} testID="buzz-save-result" accessibilityViewIsModal>

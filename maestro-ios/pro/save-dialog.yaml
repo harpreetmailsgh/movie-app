@@ -34,30 +34,22 @@ appId: com.harpreetmails.moviedeck
     timeout: 30000
 - takeScreenshot: 21c-player
 - tapOn: ".*Save all movies.*"
-# iOS may show its "Enjoying Save My Movie?" rating prompt after a save,
-# on top of the dialog.
-- extendedWaitUntil:
-    visible: ".*(Scan complete|Not Now|Enjoying).*"
-    timeout: 60000
-- takeScreenshot: 21d-after-save-tap
-- runFlow:
-    when:
-      visible: "Not Now"
-    commands:
-      - tapOn: "Not Now"
+# Fixed code: the dialog comes first, with nothing on top of it.
 - extendedWaitUntil:
     visible: "Scan complete"
-    timeout: 15000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 22-dialog-saved
+- assertNotVisible: "Not Now"
 - tapOn:
     id: "buzz-save-ok"
-- runFlow:
-    when:
-      visible: "Not Now"
-    commands:
-      - tapOn: "Not Now"
+# The rating request (5th saved movie) comes only after OK.
+- extendedWaitUntil:
+    visible: ".*(Not Now|Enjoying).*"
+    timeout: 15000
+- takeScreenshot: 22b-rating-after-ok
+- tapOn: "Not Now"
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 23-after-ok

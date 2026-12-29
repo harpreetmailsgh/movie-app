@@ -84,6 +84,34 @@ export function shouldAsk(state: ReviewPromptState, now: number = Date.now()): b
   return true;
 }
 
+// While a screen holds the prompt (Discover Save all's result dialog, Dec 29),
+// saves still count, but a due ask waits until the hold is released: then
+// it is made (askNow) or left for a later save (the milestone stays due).
+let holds = 0;
+let deferred = false;
+
+/**
+ * Hold the rating request while a dialog is on screen. Call the returned
+ * function once when the dialog has closed: true asks now if a milestone
+ * came due meanwhile, false leaves it for a later save (e.g. the paywall
+ * opens next). Calling it again does nothing.
+ */
+export function holdReviewPrompt(): (askNow: boolean) => void {
+  holds += 1;
+  let released = false;
+  return (askNow: boolean) => {
+    if (released) return;
+    released = true;
+    const run = saveChain.then(async () => {
+      holds = Math.max(0, holds - 1);
+      if (holds > 0 || !deferred) return;
+      deferred = false;
+      if (askNow) await askIfDue();
+    });
+    saveChain = run.catch(() => {});
+  };
+}
+
 // Saves are recorded through a single chain so back-to-back addMovie calls
 // (e.g. a multi-title import) can't load the same count twice and lose an
 // increment.
@@ -104,6 +132,18 @@ async function recordWatchlistSaveOnce(): Promise<void> {
   state.saveCount += 1;
   await saveState(state);
   if (!shouldAsk(state)) return;
+  if (holds > 0) { deferred = true; return; }
+  await requestIfAvailable(state);
+}
+
+/** Asks when a milestone is due now (after a hold is released). */
+async function askIfDue(): Promise<void> {
+  const state = await loadState();
+  if (!shouldAsk(state)) return;
+  await requestIfAvailable(state);
+}
+
+async function requestIfAvailable(state: ReviewPromptState): Promise<void> {
   // Lazy import: the native module is absent from some binaries (and the
   // import itself throws there), so a missing module must not crash the app
   // at startup — only this path touches it.
