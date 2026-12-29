@@ -4,7 +4,7 @@
 # - Builds feature/pro as it is; nothing is merged.
 # - Update channel "pro-test": no OTA from master/production ever reaches it,
 #   and nothing is published to the production channel.
-# - iOS build number set only here (13: the App Store build, Dec 29).
+# - iOS build number set only here (14: the App Store build, Dec 29; 13 before).
 # - A message with [store] builds with the production profile (channel
 #   "production", so OTA updates from master reach it): the 1.7.0 store
 #   build, which goes to TestFlight first and is then sent for review.
@@ -42,7 +42,7 @@ jobs:
           e.submit.testflight={ios:{ascAppId:e.submit.production.ios.ascAppId}};
           fs.writeFileSync('eas.json',JSON.stringify(e,null,2));
           const a=JSON.parse(fs.readFileSync('app.json'));
-          a.expo.ios.buildNumber='13';
+          a.expo.ios.buildNumber='14';
           fs.writeFileSync('app.json',JSON.stringify(a,null,2));
           console.log(a.expo.version,a.expo.runtimeVersion,a.expo.ios.buildNumber);"
           git -c user.name=ci -c user.email=ci@example.invalid commit -qam "TestFlight build settings (not pushed)"
