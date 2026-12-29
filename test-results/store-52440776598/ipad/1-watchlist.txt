@@ -1,0 +1,14 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on iPad Pro 13-inch (M5) - iOS 26.5 - 841ABD24-B6C9-421B-A1DA-AF75DFD7C874
+ > Flow 1-watchlist
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that "Loading posters…" is not visible... COMPLETED
+Assert that "Watchlist" is visible... COMPLETED
+Swiping in LEFT direction in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot wl-cards... COMPLETED

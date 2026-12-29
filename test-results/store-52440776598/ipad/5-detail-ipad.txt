@@ -1,0 +1,10 @@
+Running on iPad Pro 13-inch (M5) - iOS 26.5 - 841ABD24-B6C9-421B-A1DA-AF75DFD7C874
+ > Flow 5-detail-ipad
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Wait for animation to end within 15000 ms... COMPLETED
+Tap on "List view"... COMPLETED
+Tap on ".*Edge of Tomorrow.*"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Swipe from (50%,80%) to (50%,45%) in 800 ms... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot detail... COMPLETED

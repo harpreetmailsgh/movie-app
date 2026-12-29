@@ -1,0 +1,3 @@
+ipad 1-watchlist PASS
+ipad 2-scan-ipad PASS
+ipad 5-detail-ipad PASS

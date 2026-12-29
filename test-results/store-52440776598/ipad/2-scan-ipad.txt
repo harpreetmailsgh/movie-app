@@ -1,0 +1,8 @@
+Running on iPad Pro 13-inch (M5) - iOS 26.5 - 841ABD24-B6C9-421B-A1DA-AF75DFD7C874
+ > Flow 2-scan-ipad
+Open movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY... COMPLETED
+Tap on (Optional) "Open"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Tap on point (50%,59%)... COMPLETED
+Wait for animation to end within 4000 ms... COMPLETED
+Take screenshot scan-result... COMPLETED
