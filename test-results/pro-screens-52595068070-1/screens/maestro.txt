@@ -1,0 +1,47 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on iPhone 16 - iOS 18.6 - 0E35278A-84FB-4E53-9621-13E45896124F
+ > Flow save-dialog
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Tap on ".*Discover, tab.*"... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Take screenshot 20-discover... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Horror genre"... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 21-discover-horror... COMPLETED
+Scrolling DOWN until "Play 5 horror movies that ruined my sleep" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... COMPLETED
+Tap on point (26%,40%)... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 21b-after-play-tap... COMPLETED
+Run flow when ".*Save all movies.*" is not visible...
+Run flow when ".*Save all movies.*" is not visible... SKIPPED
+Assert that ".*Save all movies.*" is visible... COMPLETED
+Take screenshot 21c-player... COMPLETED
+Tap on ".*Save all movies.*"... COMPLETED
+Assert that "Scan complete" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 22-dialog-saved... COMPLETED
+Assert that "Not Now" is not visible... COMPLETED
+Tap on id: buzz-save-ok... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 22b-after-ok... COMPLETED
+Run flow when "Not Now" is visible...
+  Tap on "Not Now"... COMPLETED
+Run flow when "Not Now" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 23-after-ok... COMPLETED
+Tap on ".*Save all movies.*"... COMPLETED
+Assert that ".*already in your watchlist.*" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 24-dialog-already... COMPLETED
