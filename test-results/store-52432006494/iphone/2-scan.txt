@@ -1,0 +1,13 @@
+Running on iPhone 17 Pro Max - iOS 26.5 - 5BE88E82-DDE6-4997-8300-42700B0FD914
+ > Flow 2-scan
+Open movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY... COMPLETED
+Tap on (Optional) "Open"... COMPLETED
+Assert that (Optional) ".*AI is finding the movies.*" is visible... WARNED
+Take screenshot scan-running... COMPLETED
+Assert that ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins|Not Now).*" is visible... COMPLETED
+Tap on (Optional) "Not Now"... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot scan-result... COMPLETED
+Tap on (Optional) ".*(1|2|3|4|5|6|7|8|9|10) titles.*"... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot scan-expanded... COMPLETED

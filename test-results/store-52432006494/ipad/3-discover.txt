@@ -1,0 +1,23 @@
+Running on iPad Pro 13-inch (M5) - iOS 26.5 - 841ABD24-B6C9-421B-A1DA-AF75DFD7C874
+ > Flow 3-discover
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Wait for animation to end within 15000 ms... COMPLETED
+Tap on ".*Discover, tab.*"... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot disc-all... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot disc-genres... COMPLETED
+Tap on "Sci-fi genre"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot disc-scifi... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Tap on "Time travel genre"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot disc-timetravel... COMPLETED
+Scrolling DOWN until "Play 5 Top Notch Time Travel Movies.*" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Play 5 Top Notch Time Travel Movies.*"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot disc-player... COMPLETED

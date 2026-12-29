@@ -1,0 +1,10 @@
+iphone 1-watchlist PASS
+iphone 2-scan PASS
+iphone 3-discover PASS
+iphone 4-trending PASS
+iphone 5-more PASS
+ipad 1-watchlist PASS
+ipad 2-scan FAIL
+ipad 3-discover PASS
+ipad 4-trending PASS
+ipad 5-more FAIL

@@ -1,0 +1,13 @@
+Running on iPhone 17 Pro Max - iOS 26.5 - 5BE88E82-DDE6-4997-8300-42700B0FD914
+ > Flow 4-trending
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Wait for animation to end within 15000 ms... COMPLETED
+Tap on ".*Discover, tab.*"... COMPLETED
+Tap on "Trending"... COMPLETED
+Assert that "Finding what's trending…" is not visible... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot trend-tiles... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot trend-list... COMPLETED

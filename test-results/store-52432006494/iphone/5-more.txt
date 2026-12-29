@@ -1,0 +1,14 @@
+Running on iPhone 17 Pro Max - iOS 26.5 - 5BE88E82-DDE6-4997-8300-42700B0FD914
+ > Flow 5-more
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Wait for animation to end within 15000 ms... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot wl-tiles... COMPLETED
+Tap on "List view"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot wl-list... COMPLETED
+Tap on ".*The Dark Knight.*"... COMPLETED
+Assert that "Watch trailer" is visible... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+Take screenshot detail... COMPLETED

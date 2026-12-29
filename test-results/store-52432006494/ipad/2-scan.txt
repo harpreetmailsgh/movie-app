@@ -1,0 +1,20 @@
+Running on iPad Pro 13-inch (M5) - iOS 26.5 - 841ABD24-B6C9-421B-A1DA-AF75DFD7C874
+ > Flow 2-scan
+Open movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY... COMPLETED
+Tap on (Optional) "Open"... COMPLETED
+Assert that (Optional) ".*AI is finding the movies.*" is visible... WARNED
+Take screenshot scan-running... COMPLETED
+Assert that ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins|Not Now).*" is visible... FAILED
+
+Assertion is false: ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins|Not Now).*" is visible
+
+Assertion '".*(AI found .*|Could not fetch any movie|read that|up to 5 mins|Not Now).*" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/Users/runner/work/movie-app/movie-app/out/ipad/debug-2-scan/.maestro/tests/2026-12-29_030848
