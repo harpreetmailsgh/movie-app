@@ -165,7 +165,13 @@ users only when the PR is merged and a new store build (version / runtime
   RevenueCat webhook "Supabase revenuecat-webhook" (production + sandbox)
   posting to /functions/v1/revenuecat-webhook with an Authorization value
   that matches Supabase secret REVENUECAT_WEBHOOK_AUTH. RevenueCat's test
-  event returns 200. Keys come
+  event returns 200. App Store Server Notifications (Dec 29, pasted by
+  Harpreet): App Store Connect > App Information > Production and Sandbox
+  Server URL are both RevenueCat's "Apple Server Notification URL" (it has
+  a private token; never copy it into code, docs or chat), so Apple tells
+  RevenueCat about renewals, cancellations and refunds right away.
+  RevenueCat shows "No notifications received" until Apple sends the
+  first one. Keys come
   from `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
   The OTA workflow (`expo-update.yml`) passes the iOS key from the GitHub
   secret and stops if it is empty (Dec 29), so an update after merging
