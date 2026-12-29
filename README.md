@@ -134,7 +134,13 @@ users only when the PR is merged and a new store build (version / runtime
   Apple in-app purchase key UQUXZHFLL4 (valid), entitlement `pro` with all
   4 products, offerings `regular` (current; $rc_monthly smm_pro_monthly,
   $rc_annual smm_pro_yearly) and `early` ($rc_monthly smm_pro_monthly_early,
-  $rc_annual smm_pro_yearly_early). Keys come
+  $rc_annual smm_pro_yearly_early). Keys and secrets (Dec 28, pasted by
+  Harpreet): GitHub secret EXPO_PUBLIC_REVENUECAT_IOS_KEY; RevenueCat secret
+  key "Supabase server" (API v1) in Supabase secret REVENUECAT_SECRET_KEY;
+  RevenueCat webhook "Supabase revenuecat-webhook" (production + sandbox)
+  posting to /functions/v1/revenuecat-webhook with an Authorization value
+  that matches Supabase secret REVENUECAT_WEBHOOK_AUTH. RevenueCat's test
+  event returns 200. Keys come
   from `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
   Without a key (Expo Go, test builds) the app runs on the free plan and
   the paywall's button is disabled.
