@@ -218,11 +218,17 @@ users only when the PR is merged and a new store build (version / runtime
 2. `supabase functions deploy pro --no-verify-jwt` (plan status, grants,
    launch check and push, reminder push; imports `_shared/proState.ts`) and
    `supabase functions deploy revenuecat-webhook --no-verify-jwt`.
-   Deployed Dec 28 (pro v1, revenuecat-webhook v1).
+   Deployed Dec 28 (pro v1, revenuecat-webhook v1); Dec 29 review fixes
+   live as pro v6 and revenuecat-webhook v6 (with `_shared/proState.ts`).
 3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
    limits, scan counting) and `delete-account` (also deletes Discover
    activity and Pro data). Deployed Dec 28 (process-queue v8,
-   delete-account v3).
+   delete-account v3); Dec 29 review fixes live as process-queue v13.
+   The Dec 29 `pro_plan_for` change and the hourly launch check were
+   applied as migration `pro_review_fixes_dec29`. Checked after deploy:
+   queue runs return 200, the launch check reads the store at 1.6.33 and
+   sends nothing, and 1.6.33 accounts (no `pro_users` row) still get no
+   limits.
 4. Secrets: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (set Dec 28
    with the RevenueCat setup; RevenueCat's test event gets 200).
 5. Release day is automatic (Dec 29): the hourly launch check sets
@@ -369,7 +375,9 @@ and the Pro plan row), then the account itself.
   with the RevenueCat iOS key from the GitHub secret, so buying can be
   tried (TestFlight purchases are free sandbox ones). Build numbers 8 (a
   simulator build), 10, 11 and 12 are used, so the next 1.7.0 store build
-  needs 13 or higher. The store build and OTA updates both take the iOS
+  needs 13 or higher. **1.7.0 (13)**, the App Store build (production
+  channel, feature/pro at 0f99c69), started Dec 29 with
+  `[tf-build] [store]` on test/pro-screens. The store build and OTA updates both take the iOS
   key from the GitHub secret (Dec 29), so nothing goes in `.env.production`.
 - Every push to `master` publishes an over-the-air update to the
   `production` channel (`.github/workflows/expo-update.yml`).
