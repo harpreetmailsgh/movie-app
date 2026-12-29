@@ -19,8 +19,9 @@
 //   admin_revoke      Admin only. { grantId } → takes the free Pro back
 //                     (RevenueCat revoke_promotionals) unless the account
 //                     also pays.
-//   admin_launch_push Admin only, once. The "Pro is here" push to every
-//                     device with a push token.
+//   launch_check      Hourly cron (x-buzz-cron header). Once the App
+//                     Store shows 1.7.0, starts the Pro clock and sends
+//                     the one-time "Pro is here" push (never again).
 //   offer_reminders   Daily cron (x-buzz-cron header, same secret as Buzz
 //                     Around). One push to free users whose early price
 //                     ends within pro_settings.offer_reminder_days.
@@ -41,6 +42,8 @@
 // @ts-ignore - Deno-only specifier; the app's tsc cannot resolve `npm:` imports.
 // eslint-disable-next-line import/no-unresolved -- Deno resolves `npm:` at runtime.
 import { createClient } from "npm:@supabase/supabase-js@2";
+// @ts-ignore - Deno imports local files with the .ts extension.
+import { syncPro } from "../_shared/proState.ts";
 
 declare const Deno: {
   env: { get(key: string): string | undefined };
@@ -128,11 +131,30 @@ async function isCron(req: Request, sb: Sb): Promise<boolean> {
   return !error && data === true;
 }
 
+/** End of a grant. A month from Jan 31 ends Feb 28 (29), not Mar 3. */
 function endsAtFor(duration: string, from = Date.now()): Date | null {
+  if (duration === "forever") return null;
   const d = new Date(from);
-  if (duration === "month") { d.setMonth(d.getMonth() + 1); return d; }
-  if (duration === "year") { d.setFullYear(d.getFullYear() + 1); return d; }
-  return null; // forever
+  const months = duration === "year" ? 12 : 1;
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  const lastDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, lastDay));
+  return d;
+}
+
+/** The longest running grant's end for an account: undefined = none, null = forever. */
+async function longestGrantEnd(sb: Sb, userId: string): Promise<Date | null | undefined> {
+  const { data } = await sb.from("pro_grants").select("ends_at")
+    .eq("user_id", userId).not("applied_at", "is", null).is("revoked_at", null);
+  let best: Date | null | undefined = undefined;
+  for (const g of (data ?? []) as { ends_at: string | null }[]) {
+    if (g.ends_at === null) return null;
+    const end = new Date(g.ends_at);
+    if (end.getTime() > Date.now() && (best === undefined || (best !== null && end > best))) best = end;
+  }
+  return best;
 }
 
 /** RevenueCat promotional entitlement. Best effort: false on any failure. */
@@ -185,27 +207,20 @@ async function notifyGranted(sb: Sb, userId: string, endsAt: Date | null): Promi
   })));
 }
 
-/** Gives one saved grant to an account: RevenueCat + pro_users + a push. */
+/**
+ * Gives one saved grant to an account: RevenueCat + pro_users + a push.
+ * A second grant never shortens the first: RevenueCat gets the end of the
+ * longest running grant, and pro_users is worked out from all of them (a
+ * paid plan still wins; see _shared/proState.ts).
+ */
 async function applyGrant(sb: Sb, env: Env, grant: { id: string; duration: string }, userId: string) {
   const endsAt = endsAtFor(grant.duration);
-  const rcOk = await rcGrant(env, userId, endsAt);
   const now = new Date().toISOString();
   await sb.from("pro_grants").update({ user_id: userId, applied_at: now, ends_at: endsAt?.toISOString() ?? null })
     .eq("id", grant.id);
-  // Don't shorten a paid plan: if the account already pays, keep that row.
-  const { data: row } = await sb.from("pro_users").select("is_pro,pro_source,pro_expires_at").eq("user_id", userId).maybeSingle();
-  const paying = row?.is_pro && row?.pro_source === "purchase" &&
-    (!row.pro_expires_at || new Date(row.pro_expires_at).getTime() > Date.now());
-  if (!paying) {
-    await sb.from("pro_users").upsert({
-      user_id: userId,
-      is_pro: true,
-      pro_source: "grant",
-      pro_product: null,
-      pro_expires_at: endsAt?.toISOString() ?? null,
-      pro_updated_at: now,
-    }, { onConflict: "user_id" });
-  }
+  const longest = await longestGrantEnd(sb, userId);
+  const rcOk = await rcGrant(env, userId, longest === undefined ? endsAt : longest);
+  await syncPro(sb, userId, { key: env.rcKey, entitlement: env.entitlement });
   const notified = await notifyGranted(sb, userId, endsAt);
   return { rcOk, endsAt: endsAt?.toISOString() ?? null, notified: notified > 0 };
 }
@@ -217,7 +232,7 @@ async function actionStatus(req: Request, env: Env, sb: Sb) {
   // signed in) reaches the account on its first status call.
   if (caller.email && !caller.anonymous) {
     const { data: waiting } = await sb.from("pro_grants").select("id,duration")
-      .ilike("email", caller.email).is("applied_at", null).is("revoked_at", null)
+      .eq("email", caller.email).is("applied_at", null).is("revoked_at", null)
       .order("granted_at", { ascending: false }).limit(1);
     const grant = (waiting ?? [])[0];
     if (grant) {
@@ -260,12 +275,13 @@ async function actionAdminRevoke(sb: Sb, env: Env, grantId: unknown) {
   if (!grant) return { ok: false, error: "bad_grant" };
   await sb.from("pro_grants").update({ revoked_at: new Date().toISOString() }).eq("id", grantId);
   if (grant.user_id) {
+    // RevenueCat takes back every promotional entitlement at once, so give
+    // back the longest grant still running, if there is one.
     await rcRevoke(env, grant.user_id);
-    // Only a grant row is taken back; a paid plan stays.
-    await sb.from("pro_users").update({
-      is_pro: false, pro_source: null, pro_product: null, pro_expires_at: null,
-      pro_updated_at: new Date().toISOString(),
-    }).eq("user_id", grant.user_id).eq("pro_source", "grant");
+    const longest = await longestGrantEnd(sb, grant.user_id);
+    if (longest !== undefined) await rcGrant(env, grant.user_id, longest);
+    // A paid plan, or another running grant, keeps them Pro.
+    await syncPro(sb, grant.user_id, { key: env.rcKey, entitlement: env.entitlement });
   }
   return { ok: true };
 }
@@ -288,25 +304,65 @@ async function sendExpo(messages: Record<string, unknown>[]): Promise<number> {
   return sent;
 }
 
-async function actionLaunchPush(sb: Sb) {
-  const { data: s } = await sb.from("pro_settings").select("launch_push_sent_at").eq("id", 1).single();
-  if (s?.launch_push_sent_at) return { ok: false, error: "already_sent", sentAt: s.launch_push_sent_at };
-  // Claim first so a double tap can't send twice.
+/** "1.7.0" style compare: true when a >= b. */
+function versionAtLeast(a: string, b: string): boolean {
+  const pa = a.split(".").map((n) => parseInt(n, 10) || 0);
+  const pb = b.split(".").map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] ?? 0;
+    const y = pb[i] ?? 0;
+    if (x !== y) return x > y;
+  }
+  return true;
+}
+
+/**
+ * Launch day, automatic and once only (Harpreet, Dec 29: no button; send
+ * the notification once when the Pro version is live, and never again).
+ * Hourly cron: reads the App Store's public listing for the app. The first
+ * time it shows LAUNCH_VERSION or later, it starts the Pro clock
+ * (pro_settings.pro_live_at) and sends one push to every saved device,
+ * including phones still on 1.6.33 (they save tokens too), which is why
+ * the text asks people to update. launch_push_sent_at is claimed before
+ * sending, so it can never go twice.
+ */
+const BUNDLE_ID = "com.harpreetmails.moviedeck";
+const LAUNCH_VERSION = "1.7.0";
+// Wording proposed to Harpreet on Dec 29.
+const LAUNCH_TITLE = "Save My Movie Pro is here";
+const LAUNCH_BODY = "Update the app to get 30 AI scans a month, 10-minute videos and an unlimited watchlist, from $2.99 a month.";
+
+async function actionLaunchCheck(sb: Sb) {
+  const { data: s } = await sb.from("pro_settings").select("launch_push_sent_at,pro_live_at").eq("id", 1).single();
+  if (s?.launch_push_sent_at) return { ok: true, live: true, sent: 0, already: true };
+  let storeVersion = "";
+  try {
+    const res = await timedFetch(`https://itunes.apple.com/lookup?bundleId=${BUNDLE_ID}&country=ca&t=${Date.now()}`);
+    if (res.ok) storeVersion = String((await res.json())?.results?.[0]?.version ?? "");
+  } catch {
+    // Try again next hour.
+  }
+  if (!storeVersion || !versionAtLeast(storeVersion, LAUNCH_VERSION)) {
+    return { ok: true, live: false, storeVersion };
+  }
   const now = new Date().toISOString();
-  const { data: claimed } = await sb.from("pro_settings").update({ launch_push_sent_at: now })
+  // Claim first so two runs can't both send.
+  const { data: claimed } = await sb.from("pro_settings")
+    .update({ launch_push_sent_at: now, ...(s?.pro_live_at ? {} : { pro_live_at: now }) })
     .eq("id", 1).is("launch_push_sent_at", null).select("id");
-  if (!claimed || claimed.length === 0) return { ok: false, error: "already_sent" };
+  if (!claimed || claimed.length === 0) return { ok: true, live: true, sent: 0, already: true };
   const { data: tokens } = await sb.from("push_tokens").select("token");
   const unique = [...new Set(((tokens ?? []) as { token: string }[]).map((t) => t.token).filter(Boolean))];
   const sent = await sendExpo(unique.map((to) => ({
     to,
     sound: "default",
-    title: "Save My Movie Pro is here",
-    body: "30 AI scans a month. Early price: $2.99 a month, locked in for as long as you stay.",
+    title: LAUNCH_TITLE,
+    body: LAUNCH_BODY,
     data: { screen: "paywall" },
   })));
-  return { ok: true, devices: unique.length, sent };
+  return { ok: true, live: true, storeVersion, devices: unique.length, sent };
 }
+
 
 function offerDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-CA", { month: "long", day: "numeric", timeZone: "America/Toronto" });
@@ -326,11 +382,13 @@ async function actionOfferReminders(sb: Sb) {
   }
   const messages: Record<string, unknown>[] = [];
   for (const g of byUser.values()) {
+    const days = Math.max(1, Math.ceil((Date.parse(g.ends) - Date.now()) / 86_400_000));
+    const when = days === 1 ? "tomorrow" : days === 7 ? "in a week" : `in ${days} days`;
     for (const to of g.tokens) {
       messages.push({
         to,
         sound: "default",
-        title: "Your early Pro price ends in a week",
+        title: `Your early Pro price ends ${when}`,
         body: `Lock in Pro at $2.99 a month before ${offerDate(g.ends)}. After that, Pro is $4.99 a month for new members.`,
         data: { screen: "paywall" },
       });
@@ -363,6 +421,11 @@ async function run(req: Request): Promise<Response> {
     return jsonResponse(await actionOfferReminders(sb));
   }
 
+  if (action === "launch_check") {
+    if (!(await isCron(req, sb))) return jsonResponse({ ok: false, error: "forbidden" }, 403);
+    return jsonResponse(await actionLaunchCheck(sb));
+  }
+
   if (action.startsWith("admin_")) {
     const caller = await callerOf(req, env);
     if (!caller || !(await isAdmin(caller.asUser))) return jsonResponse({ ok: false, error: "not_admin" });
@@ -370,7 +433,6 @@ async function run(req: Request): Promise<Response> {
       case "admin_list": return jsonResponse(await actionAdminList(sb));
       case "admin_grant": return jsonResponse(await actionAdminGrant(sb, env, body));
       case "admin_revoke": return jsonResponse(await actionAdminRevoke(sb, env, body.grantId));
-      case "admin_launch_push": return jsonResponse(await actionLaunchPush(sb));
     }
   }
   return jsonResponse({ ok: false, error: "unknown_action" }, 400);

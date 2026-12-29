@@ -83,9 +83,16 @@ users only when the PR is merged and a new store build (version / runtime
   or Discover **✨ Save all movies with AI**), whether or not Gemini runs.
   Checked on the server before the scan (`scan_check`), counted after it
   adds at least one movie (`record_scan`, or `process-queue` for videos
-  the server finishes). A video that adds nothing doesn't count; the same
+  the server finishes). Since Dec 29 `process-queue` also refuses a
+  video past the user's monthly limit before Gemini runs ("You've used
+  all your AI scans this month."), so the limit holds even if the app's
+  check is skipped. A video that adds nothing doesn't count; the same
   video twice in a month counts once. Videos already waiting in the queue
   count as pending. Counts reset on the 1st (Toronto time).
+- **First month prorated** from the day the account was made (Dec 29;
+  was the first open of 1.7.0), and never for accounts made before Pro
+  went live (`pro_settings.pro_live_at`), so long-time users who update
+  mid-month get the full 7.
 - **Watchlist limit:** adding the 26th movie opens the paywall with
   "Your Watchlist is full (Limit: 25). Delete some to add more or Go
   **Pro**" (Harpreet's wording, Dec 28); Save all and video scans add
@@ -107,9 +114,16 @@ users only when the PR is merged and a new store build (version / runtime
   wording. Shows at the scan limit (with "Wait until [the 1st]"), on a
   free user's 5–10 minute video, when the watchlist is full, from
   Settings, from the scans-left banner, from the one-time "Pro gives you
-  unlimited scans" card (after a scan that added 5+ movies) and from a
-  Pro push. Never at first open. After buying: "You're Pro" with "Your
-  price: $2.99 a month, locked in."
+  30 AI scans a month" card (after a scan that added 5+ movies; said
+  "unlimited scans" before Dec 29) and from a Pro push (on a cold start
+  it waits for the plan, so a Pro user never sees it). Never at first
+  open. After buying: "You're Pro" screen (redesigned Dec 29 after
+  Harpreet's TestFlight test): red check badge, "You're Pro", "Your
+  price: $2.99 a month, locked in.", the three Pro lines in a card, and a
+  full-width red **Done** button like Go Pro. If Apple charges but the
+  `pro` entitlement doesn't show yet, it says "Your purchase went
+  through, but Pro isn't showing yet. Tap Restore in a minute." (never
+  "You haven't been charged").
 - **Early price window:** 3 months from the account's first open of a
   Pro build (`pro_users.first_open_at`); accounts from before go-live
   count from `pro_settings.pro_live_at`. A reinstall without sign-in
@@ -142,23 +156,42 @@ users only when the PR is merged and a new store build (version / runtime
   that matches Supabase secret REVENUECAT_WEBHOOK_AUTH. RevenueCat's test
   event returns 200. Keys come
   from `EXPO_PUBLIC_REVENUECAT_IOS_KEY` / `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
+  The OTA workflow (`expo-update.yml`) passes the iOS key from the GitHub
+  secret and stops if it is empty (Dec 29), so an update after merging
+  never turns purchases off; no key line is needed in `.env.production`.
+  First sandbox purchase (Harpreet's own account, TestFlight 1.7.0 (12),
+  Dec 29): monthly early plan, recorded by RevenueCat and the webhook in
+  `pro_users`. It's test data: leave it out of counts.
   Without a key (Expo Go, test builds) the app runs on the free plan and
   the paywall's button is disabled.
 - **Settings plan row:** "Current Plan: Free" + "N of 7 AI scans left this
   month" + red **Upgrade to Pro - 40% discount** (just "Upgrade to Pro"
   after the 3 months); "Current Plan: Pro" + "Your price: …"; free grants
-  show "Pro (free until [date])" or "Pro (free forever)". **Restore
+  show "Pro (free until [date])" or "Pro (free forever)" (also when
+  RevenueCat reports the grant as a promotional entitlement, Dec 29). **Restore
   purchases** under it. No Manage subscription button.
 - **Watchlist banner:** "2 AI scans left this month" (and 1) for free users,
   hidden while the first-time Watchlist guide shows (same spot).
 - **Give Pro free** (admin only; Settings and Discover admin link to it,
-  screen `src/app/pro-admin.tsx`): email, 1 month / 1 year / forever, a
-  list of grants with Remove, and the one-time **Send "Pro is here"
-  notification** button. No search by name (Harpreet, Dec 28). The person
+  screen `src/app/pro-admin.tsx`): email, 1 month / 1 year / forever and a
+  list of grants with Remove. No search by name (Harpreet, Dec 28). The
+  launch-notification button was removed (Harpreet, Dec 29: "Drop it");
+  the launch push now goes automatically, once (see `pro` below). A
+  second grant never shortens the first (the longest running one counts);
+  removing one keeps Pro if another grant or a paid plan is still running.
+  A month from the 31st ends on the last day of the next month. The person
   gets a push, "You've got Save My Movie Pro" / "Pro is yours free until
   [date]…" (or "forever"), straight away if they have an account, or when
   that email first signs in; tapping it opens Settings with the new plan.
   No push if their notifications are off.
+- **Privacy text** (Dec 29): the first-open "Your privacy" sheet
+  (`PrivacySheet.tsx`) now says usage events, scan counts and RevenueCat
+  are recorded, and the full policy (`src/lib/privacy.ts` and
+  `docs/privacy-policy.html`, dated December 29, 2026) is the Dec 27
+  draft (Claude Doc "Save My Movie privacy policy (draft update)"). App
+  Store Connect privacy labels must add Purchases (purchase history) and
+  Usage Data (product interaction), keep Identifiers (user ID), tracking
+  No.
 - **Usage events** (`app_events`, anonymous id only, no third-party
   analytics): `first_open`, `app_open` (one a day), `paywall_shown` (where
   from), `paywall_result` (closed / bought), `scan_done`, `scan_failed`,
@@ -178,10 +211,12 @@ users only when the PR is merged and a new store build (version / runtime
    above; change them any time in the Table Editor), `pro_users`,
    `scan_usage`, `pro_grants`, `app_events`; functions `pro_status`,
    `scan_check`, `record_scan` (app), `pro_plan_for` and admin helpers
-   (service role only); daily cron `pro-offer-reminder-daily` (15:00 UTC).
+   (service role only); daily cron `pro-offer-reminder-daily` (15:00 UTC)
+   and hourly `pro-launch-check-hourly` (:20, 14:00–01:00 UTC, stops for
+   good once the launch push has gone).
    Safe to run twice. Applied Dec 28 as migration `pro`.
 2. `supabase functions deploy pro --no-verify-jwt` (plan status, grants,
-   launch push, reminder push) and
+   launch check and push, reminder push; imports `_shared/proState.ts`) and
    `supabase functions deploy revenuecat-webhook --no-verify-jwt`.
    Deployed Dec 28 (pro v1, revenuecat-webhook v1).
 3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
@@ -190,26 +225,41 @@ users only when the PR is merged and a new store build (version / runtime
    delete-account v3).
 4. Secrets: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (set Dec 28
    with the RevenueCat setup; RevenueCat's test event gets 200).
-5. On release day: `update pro_settings set pro_live_at = now();`, then
-   the launch push from the Give Pro free screen.
+5. Release day is automatic (Dec 29): the hourly launch check sets
+   `pro_live_at` and sends the one-time launch push the first time the
+   App Store listing shows 1.7.0.
 
 ### pro
 
 `POST { action }`: `status` (the caller's plan; also gives a waiting
 free-Pro grant to an email's first sign-in), `admin_list`, `admin_grant`
 (also sends the "You've got Save My Movie Pro" push, `screen: "pro"`),
-`admin_revoke`, `admin_launch_push`
-(admin account only, checked with `is_buzz_admin()`), and
+`admin_revoke` (admin account only, checked with `is_buzz_admin()`; a
+waiting grant only goes to the exact same email, Dec 29),
 `offer_reminders` (daily cron, `x-buzz-cron` secret): one push to free
-users whose early price ends within 7 days, "Your early Pro price ends in
-a week". Pushes carry `screen: "paywall"`, which opens the paywall.
+users whose early price ends within `offer_reminder_days`, "Your early
+Pro price ends in a week" (or "in N days" / "tomorrow"), and
+`launch_check` (hourly cron, same secret): reads the App Store's public
+listing (itunes.apple.com lookup, bundle com.harpreetmails.moviedeck);
+the first time it shows 1.7.0 or later it sets `pro_live_at`, claims
+`launch_push_sent_at` and sends one push to every saved device, including
+phones still on 1.6.33 (they save tokens too): "Save My Movie Pro is
+here" / "Update the app to get 30 AI scans a month, 10-minute videos and
+an unlimited watchlist, from $2.99 a month." It never sends twice. Pushes
+carry `screen: "paywall"`, which opens the paywall (on 1.6.33 the tap
+just opens the app).
 
 ### revenuecat-webhook
 
 RevenueCat's webhook (Authorization header = `REVENUECAT_WEBHOOK_AUTH`).
 For each account an event names it reads the customer back from
 RevenueCat and writes `pro_users` (Pro or not, purchase or grant, product,
-expiry).
+expiry). Since Dec 29 both functions use `_shared/proState.ts`: a paid
+subscription (read from RevenueCat's subscriptions list, refunds
+skipped, billing grace counted) wins, then the longest running free grant
+in `pro_grants`, then a RevenueCat promo made outside the app, else free.
+So a webhook never wipes a grant, and removing a grant from someone who
+also pays keeps them Pro.
 
 ## Server (Supabase project `movie-app`)
 
@@ -268,9 +318,12 @@ only.
   and is saved unverified).
 - Pro (once `pro.sql` is applied): Pro users' rows are claimed first; a
   video over the user's limit (5 min free, 10 min Pro) fails with "Share a
-  video up to N mins long." before Gemini runs; a free watchlist gets only
-  as many movies as fit under 25; a video that added movies counts one AI
-  scan, and each scan is recorded in `app_events` (`scan_done` "queue", or
+  video up to N mins long." before Gemini runs; a video past the month's
+  AI scans fails with "You've used all your AI scans this month." before
+  Gemini runs (a video already counted this month still goes; Dec 29); a
+  free watchlist gets only as many new movies as fit under 25 (movies
+  already on the watchlist don't use a spot, Dec 29); a video that added
+  movies counts one AI scan, and each scan is recorded in `app_events` (`scan_done` "queue", or
   `scan_failed` "queue_no_movies" / "queue_too_long" / "queue_error").
   All of this applies only to accounts that have opened version 1.7.0 or
   later (they have a `pro_users` row). Accounts that haven't, such as App
@@ -316,8 +369,8 @@ and the Pro plan row), then the account itself.
   with the RevenueCat iOS key from the GitHub secret, so buying can be
   tried (TestFlight purchases are free sandbox ones). Build numbers 8 (a
   simulator build), 10, 11 and 12 are used, so the next 1.7.0 store build
-  needs 13 or higher. Before 1.7.0 ships, the iOS key line must also go
-  into the committed `.env.production` (see above).
+  needs 13 or higher. The store build and OTA updates both take the iOS
+  key from the GitHub secret (Dec 29), so nothing goes in `.env.production`.
 - Every push to `master` publishes an over-the-air update to the
   `production` channel (`.github/workflows/expo-update.yml`).
 - Store builds run only when the commit message contains `[build-ios]` or

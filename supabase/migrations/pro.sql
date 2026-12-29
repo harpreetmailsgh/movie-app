@@ -23,7 +23,7 @@
 --                 user id only; no third-party analytics.
 --
 -- Months reset on the 1st, Toronto time. A user's first month is
--- prorated (prorate_first_month): someone who first opens the app on the
+-- prorated (prorate_first_month): someone who signs up on the
 -- 16th of a 31-day month gets ceil(7 × 16/31) = 4 free scans that month.
 --
 -- Test accounts: rows from automated test runs belong to users whose
@@ -181,6 +181,7 @@ declare
   next_month date := (month_start + interval '1 month')::date;
   days_in_month int := next_month - month_start;
   first_day date;
+  signed_up timestamptz;
   is_pro boolean;
   used int;
   lim int;
@@ -202,8 +203,13 @@ begin
     lim := s.pro_scans_per_month;
   else
     lim := s.free_scans_per_month;
-    first_day := (coalesce(u.first_open_at, now()) at time zone 'America/Toronto')::date;
-    if s.prorate_first_month and first_day >= month_start and first_day < next_month then
+    -- Prorate from the day the account was made (Dec 26: "Prorate when the
+    -- user signs up"), not from the first open of 1.7.0, and never for
+    -- accounts made before Pro went live (Dec 29 review).
+    select created_at into signed_up from auth.users where id = p_user;
+    first_day := (coalesce(signed_up, now()) at time zone 'America/Toronto')::date;
+    if s.prorate_first_month and first_day >= month_start and first_day < next_month
+       and (s.pro_live_at is null or signed_up >= s.pro_live_at) then
       lim := greatest(1, ceil(s.free_scans_per_month::numeric
         * (next_month - first_day) / days_in_month)::int);
     end if;
@@ -386,5 +392,27 @@ select cron.schedule(
     headers := public.buzz_cron_headers(),
     body := '{"action":"offer_reminders"}'::jsonb
   );
+  $$
+);
+
+-- ------------------------------------------------------------------
+-- Launch day (Dec 29, Harpreet: no button; send it once when the Pro
+-- version is live). Hourly from 9 AM to 8 PM Toronto (14:20–01:20 UTC in
+-- winter), the pro function checks the App Store listing; the first time
+-- it shows 1.7.0 it sets pro_live_at and sends the "Pro is here" push to
+-- every saved device, once. launch_push_sent_at stops it for good.
+-- ------------------------------------------------------------------
+select cron.unschedule('pro-launch-check-hourly')
+  where exists (select 1 from cron.job where jobname = 'pro-launch-check-hourly');
+select cron.schedule(
+  'pro-launch-check-hourly',
+  '20 14-23,0-1 * * *',
+  $$
+  select net.http_post(
+    url := 'https://auizpgdhwelyhlrundbc.supabase.co/functions/v1/pro',
+    headers := public.buzz_cron_headers(),
+    body := '{"action":"launch_check"}'::jsonb
+  )
+  where not exists (select 1 from public.pro_settings where id = 1 and launch_push_sent_at is not null);
   $$
 );

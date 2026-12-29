@@ -35,6 +35,12 @@ jobs:
           if [ "$CODE" != "200" ]; then echo "TMDB key validation failed (HTTP $CODE) — publish stopped"; exit 1; fi
           echo "TMDB key OK"
 
+      - name: Check RevenueCat key
+        # Without it every 1.7.0+ phone that takes this update can't buy Pro.
+        run: |
+          if [ -z "${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}" ]; then echo "EXPO_PUBLIC_REVENUECAT_IOS_KEY secret is missing or empty — publish stopped"; exit 1; fi
+          echo "RevenueCat key present"
+
       - name: Publish update (official eas update)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
@@ -42,4 +48,5 @@ jobs:
           EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
           EXPO_PUBLIC_TMDB_API_KEY: ${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}
           EXPO_PUBLIC_GEMINI_API_KEY: ${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}
+          EXPO_PUBLIC_REVENUECAT_IOS_KEY: ${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}
         run: npx eas-cli update --channel production --message "OTA ${{ github.sha }}" --non-interactive

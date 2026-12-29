@@ -81,6 +81,8 @@ export default function Paywall() {
     setBusy(null);
     if (r === 'bought') {
       setBoughtLine(`Your price: ${priceLine(chosen.product.identifier, pro.packages) ?? chosenLine}, locked in.`);
+    } else if (r === 'unconfirmed') {
+      setMessage('Your purchase went through, but Pro isn’t showing yet. Tap Restore in a minute.');
     } else if (r === 'failed') {
       setMessage('The purchase didn’t go through. You haven’t been charged. Please try again.');
     }
@@ -118,12 +120,27 @@ export default function Paywall() {
         </Pressable>
 
         {boughtLine ? (
-          <View style={styles.doneWrap}>
-            <Ionicons name="checkmark-circle" size={64} color={RED} />
-            <Text style={styles.doneTitle}>You’re Pro</Text>
-            <Text style={styles.doneText}>{boughtLine}</Text>
-            <Text style={styles.doneSub}>{pro.plan.proScansPerMonth} AI scans a month, videos up to {Math.round(pro.plan.proMaxVideoSeconds / 60)} minutes and an unlimited watchlist.</Text>
-            <Pressable style={styles.cta} onPress={() => close('bought')}>
+          <View style={styles.doneWrap} testID="paywall-done">
+            {/* Centred in the space above the button; the negative margin
+                makes up for the close button so it sits in the screen's middle. */}
+            <View style={styles.doneBody}>
+              <View style={styles.doneBadge}>
+                <Ionicons name="checkmark" size={44} color="#fff" />
+              </View>
+              <Text style={styles.doneTitle}>You’re Pro</Text>
+              <Text style={styles.doneText}>{boughtLine}</Text>
+              <View style={styles.doneBenefits}>
+                <Benefit text={`${pro.plan.proScansPerMonth} AI scans a month`} />
+                <Benefit text={`Videos up to ${Math.round(pro.plan.proMaxVideoSeconds / 60)} minutes, and your scans go first`} />
+                <Benefit text="Unlimited movies in your watchlist" />
+              </View>
+            </View>
+            <Pressable
+              style={[styles.cta, styles.doneCta]}
+              onPress={() => close('bought')}
+              accessibilityRole="button"
+              testID="paywall-done-button"
+            >
               <Text style={styles.ctaText}>Done</Text>
             </Pressable>
           </View>
@@ -305,8 +322,19 @@ const styles = StyleSheet.create({
   footer: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap', marginTop: 10, gap: 6 },
   footerLink: { color: 'rgba(255,255,255,0.75)', fontSize: 12, fontWeight: '700', textDecorationLine: 'underline' },
   dot: { color: 'rgba(255,255,255,0.4)', fontSize: 12 },
-  doneWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
-  doneTitle: { color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 14 },
-  doneText: { color: '#fff', fontSize: 17, fontWeight: '700', marginTop: 10, textAlign: 'center' },
-  doneSub: { color: 'rgba(255,255,255,0.7)', fontSize: 14, marginTop: 10, textAlign: 'center', lineHeight: 20 },
+  // "You're Pro" screen: content centred, a full-width Done button like Go Pro.
+  doneWrap: { flex: 1, paddingHorizontal: 22 },
+  doneBody: { flex: 1, alignItems: 'center', justifyContent: 'center', marginTop: -38 },
+  doneBadge: {
+    width: 84, height: 84, borderRadius: 42, backgroundColor: RED,
+    alignItems: 'center', justifyContent: 'center',
+    shadowColor: RED, shadowOpacity: 0.55, shadowRadius: 24, shadowOffset: { width: 0, height: 0 },
+  },
+  doneTitle: { color: '#fff', fontSize: 30, fontWeight: '800', marginTop: 20, textAlign: 'center' },
+  doneText: { color: '#fff', fontSize: 17, fontWeight: '700', marginTop: 10, textAlign: 'center', lineHeight: 23 },
+  doneBenefits: {
+    alignSelf: 'stretch', gap: 10, marginTop: 24,
+    backgroundColor: '#1c1c1e', borderRadius: 14, padding: 16,
+  },
+  doneCta: { alignSelf: 'stretch', marginTop: 12 },
 });

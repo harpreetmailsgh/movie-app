@@ -125,7 +125,7 @@ function RecentVideoRow({ entry, expanded, onToggle, onRetry }: {
 export default function ImportScreen() {
   const { importReel, settings, addMovie, hasMovie } = useStore();
   const pro = usePro();
-  /** One-time "Pro gives you unlimited scans" card after a big scan. */
+  /** One-time "Pro gives you 30 AI scans a month" card after a big scan. */
   const [goodMoment, setGoodMoment] = useState(false);
   // Deep link from the iOS share extension: movierecommender://import?sharedUrl=...
   // Handpicked Discover videos are added on the Discover admin screen; a
@@ -320,7 +320,10 @@ export default function ImportScreen() {
     // Share-extension URLs go through the fetch queue now — no auto-run.
     // Don't seed the text field: the queue shows the item, and leaving the
     // URL in the field would let one Fetch tap enqueue it a second time.
-    void startScan(incoming, 'share');
+    void startScan(incoming, 'share').then((started) => {
+      // Out of scans: keep the shared link in the field so it isn't lost.
+      if (!started) setLink(incoming);
+    });
     // The guard ref above keeps this a one-shot, so no dependency tracking is needed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sharedUrl]);
@@ -639,7 +642,7 @@ export default function ImportScreen() {
           )}
           {goodMoment && !pro.isPro && (
             <View style={styles.goodMoment}>
-              <Text style={styles.goodMomentText}>Pro gives you unlimited scans.</Text>
+              <Text style={styles.goodMomentText}>Pro gives you {pro.plan.proScansPerMonth} AI scans a month.</Text>
               <Pressable onPress={() => { setGoodMoment(false); pro.openPaywall({ reason: 'good_moment' }); }} hitSlop={8}>
                 <Text style={styles.goodMomentLink}>See Pro</Text>
               </Pressable>

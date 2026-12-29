@@ -21,9 +21,10 @@
 // Save My Movie Pro (once supabase/migrations/pro.sql is applied; before
 // that every row runs exactly as before): Pro users' rows are claimed
 // first, a video longer than the user's limit (5 min free, 10 min Pro)
-// is refused before Gemini runs, a free user's watchlist gets only as
-// many movies as fit under 25, and a video that added movies counts one
-// AI scan (scan_usage, via "queue").
+// is refused before Gemini runs, a user past their monthly AI scans is
+// refused before Gemini runs, a free user's watchlist gets only as many
+// new movies as fit under 25 (movies already listed don't count), and a
+// video that added movies counts one AI scan (scan_usage, via "queue").
 //
 // Env: SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY (built in),
 //      TMDB_API_KEY (Harpreet sets it as a function secret in the dashboard).
@@ -351,6 +352,8 @@ async function fetchYouTubeDurationSeconds(url: string): Promise<number | null> 
 /** The parts of pro_plan_for() this function uses (Save My Movie Pro). */
 interface UserPlan {
   plan: "free" | "pro";
+  scans_used: number;
+  scans_limit: number;
   max_video_seconds: number;
   watchlist_max: number | null;
   server_watchlist_count: number;
@@ -734,6 +737,7 @@ async function processYouTubeRow(
   tmdbKey: string,
   gemini: { supabaseUrl: string; serviceKey: string },
   maxVideoSeconds: number | null = null,
+  mayScan: () => Promise<boolean> = () => Promise.resolve(true),
 ): Promise<MovieItem[]> {
   if (!parseYouTubeId(url)) {
     throw new Error("That doesn't look like a YouTube link — use a watch, Shorts, or youtu.be link.");
@@ -752,6 +756,13 @@ async function processYouTubeRow(
     if (seconds !== null && seconds > maxVideoSeconds) {
       throw new Error(`Share a video up to ${Math.round(maxVideoSeconds / 60)} mins long.`);
     }
+  }
+
+  // The monthly AI scan limit, checked here on the server too (Dec 29
+  // review), so a changed app or a failed check in the app can't scan for
+  // free past the limit.
+  if (!(await mayScan())) {
+    throw new Error("You’ve used all your AI scans this month.");
   }
 
   // oEmbed title matched nothing — ask Gemini which movie titles the video
@@ -996,16 +1007,40 @@ async function run(): Promise<number> {
 
     try {
       const plan = plans.get(row.user_id) ?? null;
-      const found = await processYouTubeRow(row.url, tmdbKey, { supabaseUrl, serviceKey }, plan?.max_video_seconds ?? null);
-      // Free watchlist limit (25): add only as many as fit. The app shows
-      // the paywall for the rest when the user next adds a movie.
-      const room = plan && plan.watchlist_max !== null
-        ? Math.max(0, plan.watchlist_max - plan.server_watchlist_count)
-        : Infinity;
-      const items = found.slice(0, room);
+      const youtubeIdForScan = parseYouTubeId(row.url);
+      const mayScan = async (): Promise<boolean> => {
+        if (!plan || !youtubeIdForScan) return true;
+        if (plan.scans_used < plan.scans_limit) return true;
+        // A video already counted this month never counts again.
+        const { data: month } = await sb.rpc("pro_month_start");
+        if (!month) return true; // can't tell: let it through, as the app does
+        const { data: counted } = await sb.from("scan_usage").select("youtube_id")
+          .eq("user_id", row.user_id).eq("youtube_id", youtubeIdForScan)
+          .eq("month", month).limit(1);
+        return (counted ?? []).length > 0;
+      };
+      const found = await processYouTubeRow(row.url, tmdbKey, { supabaseUrl, serviceKey }, plan?.max_video_seconds ?? null, mayScan);
+      // Free watchlist limit (25): movies already in the watchlist always
+      // go through (they take no room); new ones only as many as fit. The
+      // app shows the paywall for the rest when the user next adds a movie.
+      let items = found;
+      let notAdded = 0;
+      if (plan && plan.watchlist_max !== null) {
+        const room = Math.max(0, plan.watchlist_max - plan.server_watchlist_count);
+        const ids = found.map(cacheIdFor);
+        const { data: existing } = ids.length > 0
+          ? await sb.from("user_movies").select("tmdb_id").eq("user_id", row.user_id)
+            .eq("status", "watchlist").in("tmdb_id", ids)
+          : { data: [] };
+        const listed = new Set(((existing ?? []) as { tmdb_id: number }[]).map((r) => r.tmdb_id));
+        const already = found.filter((m) => listed.has(cacheIdFor(m)));
+        const fresh = found.filter((m) => !listed.has(cacheIdFor(m)));
+        items = [...already, ...fresh.slice(0, room)];
+        notAdded = Math.max(0, fresh.length - room);
+        plan.server_watchlist_count += Math.min(fresh.length, room);
+      }
       if (items.length > 0) await writeItems(sb, row.user_id, row.url, items);
       if (plan) {
-        plan.server_watchlist_count += items.length;
         // One AI scan for a video that added movies (once per video per month).
         const youtubeId = parseYouTubeId(row.url);
         if (youtubeId && items.length > 0) {
@@ -1014,6 +1049,7 @@ async function run(): Promise<number> {
             { onConflict: "user_id,youtube_id,month", ignoreDuplicates: true },
           );
           if (scanError) console.error(`process-queue: scan count failed: ${scanError.message}`);
+          else plan.scans_used += 1;
         }
         await logQueueEvent(sb, row.user_id, found.length > 0 ? "scan_done" : "scan_failed", found.length > 0 ? "queue" : "queue_no_movies");
       }
@@ -1025,7 +1061,7 @@ async function run(): Promise<number> {
           result: {
             titles,
             added: items.length,
-            ...(items.length < found.length ? { notAdded: found.length - items.length, watchlistFull: true } : {}),
+            ...(notAdded > 0 ? { notAdded, watchlistFull: true } : {}),
           },
         })
         .eq("id", row.id);

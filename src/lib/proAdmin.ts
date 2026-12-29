@@ -20,7 +20,6 @@ const ERRORS: Record<string, string> = {
   bad_email: 'That doesn’t look like an email address.',
   bad_duration: 'Pick how long first.',
   no_user: 'That account no longer exists.',
-  already_sent: 'The launch notification was already sent.',
 };
 
 async function call<T>(body: Record<string, unknown>): Promise<{ ok: true; data: T } | { ok: false; message: string }> {
@@ -40,4 +39,3 @@ export const listGrants = () => call<{ grants: ProGrant[] }>({ action: 'admin_li
 export const grantPro = (email: string, duration: ProGrant['duration']) =>
   call<{ applied: boolean; revenueCat?: boolean; endsAt?: string | null; notified?: boolean }>({ action: 'admin_grant', email, duration });
 export const revokeGrant = (grantId: string) => call<object>({ action: 'admin_revoke', grantId });
-export const sendLaunchPush = () => call<{ devices: number; sent: number }>({ action: 'admin_launch_push' });

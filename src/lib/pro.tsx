@@ -188,10 +188,10 @@ interface ProApi {
   paywall: PaywallRequest | null;
   openPaywall: (req: PaywallRequest) => void;
   closePaywall: (result: 'closed' | 'bought') => void;
-  purchase: (pkg: PurchasesPackage) => Promise<'bought' | 'cancelled' | 'failed'>;
+  purchase: (pkg: PurchasesPackage) => Promise<'bought' | 'unconfirmed' | 'cancelled' | 'failed'>;
   restore: () => Promise<'restored' | 'none' | 'failed'>;
   logEvent: (event: AppEvent, detail?: string | null) => void;
-  /** The one-time "Pro gives you unlimited scans" card after a big scan. */
+  /** The one-time "Pro gives you 30 AI scans a month" card after a big scan. */
   takeGoodMoment: () => Promise<boolean>;
 }
 
@@ -205,6 +205,11 @@ export function usePro(): ProApi {
 
 function hasPro(info: CustomerInfo | null): boolean {
   return !!info?.entitlements?.active?.[PRO_ENTITLEMENT];
+}
+
+/** Pro given free from the admin screen shows in RevenueCat as a promo. */
+function hasPromoPro(info: CustomerInfo | null): boolean {
+  return info?.entitlements?.active?.[PRO_ENTITLEMENT]?.store === 'PROMOTIONAL';
 }
 
 export function ProProvider({ children }: { children: React.ReactNode }) {
@@ -365,10 +370,18 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     logEvent('paywall_result', result);
   }, [logEvent]);
 
-  // A tapped "Pro" push opens the paywall (see push.ts).
-  useEffect(() => onPaywallRequest(() => {
-    if (!isProRef.current) openPaywall({ reason: 'push' });
-  }), [openPaywall]);
+  // A tapped "Pro" push opens the paywall (see push.ts). On a cold start
+  // the tap arrives before the plan has loaded, so it waits for the plan:
+  // someone who is already Pro never sees the paywall.
+  const [pushWaiting, setPushWaiting] = useState(false);
+  useEffect(() => onPaywallRequest(() => { setPushWaiting(true); }), []);
+  useEffect(() => {
+    if (!pushWaiting || !ready) return;
+    void Promise.resolve().then(() => {
+      setPushWaiting(false);
+      if (!isProRef.current) openPaywall({ reason: 'push' });
+    });
+  }, [pushWaiting, ready, openPaywall]);
 
   const guardWatchlistAdd = useCallback(() => {
     if (watchlistRoom() > 0) return true;
@@ -415,7 +428,9 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
       setCustomerInfo(info);
       // The webhook updates the server; ask again so the counts switch now.
       void refresh();
-      return hasPro(info) ? 'bought' : 'failed';
+      // Paid, but the entitlement isn't showing yet: never tell them they
+      // weren't charged (Dec 29 review).
+      return hasPro(info) ? 'bought' : 'unconfirmed';
     } catch (e) {
       const err = e as { userCancelled?: boolean };
       return err?.userCancelled ? 'cancelled' : 'failed';
@@ -450,7 +465,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   const value: ProApi = {
     ready,
     isPro,
-    isGranted: !rcPro && plan.plan === 'pro' && plan.proSource === 'grant',
+    isGranted: hasPromoPro(customerInfo) || (!rcPro && plan.plan === 'pro' && plan.proSource === 'grant'),
     plan,
     storeAvailable: rcConfigured && !!(packages.monthly || packages.yearly),
     packages,

@@ -8,8 +8,8 @@
 // The app logs in to RevenueCat with the Supabase user id, so the event's
 // app_user_id is that id. For each account the event names, the function
 // reads the customer back from RevenueCat (GET /v1/subscribers/{id}) and
-// writes what the "pro" entitlement says now, so the order events arrive
-// in never matters. Without REVENUECAT_SECRET_KEY it falls back to the
+// writes what its paid subscriptions say now (plus any free grant still
+// running), so the order events arrive in never matters. Without REVENUECAT_SECRET_KEY it falls back to the
 // event's own expiration date.
 //
 // Setup (RevenueCat → Integrations → Webhooks):
@@ -23,13 +23,14 @@
 // @ts-ignore - Deno-only specifier; the app's tsc cannot resolve `npm:` imports.
 // eslint-disable-next-line import/no-unresolved -- Deno resolves `npm:` at runtime.
 import { createClient } from "npm:@supabase/supabase-js@2";
+// @ts-ignore - Deno imports local files with the .ts extension.
+import { type ProState, syncPro } from "../_shared/proState.ts";
 
 declare const Deno: {
   env: { get(key: string): string | undefined };
   serve(handler: (req: Request) => Promise<Response> | Response): void;
 };
 
-const RC_BASE = "https://api.revenuecat.com/v1";
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function json(body: unknown, status = 200): Response {
@@ -42,36 +43,6 @@ function sameSecret(a: string, b: string): boolean {
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
-}
-
-type ProState = { isPro: boolean; source: "purchase" | "grant" | null; product: string | null; expiresAt: string | null };
-
-async function stateFromRevenueCat(userId: string, rcKey: string, entitlement: string): Promise<ProState | null> {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10_000);
-    const res = await fetch(`${RC_BASE}/subscribers/${encodeURIComponent(userId)}`, {
-      headers: { Authorization: `Bearer ${rcKey}` },
-      signal: controller.signal,
-    }).finally(() => clearTimeout(timer));
-    if (!res.ok) return null;
-    const d = await res.json();
-    const ent = d?.subscriber?.entitlements?.[entitlement];
-    if (!ent) return { isPro: false, source: null, product: null, expiresAt: null };
-    const expires: string | null = ent.expires_date ?? null;
-    const active = expires === null || new Date(expires).getTime() > Date.now();
-    const product: string | null = ent.product_identifier ?? null;
-    const store = product ? d?.subscriber?.subscriptions?.[product]?.store : null;
-    const promotional = store === "promotional" || (product ?? "").startsWith("rc_promo");
-    return {
-      isPro: active,
-      source: active ? (promotional ? "grant" : "purchase") : null,
-      product: active ? product : null,
-      expiresAt: active ? expires : null,
-    };
-  } catch {
-    return null;
-  }
 }
 
 function stateFromEvent(ev: Record<string, unknown>): ProState {
@@ -115,16 +86,11 @@ Deno.serve(async (req: Request): Promise<Response> => {
       if (!UUID_RE.test(id)) continue;
       const { data: user } = await sb.auth.admin.getUserById(id);
       if (!user?.user) continue;
-      const state = (rcKey ? await stateFromRevenueCat(id, rcKey, entitlement) : null) ?? stateFromEvent(ev);
-      const { error } = await sb.from("pro_users").upsert({
-        user_id: id,
-        is_pro: state.isPro,
-        pro_source: state.source,
-        pro_product: state.product,
-        pro_expires_at: state.expiresAt,
-        pro_updated_at: new Date().toISOString(),
-      }, { onConflict: "user_id" });
-      if (error) console.error(`revenuecat-webhook: upsert ${id} failed: ${error.message}`);
+      // Paid plan from RevenueCat (or this event if RevenueCat can't be
+      // read), then any free grant still running: a webhook never wipes a
+      // grant (see _shared/proState.ts).
+      const { error } = await syncPro(sb, id, { key: rcKey, entitlement }, stateFromEvent(ev));
+      if (error) console.error(`revenuecat-webhook: upsert ${id} failed: ${error}`);
       else updated += 1;
     }
     return json({ ok: true, updated });
