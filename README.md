@@ -188,9 +188,8 @@ users only when the PR is merged and a new store build (version / runtime
    limits, scan counting) and `delete-account` (also deletes Discover
    activity and Pro data). Deployed Dec 28 (process-queue v8,
    delete-account v3).
-4. Secrets: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (not set
-   yet: they come with the RevenueCat setup. Until then grants still work
-   in the app and the webhook answers 401).
+4. Secrets: `REVENUECAT_SECRET_KEY`, `REVENUECAT_WEBHOOK_AUTH` (set Dec 28
+   with the RevenueCat setup; RevenueCat's test event gets 200).
 5. On release day: `update pro_settings set pro_live_at = now();`, then
    the launch push from the Give Pro free screen.
 
