@@ -1,0 +1,200 @@
+2026-12-29 18:54:41.095357+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e688d0> (error: (null))
+2026-12-29 18:54:41.808787+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-29 18:54:41.808910+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-29 18:54:41.808958+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-29 18:54:41.809007+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 17559 for query
+2026-12-29 18:54:41.809069+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-29 18:54:41.809197+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-29 18:54:41.809298+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-29 18:54:41.809350+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-29 18:54:41.809994+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-29 18:54:41.810028+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-29 18:54:41.812219+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e56a90> {pid=17559} {uid=[ID:3 hash:0x106f13a10]}
+2026-12-29 18:54:41.812403+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-29 18:54:41.812587+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-29 18:54:41.812680+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-29 18:54:41.839259+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e70270> {pid=17559} {uid=[ID:1 hash:0x0]}
+2026-12-29 18:54:41.839457+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-29 18:54:41.839512+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.03s
+2026-12-29 18:54:41.839776+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-29 18:54:41.840505+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 58 instead of legacy element type OTHER derived from class/trait: RNCWKWebView:UIView 146028888064
+2026-12-29 18:54:41.840649+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 58 instead of legacy element type OTHER derived from class/trait: WKContentView:UIView 146028888064
+2026-12-29 18:54:41.840761+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 21041, child of WebView, is remote hosted
+2026-12-29 18:54:41.841534+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 17559
+)} (error: (null))
+2026-12-29 18:54:41.841699+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 21041
+2026-12-29 18:54:41.842252+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e70390> (error: (null))
+2026-12-29 18:54:42.670307+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-29 18:54:42.670468+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-29 18:54:42.670528+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-29 18:54:42.670578+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 17559 for query
+2026-12-29 18:54:42.670645+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-29 18:54:42.670807+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-29 18:54:42.670881+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-29 18:54:42.670930+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-29 18:54:42.671182+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-29 18:54:42.671213+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-29 18:54:42.673480+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e54870> {pid=17559} {uid=[ID:3 hash:0x106f13a10]}
+2026-12-29 18:54:42.673804+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-29 18:54:42.673986+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-29 18:54:42.674218+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-29 18:54:42.700569+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e5d170> {pid=17559} {uid=[ID:1 hash:0x0]}
+2026-12-29 18:54:42.700768+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-29 18:54:42.700834+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.03s
+2026-12-29 18:54:42.701253+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-29 18:54:42.702020+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 58 instead of legacy element type OTHER derived from class/trait: RNCWKWebView:UIView 146028888064
+2026-12-29 18:54:42.702263+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 58 instead of legacy element type OTHER derived from class/trait: WKContentView:UIView 146028888064
+2026-12-29 18:54:42.702380+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 21041, child of WebView, is remote hosted
+2026-12-29 18:54:42.703024+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 17559
+)} (error: (null))
+2026-12-29 18:54:42.703164+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 21041
+2026-12-29 18:54:42.703589+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e648d0> (error: (null))
+2026-12-29 18:54:43.490761+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-29 18:54:43.490883+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-29 18:54:43.490937+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-29 18:54:43.490992+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 17559 for query
+2026-12-29 18:54:43.491042+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-29 18:54:43.491124+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-29 18:54:43.491189+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-29 18:54:43.491277+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-29 18:54:43.491436+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-29 18:54:43.491490+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-29 18:54:43.493382+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e5ed30> {pid=17559} {uid=[ID:3 hash:0x106f13a10]}
+2026-12-29 18:54:43.493589+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-29 18:54:43.493794+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-29 18:54:43.493898+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-29 18:54:43.520103+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e6c1e0> {pid=17559} {uid=[ID:1 hash:0x0]}
+2026-12-29 18:54:43.520293+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-29 18:54:43.520353+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.03s
+2026-12-29 18:54:43.520569+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-29 18:54:43.521123+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 58 instead of legacy element type OTHER derived from class/trait: RNCWKWebView:UIView 146028888064
+2026-12-29 18:54:43.521290+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 58 instead of legacy element type OTHER derived from class/trait: WKContentView:UIView 146028888064
+2026-12-29 18:54:43.521429+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 21041, child of WebView, is remote hosted
+2026-12-29 18:54:43.522157+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 17559
+)} (error: (null))
+2026-12-29 18:54:43.522347+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 21041
+2026-12-29 18:54:43.522854+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e5fa50> (error: (null))
+2026-12-29 18:54:53.570332+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 3: cleaning up
+2026-12-29 18:54:53.570475+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] [C3 70081507-61F6-4D54-B00D-DE0CD16DB66A Hostname#1447edee:443 quic-connection, url: https://api.themoviedb.org/3/movie/278/external_ids, definite, attribution: developer] cancel
+2026-12-29 18:54:53.570695+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] [C3 70081507-61F6-4D54-B00D-DE0CD16DB66A Hostname#1447edee:443 quic-connection, url: https://api.themoviedb.org/3/movie/278/external_ids, definite, attribution: developer] cancelled
+	[C3.1.1.1 A4FE47D3-34FA-4C9C-B363-A41E3CCB8E7A 192.168.64.10:54110<->IPv4#d7b011f6:443]
+	Connected Path: satisfied (Path is satisfied), viable, interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 240.436s, DNS @0.022s took 0.057s, TCP @0.082s took 0.025s, TLS 1.3 took 0.061s
+	bytes in/out: 27975/2214, packets in/out: 23/10, rtt: 0.023s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 10/9/0/0
+2026-12-29 18:54:53.571077+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_flow_disconnected [C3 IPv4#d7b011f6:443 cancelled parent-flow ((null))] Output protocol disconnected
+2026-12-29 18:54:53.575862+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C3] reporting state cancelled
+2026-12-29 18:54:53.576510+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 3: done
+2026-12-29 18:54:53.843317+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1272814d0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-29 18:54:54.616551+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x600003d41a40] invalidated after the last release of the connection object
+2026-12-29 18:54:54.623649+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1194a6ec0] activating connection: mach=true listener=false peer=false name=com.apple.storekitd
+2026-12-29 18:55:01.017877+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (SafariSafeBrowsing) [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
+2026-12-29 18:55:01.018124+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (SafariSafeBrowsing) [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
+2026-12-29 18:55:12.467635+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServices] Requesting remote view controller: ServiceReviewViewController; contextToken: (null); bundleId: com.apple.ios.StoreKitUIService
+2026-12-29 18:55:12.469550+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceConnectionRequest] Launching service com.apple.ios.StoreKitUIService with notification com.apple.ios.StoreKitUIService-com.apple.uikit.viewService.connectionRequest
+2026-12-29 18:55:12.470218+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:Common] Creating service facility connection with <BSServiceConnectionEndpoint: 0x600001704640; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.system-service>
+2026-12-29 18:55:12.471864+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:Common] [FBSSystemService][0x88d3] Sending request to open "com.apple.ios.StoreKitUIService"
+2026-12-29 18:55:12.472174+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:Common] [FBSSystemAppProxy:0x6000029885b0] Service facility connection invalidated
+2026-12-29 18:55:12.778838+0000 0xe6d6     Default     0x0                  17559  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:Common] [FBSSystemService][0x88d3] Request successful: <BSProcessHandle: 0x600000e643f0; StoreKitUIServi:22704; valid: YES>
+2026-12-29 18:55:12.779941+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceAssertion] Assertion created: identifier: com.apple.ios.StoreKitUIService; assertion: 0x60000216ae90
+2026-12-29 18:55:12.783468+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x127210e10] activating connection: mach=true listener=false peer=false name=com.apple.uikit.viewservice.com.apple.ios.StoreKitUIService
+2026-12-29 18:55:12.786926+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceAssertion] Did connect to service: identifier: com.apple.ios.StoreKitUIService; assertion: 0x60000216ae90
+2026-12-29 18:55:12.787098+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceAssertion] Initialized service interface: identifier: com.apple.ios.StoreKitUIService; assertion: 0x60000216ae90
+2026-12-29 18:55:15.182155+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceConnectionRequest] Successfully connected to deputy interface <_UIViewServiceViewControllerOperator_XPCInterface: 0x60000002df30>
+2026-12-29 18:55:15.203656+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 11: cleaning up
+2026-12-29 18:55:15.204136+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] [C11 C796EDCA-87F7-49B0-8FFF-ED3280CC1A7C Hostname#c1114438:443 quic-connection, url: https://i.ytimg.com/vi/fx000000001/hqdefault.jpg, definite, attribution: developer] cancel
+2026-12-29 18:55:15.204543+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] [C11 C796EDCA-87F7-49B0-8FFF-ED3280CC1A7C Hostname#c1114438:443 quic-connection, url: https://i.ytimg.com/vi/fx000000001/hqdefault.jpg, definite, attribution: developer] cancelled
+	[C11.1.1.1 BED7421F-EA2D-4714-9162-CFFC5E98593F 192.168.64.10:54436<->IPv4#0d5c3660:443]
+	Connected Path: satisfied (Path is satisfied), viable, interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 121.009s, DNS @0.011s took 0.031s, TCP @0.051s took 0.006s, TLS 1.3 took 0.053s
+	bytes in/out: 8461/931, packets in/out: 6/6, rtt: 0.002s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-29 18:55:15.205122+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_flow_disconnected [C11 IPv4#0d5c3660:443 cancelled parent-flow ((null))] Output protocol disconnected
+2026-12-29 18:55:15.207847+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceConnectionRequest] Sending view controller creation request to com.apple.ios.StoreKitUIService
+2026-12-29 18:55:15.214545+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C11] reporting state cancelled
+2026-12-29 18:55:15.215200+0000 0xe108     Default     0x0                  17559  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 11: done
+2026-12-29 18:55:15.606776+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceConnectionRequest] Successfully connected to deputy interface <_UIViewServiceTextEffectsOperator_XPCInterface: 0x60000002df60>
+2026-12-29 18:55:15.914284+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.KeyboardArbiter:Client] RX sceneBecameFocused:(null)
+2026-12-29 18:55:15.919459+0000 0xe6d6     Activity    0x45840              17559  0    SaveMyMovie: (RunningBoardServices) didChangeInheritances
+2026-12-29 18:55:16.112263+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceConnectionRequest] Successfully connected to deputy interface <_UIViewServiceViewControllerDeputyXPCInterface: 0x600000327180>
+2026-12-29 18:55:16.113649+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceConnectionRequest] Successfully connected to deputy interface <_UIViewControllerControlMessageDeputyXPCInterface: 0x60000002de10>
+2026-12-29 18:55:16.113804+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServiceConnectionRequest] Connection to service was established
+2026-12-29 18:55:16.129924+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x600001b210c0> Created with presentation environment: <0x60000036bb40:<_UISceneKeyboardProxyLayerForwardingPresentationViewService: 0x60000036bb40> Tracking remote view controller: <SKRemoteReviewViewController: 0x11ccd9800>>
+2026-12-29 18:55:16.130576+0000 0xe6d6     Error       0x0                  17559  0    SaveMyMovie: (AXRuntime) [com.apple.Accessibility:AXRuntimeCommon] Unknown client: SaveMyMovie
+2026-12-29 18:55:16.130586+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:ViewServices] Connection handler called with ready view controller <SKRemoteReviewViewController: 0x11ccd9800>
+2026-12-29 18:55:16.134966+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 2 -> 2, <_UIKeyboardWindowScene: 0x127d0e380> (DCD378D3-452C-4E96-8360-DF375E8F5EAC)
+2026-12-29 18:55:16.135651+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 2 -> 2, <_UIKeyboardWindowScene: 0x127d0e380> (DCD378D3-452C-4E96-8360-DF375E8F5EAC)
+2026-12-29 18:55:16.136154+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifierProxy: 0x6000026a3de0>; with scene: <_UIKeyboardWindowScene: 0x127d0e380>
+2026-12-29 18:55:16.140732+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InputWindowController] Change from input view set: (null)
+2026-12-29 18:55:16.140861+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InputWindowController] Change to input view set: (null)
+2026-12-29 18:55:16.147860+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InputWindowController] Change from input view set: (null)
+2026-12-29 18:55:16.147965+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InputWindowController] Change to input view set: (null)
+2026-12-29 18:55:16.153012+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InputWindowController] Change from input view set: (null)
+2026-12-29 18:55:16.153146+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InputWindowController] Change to input view set: <<UIInputViewSet: 0x600003539a20>; (empty)>
+2026-12-29 18:55:16.173796+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InputWindowController] updatePlacementWithPlacement: <UIInputViewSetPlacementInitialPosition>
+2026-12-29 18:55:16.175649+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:Common] Creating service facility connection with <BSServiceConnectionEndpoint: 0x600001b2ab00; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.system-service>
+2026-12-29 18:55:16.175936+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:Common] [FBSOrientationObserverClient:0x6000026941e0] Activating service facility
+2026-12-29 18:55:16.177724+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (FrontBoardServices) [com.apple.FrontBoard:Common] [FBSOrientationObserverClient:0x6000026941e0] Service facility connection activation received.
+2026-12-29 18:55:16.179773+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.KeyboardArbiter:Client] TX setWindowContextID:4108766035 windowState:Enabled level:0.0
+    focusContext:<contextID:2504022964 sceneID:com.harpreetmails.moviedeck-default>
+2026-12-29 18:55:16.213106+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <ForwardingPresentationViewService:0x60000036bb40> Size tracking view moved to window: <SKStoreReviewPresentationWindow: 0x1059ecf80; baseClass = UIApplicationRotationFollowingWindow; frame = (0 0; 393 852); gestureRecognizers = <NSArray: 0x600000308320>; layer = <UIWindowLayer: 0x600000e70330>>.
+2026-12-29 18:55:16.214026+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x600001b210c0> Hosting window did change to <SKStoreReviewPresentationWindow: 0x1059ecf80; baseClass = UIApplicationRotationFollowingWindow; frame = (0 0; 393 852); gestureRecognizers = <NSArray: 0x600000308320>; layer = <UIWindowLayer: 0x600000e70330>>.
+2026-12-29 18:55:16.214108+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x600001b210c0> Waiting for a hosting window.
+2026-12-29 18:55:16.214177+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KBProxyForwarding] <StateMachine:0x600001b210c0> Hosting environment did change to <0x60000035aec0:FBSScene:sceneID:com.harpreetmails.moviedeck-default>.
+2026-12-29 18:55:16.214378+0000 0xd1b7     Default     0x0                  17559  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:_UIChildRemoteContentRegistry] <_UIChildRemoteContentRegistry: 0x600000e4f990; parentScene: <FBSScene: 0x6000033003c0>; childScenes: 0; childViewServices: 1> Registry is now tracking child view service <SKRemoteReviewViewController: 0x11ccd9800>
+2026-12-29 18:55:26.246682+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x106f0cbf0] invalidated because the client process (pid 14065) either cancelled the connection or exited
+2026-12-29 18:55:26.246904+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Connection from client with pid 14065 was invalidated.
+2026-12-29 18:55:26.259282+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Handling posted change notification (com.apple.dt.automationmode.state-changed)
+2026-12-29 18:55:26.260605+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-29 18:55:26.261344+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1059f8570] activating connection: mach=true listener=false peer=false name=com.apple.dt.automationmode.reader
+2026-12-29 18:55:26.268412+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1059f8570] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-29 18:55:26.268481+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Comparing previous enabled state (1) to current enabled state (0)
+2026-12-29 18:55:26.269955+0000 0x1004a    Default     0x0                  17559  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Automation Mode has been disabled, existing connections will be invalidated.
+2026-12-29 18:55:30.818802+0000 0x1020f    Default     0x0                  17559  5    SaveMyMovie: (CoreServices) [com.apple.launchservices:db] NotifyToken::RegisterDispatch(com.apple.LaunchServices.database) fired for session key LSSessionKey(system: 0 uid: 501)
