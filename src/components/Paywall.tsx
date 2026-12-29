@@ -14,6 +14,9 @@ import { PRODUCTS, PaywallRequest, priceLine, shortDate, usePro } from '../lib/p
  * time" (no date, Harpreet Dec 28; the date stays in the renewal terms).
  * "Cancel anytime" sits under the Go Pro button (Dec 28). After that the
  * regular prices, with no sale wording. Yearly is picked by default.
+ * Yearly option (Dec 29): during the offer, "Get an additional 25% off with
+ * the yearly plan. That's 55% savings." (55% bold) under its price and no
+ * badge; after the offer, a "Save 25%" badge.
  * Rendered once at the app root; ProProvider decides when it shows.
  */
 const RED = '#FF453A';
@@ -182,7 +185,15 @@ export default function Paywall() {
               onPress={() => setChoice('yearly')}
               title="Yearly"
               price={`${yearlyPrice} a year`}
-              badge="Save 25% more"
+              // During the early offer the line below says it all (Harpreet's
+              // wording, Dec 29, 55% in bold): $26.99 a year vs $4.99 x 12 is
+              // 55% off. After the offer, yearly saves 25% against monthly.
+              badge={early ? null : 'Save 25%'}
+              note={early ? (
+                <Text style={styles.planNote}>
+                  Get an additional 25% off with the yearly plan. That’s <Text style={styles.planNoteBold}>55%</Text> savings.
+                </Text>
+              ) : null}
               testID="paywall-yearly"
             />
             <PlanRow
@@ -252,8 +263,9 @@ function Benefit({ text }: { text: string }) {
   );
 }
 
-function PlanRow({ selected, onPress, title, price, badge, testID }: {
-  selected: boolean; onPress: () => void; title: string; price: string; badge: string | null; testID: string;
+function PlanRow({ selected, onPress, title, price, badge, note, testID }: {
+  selected: boolean; onPress: () => void; title: string; price: string; badge: string | null;
+  note?: React.ReactNode; testID: string;
 }) {
   return (
     <Pressable
@@ -267,6 +279,7 @@ function PlanRow({ selected, onPress, title, price, badge, testID }: {
       <View style={styles.planText}>
         <Text style={styles.planTitle}>{title}</Text>
         <Text style={styles.planPrice}>{price}</Text>
+        {note}
       </View>
       {!!badge && (
         <View style={[styles.badge, selected && styles.badgeSelected]}>
@@ -307,6 +320,8 @@ const styles = StyleSheet.create({
   planText: { flex: 1 },
   planTitle: { color: '#fff', fontSize: 16, fontWeight: '800' },
   planPrice: { color: 'rgba(255,255,255,0.75)', fontSize: 14, marginTop: 2 },
+  planNote: { color: '#fff', fontSize: 14, lineHeight: 19, marginTop: 6 },
+  planNoteBold: { fontWeight: '900' },
   badge: { backgroundColor: '#2c2c2e', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 4 },
   badgeSelected: { backgroundColor: RED },
   badgeText: { color: '#fff', fontSize: 12, fontWeight: '800' },

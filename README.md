@@ -108,10 +108,12 @@ users only when the PR is merged and a new store build (version / runtime
   crossed out next to $2.99/month, "Lock in this price forever. Limited
   time only.", "This offer is available for a very limited time" (no date,
   Dec 28; the renewal terms still say that after [date] a new subscription
-  costs the regular price), Yearly (picked by default, "Save
-  25% more") and Monthly ("Locked in"), renewal terms, "Cancel anytime" under the Go Pro button (Dec 28), and
+  costs the regular price), Yearly (picked by default; under its
+  price "Get an additional 25% off with the yearly plan. That's **55%**
+  savings." with 55% in bold, Harpreet's wording Dec 29, no badge) and
+  Monthly ("Locked in"), renewal terms, "Cancel anytime" under the Go Pro button (Dec 28), and
   "Restore · Terms · Privacy". After the 3 months: regular prices, no sale
-  wording. Shows at the scan limit (with "Wait until [the 1st]"), on a
+  wording, and Yearly shows a "Save 25%" badge. Shows at the scan limit (with "Wait until [the 1st]"), on a
   free user's 5–10 minute video, when the watchlist is full, from
   Settings, from the scans-left banner, from the one-time "Pro gives you
   30 AI scans a month" card (after a scan that added 5+ movies; said
@@ -377,7 +379,9 @@ and the Pro plan row), then the account itself.
   simulator build), 10, 11 and 12 are used, so the next 1.7.0 store build
   needs 13 or higher. **1.7.0 (13)**, the App Store build (production
   channel, feature/pro at 0f99c69), started Dec 29 with
-  `[tf-build] [store]` on test/pro-screens. The store build and OTA updates both take the iOS
+  `[tf-build] [store]` on test/pro-screens. **1.7.0 (14)** (Dec 29,
+  same way, production channel) adds the 55% yearly line on the paywall
+  and replaces 13 on the 1.7.0 App Store version. The store build and OTA updates both take the iOS
   key from the GitHub secret (Dec 29), so nothing goes in `.env.production`.
 - Every push to `master` publishes an over-the-air update to the
   `production` channel (`.github/workflows/expo-update.yml`).
