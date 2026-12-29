@@ -100,6 +100,15 @@ users only when the PR is merged and a new store build (version / runtime
   added. Moving a movie to Seen or deleting it frees a spot. The 5 guide movies
   count until removed. Discover Save all has no video-length limit (the
   list comes from Discover).
+- **Discover Save all result** (`src/components/BuzzSaveBar.tsx`, Dec 29,
+  Harpreet asked for it, in build 14): a big dialog with an OK button
+  instead of a small line under the button. "Scan complete" with "Saved N
+  movies to your watchlist." or "These movies are already in your
+  watchlist.", or "No movies found". When some movies didn't fit, the
+  paywall ("N movies weren't added") opens after OK, never on top of the
+  dialog (on iOS from the dialog's onDismiss). A full watchlist or the scan
+  limit opens the paywall straight away; a video the server can't read goes
+  to the Add screen as before. "Finding movies…" still shows while it works.
 - **Paywall** (`src/components/Paywall.tsx`): black, red `#FF453A`.
   Three Pro lines: "30 AI scans a month (free: 7)", "Scan videos up to 10
   minutes, and your AI scans go first", "Add unlimited movies in
