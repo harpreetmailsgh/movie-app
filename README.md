@@ -308,6 +308,13 @@ users only when the PR is merged and a new store build (version / runtime
    live as pro v6 and revenuecat-webhook v6 (with `_shared/proState.ts`).
    Dec 30: pro v7 live (Harpreet's yes): Give Pro free takes 1 to 12
    months; everything else unchanged.
+   Dec 30: 1.7.0 merged to master (PR #7 into feature/discover-buzz-around,
+   then PR #2), on Harpreet's yes. master's app code is the same as App
+   Store build 1.7.0 (15) (built from feature/pro 7b61afb), so the Expo
+   update this publishes (runtime 1.7.0, channel production) matches build
+   15; phones on 1.6.33 (runtime 1.6.33) don't take it. A merge made
+   through GitHub's API started no workflows, so this README commit is the
+   push that publishes the update.
 3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
    limits, scan counting) and `delete-account` (also deletes Discover
    activity and Pro data). Deployed Dec 28 (process-queue v8,
