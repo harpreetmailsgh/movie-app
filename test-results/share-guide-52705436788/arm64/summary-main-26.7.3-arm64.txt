@@ -1,0 +1,2 @@
+    iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Booted) 
+07:59:52 guide-open: PASS
