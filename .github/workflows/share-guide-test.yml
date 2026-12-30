@@ -1,5 +1,5 @@
 # Test-only (branch test/build15, never merged): build 15 checks on feature/pro's exact code.
-# Copied from test/share-guide: builds the share guide
+# Copied from test/share-guide (build job on Intel, tests on Apple silicon): builds the share guide
 # for the iOS Simulator on GitHub macOS runners (no Expo credits), then runs
 # maestro-ios on a normal iPhone, an iPhone SE and an iPad at the same time.
 # Results go to test-results/ on this branch.
