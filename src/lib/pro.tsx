@@ -276,6 +276,17 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     })();
   }, [userId, logEvent]);
 
+  // iPhone or Android, saved on the account's pro_users row (Dec 30). Once
+  // per launch and account; best effort, the next open tries again.
+  useEffect(() => {
+    if (!userId || (Platform.OS !== 'ios' && Platform.OS !== 'android')) return;
+    void (async () => {
+      try {
+        await getSupabase()?.rpc('set_platform', { p_platform: Platform.OS });
+      } catch { /* ignore */ }
+    })();
+  }, [userId]);
+
   // ---- server plan ------------------------------------------------------
   const refresh = useCallback(async () => {
     try {

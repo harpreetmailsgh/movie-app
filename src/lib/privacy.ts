@@ -35,7 +35,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
   },
   {
     title: 'How the app is used',
-    body: "To understand how the app is doing and fix problems, we keep a small record of these events under your anonymous ID: the date you first opened the app, the days you open it (date only), when the Pro screen is shown, what led to it and whether you closed it or bought Pro, AI scans that worked or failed, and whether you added a video by sharing, pasting or Save all. We keep this on our own servers only. It is never sold or shared with advertisers, and we use no third-party analytics.",
+    body: "To understand how the app is doing and fix problems, we keep a small record of these events under your anonymous ID: the date you first opened the app, the days you open it (date only), when the Pro screen is shown, what led to it and whether you closed it or bought Pro, AI scans that worked or failed, and whether you added a video by sharing, pasting or Save all. We also save whether you use the iPhone or the Android version of the app. We keep this on our own servers only. It is never sold or shared with advertisers, and we use no third-party analytics.",
   },
   {
     title: 'Pro subscriptions',

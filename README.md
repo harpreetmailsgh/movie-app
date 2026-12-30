@@ -226,6 +226,16 @@ users only when the PR is merged and a new store build (version / runtime
   from), `paywall_result` (closed / bought), `scan_done`, `scan_failed`,
   `video_added` (share / paste / save_all). Test runs: leave out users with
   `raw_user_meta_data->>'test_run' = 'true'`.
+- **iPhone or Android** (Dec 30, Harpreet asked for it): `pro_users.platform`
+  (`ios` / `android`) for every account that opens 1.7.0 or later, signed in
+  or not. The app calls `set_platform` once per launch (`src/lib/pro.tsx`);
+  someone with two phones keeps the last one opened. iPads count as `ios`.
+  App Store 1.6.33 accounts have no `pro_users` row and get none here,
+  because that row turns the scan limits on (see process-queue); their
+  phone type is only in `push_tokens.platform`, for those who allowed
+  notifications. `supabase/migrations/phone_platform.sql`: **not applied
+  yet**, waits for Harpreet's yes. The privacy sheet, policy screen and web
+  policy each have one line for it.
 - **AI wording** (approved Dec 27): Add screen heading, button, help line
   ("Uses 1 AI scan. 5 of 7 left this month."), "AI is finding the
   movies…", "AI found 4 movies", share sheet "Scanning with AI…", Discover

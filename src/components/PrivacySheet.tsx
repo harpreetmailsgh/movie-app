@@ -20,7 +20,7 @@ const POINTS = [
   {
     icon: '📊',
     title: 'How the app is used',
-    detail: 'We record a few in-app events with your account ID (anonymous unless you sign in): when you open the app, AI scans you run (and how many this month), and when you see or close the Pro screen. Only we see them, to count your free scans and improve the app.',
+    detail: 'We record a few in-app events with your account ID (anonymous unless you sign in): when you open the app, AI scans you run (and how many this month), and when you see or close the Pro screen. We also save whether you use the iPhone or the Android version. Only we see this, to count your free scans and improve the app.',
   },
   {
     icon: '💳',
