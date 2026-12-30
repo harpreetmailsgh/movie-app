@@ -79,12 +79,13 @@ jobs:
           git add -f "$D"; git commit -q -m "Share guide build errors ${{ github.run_id }} [skip ci]" && git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide || true
   test:
     needs: build
-    runs-on: ${{ contains(github.event.head_commit.message, '[native]') && 'macos-26' || (contains(github.event.head_commit.message, '[arm]') && 'macos-15' || 'macos-15-intel') }}
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 170
     strategy:
       fail-fast: false
       matrix:
-        shard: [main, pro, se, ipad]
+        shard: [main]
+        mac: [macos-26, macos-15-intel]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Test branch only: the simulator runs for one shard (main, pro, se, ipad).
-R="$PWD/ios-results"; mkdir -p "$R"; F="$PWD/maestro-ios"; SUM="$R/summary-$1.txt"
+R="$PWD/ios-results/$(uname -m)"; mkdir -p "$R"; F="$PWD/maestro-ios"; SUM="$R/summary-$1-$(sw_vers -productVersion)-$(uname -m).txt"
 pick() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for r,v in sorted(d.items()) if 'iOS' in r for x in v if x['name'].startswith(sys.argv[1])];print(c[-1]['udid'] if c else '')" "$1"; }
 t() { mkdir -p "$R/$1"; if ( cd "$R/$1" && maestro --device "$UDID" test "$F/$2" --debug-output "$R/$1/debug" > "$R/$1/maestro.txt" 2>&1 ); then S=PASS; else S=FAIL; fi
   echo "$(date -u +%T) $1: $S" | tee -a "$SUM"; if [ $S = FAIL ]; then tail -25 "$R/$1/maestro.txt"; xcrun simctl io "$UDID" screenshot "$R/$1/end-screen.png"; fi; push "$1"; return 0; }
