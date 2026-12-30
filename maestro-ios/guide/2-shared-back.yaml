@@ -2,11 +2,16 @@
 # same link the share extension sends.
 appId: com.harpreetmails.moviedeck
 ---
-- runFlow:
-    when:
-      visible: "Open"
+- waitForAnimationToEnd:
+    timeout: 4000
+- repeat:
+    times: 4
+    while:
+      visible: ".*Open in.*Save My Movie.*"
     commands:
       - tapOn: "Open"
+      - waitForAnimationToEnd:
+          timeout: 4000
 - extendedWaitUntil:
     visible: "Add by title"
     timeout: 240000

@@ -84,6 +84,15 @@ appId: com.harpreetmails.moviedeck
     duration: 400
 - waitForAnimationToEnd:
     timeout: 3000
+- runFlow:
+    when:
+      visible: ".*Tap to switch views.*"
+    commands:
+      - swipe:
+          direction: LEFT
+          duration: 250
+- waitForAnimationToEnd:
+    timeout: 3000
 - extendedWaitUntil:
     visible: ".*AI scans left this month.*"
     timeout: 60000

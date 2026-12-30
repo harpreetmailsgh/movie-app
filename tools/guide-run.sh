@@ -14,7 +14,7 @@ push() { D="test-results/share-guide-$GITHUB_RUN_ID"; mkdir -p "$D"; rsync -a --
 warm() { date -u +%T; maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1 || maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1; tail -2 /tmp/warm.txt; }
 boot() { xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl list devices | grep "$UDID" | tee -a "$SUM"; xcrun simctl spawn "$UDID" log stream --level error --predicate 'processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 & }
 inst() { xcrun simctl install "$UDID" "$1"; }
-link() { xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2F$1"; }
+link() { xcrun simctl terminate "$UDID" com.apple.mobilesafari 2>/dev/null; sleep 3; xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2F$1"; }
 phone() { UDID=$(pick "iPhone 17"); [ -z "$UDID" ] && UDID=$(pick "iPhone 16"); boot; }
 case "$1" in
 main)
@@ -29,7 +29,8 @@ main)
   t guide-open guide/10-guide-open.yaml; link q6FOuBJ1wKI; t share-closes-guide guide/11-share-closes-guide.yaml
   inst android.app; t android-steps guide/3-look.yaml ;;
 pro)
-  phone; inst pro.app; warm; t iphone-pro-screens pro/screens.yaml; t iphone-save-dialog pro/save-dialog.yaml; t iphone-give-pro pro/pro-admin-months.yaml ;;
+  phone; inst pro.app; warm; t iphone-pro-screens pro/screens.yaml; t iphone-give-pro pro/pro-admin-months.yaml
+  xcrun simctl shutdown "$UDID"; UDID=$(pick "iPhone SE"); boot; inst pro.app; warm; t se-give-pro-again pro/pro-admin-months.yaml ;;
 se|ipad)
   [ "$1" = se ] && D="iPhone SE" || D="iPad Pro 13"
   UDID=$(pick "$D")

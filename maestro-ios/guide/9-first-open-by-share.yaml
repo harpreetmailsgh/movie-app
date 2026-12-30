@@ -2,11 +2,16 @@
 # never the guide.
 appId: com.harpreetmails.moviedeck
 ---
-- runFlow:
-    when:
-      visible: "Open"
+- waitForAnimationToEnd:
+    timeout: 4000
+- repeat:
+    times: 4
+    while:
+      visible: ".*Open in.*Save My Movie.*"
     commands:
       - tapOn: "Open"
+      - waitForAnimationToEnd:
+          timeout: 4000
 - extendedWaitUntil:
     visible: "Your privacy"
     timeout: 240000

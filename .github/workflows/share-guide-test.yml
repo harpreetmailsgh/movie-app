@@ -101,7 +101,7 @@ jobs:
           SHARD: ${{ matrix.shard }}
           MSG: ${{ github.event.head_commit.message }}
         run: |
-          case "$MSG" in *"[only: "*) case "$MSG" in *"[only: $SHARD]"*) ;; *) echo skipped; exit 0;; esac;; esac
+          case "$MSG" in *"[only: "*) case "$MSG" in *"[only: "*"$SHARD"*"]"*) ;; *) echo skipped; exit 0;; esac;; esac
           bash tools/guide-run.sh "$SHARD"
       - name: Save results to the branch
         if: always()

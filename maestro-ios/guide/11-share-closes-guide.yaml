@@ -1,11 +1,16 @@
 # A video shared in while the guide is open: the guide gets out of the way.
 appId: com.harpreetmails.moviedeck
 ---
-- runFlow:
-    when:
-      visible: "Open"
+- waitForAnimationToEnd:
+    timeout: 4000
+- repeat:
+    times: 4
+    while:
+      visible: ".*Open in.*Save My Movie.*"
     commands:
       - tapOn: "Open"
+      - waitForAnimationToEnd:
+          timeout: 4000
 - extendedWaitUntil:
     visible: "AI found 5 movies"
     timeout: 300000

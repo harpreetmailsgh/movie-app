@@ -2,11 +2,16 @@
 # must count as one scan; the practice Short before it must not.
 appId: com.harpreetmails.moviedeck
 ---
-- runFlow:
-    when:
-      visible: "Open"
+- waitForAnimationToEnd:
+    timeout: 4000
+- repeat:
+    times: 4
+    while:
+      visible: ".*Open in.*Save My Movie.*"
     commands:
       - tapOn: "Open"
+      - waitForAnimationToEnd:
+          timeout: 4000
 - extendedWaitUntil:
     visible: ".*Caddo Lake.*"
     timeout: 300000

@@ -23,7 +23,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn:
     id: "pro-admin-months"
 - extendedWaitUntil:
-    visible: "12 months"
+    visible: "3 months"
     timeout: 20000
 - takeScreenshot: 31-open
 - tapOn: "3 months"
@@ -35,5 +35,9 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 33-forever
 - tapOn:
     id: "pro-admin-months"
+- scrollUntilVisible:
+    element: "12 months"
+    direction: DOWN
+    timeout: 20000
 - tapOn: "12 months"
 - takeScreenshot: 34-picked-12
