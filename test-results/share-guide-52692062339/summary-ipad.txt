@@ -1,5 +1,0 @@
-    iPad Pro 13-inch (M4) (ACDC0C34-EF2F-4C62-B4C6-CB3C10A3433A) (Booted) 
-06:29:19 ipad-guide: PASS
-06:32:39 ipad-add: PASS
-06:40:10 ipad-pro-screens: FAIL
-06:44:40 ipad-save-dialog: FAIL

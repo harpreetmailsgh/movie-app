@@ -1,3 +1,0 @@
-    iPhone 17 (FC67E6B0-AA11-4A98-B330-1A05649FBB2D) (Booted) 
-07:00:01 main: PASS
-07:06:49 shared: FAIL

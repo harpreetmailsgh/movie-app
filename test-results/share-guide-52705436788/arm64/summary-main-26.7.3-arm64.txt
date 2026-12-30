@@ -1,9 +1,0 @@
-    iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Booted) 
-07:59:52 guide-open: PASS
-08:02:40 share-closes-guide: PASS
-08:09:19 other-video: FAIL
-08:11:12 policy: PASS
-08:14:37 old-version: PASS
-08:16:54 after-update: PASS
-08:19:21 first-open-by-share: PASS
-08:21:17 android-steps: PASS

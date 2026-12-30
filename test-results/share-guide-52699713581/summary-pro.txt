@@ -1,2 +1,0 @@
-    iPhone 17 (FC67E6B0-AA11-4A98-B330-1A05649FBB2D) (Booted) 
-07:32:07 iphone-pro-screens: PASS

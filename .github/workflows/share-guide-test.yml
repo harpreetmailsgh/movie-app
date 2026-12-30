@@ -1,4 +1,5 @@
-# Test-only (branch test/share-guide, never merged): builds the share guide
+# Test-only (branch test/build15, never merged): build 15 checks on feature/pro's exact code.
+# Copied from test/share-guide: builds the share guide
 # for the iOS Simulator on GitHub macOS runners (no Expo credits), then runs
 # maestro-ios on a normal iPhone, an iPhone SE and an iPad at the same time.
 # Results go to test-results/ on this branch.
@@ -6,7 +7,7 @@
 name: Share guide (iOS Simulator)
 on:
   push:
-    branches: [test/share-guide]
+    branches: [test/build15]
 permissions:
   contents: write
 jobs:
@@ -47,7 +48,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; exit 1; }
           cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app; lipo -info ../app.app/$SCHEME
-      - name: Info.plist, no microphone text, no background audio
+      - name: Info.plist: microphone text (never asked), no background audio
         run: plutil -p app.app/Info.plist | grep -i -E "microphone|BackgroundModes" -A3 || echo "none OK"
       - name: JS bundles (main, Pro pictures, Android steps, App Store 1.6.33)
         env:
@@ -76,7 +77,7 @@ jobs:
         run: |
           D="test-results/share-guide-${{ github.run_id }}"; mkdir -p "$D"; grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" || true
           git stash -q || true; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add -f "$D"; git commit -q -m "Share guide build errors ${{ github.run_id }} [skip ci]" && git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide || true
+          git add -f "$D"; git commit -q -m "Share guide build errors ${{ github.run_id }} [skip ci]" && git pull -q --rebase origin test/build15 && git push -q origin HEAD:test/build15 || true
   test:
     needs: build
     runs-on: ${{ matrix.mac }}
@@ -84,8 +85,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [main]
-        mac: [macos-26, macos-15]
+        shard: [b15, se, ipad]
+        mac: [macos-15]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -113,4 +114,4 @@ jobs:
           tail -200 /tmp/applog.txt > "$D/app-errors-${{ matrix.shard }}.txt" 2>/dev/null || true
           git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
           git add -f "$D"; git commit -q -m "Share guide results ${{ github.run_id }} ${{ matrix.shard }} [skip ci]" || exit 0
-          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide && break; sleep $((RANDOM % 8 + 3)); done
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin test/build15 && git push -q origin HEAD:test/build15 && break; sleep $((RANDOM % 8 + 3)); done

@@ -1,6 +1,0 @@
-    iPhone SE (3rd generation) (223EC9CF-EABB-42DE-BEB3-C4F77EDC478F) (Booted) 
-06:23:09 se-guide: PASS
-06:26:04 se-add: PASS
-06:29:58 se-pro-screens: PASS
-06:32:05 se-save-dialog: PASS
-06:34:05 se-give-pro: FAIL

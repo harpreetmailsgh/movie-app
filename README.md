@@ -50,6 +50,17 @@ only while the pill slides to the other side.
 Pulling Fresh finds sends no notification; the "Send a notification to
 users?" question only follows adding a handpicked video by link.
 
+Discover hides a video in a country YouTube blocks it in. `buzz-around`
+saves YouTube's country lists on each video (`buzz_videos.region_allowed` /
+`region_blocked`, migration `buzz_region.sql`) when the weekly fill, Pull
+Fresh finds or a handpicked add brings it in, and the weekly job refreshes
+them for its genre. Its `regions` action (cron secret only) refreshes every
+live video; it was run once on Dec 28, 2026 to fill the lists for the
+videos already in Discover. The app uses the same country check as Trending
+(`getCountryCode()` in `src/lib/trending.ts`, from the internet connection)
+and `playableIn()` in `src/lib/buzz.ts`; when no country is found, every
+video is shown.
+
 ## How a YouTube video becomes movies
 
 1. **Title first (no AI):** the video's title (from YouTube oEmbed) is
@@ -251,8 +262,12 @@ users only when the PR is merged and a new store build (version / runtime
     guide-music.mp3`, no samples or licensed recordings), with a mute
     button. Silent when the iPhone's silent switch is on; plays alongside
     the user's own music. Uses `expo-audio` (native, so 1.7.0 build 15 or
-    later; on an older build the guide has no sound or mute button), set up
-    with no microphone permission and no background audio.
+    later; on an older build the guide has no sound or mute button), with no
+    background audio. The app never asks for the microphone, but expo-audio's
+    native code includes a recorder, and Apple rejects an upload whose code
+    can reach the microphone without a purpose text (ITMS-90683). So app.json
+    sets one (Dec 30): "Save My Movie never records audio or uses your
+    microphone." It never shows, because nothing asks for the microphone.
   - **Try it now** opens the practice Short (`q6FOuBJ1wKI`, 19 seconds; the
     AI scan finds the five movies in the last step). It never uses an AI
     scan, even at the limit: `is_practice_video`, `scan_check` and a
@@ -426,7 +441,8 @@ and the Pro plan row), then the account itself.
 ### Database files
 
 `supabase/migrations/` holds the SQL for the tables and schedules
-(`fetch_queue`, retries, push tokens, trending, `gemini_cache`).
+(`fetch_queue`, retries, push tokens, trending, `gemini_cache`, Discover's
+country lists in `buzz_region.sql`).
 
 ## Building and releasing
 

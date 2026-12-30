@@ -1,4 +1,0 @@
-    iPhone 17 (FC67E6B0-AA11-4A98-B330-1A05649FBB2D) (Booted) 
-06:59:51 iphone-pro-screens: FAIL
-07:03:02 iphone-give-pro: PASS
-    iPhone SE (3rd generation) (223EC9CF-EABB-42DE-BEB3-C4F77EDC478F) (Booted) 

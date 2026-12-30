@@ -1,3 +1,0 @@
-    iPhone 17 (FC67E6B0-AA11-4A98-B330-1A05649FBB2D) (Booted) 
-08:34:13 first-open-by-share: PASS
-08:36:24 second-share-in-a-row: PASS

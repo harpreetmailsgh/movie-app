@@ -54,6 +54,12 @@
 //    Admin only: the Pull Fresh finds button. The weekly job for one genre,
 //    run now (same search, title rule and limits).
 //
+//  { "action": "regions" }   (needs x-buzz-cron; run by hand once, Dec 28)
+//    Saves YouTube's country lists (region_allowed / region_blocked) on every
+//    live video. The weekly job also refreshes them for its genre each week.
+//    The app hides a video in a country YouTube blocks it in (Harpreet,
+//    Dec 26: "the app should not show any video blocked in users country").
+//
 //  { "action": "add", "youtubeUrl": "...", "genre": "<genre>" }
 //    Handpicked add from the app's admin panel (no movie check: the list is
 //    found on the first Save all tap, like Fresh finds). Only for the admin account
@@ -252,6 +258,16 @@ interface YtVideo {
   ageRestricted: boolean;
   language: string;
   madeForKids: boolean;
+  /** YouTube's regionRestriction: only these countries may play it (null = no allow list). */
+  regionAllowed: string[] | null;
+  /** YouTube's regionRestriction: these countries may not play it (null = none). */
+  regionBlocked: string[] | null;
+}
+
+/** ISO country codes from YouTube, upper case; null when YouTube gives no list. */
+function countryList(v: unknown): string[] | null {
+  if (!Array.isArray(v)) return null;
+  return v.map((c) => String(c).toUpperCase()).filter((c) => /^[A-Z]{2}$/.test(c));
 }
 
 async function ytSearch(q: string, key: string, publishedAfter: string): Promise<string[]> {
@@ -292,6 +308,8 @@ async function ytVideos(ids: string[], key: string): Promise<YtVideo[]> {
         ageRestricted: v.contentDetails?.contentRating?.ytRating === "ytAgeRestricted",
         language: String(sn.defaultAudioLanguage ?? sn.defaultLanguage ?? ""),
         madeForKids: v.status?.madeForKids === true,
+        regionAllowed: countryList(v.contentDetails?.regionRestriction?.allowed),
+        regionBlocked: countryList(v.contentDetails?.regionRestriction?.blocked),
       });
     }
   }
@@ -609,6 +627,36 @@ function readEnv(): Env {
   };
 }
 
+/**
+ * Saves YouTube's country lists (region_allowed / region_blocked) on live
+ * videos: one genre, or every genre when genre is null. 1 quota unit per 50
+ * videos. Returns a note on failure, else "".
+ */
+// deno-lint-ignore no-explicit-any
+async function refreshRegions(sb: any, env: Env, genre: BuzzGenre | null): Promise<string> {
+  try {
+    if (!env.ytKey) return "regions: YOUTUBE_API_KEY not set";
+    let q = sb.from("buzz_videos").select("id,youtube_id").eq("active", true);
+    if (genre) q = q.eq("genre", genre);
+    const { data, error } = await q;
+    if (error) return `regions: ${error.message}`;
+    const rows = (data ?? []) as { id: string; youtube_id: string }[];
+    if (rows.length === 0) return "";
+    const found = new Map((await ytVideos([...new Set(rows.map((r) => r.youtube_id))], env.ytKey)).map((v) => [v.id, v]));
+    let bad = 0;
+    for (const r of rows) {
+      const v = found.get(r.youtube_id);
+      if (!v) continue; // YouTube didn't return it (removed or private): leave the row as it is
+      const { error: e } = await sb.from("buzz_videos")
+        .update({ region_allowed: v.regionAllowed, region_blocked: v.regionBlocked }).eq("id", r.id);
+      if (e) bad += 1;
+    }
+    return bad ? `regions: ${bad} updates failed` : "";
+  } catch (e) {
+    return `regions: ${e instanceof Error ? e.message : String(e)}`;
+  }
+}
+
 async function runWeekly(genre: BuzzGenre, env: Env) {
   const sb = createClient(env.supabaseUrl, env.serviceKey);
   let added = 0, removed = 0, failed = 0;
@@ -682,6 +730,8 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
           movies: [],
           handpicked: false,
           active: true,
+          region_allowed: v.regionAllowed,
+          region_blocked: v.regionBlocked,
           // Starts with the New boost; the daily score job refines it.
           score: 5 + Math.min(5, Math.log10(Math.max(1, viewsPerDay(v.views, v.publishedAt)))),
         });
@@ -700,6 +750,10 @@ async function runWeekly(genre: BuzzGenre, env: Env) {
         .update({ active: false, retired_at: new Date().toISOString() }).in("id", retire);
       if (error) { failed += 1; notes.push(`retire: ${error.message}`); } else removed = retire.length;
     }
+
+    // 6. Refresh YouTube's country lists on the genre's live videos (they can change).
+    const regionNote = await refreshRegions(sb, env, genre);
+    if (regionNote) notes.push(regionNote);
   } catch (e) {
     failed += 1;
     notes.push(e instanceof Error ? e.message : String(e));
@@ -819,7 +873,7 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
   if (live.some((r) => r.youtube_id === id)) return { ok: false, error: "already_added" };
   if (live.length >= HANDPICKED_LIMIT) return { ok: false, error: "handpicked_full", limit: HANDPICKED_LIMIT };
 
-  let meta: { title: string; channelId: string | null; channelName: string; channelUrl: string; channelLogo: string; thumb: string; postedAt: string | null; views: number; seconds: number; language: string } | null = null;
+  let meta: { title: string; channelId: string | null; channelName: string; channelUrl: string; channelLogo: string; thumb: string; postedAt: string | null; views: number; seconds: number; language: string; regionAllowed: string[] | null; regionBlocked: string[] | null } | null = null;
   if (env.ytKey) {
     try {
       const [v] = await ytVideos([id], env.ytKey);
@@ -831,6 +885,7 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
           title: v.title, channelId: v.channelId, channelName: v.channelTitle,
           channelUrl: `https://www.youtube.com/channel/${v.channelId}`, channelLogo: "", thumb: v.thumbnail,
           postedAt: v.publishedAt || null, views: v.views, seconds: v.seconds, language: v.language,
+          regionAllowed: v.regionAllowed, regionBlocked: v.regionBlocked,
         };
       }
     } catch { /* fall back to oEmbed */ }
@@ -847,6 +902,7 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
       title: o.title, channelId: null, channelName: o.author, channelUrl: o.authorUrl, channelLogo: "",
       thumb: o.thumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, postedAt: null, views: 0,
       seconds: /\/shorts\//.test(url) ? 60 : 600, language: "",
+      regionAllowed: null, regionBlocked: null,
     };
   }
 
@@ -871,6 +927,8 @@ async function runAdd(req: Request, body: { youtubeUrl?: unknown; genre?: unknow
     retired_at: null,
     added_at: new Date().toISOString(),
     expires_at: expires,
+    region_allowed: meta.regionAllowed,
+    region_blocked: meta.regionBlocked,
   }, { onConflict: "youtube_id,genre" }).select("id").single();
   if (error || !saved) return { ok: false, error: "save_failed" };
   return { ok: true, id: saved.id, title: meta.title, movies: 0, expiresAt: expires };
@@ -970,6 +1028,11 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const secret = req.headers.get("x-buzz-cron") ?? "";
     if (!(await cronSecretOk(secret, env))) return jsonResponse({ ok: false, error: "forbidden" });
     if (body.action === "summary") return jsonResponse({ ok: true, ...(await runSummary(env)) });
+    if (body.action === "regions") {
+      const sb = createClient(env.supabaseUrl, env.serviceKey);
+      const note = await refreshRegions(sb, env, null);
+      return jsonResponse({ ok: note === "", note });
+    }
     if (body.action === "weekly") {
       const genre = String(body.genre ?? "") as BuzzGenre;
       if (!GENRES.includes(genre)) return jsonResponse({ ok: false, error: "bad_genre" });

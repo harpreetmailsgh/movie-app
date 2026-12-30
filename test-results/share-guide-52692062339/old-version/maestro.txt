@@ -1,4 +1,0 @@
-Running on iPhone 17 - iOS 26.2 - FC67E6B0-AA11-4A98-B330-1A05649FBB2D
- > Flow 4-old-version
-Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
-Assert that "Your privacy" is visible...

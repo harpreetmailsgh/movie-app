@@ -9,7 +9,7 @@ push() { D="test-results/share-guide-$GITHUB_RUN_ID"; mkdir -p "$D"; rsync -a --
   find "$D" -name '*.png' -path '*/debug/*' ! -path '*/takeScreenshot/*' -delete 2>/dev/null
   git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
   git add -f "$D"; git commit -q -m "Share guide results $GITHUB_RUN_ID $1 [skip ci]" || return 0
-  for i in 1 2 3 4 5 6; do git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide && break; sleep $((RANDOM % 6 + 2)); done; }
+  for i in 1 2 3 4 5 6; do git pull -q --rebase origin test/build15 && git push -q origin HEAD:test/build15 && break; sleep $((RANDOM % 6 + 2)); done; }
 # Prints what the driver warm-up said, to tell a slow Mac from a real fault.
 warm() { date -u +%T; maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1 || maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1; tail -2 /tmp/warm.txt; }
 boot() { xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl list devices | grep "$UDID" | tee -a "$SUM"; xcrun simctl spawn "$UDID" log stream --level error --predicate 'processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 & }
@@ -17,6 +17,19 @@ inst() { xcrun simctl install "$UDID" "$1"; }
 link() { xcrun simctl terminate "$UDID" com.apple.mobilesafari 2>/dev/null; sleep 3; xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2F$1"; }
 phone() { UDID=$(pick "iPhone 17"); [ -z "$UDID" ] && UDID=$(pick "iPhone 16"); boot; }
 case "$1" in
+b15)
+  phone; inst main.app; warm
+  xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; t first-open guide/1-first-open.yaml
+  link "q6FOuBJ1wKI%3Fsi%3Dtest"; t shared-back guide/2-shared-back.yaml
+  link enuG-w5gIKY; t second-share-in-a-row guide/8-other-video.yaml
+  t guide-open guide/10-guide-open.yaml; link q6FOuBJ1wKI; t share-closes-guide guide/11-share-closes-guide.yaml
+  t policy-first guide/6-policy-first.yaml
+  xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst old.app; t old-version guide/4-old-version.yaml
+  inst main.app; t after-update guide/5-after-update.yaml
+  xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; link q6FOuBJ1wKI; t first-open-by-share guide/9-first-open-by-share.yaml
+  xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst pro.app
+  t pro-screens pro/screens.yaml; t save-dialog pro/save-dialog.yaml; t give-pro pro/pro-admin-months.yaml; t restore-signin pro/restore-signin.yaml
+  ;;
 main)
   phone; inst main.app; warm
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; link q6FOuBJ1wKI; t first-open-by-share guide/9-first-open-by-share.yaml

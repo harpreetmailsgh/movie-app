@@ -1,4 +1,0 @@
-    iPhone SE (3rd generation) (719BA7E6-D62E-4C2E-9DF3-5BDDC81415B9) (Booted) 
-se-guide: PASS
-se-add: PASS
-se-pro-screens: FAIL
