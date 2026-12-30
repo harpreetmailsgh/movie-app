@@ -15,7 +15,7 @@ jobs:
         run: |
           for i in $(seq 1 20); do
             R=$(curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
-              -d '{"query":"{ submissions { byId(submissionId: \"e293de4b-0659-4705-9cc7-520c83216893\") { status error { errorCode message } } } }"}')
+              -d '{"query":"{ submissions { byId(submissionId: \"877c754c-7219-43a4-b636-2779fb9c5942\") { status error { errorCode message } } } }"}')
             echo "$R"
             echo "$R" | grep -qE '"(FINISHED|ERRORED|CANCELED)"' && break
             sleep 30
