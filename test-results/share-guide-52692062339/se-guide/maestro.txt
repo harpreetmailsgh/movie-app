@@ -1,0 +1,16 @@
+Running on iPhone SE (3rd generation) - iOS 26.2 - 223EC9CF-EABB-42DE-BEB3-C4F77EDC478F
+ > Flow 3-look
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that "Can’t find Save My Movie?" is visible... COMPLETED
+Take screenshot look-a... COMPLETED
+Take screenshot look-b... COMPLETED
+Take screenshot look-c... COMPLETED
+Take screenshot look-d... COMPLETED
+Take screenshot look-e... COMPLETED
+Take screenshot look-f... COMPLETED
+Take screenshot look-g... COMPLETED
+Take screenshot look-h... COMPLETED
+Tap on id: share-guide-help-open... COMPLETED
+Take screenshot look-help... COMPLETED
