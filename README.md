@@ -262,6 +262,10 @@ users only when the PR is merged and a new store build (version / runtime
     of sharing it gets the usual "used all your AI scans" from
     `process-queue`. If the creator removes the Short, change the id in
     `src/lib/shareGuide.ts` and `practice_scan.sql` together.
+- **Sharing two videos in a row** (fixed Dec 30, `src/app/import.tsx`): a
+  second video shared while Add Movie is still open is scanned too. Before,
+  the open screen ignored it, so that video was lost without a message
+  (1.6.33 and older 1.7.0 builds still do this).
 - **Android icon** (Dec 30): the adaptive icon is now the same film M as the
   iPhone's (it was an older play-button icon).
 - **AI wording** (approved Dec 27): Add screen heading, button, help line
