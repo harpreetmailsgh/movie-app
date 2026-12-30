@@ -88,8 +88,10 @@ appId: com.harpreetmails.moviedeck
     when:
       visible: ".*Tap to switch views.*"
     commands:
+      - takeScreenshot: 06b-after-first-swipe
       - swipe:
-          direction: LEFT
+          start: "62%,30%"
+          end: "20%,30%"
           duration: 250
 - waitForAnimationToEnd:
     timeout: 3000
