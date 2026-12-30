@@ -1,6 +1,8 @@
 # Test-only (branch test/share-guide, never merged): builds the share guide
-# for the iOS Simulator on a GitHub macOS runner (no Expo credits) and runs
-# maestro-ios/guide. Results go to test-results/ on this branch.
+# for the iOS Simulator on GitHub macOS runners (no Expo credits), then runs
+# maestro-ios on a normal iPhone, an iPhone SE and an iPad at the same time.
+# Results go to test-results/ on this branch.
+# Put [only: name] in the commit message to run one of: main pro se ipad
 name: Share guide (iOS Simulator)
 on:
   push:
@@ -8,24 +10,21 @@ on:
 permissions:
   contents: write
 jobs:
-  ios:
+  build:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
-    runs-on: macos-15-intel
-    timeout-minutes: 150
+    runs-on: macos-26
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Pick the newest Xcode
         run: |
-          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version
-      - name: Native app cache (first run's app; the JS is always rebuilt)
+          ls -d /Applications/Xcode_*.app; X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version; swift --version
+      - name: Native app cache (the JS is always rebuilt)
         id: appcache
         uses: actions/cache@v4
         with:
-          path: |
-            app.app
-            android-steps.jsbundle
-          key: guide-native2-${{ hashFiles('app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'index.share.js') }}
-          restore-keys: guide-v1-
+          path: app.app
+          key: guide-native3-${{ hashFiles('app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'index.share.js') }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -38,7 +37,7 @@ jobs:
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
           node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
       - name: Native build (only when no cached app)
-        if: steps.appcache.outputs.cache-matched-key == ''
+        if: steps.appcache.outputs.cache-hit != 'true'
         env:
           NODE_ENV: production
         run: |
@@ -47,7 +46,7 @@ jobs:
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; exit 1; }
-          cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app; touch ../android-steps.jsbundle
+          cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app; lipo -info ../app.app/$SCHEME
       - name: Info.plist, no microphone text, no background audio
         run: plutil -p app.app/Info.plist | grep -i -E "microphone|BackgroundModes" -A3 || echo "none OK"
       - name: JS bundles (main, Pro pictures, Android steps, App Store 1.6.33)
@@ -65,50 +64,52 @@ jobs:
           git fetch -q --depth 1 origin master; git worktree add -q /tmp/old FETCH_HEAD; cp .env.production /tmp/old/
           ( cd /tmp/old && npm ci > /tmp/oldci.log 2>&1; npx expo export:embed --platform ios --dev false --minify true --reset-cache --bundle-output /tmp/old.jsbundle --assets-dest "$GITHUB_WORKSPACE/old.app" ) && cp /tmp/old.jsbundle old.app/main.jsbundle && echo "old bundled"
           grep -c "share-guide-skip" old.app/main.jsbundle main.app/main.jsbundle || true
+      - name: Pack
+        run: tar -czf apps.tgz main.app pro.app android.app old.app; ls -la apps.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apps
+          path: apps.tgz
+          retention-days: 3
+      - name: Save build errors
+        if: failure()
+        run: |
+          D="test-results/share-guide-${{ github.run_id }}"; mkdir -p "$D"; grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" || true
+          git stash -q || true; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -f "$D"; git commit -q -m "Share guide build errors ${{ github.run_id }} [skip ci]" && git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide || true
+  test:
+    needs: build
+    runs-on: macos-15-intel
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [main, pro, se, ipad]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apps
       - name: Install Maestro
         run: |
-          curl -Ls "https://get.maestro.mobile.dev" | bash
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); sudo xcode-select -s "$X"
+          tar -xzf apps.tgz; curl -Ls "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
       - name: Run
         env:
           MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
+          SHARD: ${{ matrix.shard }}
+          MSG: ${{ github.event.head_commit.message }}
         run: |
-          R="$GITHUB_WORKSPACE/ios-results"; mkdir -p "$R"; F="$GITHUB_WORKSPACE/maestro-ios"
-          pick() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for r,v in sorted(d.items()) if 'iOS' in r for x in v if x['name'].startswith(sys.argv[1])];print(c[-1]['udid'] if c else '')" "$1"; }
-          t() { mkdir -p "$R/$1"; ( cd "$R/$1" && maestro --device "$UDID" test "$F/$2" --debug-output "$R/$1/debug" > "$R/$1/maestro.txt" 2>&1 ) && S=PASS || S=FAIL; echo "$1: $S" | tee -a "$R/summary.txt"; [ $S = FAIL ] && { tail -25 "$R/$1/maestro.txt"; xcrun simctl io "$UDID" screenshot "$R/$1/end-screen.png"; }; return 0; }
-          boot() { xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; }
-          inst() { xcrun simctl install "$UDID" "$1"; }
-          UDID=$(pick "iPhone 16"); [ -z "$UDID" ] && UDID=$(pick "iPhone 17"); boot; inst main.app
-          xcrun simctl spawn "$UDID" log stream --level error --predicate 'processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 &
-          t main guide/1-first-open.yaml
-          sleep 6; xcrun simctl io "$UDID" screenshot "$R/main/after-try-it.png"
-          xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2Fq6FOuBJ1wKI%3Fsi%3Dtest"
-          t shared guide/2-shared-back.yaml
-          xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2FenuG-w5gIKY"
-          t other-video guide/8-other-video.yaml
-          t policy guide/6-policy-first.yaml
-          xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst old.app; t old-version guide/4-old-version.yaml
-          inst main.app; t after-update guide/5-after-update.yaml
-          inst android.app; t android-steps guide/3-look.yaml
-          inst pro.app; t iphone-pro-screens pro/screens.yaml; t iphone-save-dialog pro/save-dialog.yaml; t iphone-give-pro pro/pro-admin-months.yaml
-          xcrun simctl shutdown "$UDID"
-          for d in "iPhone SE" "iPad Pro 13" ; do
-            N=$(echo "$d" | tr ' ' '-'); UDID=$(pick "$d")
-            [ -z "$UDID" ] && UDID=$(xcrun simctl create "$N" "$(xcrun simctl list devicetypes | grep "$d" | tail -1 | sed -E 's/.*\((com[^)]*)\).*/\1/')")
-            [ -z "$UDID" ] && { echo "$N: no simulator" | tee -a "$R/summary.txt"; continue; }
-            boot; inst pro.app
-            t "$N-guide" guide/3-look.yaml; t "$N-add" guide/7-screens-on-size.yaml; t "$N-pro-screens" pro/screens.yaml; t "$N-save-dialog" pro/save-dialog.yaml; t "$N-give-pro" pro/pro-admin-months.yaml
-            xcrun simctl shutdown "$UDID"
-          done
-          cat "$R/summary.txt"
+          case "$MSG" in *"[only: "*) case "$MSG" in *"[only: $SHARD]"*) ;; *) echo skipped; exit 0;; esac;; esac
+          bash tools/guide-run.sh "$SHARD"
       - name: Save results to the branch
         if: always()
         run: |
           D="test-results/share-guide-${{ github.run_id }}"; mkdir -p "$D"
           [ -d ios-results ] && rsync -a --include='*/' --include='*.png' --include='*.txt' --exclude='*' ios-results/ "$D/"
           find "$D" -name '*.png' -path '*/debug/*' ! -path '*/takeScreenshot/*' -delete 2>/dev/null || true
-          grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" 2>/dev/null || true
-          tail -200 /tmp/applog.txt > "$D/app-errors.txt" 2>/dev/null || true
-          git stash -q || true; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
-          git add -f "$D"; git commit -q -m "Share guide results ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3 4 5; do git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide && break; sleep 5; done
+          tail -200 /tmp/applog.txt > "$D/app-errors-${{ matrix.shard }}.txt" 2>/dev/null || true
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -f "$D"; git commit -q -m "Share guide results ${{ github.run_id }} ${{ matrix.shard }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide && break; sleep $((RANDOM % 8 + 3)); done
