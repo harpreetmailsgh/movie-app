@@ -55,6 +55,8 @@
   h3{font-size:1.05rem;margin:20px 0 4px}
   p{margin:0 0 12px}
   .lead{font-size:1.15rem;color:var(--muted)}
+  .video-embed{max-width:360px;margin:22px auto 6px;aspect-ratio:9/16}
+  .video-embed iframe{width:100%;height:100%;border:0;border-radius:18px;display:block;background:#000}
   .cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px;margin:14px 0 4px}
   .small{font-size:.9rem;color:var(--muted)}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
@@ -72,7 +74,10 @@
   <header><img src="assets/icon.png" alt="Save My Movie app icon"><span>Save My Movie</span></header>
   <h1>Saw a movie in a YouTube Short and forgot the name?</h1>
   <p class="lead">Share the Short to Save My Movie. Its AI finds every movie in the video and saves them to your watchlist, with posters and trailers. Free on iPhone.</p>
-  <a class="cta" href="https://apps.apple.com/us/app/save-my-movie/id6832317944">Download free on the App Store</a>
+  <div class="video-embed">
+    <iframe src="https://www.youtube.com/embed/H6hr3HxIyQY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=H6hr3HxIyQY&amp;playsinline=1&amp;rel=0" title="Save My Movie — Saw a movie in a YouTube Short and forgot the name?" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+  <a class="cta" href="https://apps.apple.com/app/apple-store/id6832317944?pt=128885259&amp;ct=web&amp;mt=8">Download free on the App Store</a>
   <p class="small">iPhone only · Works with YouTube Shorts · Made in Canada 🇨🇦</p>
 
   <h2>How it works</h2>
@@ -103,7 +108,7 @@
   <h3>Is there an Android version?</h3>
   <p>Not yet. It's iPhone only for now.</p>
 
-  <a class="cta" href="https://apps.apple.com/us/app/save-my-movie/id6832317944">Get Save My Movie – free on iPhone</a>
+  <a class="cta" href="https://apps.apple.com/app/apple-store/id6832317944?pt=128885259&amp;ct=web&amp;mt=8">Get Save My Movie – free on iPhone</a>
 
   <footer>
     <p>Save My Movie is an independent app and is not affiliated with or endorsed by YouTube or Google. Movie titles and posters belong to their owners.</p>
