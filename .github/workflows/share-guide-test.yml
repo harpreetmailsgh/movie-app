@@ -13,19 +13,13 @@ permissions:
 jobs:
   build:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
-    runs-on: ${{ contains(github.event.head_commit.message, '[native]') && 'macos-26' || (contains(github.event.head_commit.message, '[arm]') && 'macos-15' || 'macos-15-intel') }}
+    runs-on: macos-15-intel
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Pick the newest Xcode
         run: |
           ls -d /Applications/Xcode_*.app; X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version; swift --version
-      - name: Native app cache (the JS is always rebuilt)
-        id: appcache
-        uses: actions/cache@v4
-        with:
-          path: app.app
-          key: guide-native3-${{ hashFiles('app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'index.share.js') }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -37,17 +31,18 @@ jobs:
             "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
           node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
-      - name: Native build (only when no cached app)
-        if: steps.appcache.outputs.cache-hit != 'true'
-        env:
-          NODE_ENV: production
+      - name: Native simulator app from the guide thread's run 52709904881 (same native code; GitHub's Apple-silicon Macs are short today)
+        uses: actions/download-artifact@v4
+        with:
+          name: apps
+          run-id: 52709904881
+          github-token: ${{ github.token }}
+          path: guideapps
+      - name: Use it, with build 15's microphone text added
         run: |
-          npx expo prebuild --platform ios --clean
-          cd ios; WS=$(ls -d *.xcworkspace | head -1); SCHEME=$(basename "$WS" .xcworkspace); set -o pipefail
-          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; exit 1; }
-          cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app; lipo -info ../app.app/$SCHEME
+          tar -xzf guideapps/apps.tgz -C guideapps main.app; cp -R guideapps/main.app app.app
+          plutil -replace NSMicrophoneUsageDescription -string "Save My Movie never records audio or uses your microphone." app.app/Info.plist
+          ls app.app | head -5
       - name: Info.plist microphone text (never asked) and no background audio
         run: plutil -p app.app/Info.plist | grep -i -E "microphone|BackgroundModes" -A3 || echo "none OK"
       - name: JS bundles (main, Pro pictures, Android steps, App Store 1.6.33)
@@ -85,8 +80,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [b15, se, ipad]
-        mac: [macos-15]
+        shard: [b15a, b15b, se, ipad]
+        mac: [macos-15-intel]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

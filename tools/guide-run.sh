@@ -17,13 +17,16 @@ inst() { xcrun simctl install "$UDID" "$1"; }
 link() { xcrun simctl terminate "$UDID" com.apple.mobilesafari 2>/dev/null; sleep 3; xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2F$1"; }
 phone() { UDID=$(pick "iPhone 17"); [ -z "$UDID" ] && UDID=$(pick "iPhone 16"); boot; }
 case "$1" in
-b15)
+b15a)
   phone; inst main.app; warm
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; t first-open guide/1-first-open.yaml
   link "q6FOuBJ1wKI%3Fsi%3Dtest"; t shared-back guide/2-shared-back.yaml
   link enuG-w5gIKY; t second-share-in-a-row guide/8-other-video.yaml
   t guide-open guide/10-guide-open.yaml; link q6FOuBJ1wKI; t share-closes-guide guide/11-share-closes-guide.yaml
   t policy-first guide/6-policy-first.yaml
+  ;;
+b15b)
+  phone; inst old.app; warm
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst old.app; t old-version guide/4-old-version.yaml
   inst main.app; t after-update guide/5-after-update.yaml
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; link q6FOuBJ1wKI; t first-open-by-share guide/9-first-open-by-share.yaml
