@@ -296,16 +296,19 @@ export default function ImportScreen() {
   // The iOS share extension opens movierecommender://import?sharedUrl=... .
   // The incoming URL seeds the link field and enqueues into the fetch queue —
   // the worker picks it up; nothing runs immediately.
-  const sharedHandled = useRef(false);
+  // The last link handled, not just "one was": a second video shared while
+  // this screen is still open arrives as a new sharedUrl on the same screen,
+  // and used to be dropped without a word (Dec 30).
+  const sharedHandled = useRef<string | null>(null);
   useEffect(() => {
     // Mount diagnostic: log whether a shared URL arrived and the queue
     // length at the time, so a share lost to the load race is visible in
     // the device log instead of failing silently. The URL itself is never
     // logged.
     console.log('[import] sharedUrl:', sharedUrl ? 'present' : 'absent', 'queue length:', queueItems.length);
-    if (sharedHandled.current || !sharedUrl) return;
-    sharedHandled.current = true;
+    if (!sharedUrl || sharedHandled.current === String(sharedUrl)) return;
     const incoming = String(sharedUrl);
+    sharedHandled.current = incoming;
     // YouTube-only gate, same as the Fetch tap: a shared non-YouTube
     // link shows the rejection in the error card instead of enqueueing.
     // Deferred a microtask so the effect body itself sets no state
@@ -326,7 +329,7 @@ export default function ImportScreen() {
       // Out of scans: keep the shared link in the field so it isn't lost.
       if (!started) setLink(incoming);
     });
-    // The guard ref above keeps this a one-shot, so no dependency tracking is needed.
+    // The guard ref above keeps this to once per link, so no dependency tracking is needed.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sharedUrl]);
 
