@@ -53,8 +53,15 @@ function PrivacyGate() {
 function ShareGuideGate() {
   const { ready, settings, setShareGuideSeen } = useStore();
   const pathname = usePathname();
-  const due = ready && settings.privacySeen && settings.shareGuideSeen === false && pathname !== '/privacy';
+  const owed = ready && settings.privacySeen && settings.shareGuideSeen === false;
+  // Opened for the first time by sharing a video into it: they already know
+  // how, and the guide would cover the scan they're waiting for.
+  const sharedIn = owed && pathname === '/import';
+  const due = owed && !sharedIn && pathname !== '/privacy';
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (sharedIn && !open) setShareGuideSeen();
+  }, [sharedIn, open, setShareGuideSeen]);
   useEffect(() => {
     if (!due) return;
     const t = setTimeout(() => setOpen(true), 700);
