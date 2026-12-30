@@ -51,3 +51,4 @@ se|ipad)
 t "$1-pro-screens" pro/screens.yaml; t "$1-save-dialog" pro/save-dialog-ipad.yaml; t "$1-give-pro" pro/pro-admin-months.yaml ;;
 esac
 cat "$SUM"
+# rest run 10:12
