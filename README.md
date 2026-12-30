@@ -202,8 +202,8 @@ users only when the PR is merged and a new store build (version / runtime
   them; any other count goes as "2".."11". The `pro` function accepts
   "1".."12", "month", "year" and "forever" (anything else = bad_duration);
   `pro_grants.duration` is plain text, no table change. It reaches 1.7.0
-  builds as an Expo update (JS only, no new build), and needs the server
-  change live first, or a 2 to 11 month grant gets "Pick how long first". No search by name (Harpreet, Dec 28). The
+  builds as an Expo update (JS only, no new build). The server side is
+  live (pro v7, Dec 30), so 2 to 11 month grants work. No search by name (Harpreet, Dec 28). The
   launch-notification button was removed (Harpreet, Dec 29: "Drop it");
   the launch push now goes automatically, once (see `pro` below). A
   second grant never shortens the first (the longest running one counts);
@@ -249,6 +249,8 @@ users only when the PR is merged and a new store build (version / runtime
    `supabase functions deploy revenuecat-webhook --no-verify-jwt`.
    Deployed Dec 28 (pro v1, revenuecat-webhook v1); Dec 29 review fixes
    live as pro v6 and revenuecat-webhook v6 (with `_shared/proState.ts`).
+   Dec 30: pro v7 live (Harpreet's yes): Give Pro free takes 1 to 12
+   months; everything else unchanged.
 3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
    limits, scan counting) and `delete-account` (also deletes Discover
    activity and Pro data). Deployed Dec 28 (process-queue v8,
