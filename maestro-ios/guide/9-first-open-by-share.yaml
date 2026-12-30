@@ -13,20 +13,26 @@ appId: com.harpreetmails.moviedeck
       - waitForAnimationToEnd:
           timeout: 4000
 - extendedWaitUntil:
-    visible: "Your privacy"
+    visible: "Your privacy|.*Send You Notifications.*|Not Now"
     timeout: 240000
 - waitForAnimationToEnd:
     timeout: 8000
-- runFlow:
-    when:
-      visible: ".*Would Like to.*Send You Notifications.*"
+- repeat:
+    times: 3
     commands:
-      - tapOn: "Allow"
-- runFlow:
-    when:
-      visible: "Not Now"
-    commands:
-      - tapOn: "Not Now"
+      - runFlow:
+          when:
+            visible: "Allow"
+          commands:
+            - tapOn: "Allow"
+      - runFlow:
+          when:
+            visible: "Not Now"
+          commands:
+            - tapOn: "Not Now"
+      - waitForAnimationToEnd:
+          timeout: 5000
+- assertVisible: "Your privacy"
 - takeScreenshot: 11-privacy-over-scan
 - tapOn: "Continue"
 - extendedWaitUntil:
