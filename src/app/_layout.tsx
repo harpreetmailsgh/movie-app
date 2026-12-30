@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { Stack, router } from 'expo-router';
+import { Stack, router, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { StoreProvider, useStore } from '../lib/store';
@@ -9,7 +9,10 @@ import { AuthProvider, useAuth } from '../lib/auth';
 import { getPushToken, getQueueIdentity, registerPushToken, setupPushListeners, setQueueIdentity } from '../lib/push';
 import { flushPendingDoneMirrors } from '../lib/queue';
 import PrivacySheet from '../components/PrivacySheet';
+import ShareGuide from '../components/ShareGuide';
 import SplashIntro from '../components/SplashIntro';
+import Paywall from '../components/Paywall';
+import { ProProvider } from '../lib/pro';
 
 // Keep the native splash screen visible until the animated intro has
 // mounted and its first frame (the static splash PNG itself) is on
@@ -36,6 +39,41 @@ function PrivacyGate() {
       onReadPolicy={() => {
         setPrivacySeen();
         router.push('/privacy');
+      }}
+    />
+  );
+}
+
+/**
+ * The YouTube share guide, once, on a new install: right after the privacy
+ * sheet (or after the full policy, if they went to read it). Skip, "Try it
+ * now" and Android's back button all count as seen. It waits a moment
+ * because iOS won't open one full-screen sheet while another is closing.
+ */
+function ShareGuideGate() {
+  const { ready, settings, setShareGuideSeen } = useStore();
+  const pathname = usePathname();
+  const owed = ready && settings.privacySeen && settings.shareGuideSeen === false;
+  // Opened for the first time by sharing a video into it: they already know
+  // how, and the guide would cover the scan they're waiting for.
+  const sharedIn = owed && pathname === '/import';
+  const due = owed && !sharedIn && pathname !== '/privacy';
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (sharedIn && !open) setShareGuideSeen();
+  }, [sharedIn, open, setShareGuideSeen]);
+  useEffect(() => {
+    if (!due) return;
+    const t = setTimeout(() => setOpen(true), 700);
+    return () => clearTimeout(t);
+  }, [due]);
+  return (
+    <ShareGuide
+      visible={open}
+      firstOpen
+      onClose={() => {
+        setOpen(false);
+        setShareGuideSeen();
       }}
     />
   );
@@ -115,12 +153,14 @@ export default function RootLayout() {
     <GestureRoot>
     <AuthProvider>
       <StoreProvider>
+      <ProProvider>
       <StatusBar style="light" />
       <PushSetup />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: '#000' },
           headerTintColor: '#fff',
+          headerBackTitle: 'Back',
           headerTitleStyle: { fontWeight: '700' },
           contentStyle: { backgroundColor: '#000' },
         }}
@@ -137,9 +177,13 @@ export default function RootLayout() {
         <Stack.Screen name="trailer" options={{ headerShown: false }} />
         <Stack.Screen name="privacy" options={{ title: 'Privacy Policy' }} />
         <Stack.Screen name="buzz-admin" options={{ title: 'Discover admin' }} />
+        <Stack.Screen name="pro-admin" options={{ title: 'Give Pro free' }} />
       </Stack>
       <PrivacyGate />
+      <ShareGuideGate />
+      <Paywall />
       {!introDone && <SplashIntro onDone={() => setIntroDone(true)} />}
+      </ProProvider>
       </StoreProvider>
     </AuthProvider>
     </GestureRoot>

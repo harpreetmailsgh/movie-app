@@ -87,7 +87,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "hello world"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - extendedWaitUntil:
     visible:
       text: "That doesn’t look like a link — paste the full reel URL."
@@ -120,7 +120,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://example.com/some-video"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - extendedWaitUntil:
     visible:
       text: "Couldn’t read that reel (it may be private). You can add the title manually below."
@@ -149,7 +149,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://www.tiktok.com/@user"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - extendedWaitUntil:
     visible:
       text: "That doesn't look like a TikTok link — use a tiktok.com or vm.tiktok.com link."
@@ -179,7 +179,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://www.youtube.com/watch?v=aB3dEf7hJkL"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - extendedWaitUntil:
     visible:
       text: "Couldn't read that video (it may be private or removed)."

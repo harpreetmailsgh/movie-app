@@ -32,6 +32,8 @@ export interface Settings {
   guideSeenTrending: boolean;
   guideSeenSeen: boolean;
   privacySeen: boolean;
+  /** The YouTube share guide was shown (new installs only, Dec 30). */
+  shareGuideSeen?: boolean;
   /** First-time guide seed (top-5 IMDb movies) has run — never seed twice. */
   seeded: boolean;
   cardAnimation: CardAnimation;
