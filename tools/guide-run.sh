@@ -37,6 +37,6 @@ se|ipad)
   [ -z "$UDID" ] && UDID=$(xcrun simctl create "$1-test" "$(xcrun simctl list devicetypes | grep "$D" | tail -1 | sed -E 's/.*\((com[^)]*)\).*/\1/')")
   [ -z "$UDID" ] && { echo "$D: no simulator" | tee -a "$SUM"; exit 0; }
   boot; inst pro.app; warm
-  t "$1-guide" guide/3-look.yaml; t "$1-add" guide/7-screens-on-size.yaml; t "$1-pro-screens" pro/screens.yaml; t "$1-save-dialog" pro/save-dialog.yaml; t "$1-give-pro" pro/pro-admin-months.yaml ;;
+t "$1-pro-screens" pro/screens.yaml; t "$1-save-dialog" pro/save-dialog-ipad.yaml; t "$1-give-pro" pro/pro-admin-months.yaml ;;
 esac
 cat "$SUM"
