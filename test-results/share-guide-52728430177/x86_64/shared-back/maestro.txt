@@ -1,0 +1,21 @@
+Running on iPhone 17 - iOS 26.2 - 9B6F560B-8E6C-40E7-BE2F-A28DFCD9B041
+ > Flow 2-shared-back
+Wait for animation to end within 4000 ms... COMPLETED
+Repeat while ".*Open in.*Save My Movie.*" is visible (up to 4 times)...
+  Tap on "Open"... COMPLETED
+  Wait for animation to end within 4000 ms... COMPLETED
+Repeat while ".*Open in.*Save My Movie.*" is visible (up to 4 times)... COMPLETED
+Assert that "Add by title" is visible... COMPLETED
+Assert that "AI found 5 movies|Not Now" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Run flow when "Not Now" is visible...
+  Tap on "Not Now"... COMPLETED
+  Wait for animation to end within 4000 ms... COMPLETED
+Run flow when "Not Now" is visible... COMPLETED
+Assert that "AI found 5 movies" is visible... COMPLETED
+Scrolling DOWN until ".*The Conjuring.*" is visible with speed 40, visibility percentage 100%, timeout 240000 ms, with centering disabled... COMPLETED
+Assert that ".*The Exorcist.*" is visible... COMPLETED
+Assert that ".*Insidious.*" is visible... COMPLETED
+Assert that ".*Sinister.*" is visible... COMPLETED
+Assert that ".*Hereditary.*" is visible... COMPLETED
+Take screenshot 09-found-5... COMPLETED
