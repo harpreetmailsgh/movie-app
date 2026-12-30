@@ -1,0 +1,12 @@
+Running on iPhone 17 - iOS 26.2 - 9B6F560B-8E6C-40E7-BE2F-A28DFCD9B041
+ > Flow 4-old-version
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Assert that ".*iPhone or the Android version.*" is not visible... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that ".*Watchlist, tab.*" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Assert that "Try it now" is not visible...
+==== Debug output (logs & screenshots) ====
+
+/Users/runner/work/movie-app/movie-app/ios-results/x86_64/old-version/debug/.maestro/tests/2026-12-30_112055
