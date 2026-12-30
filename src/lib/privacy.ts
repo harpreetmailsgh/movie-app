@@ -3,7 +3,7 @@
 // web page (docs/privacy-policy.html in the repo) carries the same text for
 // the App Store Connect privacy-policy URL. Keep all three in step.
 
-export const PRIVACY_LAST_UPDATED = 'December 29, 2026';
+export const PRIVACY_LAST_UPDATED = 'December 30, 2026';
 
 export interface PrivacySection {
   title: string;

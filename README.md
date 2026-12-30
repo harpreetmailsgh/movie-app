@@ -233,9 +233,35 @@ users only when the PR is merged and a new store build (version / runtime
   App Store 1.6.33 accounts have no `pro_users` row and get none here,
   because that row turns the scan limits on (see process-queue); their
   phone type is only in `push_tokens.platform`, for those who allowed
-  notifications. `supabase/migrations/phone_platform.sql`: **not applied
-  yet**, waits for Harpreet's yes. The privacy sheet, policy screen and web
+  notifications. `supabase/migrations/phone_platform.sql`, live since Dec
+  30 (migration `phone_platform`). The privacy sheet, policy screen and web
   policy each have one line for it.
+- **YouTube share guide** (Dec 30, Harpreet approved the pictures;
+  `src/components/ShareGuide.tsx`): a 13-second loop that shows Share, More,
+  Save My Movie, and the movies landing, over his own Shorts screenshot
+  with the channel name blurred. iPhone and Android each show only their
+  own steps. "Can't find Save My Movie?" shows how to turn the app on in
+  the share list. Opens by itself once on a new install, after the privacy
+  sheet (`shareGuideSeen` in the saved settings; anyone updating from an
+  older version is not interrupted), and any time from Add Movie ("Share
+  straight from YouTube") and Settings ("How to save from YouTube").
+  - **Music:** an original loop made for the app (`assets/guide/
+    guide-music.mp3`, no samples or licensed recordings), with a mute
+    button. Silent when the iPhone's silent switch is on; plays alongside
+    the user's own music. Uses `expo-audio` (native, so 1.7.0 build 15 or
+    later; on an older build the guide has no sound or mute button), set up
+    with no microphone permission and no background audio.
+  - **Try it now** opens the practice Short (`q6FOuBJ1wKI`, 19 seconds; the
+    AI scan finds the five movies in the last step). It never uses an AI
+    scan, even at the limit: `is_practice_video`, `scan_check` and a
+    trigger on `scan_usage` (`supabase/migrations/practice_scan.sql`, live
+    since Dec 30 as migration `practice_scan`). Only that one id is free.
+    One gap: a user already at the limit who closes the app within seconds
+    of sharing it gets the usual "used all your AI scans" from
+    `process-queue`. If the creator removes the Short, change the id in
+    `src/lib/shareGuide.ts` and `practice_scan.sql` together.
+- **Android icon** (Dec 30): the adaptive icon is now the same film M as the
+  iPhone's (it was an older play-button icon).
 - **AI wording** (approved Dec 27): Add screen heading, button, help line
   ("Uses 1 AI scan. 5 of 7 left this month."), "AI is finding the
   movies…", "AI found 4 movies", share sheet "Scanning with AI…", Discover

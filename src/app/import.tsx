@@ -10,6 +10,7 @@ import ClapboardPoster from '../components/ClapboardPoster';
 import SheetGrabber from '../components/SheetGrabber';
 import { Ionicons } from '@expo/vector-icons';
 import QueueList from '../components/QueueList';
+import ShareGuide from '../components/ShareGuide';
 import StageProgressBar from '../components/StageProgressBar';
 import { useQueue } from '../lib/queue';
 import { processQueueItem } from '../lib/importWorker';
@@ -127,6 +128,7 @@ export default function ImportScreen() {
   const pro = usePro();
   /** One-time "Pro gives you 30 AI scans a month" card after a big scan. */
   const [goodMoment, setGoodMoment] = useState(false);
+  const [shareGuide, setShareGuide] = useState(false);
   // Deep link from the iOS share extension: movierecommender://import?sharedUrl=...
   // Handpicked Discover videos are added on the Discover admin screen; a
   // shared link is always a normal import, the admin account's too.
@@ -522,6 +524,9 @@ export default function ImportScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <SheetGrabber />
+      {/* "Try it now" leaves this screen first, so the link they share back
+        * opens a fresh Add Movie screen and is picked up. */}
+      <ShareGuide visible={shareGuide} onClose={() => setShareGuide(false)} onTry={() => router.back()} />
       <View style={[styles.section, styles.firstSection]}>
         <Text style={styles.heading}>Add by title</Text>
         <View style={styles.sectionCard}>
@@ -582,6 +587,17 @@ export default function ImportScreen() {
       <View style={styles.section}>
         <Text style={styles.heading}>Scan a YouTube video with AI</Text>
         <View style={styles.sectionCard}>
+          <Pressable
+            style={styles.shareRow} onPress={() => setShareGuide(true)} testID="open-share-guide"
+            accessibilityRole="button" accessibilityLabel="Share straight from YouTube. See how in 13 seconds"
+          >
+            <View style={styles.shareIcon}><Ionicons name="arrow-redo" size={18} color="#fff" /></View>
+            <View style={styles.shareText}>
+              <Text style={styles.shareTitle}>Share straight from YouTube</Text>
+              <Text style={styles.shareSub}>See how in 13 seconds</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color="#c8c8cd" />
+          </Pressable>
           <View style={styles.fetchRow}>
             <View style={[styles.inputWrap, styles.inputFlex]}>
             <Ionicons name="link" size={18} color="rgba(255,255,255,0.55)" />
@@ -725,6 +741,15 @@ const styles = StyleSheet.create({
     flex: 1, color: '#fff', paddingRight: 14, paddingVertical: 13, fontSize: 15,
   },
   inputFlex: { flex: 1 },
+  shareRow: {
+    flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14,
+    backgroundColor: 'rgba(255,69,58,0.14)', borderRadius: 12, padding: 12,
+    borderWidth: 1, borderColor: 'rgba(255,69,58,0.55)',
+  },
+  shareIcon: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#FF453A', alignItems: 'center', justifyContent: 'center' },
+  shareText: { flex: 1 },
+  shareTitle: { color: '#fff', fontSize: 15, fontWeight: '700' },
+  shareSub: { color: '#b9b9be', fontSize: 13, marginTop: 2 },
   fetchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   fetchButton: {
     backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 20,

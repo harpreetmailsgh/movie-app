@@ -6,6 +6,7 @@ import * as Updates from 'expo-updates';
 import Constants from 'expo-constants';
 import { FontAwesome } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import ShareGuide from '../../components/ShareGuide';
 import { useStore } from '../../lib/store';
 import { useQueue } from '../../lib/queue';
 import { useAuth } from '../../lib/auth';
@@ -327,6 +328,7 @@ function FeedbackModal({ visible, onClose }: { visible: boolean; onClose: () => 
 
 export default function SettingsScreen() {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [shareGuide, setShareGuide] = useState(false);
   const { clearWatchlist, clearSeen, replayGuide, restoreFromBackup, movies, syncState, lastSyncAt, tombstoneCount, lastEmptyBreadcrumb } = useStore();
   const { session } = useAuth();
   const [restoring, setRestoring] = useState(false);
@@ -428,6 +430,9 @@ export default function SettingsScreen() {
 
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Guide</Text>
+        <Pressable style={styles.feedbackRow} onPress={() => setShareGuide(true)} testID="settings-share-guide">
+          <Text style={styles.feedbackText}>How to save from YouTube</Text>
+        </Pressable>
         <Pressable
           style={styles.feedbackRow}
           onPress={() => {
@@ -488,6 +493,7 @@ export default function SettingsScreen() {
         </Pressable>
       </View>
 
+      <ShareGuide visible={shareGuide} onClose={() => setShareGuide(false)} />
       <FeedbackModal visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </ScrollView>
   );
