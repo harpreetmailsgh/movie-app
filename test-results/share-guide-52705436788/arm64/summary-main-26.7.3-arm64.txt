@@ -6,3 +6,4 @@
 08:14:37 old-version: PASS
 08:16:54 after-update: PASS
 08:19:21 first-open-by-share: PASS
+08:21:17 android-steps: PASS
