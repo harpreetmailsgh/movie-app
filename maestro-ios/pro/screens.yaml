@@ -1,0 +1,130 @@
+# Save My Movie Pro screens for Harpreet's review (Dec 28). The plan shown
+# is switched with runner-only deep links (tools/pro-screens-patch.js).
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- runFlow: ../shared/tab-settings.yaml
+- extendedWaitUntil:
+    visible: ".*Current Plan: Free.*"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 01-settings-free
+- tapOn: "Upgrade to Pro - 40% discount"
+- extendedWaitUntil:
+    visible: "40% off Pro today"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 02-paywall-top
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 03-paywall-bottom
+- tapOn:
+    id: "paywall-close"
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow: ../shared/open-add.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 04-add-screen
+- swipe:
+    direction: DOWN
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+# Scan limit paywall (7 of 7 used)
+- openLink: "movierecommender://settings?fakeplan=limit&fakepaywall=scan_limit"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: ".*free AI scans this month.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 05-paywall-scan-limit
+- tapOn:
+    id: "paywall-close"
+# Watchlist full paywall
+- openLink: "movierecommender://settings?fakeplan=free&fakepaywall=watchlist_full"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: ".*Watchlist is full.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 06-paywall-watchlist-full
+- tapOn:
+    id: "paywall-close"
+# 2 scans left banner on the Watchlist
+- openLink: "movierecommender://settings?fakeplan=low"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- waitForAnimationToEnd:
+    timeout: 3000
+- runFlow: ../shared/tab-watchlist.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+# The banner waits for the first-time guide: one Next swipe ends it.
+- swipe:
+    direction: LEFT
+    duration: 400
+- waitForAnimationToEnd:
+    timeout: 3000
+- extendedWaitUntil:
+    visible: ".*AI scans left this month.*"
+    timeout: 15000
+- takeScreenshot: 07-watchlist-banner
+# Pro (bought)
+- openLink: "movierecommender://settings?fakeplan=pro"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- runFlow: ../shared/tab-settings.yaml
+- extendedWaitUntil:
+    visible: "Current Plan: Pro"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 08-settings-pro
+# Pro given free
+- openLink: "movierecommender://settings?fakeplan=grant"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: ".*free until.*"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 09-settings-pro-free
+# Give Pro free (admin screen; this test account isn't the admin)
+- openLink: "movierecommender://pro-admin"
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Give Pro free"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 10-admin-give-pro

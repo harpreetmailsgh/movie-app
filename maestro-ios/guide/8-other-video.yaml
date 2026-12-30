@@ -1,0 +1,13 @@
+# Control: an ordinary video (its AI answer is already saved on the server)
+# must count as one scan; the practice Short before it must not.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: ".*Caddo Lake.*"
+    timeout: 90000
+- takeScreenshot: 10-other-video

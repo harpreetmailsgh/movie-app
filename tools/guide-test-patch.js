@@ -18,3 +18,11 @@ rep("  return null;\n}\n\n/** Plays", `  const [probe, setProbe] = useState('mus
 
 /** Plays`);
 fs.writeFileSync(f, s);
+
+// Real free limits in this test build too (test accounts normally skip them),
+// so the practice Short goes through the real scan_check on the server.
+const p2 = 'src/lib/pro.tsx';
+let t = fs.readFileSync(p2, 'utf8');
+const a = "const TEST_BUILD = process.env.EXPO_PUBLIC_TEST_ACCOUNT === '1';";
+if (!t.includes(a)) { console.error('no TEST_BUILD'); process.exit(1); }
+fs.writeFileSync(p2, t.replace(a, 'const TEST_BUILD = false;'));

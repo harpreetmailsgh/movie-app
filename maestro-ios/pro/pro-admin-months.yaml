@@ -1,0 +1,39 @@
+# Give Pro free (Dec 30): 1 to 12 month dropdown plus a Forever button.
+# Opened from Settings (test branch shows the row in test builds); the simulator isn't the admin account, so the grants
+# list shows the server's "Only the admin account" message, which is fine
+# for pictures of the form.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-settings.yaml
+- scrollUntilVisible:
+    element:
+      id: "settings-give-pro"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "settings-give-pro"
+- extendedWaitUntil:
+    visible:
+      id: "pro-admin-months"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 30-closed
+- tapOn:
+    id: "pro-admin-months"
+- extendedWaitUntil:
+    visible: "12 months"
+    timeout: 5000
+- takeScreenshot: 31-open
+- tapOn: "3 months"
+- assertVisible: "3 months, change"
+- assertNotVisible: "12 months"
+- takeScreenshot: 32-picked-3
+- tapOn:
+    id: "pro-admin-forever"
+- takeScreenshot: 33-forever
+- tapOn:
+    id: "pro-admin-months"
+- tapOn: "12 months"
+- takeScreenshot: 34-picked-12

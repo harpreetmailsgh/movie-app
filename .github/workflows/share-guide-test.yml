@@ -17,57 +17,54 @@ jobs:
       - name: Pick the newest Xcode
         run: |
           X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version
-      - name: App cache
+      - name: Native app cache (first run's app; the JS is always rebuilt)
         id: appcache
         uses: actions/cache@v4
         with:
           path: |
             app.app
             android-steps.jsbundle
-          key: guide-v1-${{ hashFiles('src/**', 'app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'assets/**', 'index.share.js', 'metro.config.js', 'tools/guide-test-patch.js') }}
+          key: guide-native2-${{ hashFiles('app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'index.share.js') }}
+          restore-keys: guide-v1-
       - uses: actions/setup-node@v4
-        if: steps.appcache.outputs.cache-hit != 'true'
         with:
           node-version: "22"
           cache: npm
-      - name: Install dependencies
-        if: steps.appcache.outputs.cache-hit != 'true'
-        run: npm ci
-      - name: Keys, updates off, music probe (runner only)
-        if: steps.appcache.outputs.cache-hit != 'true'
+      - run: npm ci
+      - name: Keys, updates off (runner only)
         run: |
           printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\nEXPO_PUBLIC_BUZZ_FIXTURE=1\n' \
             "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
             "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
           node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
-          node tools/guide-test-patch.js
-      - name: Expo prebuild (iOS)
-        if: steps.appcache.outputs.cache-hit != 'true'
-        run: npx expo prebuild --platform ios --clean
-      - name: Info.plist has no microphone text and no background audio
-        if: steps.appcache.outputs.cache-hit != 'true'
-        run: |
-          P=$(ls ios/*/Info.plist | grep -v -i extension | head -1); echo "$P"; plutil -p "$P" | grep -i -E "microphone|BackgroundModes" -A3 || echo "none: OK"
-      - name: Build for the iOS Simulator (Release, unsigned)
-        if: steps.appcache.outputs.cache-hit != 'true'
-        working-directory: ios
+      - name: Native build (only when no cached app)
+        if: steps.appcache.outputs.cache-matched-key == ''
         env:
           NODE_ENV: production
         run: |
-          WS=$(ls -d *.xcworkspace | head -1); SCHEME=$(basename "$WS" .xcworkspace); echo "$WS $SCHEME"
-          set -o pipefail
+          npx expo prebuild --platform ios --clean
+          cd ios; WS=$(ls -d *.xcworkspace | head -1); SCHEME=$(basename "$WS" .xcworkspace); set -o pipefail
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; exit 1; }
-          grep -E "\*\* BUILD" ../xcodebuild.log
-          cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app
-      - name: Second JS bundle that shows the Android steps (looks only)
-        if: steps.appcache.outputs.cache-hit != 'true'
+          cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app; touch ../android-steps.jsbundle
+      - name: Info.plist, no microphone text, no background audio
+        run: plutil -p app.app/Info.plist | grep -i -E "microphone|BackgroundModes" -A3 || echo "none OK"
+      - name: JS bundles (main, Pro pictures, Android steps, App Store 1.6.33)
         env:
           NODE_ENV: production
         run: |
-          sed -i '' "s/Platform.OS === 'android' ? 'android' : 'ios'/'android'/" src/lib/shareGuide.ts; grep -n "GUIDE_OS" src/lib/shareGuide.ts
-          npx expo export:embed --platform ios --dev false --minify true --reset-cache --bundle-output android-steps.jsbundle --assets-dest /tmp/android-assets
+          B() { npx expo export:embed --platform ios --dev false --minify true --reset-cache --bundle-output "$1.app/main.jsbundle" --assets-dest "$1.app" > "$1.log" 2>&1 || { tail -20 "$1.log"; exit 1; }; echo "$1 bundled"; }
+          for x in main pro android; do cp -R app.app $x.app; done
+          node tools/guide-test-patch.js; B main
+          cp src/lib/shareGuide.ts /tmp/sg.ts; sed -i '' "s/Platform.OS === 'android' ? 'android' : 'ios'/'android'/" src/lib/shareGuide.ts; grep -n "GUIDE_OS" src/lib/shareGuide.ts; B android
+          git checkout src; node tools/pro-screens-patch.js
+          node -e "const f='src/app/(tabs)/settings.tsx',fs=require('fs');let s=fs.readFileSync(f,'utf8');const a='{isBuzzAdmin(session) && (';if(!s.includes(a))process.exit(1);fs.writeFileSync(f,s.replace(a,'{(isBuzzAdmin(session) || true) && ('))"; B pro
+          git checkout src
+          mkdir oldx; curl -fsSL "$(cat tools/older-app-url.txt)" | tar -xz -C oldx && cp -R "$(find oldx -maxdepth 3 -name '*.app' -type d | head -1)" old.app || cp -R app.app old.app
+          git fetch -q --depth 1 origin master; git worktree add -q /tmp/old FETCH_HEAD; cp .env.production /tmp/old/
+          ( cd /tmp/old && npm ci > /tmp/oldci.log 2>&1; npx expo export:embed --platform ios --dev false --minify true --reset-cache --bundle-output /tmp/old.jsbundle --assets-dest "$GITHUB_WORKSPACE/old.app" ) && cp /tmp/old.jsbundle old.app/main.jsbundle && echo "old bundled"
+          grep -c "share-guide-skip" old.app/main.jsbundle main.app/main.jsbundle || true
       - name: Install Maestro
         run: |
           curl -Ls "https://get.maestro.mobile.dev" | bash
@@ -76,22 +73,32 @@ jobs:
         env:
           MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
         run: |
-          R="$GITHUB_WORKSPACE/ios-results"; mkdir -p "$R"; F="$GITHUB_WORKSPACE/maestro-ios/guide"
+          R="$GITHUB_WORKSPACE/ios-results"; mkdir -p "$R"; F="$GITHUB_WORKSPACE/maestro-ios"
           pick() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for r,v in sorted(d.items()) if 'iOS' in r for x in v if x['name'].startswith(sys.argv[1])];print(c[-1]['udid'] if c else '')" "$1"; }
           t() { mkdir -p "$R/$1"; ( cd "$R/$1" && maestro --device "$UDID" test "$F/$2" --debug-output "$R/$1/debug" > "$R/$1/maestro.txt" 2>&1 ) && S=PASS || S=FAIL; echo "$1: $S" | tee -a "$R/summary.txt"; [ $S = FAIL ] && { tail -25 "$R/$1/maestro.txt"; xcrun simctl io "$UDID" screenshot "$R/$1/end-screen.png"; }; return 0; }
-          UDID=$(pick "iPhone 16"); [ -z "$UDID" ] && UDID=$(pick "iPhone 17")
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" app.app && echo "INSTALL: PASS"
+          boot() { xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; }
+          inst() { xcrun simctl install "$UDID" "$1"; }
+          UDID=$(pick "iPhone 16"); [ -z "$UDID" ] && UDID=$(pick "iPhone 17"); boot; inst main.app
           xcrun simctl spawn "$UDID" log stream --level error --predicate 'processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 &
-          t main 1-first-open.yaml
+          t main guide/1-first-open.yaml
           sleep 6; xcrun simctl io "$UDID" screenshot "$R/main/after-try-it.png"
           xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2Fq6FOuBJ1wKI%3Fsi%3Dtest"
-          t shared 2-shared-back.yaml
-          cp -R app.app android.app; cp android-steps.jsbundle android.app/main.jsbundle
-          xcrun simctl install "$UDID" android.app; t android-steps 3-look.yaml
+          t shared guide/2-shared-back.yaml
+          xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2FenuG-w5gIKY"
+          t other-video guide/8-other-video.yaml
+          t policy guide/6-policy-first.yaml
+          xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst old.app; t old-version guide/4-old-version.yaml
+          inst main.app; t after-update guide/5-after-update.yaml
+          inst android.app; t android-steps guide/3-look.yaml
+          inst pro.app; t iphone-pro-screens pro/screens.yaml; t iphone-save-dialog pro/save-dialog.yaml; t iphone-give-pro pro/pro-admin-months.yaml
           xcrun simctl shutdown "$UDID"
           for d in "iPhone SE" "iPad Pro 13" ; do
-            UDID=$(pick "$d"); N=$(echo "$d" | tr ' ' '-'); [ -z "$UDID" ] && { echo "$N: no simulator" | tee -a "$R/summary.txt"; continue; }
-            xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" app.app; t "$N" 3-look.yaml; xcrun simctl shutdown "$UDID"
+            N=$(echo "$d" | tr ' ' '-'); UDID=$(pick "$d")
+            [ -z "$UDID" ] && UDID=$(xcrun simctl create "$N" "$(xcrun simctl list devicetypes | grep "$d" | tail -1 | sed -E 's/.*\((com[^)]*)\).*/\1/')")
+            [ -z "$UDID" ] && { echo "$N: no simulator" | tee -a "$R/summary.txt"; continue; }
+            boot; inst pro.app
+            t "$N-guide" guide/3-look.yaml; t "$N-add" guide/7-screens-on-size.yaml; t "$N-pro-screens" pro/screens.yaml; t "$N-save-dialog" pro/save-dialog.yaml; t "$N-give-pro" pro/pro-admin-months.yaml
+            xcrun simctl shutdown "$UDID"
           done
           cat "$R/summary.txt"
       - name: Save results to the branch

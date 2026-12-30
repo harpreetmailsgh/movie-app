@@ -1,0 +1,25 @@
+# The older app (App Store 1.6.33 code): past the privacy sheet, no guide.
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 120000
+- assertNotVisible: ".*iPhone or the Android version.*"
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: ".*Watchlist, tab.*"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 8000
+- assertNotVisible: "Try it now"
+- takeScreenshot: old-watchlist
+- tapOn: ".*Settings, tab.*"
+- waitForAnimationToEnd:
+    timeout: 4000
+- assertNotVisible: ".*Current Plan.*"
+- takeScreenshot: old-settings
+- stopApp
