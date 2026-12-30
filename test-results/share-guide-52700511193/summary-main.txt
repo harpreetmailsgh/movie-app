@@ -1,3 +1,4 @@
     iPhone 17 (FC67E6B0-AA11-4A98-B330-1A05649FBB2D) (Booted) 
 07:57:49 guide-open: PASS
 08:06:20 share-closes-guide: FAIL
+08:13:14 other-video: FAIL
