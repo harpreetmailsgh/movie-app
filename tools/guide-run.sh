@@ -3,7 +3,7 @@
 R="$PWD/ios-results"; mkdir -p "$R"; F="$PWD/maestro-ios"; SUM="$R/summary-$1.txt"
 pick() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for r,v in sorted(d.items()) if 'iOS' in r for x in v if x['name'].startswith(sys.argv[1])];print(c[-1]['udid'] if c else '')" "$1"; }
 t() { mkdir -p "$R/$1"; if ( cd "$R/$1" && maestro --device "$UDID" test "$F/$2" --debug-output "$R/$1/debug" > "$R/$1/maestro.txt" 2>&1 ); then S=PASS; else S=FAIL; fi
-  echo "$1: $S" | tee -a "$SUM"; if [ $S = FAIL ]; then tail -25 "$R/$1/maestro.txt"; xcrun simctl io "$UDID" screenshot "$R/$1/end-screen.png"; fi; push "$1"; return 0; }
+  echo "$(date -u +%T) $1: $S" | tee -a "$SUM"; if [ $S = FAIL ]; then tail -25 "$R/$1/maestro.txt"; xcrun simctl io "$UDID" screenshot "$R/$1/end-screen.png"; fi; push "$1"; return 0; }
 # Results reach the branch after every flow, so problems show early.
 push() { D="test-results/share-guide-$GITHUB_RUN_ID"; mkdir -p "$D"; rsync -a --include='*/' --include='*.png' --include='*.txt' --exclude='*' ios-results/ "$D/"
   find "$D" -name '*.png' -path '*/debug/*' ! -path '*/takeScreenshot/*' -delete 2>/dev/null
