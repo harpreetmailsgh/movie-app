@@ -321,8 +321,9 @@ users only when the PR is merged and a new store build (version / runtime
    set to automatic, so 1.7.0 goes live when Apple approves it; the launch
    push then goes out by itself (hourly cron sets pro_live_at). What's New
    has the share-guide line in English, French and Spanish; French and
-   Spanish now also carry the privacy policy link. The "Pro cancel message"
-   retention message still shows "Prepare for Submission".
+   Spanish now also carry the privacy policy link. Dec 30 ~16:40 UTC: the
+   "Pro cancel message" retention message (1 month free offer on all 4
+   plans) was submitted on its own, on Harpreet's ask; "Waiting for Review".
 3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
    limits, scan counting) and `delete-account` (also deletes Discover
    activity and Pro data). Deployed Dec 28 (process-queue v8,
