@@ -1,0 +1,200 @@
+2026-12-30 07:09:00.904822+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000dd78a0> {pid=14915} {uid=[ID:340 hash:0x1057db750]}
+2026-12-30 07:09:00.904885+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 07:09:00.905166+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 07:09:00.905469+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 07:09:00.959541+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000ca0630> {pid=14915} {uid=[ID:1 hash:0x0]}
+2026-12-30 07:09:00.959771+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 07:09:00.959788+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.06s
+2026-12-30 07:09:00.959904+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-30 07:09:00.959937+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 07:09:00.959990+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 25720, child of Other, is remote hosted
+2026-12-30 07:09:00.960171+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-30 07:09:00.960198+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-30 07:09:00.961703+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 07:09:00.962635+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 14915
+)} (error: (null))
+2026-12-30 07:09:00.962834+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 25720
+2026-12-30 07:09:00.965800+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000dfdf50> (error: (null))
+2026-12-30 07:09:01.228780+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 07:09:01.229114+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 07:09:01.229130+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 07:09:01.229145+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 14915 for query
+2026-12-30 07:09:01.229162+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 07:09:01.229196+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 07:09:01.229215+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 07:09:01.229233+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 07:09:01.229258+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 07:09:01.229357+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 07:09:01.229891+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000df3d50> {pid=14915} {uid=[ID:340 hash:0x1057db750]}
+2026-12-30 07:09:01.229946+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 07:09:01.229989+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 07:09:01.230005+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 07:09:01.289143+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e10960> {pid=14915} {uid=[ID:1 hash:0x0]}
+2026-12-30 07:09:01.289245+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 07:09:01.289263+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.06s
+2026-12-30 07:09:01.289347+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-30 07:09:01.289385+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 07:09:01.289439+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 25720, child of Other, is remote hosted
+2026-12-30 07:09:01.289465+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-30 07:09:01.289481+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-30 07:09:01.289931+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 07:09:01.290348+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 14915
+)} (error: (null))
+2026-12-30 07:09:01.290389+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 25720
+2026-12-30 07:09:01.290551+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e773c0> (error: (null))
+2026-12-30 07:09:01.618709+0000 0xc9f8     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 07:09:01.618772+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 07:09:01.618791+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 07:09:01.618807+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 14915 for query
+2026-12-30 07:09:01.618824+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 07:09:01.618857+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 07:09:01.618881+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 07:09:01.618894+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 07:09:01.618912+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 07:09:01.618920+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 07:09:01.619496+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e202d0> {pid=14915} {uid=[ID:340 hash:0x1057db750]}
+2026-12-30 07:09:01.619548+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 07:09:01.619592+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 07:09:01.619607+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 07:09:01.688826+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e20930> {pid=14915} {uid=[ID:1 hash:0x0]}
+2026-12-30 07:09:01.689161+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 07:09:01.689212+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.07s
+2026-12-30 07:09:01.689373+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-30 07:09:01.689460+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 07:09:01.689555+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 25720, child of Other, is remote hosted
+2026-12-30 07:09:01.689605+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-30 07:09:01.689719+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-30 07:09:01.690781+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 07:09:01.692992+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 14915
+)} (error: (null))
+2026-12-30 07:09:01.693385+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 25720
+2026-12-30 07:09:01.693986+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e87660> (error: (null))
+2026-12-30 07:09:01.989323+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 07:09:01.989393+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 07:09:01.989406+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 07:09:01.989422+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 14915 for query
+2026-12-30 07:09:01.989440+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 07:09:01.989471+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 07:09:01.989491+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 07:09:01.989509+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 07:09:01.989789+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 07:09:01.989832+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 07:09:01.990537+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000de08d0> {pid=14915} {uid=[ID:340 hash:0x1057db750]}
+2026-12-30 07:09:01.990594+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 07:09:01.990638+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 07:09:01.990658+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 07:09:02.041074+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e87ea0> {pid=14915} {uid=[ID:1 hash:0x0]}
+2026-12-30 07:09:02.041202+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 07:09:02.041225+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.05s
+2026-12-30 07:09:02.041410+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-30 07:09:02.041554+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 07:09:02.041803+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 25720, child of Other, is remote hosted
+2026-12-30 07:09:02.041844+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-30 07:09:02.041865+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-30 07:09:02.042482+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 07:09:02.043665+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 14915
+)} (error: (null))
+2026-12-30 07:09:02.043833+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 25720
+2026-12-30 07:09:02.044156+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e555f0> (error: (null))
+2026-12-30 07:09:02.369751+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 07:09:02.369840+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 07:09:02.369853+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 07:09:02.369868+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 14915 for query
+2026-12-30 07:09:02.369892+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 07:09:02.369946+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 07:09:02.369968+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 07:09:02.369987+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 07:09:02.370146+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 07:09:02.370205+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 07:09:02.371133+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e57f00> {pid=14915} {uid=[ID:340 hash:0x1057db750]}
+2026-12-30 07:09:02.371193+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 07:09:02.371238+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 07:09:02.371254+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 07:09:02.426074+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000df4780> {pid=14915} {uid=[ID:1 hash:0x0]}
+2026-12-30 07:09:02.426232+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 07:09:02.426248+0000 0xbc06     Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.06s
+2026-12-30 07:09:02.426331+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 4 instead of legacy element type OTHER derived from class/trait: SKStoreReviewPresentationWindow:UIApplicationRotationFollowingWindow 0
+2026-12-30 07:09:02.426382+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 07:09:02.426440+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Element RemotePlaceholder, pid: 25720, child of Other, is remote hosted
+2026-12-30 07:09:02.426467+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] App orientation is 0 (not portrait) and UIWindow window Window is not main window
+2026-12-30 07:09:02.426481+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Leaving frame unchanged for Window: either already correct or we can't detect it.
+2026-12-30 07:09:02.426969+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 07:09:02.427375+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 14915
+)} (error: (null))
+2026-12-30 07:09:02.427419+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found remote element in snapshot tree: RemotePlaceholder, pid: 25720
+2026-12-30 07:09:02.427560+0000 0x1457a    Default     0x0                  14915  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000dea2e0> (error: (null))
