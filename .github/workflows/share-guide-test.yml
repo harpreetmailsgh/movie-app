@@ -48,7 +48,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; exit 1; }
           cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app; lipo -info ../app.app/$SCHEME
-      - name: Info.plist: microphone text (never asked), no background audio
+      - name: Info.plist microphone text (never asked) and no background audio
         run: plutil -p app.app/Info.plist | grep -i -E "microphone|BackgroundModes" -A3 || echo "none OK"
       - name: JS bundles (main, Pro pictures, Android steps, App Store 1.6.33)
         env:
