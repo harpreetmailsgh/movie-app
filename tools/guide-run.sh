@@ -17,6 +17,8 @@ inst() { xcrun simctl install "$UDID" "$1"; }
 link() { xcrun simctl terminate "$UDID" com.apple.mobilesafari 2>/dev/null; sleep 3; xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2F$1"; }
 phone() { UDID=$(pick "iPhone 17"); [ -z "$UDID" ] && UDID=$(pick "iPhone 16"); boot; }
 case "$1" in
+rest)
+  for x in b15a b15b se; do bash "$0" "$x"; xcrun simctl shutdown all 2>/dev/null; done ;;
 b15a)
   phone; inst main.app; warm
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; t first-open guide/1-first-open.yaml
