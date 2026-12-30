@@ -316,6 +316,13 @@ users only when the PR is merged and a new store build (version / runtime
    30): the "Publish Expo update" workflow (expo-update.yml) is turned off
    in GitHub (disabled manually), so pushes to master publish no update
    right now. Build 15 carries all of 1.7.0's code, so nothing waits on it.
+   Dec 30 ~16:30 UTC: 1.7.0 (15) submitted to App Review together with the
+   Pro group and its 4 subscriptions (all "Waiting for Review"). Release is
+   set to automatic, so 1.7.0 goes live when Apple approves it; the launch
+   push then goes out by itself (hourly cron sets pro_live_at). What's New
+   has the share-guide line in English, French and Spanish; French and
+   Spanish now also carry the privacy policy link. The "Pro cancel message"
+   retention message still shows "Prepare for Submission".
 3. Redeploy `process-queue` (Pro first in the queue, video and watchlist
    limits, scan counting) and `delete-account` (also deletes Discover
    activity and Pro data). Deployed Dec 28 (process-queue v8,
