@@ -18,15 +18,13 @@ link() { xcrun simctl terminate "$UDID" com.apple.mobilesafari 2>/dev/null; slee
 phone() { UDID=$(pick "iPhone 17"); [ -z "$UDID" ] && UDID=$(pick "iPhone 16"); boot; }
 case "$1" in
 main)
-  phone; inst main.app; warm; t main guide/1-first-open.yaml
-  sleep 6; xcrun simctl io "$UDID" screenshot "$R/main/after-try-it.png"
-  link "q6FOuBJ1wKI%3Fsi%3Dtest"; t shared guide/2-shared-back.yaml
+  phone; inst main.app; warm
+  t guide-open guide/10-guide-open.yaml; link "q6FOuBJ1wKI%3Fsi%3Dtest"; t share-closes-guide guide/11-share-closes-guide.yaml
   link enuG-w5gIKY; t other-video guide/8-other-video.yaml
   t policy guide/6-policy-first.yaml
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst old.app; t old-version guide/4-old-version.yaml
   inst main.app; t after-update guide/5-after-update.yaml
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; link q6FOuBJ1wKI; t first-open-by-share guide/9-first-open-by-share.yaml
-  t guide-open guide/10-guide-open.yaml; link q6FOuBJ1wKI; t share-closes-guide guide/11-share-closes-guide.yaml
   inst android.app; t android-steps guide/3-look.yaml ;;
 pro)
   phone; inst pro.app; warm; t iphone-pro-screens pro/screens.yaml ;;

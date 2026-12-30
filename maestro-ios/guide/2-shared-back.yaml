@@ -16,6 +16,19 @@ appId: com.harpreetmails.moviedeck
     visible: "Add by title"
     timeout: 240000
 - extendedWaitUntil:
+    visible: "AI found 5 movies|Not Now"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 5000
+# iOS's rating card (5th saved movie) can come on top; a simulator always shows it.
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+      - waitForAnimationToEnd:
+          timeout: 4000
+- extendedWaitUntil:
     visible: "AI found 5 movies"
     timeout: 300000
 - scrollUntilVisible:
