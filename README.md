@@ -195,8 +195,15 @@ users only when the PR is merged and a new store build (version / runtime
 - **Watchlist banner:** "2 AI scans left this month" (and 1) for free users,
   hidden while the first-time Watchlist guide shows (same spot).
 - **Give Pro free** (admin only; Settings and Discover admin link to it,
-  screen `src/app/pro-admin.tsx`): email, 1 month / 1 year / forever and a
-  list of grants with Remove. No search by name (Harpreet, Dec 28). The
+  screen `src/app/pro-admin.tsx`): email; how long is a dropdown of 1 to
+  12 months plus a separate Forever button (Harpreet, Dec 30; was 1 month /
+  1 year / forever); and a list of grants with Remove. The app sends 1 and
+  12 months as the older "month" / "year" so builds 13 and 14 still label
+  them; any other count goes as "2".."11". The `pro` function accepts
+  "1".."12", "month", "year" and "forever" (anything else = bad_duration);
+  `pro_grants.duration` is plain text, no table change. It reaches 1.7.0
+  builds as an Expo update (JS only, no new build), and needs the server
+  change live first, or a 2 to 11 month grant gets "Pick how long first". No search by name (Harpreet, Dec 28). The
   launch-notification button was removed (Harpreet, Dec 29: "Drop it");
   the launch push now goes automatically, once (see `pro` below). A
   second grant never shortens the first (the longest running one counts);
@@ -260,7 +267,7 @@ users only when the PR is merged and a new store build (version / runtime
 ### pro
 
 `POST { action }`: `status` (the caller's plan; also gives a waiting
-free-Pro grant to an email's first sign-in), `admin_list`, `admin_grant`
+free-Pro grant to an email's first sign-in), `admin_list`, `admin_grant` (duration "1".."12" months, "month", "year" or "forever"; Dec 30)
 (also sends the "You've got Save My Movie Pro" push, `screen: "pro"`),
 `admin_revoke` (admin account only, checked with `is_buzz_admin()`; a
 waiting grant only goes to the exact same email, Dec 29),

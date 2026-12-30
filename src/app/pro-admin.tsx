@@ -4,25 +4,24 @@ import {
   StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { ProGrant, grantPro, listGrants, revokeGrant } from '../lib/proAdmin';
+import { GrantLength, ProGrant, grantLengthLabel, grantPro, listGrants, revokeGrant } from '../lib/proAdmin';
 import { shortDate } from '../lib/pro';
 
 /**
  * Give Pro free (admin account only; the server checks it again).
- * Type an email, pick how long, and the server asks RevenueCat to grant
+ * Type an email, pick how long (a dropdown of 1 to 12 months, or the
+ * Forever button), and the server asks RevenueCat to grant
  * Pro and sends that person a notification. An email with no account yet
  * is saved and applied (with the notification) the first time it signs
  * in. The list shows every grant with its dates and a Remove button.
  */
-const DURATIONS: { id: ProGrant['duration']; label: string }[] = [
-  { id: 'month', label: '1 month' },
-  { id: 'year', label: '1 year' },
-  { id: 'forever', label: 'Forever' },
-];
+const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+const monthsLabel = (n: number) => (n === 1 ? '1 month' : `${n} months`);
 
 export default function ProAdminScreen() {
   const [email, setEmail] = useState('');
-  const [duration, setDuration] = useState<ProGrant['duration'] | null>(null);
+  const [duration, setDuration] = useState<GrantLength | null>(null);
+  const [monthsOpen, setMonthsOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [grants, setGrants] = useState<ProGrant[] | null>(null);
@@ -83,18 +82,43 @@ export default function ProAdminScreen() {
         />
         <Text style={styles.label}>How long</Text>
         <View style={styles.durations}>
-          {DURATIONS.map((d) => (
-            <Pressable
-              key={d.id}
-              style={[styles.duration, duration === d.id && styles.durationOn]}
-              onPress={() => setDuration(d.id)}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: duration === d.id }}
-            >
-              <Text style={styles.durationText}>{d.label}</Text>
-            </Pressable>
-          ))}
+          <Pressable
+            style={[styles.duration, styles.monthsBtn, typeof duration === 'number' && styles.durationOn]}
+            onPress={() => setMonthsOpen((o) => !o)}
+            accessibilityRole="button"
+            accessibilityLabel={typeof duration === 'number' ? `${monthsLabel(duration)}, change` : 'Pick months'}
+            accessibilityState={{ expanded: monthsOpen }}
+            testID="pro-admin-months"
+          >
+            <Text style={styles.durationText}>{typeof duration === 'number' ? monthsLabel(duration) : 'Pick months'}</Text>
+            <Text style={styles.chevron}>{monthsOpen ? '▲' : '▼'}</Text>
+          </Pressable>
+          <Pressable
+            style={[styles.duration, styles.foreverBtn, duration === 'forever' && styles.durationOn]}
+            onPress={() => { setDuration('forever'); setMonthsOpen(false); }}
+            accessibilityRole="radio"
+            accessibilityState={{ selected: duration === 'forever' }}
+            testID="pro-admin-forever"
+          >
+            <Text style={styles.durationText}>Forever</Text>
+          </Pressable>
         </View>
+        {monthsOpen && (
+          <View style={styles.menu} testID="pro-admin-months-list">
+            {MONTHS.map((n) => (
+              <Pressable
+                key={n}
+                style={[styles.menuRow, n === 12 && styles.menuRowLast]}
+                onPress={() => { setDuration(n); setMonthsOpen(false); }}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: duration === n }}
+              >
+                <Text style={styles.menuText}>{monthsLabel(n)}</Text>
+                {duration === n && <Text style={styles.check}>✓</Text>}
+              </Pressable>
+            ))}
+          </View>
+        )}
         <Pressable
           style={[styles.primary, (busy || !email.trim() || !duration) && styles.disabled]}
           onPress={() => void give()}
@@ -131,7 +155,7 @@ export default function ProAdminScreen() {
 }
 
 function grantStatus(g: ProGrant): string {
-  const length = g.duration === 'forever' ? 'forever' : g.duration === 'year' ? '1 year' : '1 month';
+  const length = grantLengthLabel(g.duration);
   if (g.revoked_at) return `${length} · removed ${shortDate(g.revoked_at)}`;
   if (!g.applied_at) return `${length} · given ${shortDate(g.granted_at)} · waiting for first sign-in`;
   return `${length} · given ${shortDate(g.granted_at)}${g.ends_at ? ` · ends ${shortDate(g.ends_at)}` : ''}`;
@@ -147,9 +171,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 14, marginBottom: 12,
   },
   durations: { flexDirection: 'row', gap: 8, marginBottom: 12 },
-  duration: { flex: 1, backgroundColor: '#2c2c2e', borderRadius: 10, paddingVertical: 10, alignItems: 'center', borderWidth: 2, borderColor: 'transparent' },
+  duration: { flex: 1, backgroundColor: '#2c2c2e', borderRadius: 10, paddingVertical: 12, alignItems: 'center', borderWidth: 2, borderColor: 'transparent' },
   durationOn: { borderColor: '#FF453A' },
-  durationText: { color: '#fff', fontSize: 14, fontWeight: '700' },
+  durationText: { color: '#fff', fontSize: 15, fontWeight: '700' },
+  monthsBtn: { flex: 2, flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14 },
+  foreverBtn: { flex: 1 },
+  chevron: { color: 'rgba(255,255,255,0.7)', fontSize: 12 },
+  menu: { backgroundColor: '#2c2c2e', borderRadius: 12, marginTop: -4, marginBottom: 12, overflow: 'hidden' },
+  menuRow: {
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+    paddingHorizontal: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(255,255,255,0.15)',
+  },
+  menuRowLast: { borderBottomWidth: 0 },
+  menuText: { color: '#fff', fontSize: 16 },
+  check: { color: '#FF453A', fontSize: 16, fontWeight: '800' },
   primary: { backgroundColor: '#FF453A', borderRadius: 12, paddingVertical: 14, alignItems: 'center' },
   primaryText: { color: '#fff', fontSize: 16, fontWeight: '800' },
   disabled: { opacity: 0.4 },

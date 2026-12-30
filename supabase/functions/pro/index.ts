@@ -10,8 +10,10 @@
 //                     scans used and allowed this month, video and
 //                     watchlist limits, and when the early price ends.
 //   admin_list        Admin only. Free-Pro grants, newest first.
-//   admin_grant       Admin only. { email, duration: month | year |
-//                     forever } → saves the grant; if the account exists,
+//   admin_grant       Admin only. { email, duration: "1".."12" (months)
+//                     | month | year | forever } → saves the grant
+//                     ("month" = 1 and "year" = 12, still taken from
+//                     older app builds); if the account exists,
 //                     asks RevenueCat for a promotional "pro" entitlement,
 //                     marks the account Pro now and sends it a push ("You've
 //                     got Save My Movie Pro"). If not, the grant (and the
@@ -131,11 +133,21 @@ async function isCron(req: Request, sb: Sb): Promise<boolean> {
   return !error && data === true;
 }
 
+/**
+ * Months in a grant: "1".."12", or the older "month" (1) / "year" (12).
+ * 0 = not a valid length. "forever" is handled by the callers.
+ */
+function grantMonths(duration: string): number {
+  if (duration === "month") return 1;
+  if (duration === "year") return 12;
+  return /^(?:[1-9]|1[0-2])$/.test(duration) ? Number(duration) : 0;
+}
+
 /** End of a grant. A month from Jan 31 ends Feb 28 (29), not Mar 3. */
 function endsAtFor(duration: string, from = Date.now()): Date | null {
   if (duration === "forever") return null;
   const d = new Date(from);
-  const months = duration === "year" ? 12 : 1;
+  const months = grantMonths(duration) || 1;
   const day = d.getUTCDate();
   d.setUTCDate(1);
   d.setUTCMonth(d.getUTCMonth() + months);
@@ -255,7 +267,7 @@ async function actionAdminList(sb: Sb) {
 
 async function actionAdminGrant(sb: Sb, env: Env, body: Record<string, unknown>) {
   const duration = String(body.duration ?? "");
-  if (!["month", "year", "forever"].includes(duration)) return { ok: false, error: "bad_duration" };
+  if (duration !== "forever" && grantMonths(duration) === 0) return { ok: false, error: "bad_duration" };
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, error: "bad_email" };
   const { data: found } = await sb.rpc("pro_admin_user_by_email", { p_email: email });
