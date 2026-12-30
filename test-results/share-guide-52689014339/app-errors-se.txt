@@ -1,0 +1,200 @@
+2026-12-30 06:06:34.422139+0000 0xedc8     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <B58089B7-3591-4730-8594-D3DB0185CBE6>.<44> summary for task success {transaction_duration_ms=134, response_status=200, connection=1, reused=1, reused_after_ms=2073, request_start_ms=1, request_duration_ms=0, response_start_ms=130, response_duration_ms=3, request_bytes=2833, request_throughput_kbps=45592, response_bytes=343, response_throughput_kbps=720, cache_hit=false}
+2026-12-30 06:06:34.422443+0000 0xedc8     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <B58089B7-3591-4730-8594-D3DB0185CBE6>.<44> finished successfully
+2026-12-30 06:06:34.425702+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> resuming, timeouts(0.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-30 06:06:34.426723+0000 0xedc8     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1] event: client:connection_reused @5.160s
+2026-12-30 06:06:34.428409+0000 0xedc8     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-30 06:06:34.428871+0000 0xedc8     Error       0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 06:06:34.429307+0000 0xedc8     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> now using Connection 1
+2026-12-30 06:06:34.430023+0000 0xedc8     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> sent request, body S 966
+2026-12-30 06:06:34.764701+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> received response, status 200 content K
+2026-12-30 06:06:34.764907+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> done using Connection 1
+2026-12-30 06:06:34.765032+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1] event: client:connection_idle @5.498s
+2026-12-30 06:06:34.765292+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-30 06:06:34.765379+0000 0xe94d     Error       0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 06:06:34.766039+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> response ended
+2026-12-30 06:06:34.766388+0000 0xea7d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> summary for task success {transaction_duration_ms=339, response_status=200, connection=1, reused=1, reused_after_ms=8, request_start_ms=3, request_duration_ms=11, response_start_ms=338, response_duration_ms=1, request_bytes=1706, request_throughput_kbps=1168, response_bytes=322, response_throughput_kbps=1574, cache_hit=false}
+2026-12-30 06:06:34.766691+0000 0xea7d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <EE805B60-A5C3-4E2D-ABCA-12B8D621F3F7>.<45> finished successfully
+2026-12-30 06:06:37.106585+0000 0xe94d     Default     0x0                  19598  2    SaveMyMovie: (UserNotifications) [com.apple.UserNotifications:Connections] [com.harpreetmails.moviedeck] Requested authorization [ didGrant: 1 hasError: 0 hasCompletionHandler: 1 ]
+2026-12-30 06:06:37.106801+0000 0xe94d     Default     0x0                  19598  2    SaveMyMovie: (UserNotifications) [com.apple.UserNotifications:Connections] [com.harpreetmails.moviedeck] Getting notification settings (async)
+2026-12-30 06:06:37.268062+0000 0xee0a     Default     0x0                  19598  2    SaveMyMovie: (UserNotifications) [com.apple.UserNotifications:Connections] [com.harpreetmails.moviedeck] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-30 06:06:37.299895+0000 0xee0a     Default     0x0                  19598  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x12376a570] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.remotenotificationservice
+2026-12-30 06:06:37.305193+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.harpreetmails.moviedeck-default  persistentID: 1629FE83-AEEC-46E1-8CE8-B58DE5688188
+2026-12-30 06:06:37.305547+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:UIAlertControllerStackManager] canShowAlerts Updated: <FBSSceneSettingsDiff: 0x600001af3800; UIApplicationSceneSettings> {
+    subclassSettings = <BSSettingsDiff: 0x600000e466a0> {
+        canShowAlerts = YES;
+    };
+}
+2026-12-30 06:06:37.305673+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:UIAlertControllerStackManager] _showHiddenStackedAlertControllers : Showing top alert : (nil)
+2026-12-30 06:06:37.305710+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:UIAlertControllerStackManager] _willShowAlertController: (nil)
+2026-12-30 06:06:37.305869+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:Application] Deactivation reason removed: 13; deactivation reasons: 12288 -> 4096; animating application lifecycle event: 0
+2026-12-30 06:06:37.312415+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x107d15d70> (1629FE83-AEEC-46E1-8CE8-B58DE5688188)
+2026-12-30 06:06:37.313107+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.harpreetmails.moviedeck-default  persistentID: 1629FE83-AEEC-46E1-8CE8-B58DE5688188
+2026-12-30 06:06:37.313934+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4096 -> 0; animating application lifecycle event: 0
+2026-12-30 06:06:37.314229+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-30 06:06:37.338471+0000 0xee0a     Default     0x44bca              19598  0    SaveMyMovie: (BackBoardServices) [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002604900; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.harpreetmails.moviedeck-default; status: ancestor> was:none
+2026-12-30 06:06:37.439176+0000 0xe83c     Default     0x44bca              19598  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x107d15d70; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.harpreetmails.moviedeck-default
+2026-12-30 06:06:37.439527+0000 0xe83c     Default     0x44bca              19598  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:EventDeferring] [0x600002905650] Scene target of event deferring environments did update: scene: 0x107d15d70; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 06:06:37.439647+0000 0xe83c     Default     0x44bca              19598  1    SaveMyMovie: (UIKitCore) [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x107d15d70; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.harpreetmails.moviedeck-default
+2026-12-30 06:06:37.981066+0000 0xe83c     Default     0x44bca              19598  0    SaveMyMovie: (UIKitCore) [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.harpreetmails.moviedeck-default  persistentID: 1629FE83-AEEC-46E1-8CE8-B58DE5688188
+2026-12-30 06:06:39.023487+0000 0xea7d     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 06:06:39.023851+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 06:06:39.023917+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 06:06:39.023983+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 19598 for query
+2026-12-30 06:06:39.024052+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 06:06:39.024180+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 06:06:39.024294+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 06:06:39.024335+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 06:06:39.025699+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 06:06:39.025976+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 06:06:39.029220+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e26c10> {pid=19598} {uid=[ID:3 hash:0x108629ae0]}
+2026-12-30 06:06:39.029739+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 06:06:39.030230+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 06:06:39.030741+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 06:06:39.477073+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e40330> {pid=19598} {uid=[ID:1 hash:0x0]}
+2026-12-30 06:06:39.477224+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 06:06:39.477272+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.45s
+2026-12-30 06:06:39.477507+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 06:06:39.483236+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 19598
+)} (error: (null))
+2026-12-30 06:06:39.483765+0000 0xe94b     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e6aa00> (error: (null))
+2026-12-30 06:06:39.817147+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 06:06:39.817345+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 06:06:39.817396+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 06:06:39.817469+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 19598 for query
+2026-12-30 06:06:39.817554+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 06:06:39.817661+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 06:06:39.817725+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 06:06:39.818072+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 06:06:39.818984+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 06:06:39.819018+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 06:06:39.821277+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e1a250> {pid=19598} {uid=[ID:3 hash:0x108629ae0]}
+2026-12-30 06:06:39.821449+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 06:06:39.821690+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 06:06:39.821796+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 06:06:40.221615+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e1a490> {pid=19598} {uid=[ID:1 hash:0x0]}
+2026-12-30 06:06:40.222147+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 06:06:40.222228+0000 0xe83c     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.40s
+2026-12-30 06:06:40.222460+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 06:06:40.231410+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 19598
+)} (error: (null))
+2026-12-30 06:06:40.232060+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e60600> (error: (null))
+2026-12-30 06:07:01.659684+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 4: cleaning up
+2026-12-30 06:07:01.659825+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C4 504ABD77-7424-4B07-BEA3-3BF744E43EC0 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather.json, tls, definite, attribution: developer] cancel
+2026-12-30 06:07:01.660011+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C4 504ABD77-7424-4B07-BEA3-3BF744E43EC0 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather.json, tls, definite, attribution: developer] cancelled
+	[C4.1.1 88AB0A52-4467-40F0-B392-DDE26E688764 192.168.64.10:54398<->IPv4#231ccaec:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 31.587s, DNS @0.011s took 0.259s, TCP @0.277s took 0.020s, TLS 1.2 took 0.032s
+	bytes in/out: 4264/2458, packets in/out: 5/6, rtt: 0.008s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-30 06:07:01.660651+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C4] reporting state cancelled
+2026-12-30 06:07:01.661336+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 7: cleaning up
+2026-12-30 06:07:01.662056+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C7 82FDE3EB-C74F-46FF-8AFE-B6CB45F3A63D Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0111161.json, tls, definite, attribution: developer] cancel
+2026-12-30 06:07:01.662969+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C7 82FDE3EB-C74F-46FF-8AFE-B6CB45F3A63D Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0111161.json, tls, definite, attribution: developer] cancelled
+	[C7.1.1 88AB0A52-4467-40F0-B392-DDE26E688764 192.168.64.10:54401<->IPv4#231ccaec:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 31.490s, DNS @0.012s took 0.161s, TCP @0.190s took 0.030s, TLS 1.2 took 0.209s
+	bytes in/out: 4246/1888, packets in/out: 3/4, rtt: 0.003s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-30 06:07:01.668188+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C7] reporting state cancelled
+2026-12-30 06:07:01.669302+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 8: cleaning up
+2026-12-30 06:07:01.670201+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C8 F12CF8E7-C57E-4EDC-BDE5-F2DE29976713 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0068646.json, tls, definite, attribution: developer] cancel
+2026-12-30 06:07:01.670940+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C8 F12CF8E7-C57E-4EDC-BDE5-F2DE29976713 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0068646.json, tls, definite, attribution: developer] cancelled
+	[C8.1.1 88AB0A52-4467-40F0-B392-DDE26E688764 192.168.64.10:54402<->IPv4#231ccaec:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 31.480s, DNS @0.027s took 0.130s, TCP @0.177s took 0.030s, TLS 1.2 took 0.272s
+	bytes in/out: 4222/3276, packets in/out: 4/5, rtt: 0.006s, retransmitted bytes: 1388, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-30 06:07:01.674645+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C8] reporting state cancelled
+2026-12-30 06:07:01.674828+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 5: cleaning up
+2026-12-30 06:07:01.674999+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C5 9182792E-A0D6-413A-8E43-2C34C1776F70 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Dark Knight.json, tls, definite, attribution: developer] cancel
+2026-12-30 06:07:01.675246+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C5 9182792E-A0D6-413A-8E43-2C34C1776F70 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Dark Knight.json, tls, definite, attribution: developer] cancelled
+	[C5.1.1 88AB0A52-4467-40F0-B392-DDE26E688764 192.168.64.10:54399<->IPv4#231ccaec:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 31.539s, DNS @0.010s took 0.199s, TCP @0.220s took 0.022s, TLS 1.2 took 0.315s
+	bytes in/out: 4403/1912, packets in/out: 3/4, rtt: 0.003s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-30 06:07:01.675935+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C5] reporting state cancelled
+2026-12-30 06:07:01.676069+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 6: cleaning up
+2026-12-30 06:07:01.676183+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C6 43829693-69CB-4FB1-ABA4-2F839FD60159 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather Part II.json, tls, definite, attribution: developer] cancel
+2026-12-30 06:07:01.676343+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C6 43829693-69CB-4FB1-ABA4-2F839FD60159 Hostname#dbe1f6ff:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather Part II.json, tls, definite, attribution: developer] cancelled
+	[C6.1.1 88AB0A52-4467-40F0-B392-DDE26E688764 192.168.64.10:54400<->IPv4#231ccaec:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 31.522s, DNS @0.013s took 0.179s, TCP @0.205s took 0.028s, TLS 1.2 took 0.319s
+	bytes in/out: 4456/1920, packets in/out: 3/4, rtt: 0.004s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-30 06:07:01.676860+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C6] reporting state cancelled
+2026-12-30 06:07:01.676993+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 4: done
+2026-12-30 06:07:01.677436+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 7: done
+2026-12-30 06:07:01.677783+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 8: done
+2026-12-30 06:07:01.678101+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 5: done
+2026-12-30 06:07:01.678497+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 6: done
+2026-12-30 06:07:02.774699+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 3: cleaning up
+2026-12-30 06:07:02.774808+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C3 93CF6734-5A15-42AE-A337-6DEC913C2470 Hostname#dbe1f6ff:443 quic-connection, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Shawshank Redemption.json, definite, attribution: developer] cancel
+2026-12-30 06:07:02.774985+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C3 93CF6734-5A15-42AE-A337-6DEC913C2470 Hostname#dbe1f6ff:443 quic-connection, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Shawshank Redemption.json, definite, attribution: developer] cancelled
+	[C3.1.1.1 88AB0A52-4467-40F0-B392-DDE26E688764 192.168.64.10:54397<->IPv4#231ccaec:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 32.963s, DNS @0.014s took 0.038s, TCP @0.170s took 0.017s, TLS 1.2 took 0.060s
+	bytes in/out: 11739/3909, packets in/out: 13/11, rtt: 0.010s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-30 06:07:02.778442+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C3] reporting state cancelled
+2026-12-30 06:07:02.778930+0000 0xe94d     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 3: done
+2026-12-30 06:08:31.734700+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_handle_socket_event [C9.1.1.1:3] Socket received READ_CLOSE event
+2026-12-30 06:08:31.734813+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: read-side closed
+2026-12-30 06:08:31.734874+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: read-side closed
+2026-12-30 06:08:31.734908+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: read-side closed
+2026-12-30 06:08:31.735152+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: cleaning up
+2026-12-30 06:08:31.735463+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9 A0A5E2C7-0B8A-4EED-AAAE-D169F1FB26F2 Hostname#521a9cfa:443 quic-connection, url: https://image.tmdb.org/t/p/w780/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg, definite, attribution: developer] cancel
+2026-12-30 06:08:31.735736+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9 A0A5E2C7-0B8A-4EED-AAAE-D169F1FB26F2 Hostname#521a9cfa:443 quic-connection, url: https://image.tmdb.org/t/p/w780/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg, definite, attribution: developer] cancelled
+	[C9.1.1.1 776EB98A-6B87-4358-8535-26C53039C2AB 192.168.64.10:54407<->IPv4#9ae9410b:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 120.162s, DNS @0.022s took 0.025s, TCP @0.049s took 0.010s, TLS 1.3 took 0.038s
+	bytes in/out: 454527/2009, packets in/out: 53/6, rtt: 0.008s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-30 06:08:31.738452+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C9] reporting state cancelled
+2026-12-30 06:08:31.738591+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: done
+2026-12-30 06:08:56.017898+0000 0xedc9     Default     0x0                  19598  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x107e0da20] invalidated because the client process (pid 12600) either cancelled the connection or exited
+2026-12-30 06:08:56.018247+0000 0xedc9     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Connection from client with pid 12600 was invalidated.
+2026-12-30 06:08:56.049899+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Handling posted change notification (com.apple.dt.automationmode.state-changed)
+2026-12-30 06:08:56.051966+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-30 06:08:56.053393+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x12bb46910] activating connection: mach=true listener=false peer=false name=com.apple.dt.automationmode.reader
+2026-12-30 06:08:56.065206+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x12bb46910] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-30 06:08:56.065285+0000 0xedc6     Default     0x0                  19598  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Comparing previous enabled state (1) to current enabled state (0)
+2026-12-30 06:08:56.066935+0000 0xedc9     Default     0x0                  19598  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Automation Mode has been disabled, existing connections will be invalidated.
+2026-12-30 06:09:15.659012+0000 0xedc6     Default     0x0                  19598  5    SaveMyMovie: (CoreServices) [com.apple.launchservices:db] NotifyToken::RegisterDispatch(com.apple.LaunchServices.database) fired for session key LSSessionKey(system: 0 uid: 501)
