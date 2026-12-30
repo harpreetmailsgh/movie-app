@@ -17,6 +17,8 @@ main)
   t policy guide/6-policy-first.yaml
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst old.app; t old-version guide/4-old-version.yaml
   inst main.app; t after-update guide/5-after-update.yaml
+  xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; link q6FOuBJ1wKI; t first-open-by-share guide/9-first-open-by-share.yaml
+  t guide-open guide/10-guide-open.yaml; link q6FOuBJ1wKI; t share-closes-guide guide/11-share-closes-guide.yaml
   inst android.app; t android-steps guide/3-look.yaml ;;
 pro)
   phone; inst pro.app; t iphone-pro-screens pro/screens.yaml; t iphone-save-dialog pro/save-dialog.yaml; t iphone-give-pro pro/pro-admin-months.yaml ;;

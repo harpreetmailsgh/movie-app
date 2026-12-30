@@ -1,0 +1,13 @@
+# A video shared in while the guide is open: the guide gets out of the way.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "AI found 5 movies"
+    timeout: 90000
+- assertNotVisible: "Try it now"
+- takeScreenshot: 12-share-closed-guide
