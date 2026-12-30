@@ -19,13 +19,9 @@ phone() { UDID=$(pick "iPhone 17"); [ -z "$UDID" ] && UDID=$(pick "iPhone 16"); 
 case "$1" in
 main)
   phone; inst main.app; warm
-  t guide-open guide/10-guide-open.yaml; link "q6FOuBJ1wKI%3Fsi%3Dtest"; t share-closes-guide guide/11-share-closes-guide.yaml
-  link enuG-w5gIKY; t other-video guide/8-other-video.yaml
-  t policy guide/6-policy-first.yaml
-  xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst old.app; t old-version guide/4-old-version.yaml
-  inst main.app; t after-update guide/5-after-update.yaml
   xcrun simctl uninstall "$UDID" com.harpreetmails.moviedeck; inst main.app; link q6FOuBJ1wKI; t first-open-by-share guide/9-first-open-by-share.yaml
-  inst android.app; t android-steps guide/3-look.yaml ;;
+  link enuG-w5gIKY; t second-share-in-a-row guide/8-other-video.yaml
+  ;;
 pro)
   phone; inst pro.app; warm; t iphone-pro-screens pro/screens.yaml ;;
 se|ipad)
