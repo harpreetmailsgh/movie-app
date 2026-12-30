@@ -1,0 +1,18 @@
+Running on iPhone 16 Plus - iOS 26.2 - 5778AB22-157B-4E90-9DA5-9EEB111425FB
+ > Flow 8-other-video
+Run flow when "Open" is visible...
+Run flow when "Open" is visible... SKIPPED
+Assert that ".*Caddo Lake.*" is visible... FAILED
+
+Assertion is false: ".*Caddo Lake.*" is visible
+
+Assertion '".*Caddo Lake.*" is visible' failed. Check the UI hierarchy in debug artifacts to verify the element state and properties.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state
+- This could be a real regression that needs to be addressed
+
+==== Debug output (logs & screenshots) ====
+
+/Users/runner/work/movie-app/movie-app/ios-results/other-video/debug/.maestro/tests/2026-12-30_052114

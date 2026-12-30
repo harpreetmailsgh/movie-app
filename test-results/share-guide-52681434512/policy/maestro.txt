@@ -1,0 +1,9 @@
+Running on iPhone 16 Plus - iOS 26.2 - 5778AB22-157B-4E90-9DA5-9EEB111425FB
+ > Flow 6-policy-first
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Scrolling DOWN until ".*full.*policy.*" is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering disabled... COMPLETED
+Tap on ".*full.*policy.*"... COMPLETED
+Wait for animation to end within 6000 ms... COMPLETED
+Assert that "Try it now" is not visible... COMPLETED
+Take screenshot policy-open... COMPLETED
