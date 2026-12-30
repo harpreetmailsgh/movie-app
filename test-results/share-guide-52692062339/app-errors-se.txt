@@ -1,0 +1,200 @@
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 06:33:58.542830+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 06:33:58.557718+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000ed0720> {pid=42102} {uid=[ID:1 hash:0x0]}
+2026-12-30 06:33:58.557785+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 06:33:58.557801+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.02s
+2026-12-30 06:33:58.557867+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 06:33:58.557932+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 06:33:58.558206+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 42102
+)} (error: (null))
+2026-12-30 06:33:58.558257+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e94360> (error: (null))
+2026-12-30 06:33:58.678367+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 06:33:58.678406+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 06:33:58.678416+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 06:33:58.678428+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 42102 for query
+2026-12-30 06:33:58.678443+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 06:33:58.678468+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 06:33:58.678482+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 06:33:58.678498+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 06:33:58.678517+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 06:33:58.678524+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 06:33:58.678887+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e96340> {pid=42102} {uid=[ID:3 hash:0x10550e980]}
+2026-12-30 06:33:58.678932+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 06:33:58.678970+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 06:33:58.678985+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 06:33:58.693096+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000ed38d0> {pid=42102} {uid=[ID:1 hash:0x0]}
+2026-12-30 06:33:58.693137+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 06:33:58.693148+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.01s
+2026-12-30 06:33:58.693212+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 06:33:58.693281+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 06:33:58.693559+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 42102
+)} (error: (null))
+2026-12-30 06:33:58.693621+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e940c0> (error: (null))
+2026-12-30 06:33:58.824552+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 06:33:58.824591+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 06:33:58.824606+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 06:33:58.824620+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 42102 for query
+2026-12-30 06:33:58.824635+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 06:33:58.824661+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 06:33:58.824674+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 06:33:58.824688+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 06:33:58.824705+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 06:33:58.824712+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 06:33:58.825082+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e9ae20> {pid=42102} {uid=[ID:3 hash:0x10550e980]}
+2026-12-30 06:33:58.825134+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 06:33:58.825173+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 06:33:58.825188+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 06:33:58.839386+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e98270> {pid=42102} {uid=[ID:1 hash:0x0]}
+2026-12-30 06:33:58.839433+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 06:33:58.839444+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.01s
+2026-12-30 06:33:58.839529+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 06:33:58.839598+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 06:33:58.839877+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 42102
+)} (error: (null))
+2026-12-30 06:33:58.839927+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e94180> (error: (null))
+2026-12-30 06:33:58.959707+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-12-30 06:33:58.959745+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Evaluating query:
+2026-12-30 06:33:58.959755+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-12-30 06:33:58.959773+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 42102 for query
+2026-12-30 06:33:58.959790+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-12-30 06:33:58.959815+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-12-30 06:33:58.959829+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-12-30 06:33:58.959843+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-12-30 06:33:58.959861+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-12-30 06:33:58.959869+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-12-30 06:33:58.960234+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x600000e8d680> {pid=42102} {uid=[ID:3 hash:0x10550e980]}
+2026-12-30 06:33:58.960280+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-12-30 06:33:58.960318+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-12-30 06:33:58.960332+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-12-30 06:33:58.974304+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x600000e8f900> {pid=42102} {uid=[ID:1 hash:0x0]}
+2026-12-30 06:33:58.974344+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Got app orientation 0
+2026-12-30 06:33:58.974354+0000 0x1d713    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.01s
+2026-12-30 06:33:58.974408+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Found main window: Window
+2026-12-30 06:33:58.974471+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-30 06:33:58.974748+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 42102
+)} (error: (null))
+2026-12-30 06:33:58.974796+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x600000e85740> (error: (null))
+2026-12-30 06:34:02.453323+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x1055100c0] invalidated because the client process (pid 41581) either cancelled the connection or exited
+2026-12-30 06:34:02.453673+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Connection from client with pid 41581 was invalidated.
+2026-12-30 06:34:02.477097+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Handling posted change notification (com.apple.dt.automationmode.state-changed)
+2026-12-30 06:34:02.486970+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] XAM shared observer connecting to com.apple.dt.automationmode.reader
+2026-12-30 06:34:02.488112+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x105587900] activating connection: mach=true listener=false peer=false name=com.apple.dt.automationmode.reader
+2026-12-30 06:34:02.493628+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x105587900] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-30 06:34:02.493653+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (AutomationMode) [com.apple.dt.automationmode:Default] Comparing previous enabled state (1) to current enabled state (0)
+2026-12-30 06:34:02.496038+0000 0x1f1b3    Default     0x0                  42102  0    SaveMyMovie: (XCTAutomationSupport) [com.apple.dt.xctest:Default] Automation Mode has been disabled, existing connections will be invalidated.
+2026-12-30 06:34:03.382745+0000 0x1dc28    Default     0x0                  42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] Annotations changed, re-performing query for continuous discovery, report block = <0x600000e684e0>.
+2026-12-30 06:34:03.382979+0000 0x1dc28    Default     0x650df              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d 11BA5CC3-A5A6-49F4-8C68-12A9D75270CE] <PKHost:0x600001af5f40> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-30 06:34:03.383128+0000 0x1dc28    Default     0x0                  42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] Annotations changed, re-performing query for continuous discovery, report block = <0x600000e69ad0>.
+2026-12-30 06:34:03.383187+0000 0x1dc28    Default     0x657a3              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d C06DDE3B-9F52-4B2B-85B9-99A118ECC8A8] <PKHost:0x600001af5f40> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-30 06:34:03.383315+0000 0x1dc28    Default     0x0                  42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] Annotations changed, re-performing query for continuous discovery, report block = <0x600000e51e60>.
+2026-12-30 06:34:03.385389+0000 0x1dc28    Default     0x657a1              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d 1E32F9CD-6104-4A9D-AEE4-FE8BAEA11ED8] <PKHost:0x600001af5f40> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-30 06:34:03.469314+0000 0x1dc28    Default     0x650df              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d 11BA5CC3-A5A6-49F4-8C68-12A9D75270CE] <PKHost:0x600001af5f40> Completed discovery. Final # of matches: 0
+2026-12-30 06:34:03.469420+0000 0x1dc28    Default     0x650df              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000267be40> delivering update to host (0 plugins)
+2026-12-30 06:34:03.469468+0000 0x1dc28    Activity    0x657ad              42102  0    SaveMyMovie: (ExtensionFoundation) discovering extensions
+2026-12-30 06:34:03.469542+0000 0x1dc28    Default     0x657ad              42102  0    SaveMyMovie: (ExtensionFoundation) [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-30 06:34:03.481210+0000 0x1d76e    Default     0x657a3              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d C06DDE3B-9F52-4B2B-85B9-99A118ECC8A8] <PKHost:0x600001af5f40> Completed discovery. Final # of matches: 4
+2026-12-30 06:34:03.481390+0000 0x1d76e    Default     0x657a3              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026704e0> delivering update to host (4 plugins)
+2026-12-30 06:34:03.481419+0000 0x1d76e    Activity    0x657ae              42102  0    SaveMyMovie: (ExtensionFoundation) discovering extensions
+2026-12-30 06:34:03.483242+0000 0x1d76e    Default     0x657ae              42102  0    SaveMyMovie: (ExtensionFoundation) [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x6000039d1c70> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x6000039d2d80> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x6000039e1930> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x6000039e1040> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP}
+)}
+2026-12-30 06:34:03.485658+0000 0x1dc28    Default     0x657a1              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d 1E32F9CD-6104-4A9D-AEE4-FE8BAEA11ED8] <PKHost:0x600001af5f40> Completed discovery. Final # of matches: 0
+2026-12-30 06:34:03.485776+0000 0x1dc28    Default     0x657a1              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026b1740> delivering update to host (0 plugins)
+2026-12-30 06:34:03.486020+0000 0x1dc28    Activity    0x657af              42102  0    SaveMyMovie: (ExtensionFoundation) discovering extensions
+2026-12-30 06:34:03.486125+0000 0x1dc28    Default     0x657af              42102  0    SaveMyMovie: (ExtensionFoundation) [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-30 06:34:03.552119+0000 0x1dc28    Default     0x0                  42102  5    SaveMyMovie: (CoreServices) [com.apple.launchservices:db] NotifyToken::RegisterDispatch(com.apple.LaunchServices.database) fired for session key LSSessionKey(system: 0 uid: 501)
+2026-12-30 06:34:03.604148+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] Annotations changed, re-performing query for continuous discovery, report block = <0x600000e684e0>.
+2026-12-30 06:34:03.604465+0000 0x1d76e    Default     0x650df              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d 61BABCA6-48E2-4AB5-B644-D87BEC7D2E00] <PKHost:0x600001af5f40> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-30 06:34:03.604575+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] Annotations changed, re-performing query for continuous discovery, report block = <0x600000e69ad0>.
+2026-12-30 06:34:03.605033+0000 0x1d76e    Default     0x657a3              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d FC039D07-A4C1-493B-A0DE-F8EDA9CFDEC5] <PKHost:0x600001af5f40> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-30 06:34:03.605116+0000 0x1d76e    Default     0x0                  42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] Annotations changed, re-performing query for continuous discovery, report block = <0x600000e51e60>.
+2026-12-30 06:34:03.659069+0000 0x1d76e    Default     0x657a1              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d A70C67D4-04AA-4F80-BF4B-45E2512EC732] <PKHost:0x600001af5f40> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-30 06:34:03.720263+0000 0x1d76e    Default     0x650df              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d 61BABCA6-48E2-4AB5-B644-D87BEC7D2E00] <PKHost:0x600001af5f40> Completed discovery. Final # of matches: 0
+2026-12-30 06:34:03.720367+0000 0x1d76e    Default     0x650df              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x60000267be40> delivering update to host (0 plugins)
+2026-12-30 06:34:03.720394+0000 0x1d76e    Activity    0x684a0              42102  0    SaveMyMovie: (ExtensionFoundation) discovering extensions
+2026-12-30 06:34:03.720510+0000 0x1d76e    Default     0x684a0              42102  0    SaveMyMovie: (ExtensionFoundation) [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-30 06:34:03.722113+0000 0x1dc28    Default     0x657a3              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d FC039D07-A4C1-493B-A0DE-F8EDA9CFDEC5] <PKHost:0x600001af5f40> Completed discovery. Final # of matches: 4
+2026-12-30 06:34:03.722230+0000 0x1dc28    Default     0x657a3              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026704e0> delivering update to host (4 plugins)
+2026-12-30 06:34:03.722253+0000 0x1dc28    Activity    0x684a1              42102  0    SaveMyMovie: (ExtensionFoundation) discovering extensions
+2026-12-30 06:34:03.723732+0000 0x1dc28    Default     0x684a1              42102  0    SaveMyMovie: (ExtensionFoundation) [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x6000039e1790> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer},
+    <EXConcreteExtension: 0x6000039e2630> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x6000039cb190> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x6000039cb400> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP}
+)}
+2026-12-30 06:34:03.723895+0000 0x1dc28    Default     0x657a1              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] [d A70C67D4-04AA-4F80-BF4B-45E2512EC732] <PKHost:0x600001af5f40> Completed discovery. Final # of matches: 0
+2026-12-30 06:34:03.723931+0000 0x1dc28    Default     0x657a1              42102  0    SaveMyMovie: (PlugInKit) [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026b1740> delivering update to host (0 plugins)
+2026-12-30 06:34:03.723950+0000 0x1dc28    Activity    0x684a2              42102  0    SaveMyMovie: (ExtensionFoundation) discovering extensions
+2026-12-30 06:34:03.723991+0000 0x1dc28    Default     0x684a2              42102  0    SaveMyMovie: (ExtensionFoundation) [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
