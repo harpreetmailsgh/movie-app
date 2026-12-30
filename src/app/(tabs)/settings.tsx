@@ -231,7 +231,7 @@ function PlanSection() {
         <Text style={styles.feedbackText}>{restoring ? 'Restoring…' : 'Restore purchases'}</Text>
       </Pressable>
       {!!restoreMsg && <Text style={[styles.dim, styles.planPrice]}>{restoreMsg}</Text>}
-      {isBuzzAdmin(session) && (
+      {(isBuzzAdmin(session) || process.env.EXPO_PUBLIC_TEST_ACCOUNT === '1') && (
         <Pressable style={styles.feedbackRow} onPress={() => router.push('/pro-admin')} testID="settings-give-pro">
           <Text style={styles.feedbackText}>Give Pro free</Text>
         </Pressable>

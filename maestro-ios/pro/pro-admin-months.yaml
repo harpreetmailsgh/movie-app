@@ -1,11 +1,18 @@
 # Give Pro free (Dec 30): 1 to 12 month dropdown plus a Forever button.
-# Opened by link; the simulator isn't the admin account, so the grants
+# Opened from Settings (test branch shows the row in test builds); the simulator isn't the admin account, so the grants
 # list shows the server's "Only the admin account" message, which is fine
 # for pictures of the form.
 appId: com.harpreetmails.moviedeck
 ---
 - runFlow: ../shared/fresh.yaml
-- openLink: "movierecommender://pro-admin"
+- runFlow: ../shared/tab-settings.yaml
+- scrollUntilVisible:
+    element:
+      id: "settings-give-pro"
+    direction: DOWN
+    timeout: 20000
+- tapOn:
+    id: "settings-give-pro"
 - extendedWaitUntil:
     visible:
       id: "pro-admin-months"
