@@ -488,7 +488,7 @@ function GuideBody({ onClose, onTry, firstOpen }: GuideProps) {
   // The phone takes the height the fixed parts leave over.
   const small = height < 740;
   const fixed = insets.top + insets.bottom + (small ? 330 : 376);
-  const k = Math.max(0.55, Math.min(1.7, (height - fixed) / (PH + 14), (width - 60) / PW));
+  const k = Math.max(0.55, Math.min(2.2, (height - fixed) / (PH + 14), (width - 60) / PW));
 
   const tryIt = () => {
     onClose();
