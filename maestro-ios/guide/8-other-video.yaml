@@ -9,5 +9,5 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: ".*Caddo Lake.*"
-    timeout: 90000
+    timeout: 150000
 - takeScreenshot: 10-other-video

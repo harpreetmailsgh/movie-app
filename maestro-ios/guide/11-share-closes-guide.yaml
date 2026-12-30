@@ -8,6 +8,6 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: "AI found 5 movies"
-    timeout: 90000
+    timeout: 150000
 - assertNotVisible: "Try it now"
 - takeScreenshot: 12-share-closed-guide

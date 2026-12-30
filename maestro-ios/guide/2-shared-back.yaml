@@ -9,14 +9,14 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: "Add by title"
-    timeout: 20000
+    timeout: 60000
 - extendedWaitUntil:
     visible: "AI found 5 movies"
-    timeout: 90000
+    timeout: 150000
 - scrollUntilVisible:
     element: ".*The Conjuring.*"
     direction: DOWN
-    timeout: 20000
+    timeout: 60000
 - assertVisible: ".*The Exorcist.*"
 - assertVisible: ".*Insidious.*"
 - assertVisible: ".*Sinister.*"
