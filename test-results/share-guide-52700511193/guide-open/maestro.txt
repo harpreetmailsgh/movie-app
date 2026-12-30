@@ -1,0 +1,6 @@
+Running on iPhone 17 - iOS 26.2 - FC67E6B0-AA11-4A98-B330-1A05649FBB2D
+ > Flow 10-guide-open
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that "Can’t find Save My Movie?" is visible... COMPLETED
