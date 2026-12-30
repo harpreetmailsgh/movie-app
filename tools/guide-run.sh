@@ -29,8 +29,7 @@ main)
   t guide-open guide/10-guide-open.yaml; link q6FOuBJ1wKI; t share-closes-guide guide/11-share-closes-guide.yaml
   inst android.app; t android-steps guide/3-look.yaml ;;
 pro)
-  phone; inst pro.app; warm; t iphone-pro-screens pro/screens.yaml; t iphone-give-pro pro/pro-admin-months.yaml
-  xcrun simctl shutdown "$UDID"; UDID=$(pick "iPhone SE"); boot; inst pro.app; warm; t se-give-pro-again pro/pro-admin-months.yaml ;;
+  phone; inst pro.app; warm; t iphone-pro-screens pro/screens.yaml ;;
 se|ipad)
   [ "$1" = se ] && D="iPhone SE" || D="iPad Pro 13"
   UDID=$(pick "$D")
