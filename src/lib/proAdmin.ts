@@ -8,7 +8,8 @@ export type ProGrant = {
   id: string;
   email: string;
   user_id: string | null;
-  duration: 'month' | 'year' | 'forever';
+  /** "1".."12" (months) or "forever"; older grants say "month" (1) or "year" (12). */
+  duration: string;
   granted_at: string;
   applied_at: string | null;
   ends_at: string | null;
@@ -36,6 +37,23 @@ async function call<T>(body: Record<string, unknown>): Promise<{ ok: true; data:
 }
 
 export const listGrants = () => call<{ grants: ProGrant[] }>({ action: 'admin_list' });
-export const grantPro = (email: string, duration: ProGrant['duration']) =>
-  call<{ applied: boolean; revenueCat?: boolean; endsAt?: string | null; notified?: boolean }>({ action: 'admin_grant', email, duration });
+/** What the server is sent for a length: 1 and 12 months keep their older names, so builds before the dropdown still read them. */
+export function durationFor(length: GrantLength): string {
+  if (length === 'forever') return 'forever';
+  return length === 1 ? 'month' : length === 12 ? 'year' : String(length);
+}
+
+/** "3 months", "1 year", "forever" for a saved grant. */
+export function grantLengthLabel(duration: string): string {
+  if (duration === 'forever') return 'forever';
+  if (duration === 'year') return '1 year';
+  const n = duration === 'month' ? 1 : Number(duration);
+  return n === 1 ? '1 month' : `${n} months`;
+}
+
+/** Months from 1 to 12, or forever. */
+export type GrantLength = number | 'forever';
+
+export const grantPro = (email: string, length: GrantLength) =>
+  call<{ applied: boolean; revenueCat?: boolean; endsAt?: string | null; notified?: boolean }>({ action: 'admin_grant', email, duration: durationFor(length) });
 export const revokeGrant = (grantId: string) => call<object>({ action: 'admin_revoke', grantId });

@@ -102,7 +102,7 @@ jobs:
         run: |
           xcrun simctl spawn booted log stream --level error --predicate 'process == "SaveMyMovie" OR processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 &
           OUT="$GITHUB_WORKSPACE/ios-results/screens"; mkdir -p "$OUT"
-          ( cd "$OUT" && maestro test "$GITHUB_WORKSPACE/maestro-ios/pro/save-dialog.yaml" --debug-output "$OUT/debug" > "$OUT/maestro.txt" 2>&1 ); RC=$?
+          ( cd "$OUT" && maestro test "$GITHUB_WORKSPACE/maestro-ios/pro/pro-admin-months.yaml" --debug-output "$OUT/debug" > "$OUT/maestro.txt" 2>&1 ); RC=$?
           xcrun simctl io booted screenshot "$OUT/end-screen.png" >/dev/null 2>&1
           echo "screens: $([ $RC -eq 0 ] && echo PASS || echo FAIL)" | tee "$GITHUB_WORKSPACE/ios-results/summary.txt"
           [ $RC -ne 0 ] && find "$OUT/debug" -name "maestro.log" -exec tail -80 {} \; > "$OUT/maestro-debug.txt" 2>/dev/null
