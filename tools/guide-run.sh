@@ -10,7 +10,8 @@ push() { D="test-results/share-guide-$GITHUB_RUN_ID"; mkdir -p "$D"; rsync -a --
   git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
   git add -f "$D"; git commit -q -m "Share guide results $GITHUB_RUN_ID $1 [skip ci]" || return 0
   for i in 1 2 3 4 5 6; do git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide && break; sleep $((RANDOM % 6 + 2)); done; }
-warm() { maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1 || maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1; tail -2 /tmp/warm.txt; }
+# Prints what the driver warm-up said, to tell a slow Mac from a real fault.
+warm() { date -u +%T; maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1 || maestro --device "$UDID" test "$F/guide/0-warm.yaml" > /tmp/warm.txt 2>&1; tail -2 /tmp/warm.txt; }
 boot() { xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl list devices | grep "$UDID" | tee -a "$SUM"; xcrun simctl spawn "$UDID" log stream --level error --predicate 'processImagePath CONTAINS "Save"' > /tmp/applog.txt 2>&1 & }
 inst() { xcrun simctl install "$UDID" "$1"; }
 link() { xcrun simctl openurl "$UDID" "movierecommender://import?sharedUrl=https%3A%2F%2Fwww.youtube.com%2Fshorts%2F$1"; }
