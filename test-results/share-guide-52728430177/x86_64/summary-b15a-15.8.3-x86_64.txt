@@ -3,3 +3,4 @@
 10:56:45 shared-back: PASS
 10:59:04 second-share-in-a-row: PASS
 11:01:58 guide-open: PASS
+11:06:31 share-closes-guide: PASS
