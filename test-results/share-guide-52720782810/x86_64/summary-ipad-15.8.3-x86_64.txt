@@ -1,3 +1,4 @@
     iPad Pro 13-inch (M4) (F8B2795B-4B76-44F3-9006-7A086BBA7B13) (Booted) 
 10:11:59 ipad-pro-screens: PASS
 10:18:44 ipad-save-dialog: PASS
+10:24:05 ipad-give-pro: PASS
