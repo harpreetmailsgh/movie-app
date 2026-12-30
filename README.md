@@ -244,7 +244,9 @@ users only when the PR is merged and a new store build (version / runtime
   the share list. Opens by itself once on a new install, after the privacy
   sheet (`shareGuideSeen` in the saved settings; anyone updating from an
   older version is not interrupted), and any time from Add Movie ("Share
-  straight from YouTube") and Settings ("How to save from YouTube").
+  straight from YouTube") and Settings ("How to save from YouTube"). It
+  closes, or doesn't open at all, when a video is shared into the app, so it
+  never covers a scan.
   - **Music:** an original loop made for the app (`assets/guide/
     guide-music.mp3`, no samples or licensed recordings), with a mute
     button. Silent when the iPhone's silent switch is on; plays alongside

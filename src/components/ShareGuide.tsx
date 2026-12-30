@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Animated, Easing, Image, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions,
+  Animated, Easing, Image, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
@@ -477,6 +477,13 @@ function GuideBody({ onClose, onTry, firstOpen }: GuideProps) {
     loop.start();
     return () => loop.stop();
   }, [clock]);
+
+  // A video shared in while the guide is up: get out of the way, so the
+  // scan is what they see.
+  useEffect(() => {
+    const sub = Linking.addEventListener('url', ({ url }) => { if (url.includes('sharedUrl=')) onClose(); });
+    return () => sub.remove();
+  }, [onClose]);
 
   // The phone takes the height the fixed parts leave over.
   const small = height < 740;
