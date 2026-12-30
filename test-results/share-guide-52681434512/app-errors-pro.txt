@@ -1,0 +1,200 @@
+2026-12-30 05:19:35.884771+0000 0xfc13     Default     0x58760              21094  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x12da34e50] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-30 05:19:35.893145+0000 0xfc13     Default     0x58760              21094  0    SaveMyMovie: (Security) [com.apple.securityd:trust] (Trust 0x600003519d90) trustd returned 4
+2026-12-30 05:19:35.893820+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: TLS Trust result 0
+2026-12-30 05:19:35.894754+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_evaluate_trust_async_external_block_invoke_3(1773) [C9.1.1.1:2][0x111ff2320] Returning from external verify block with result: true
+2026-12-30 05:19:35.895750+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_certificate_verify_callback(2014) [C9.1.1.1:2][0x111ff2320] Certificate verification result: OK
+2026-12-30 05:19:35.896789+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS 1.3 client read_server_finished
+2026-12-30 05:19:35.897693+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS 1.3 client send_end_of_early_data
+2026-12-30 05:19:35.898796+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS 1.3 client send_client_encrypted_extensions
+2026-12-30 05:19:35.899734+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS 1.3 client send_client_certificate
+2026-12-30 05:19:35.900576+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS 1.3 client complete_second_flight
+2026-12-30 05:19:35.901587+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS 1.3 client done
+2026-12-30 05:19:35.902486+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS client finish_client_handshake
+2026-12-30 05:19:35.903187+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2407) [C9.1.1.1:2][0x111ff2320] Client handshake state: TLS client done
+2026-12-30 05:19:35.903828+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] boringssl_context_info_handler(2396) [C9.1.1.1:2][0x111ff2320] Client handshake done
+2026-12-30 05:19:35.908836+0000 0xfc13     Activity    0x58761              21094  0    SaveMyMovie: (Security) SecKeyCopyPublicBytes
+2026-12-30 05:19:35.910559+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libboringssl.dylib) [com.apple.network:boringssl] nw_protocol_boringssl_signal_connected(895) [C9.1.1.1:2][0x111ff2320] TLS connected [server(0) version(0x0304) ciphersuite(TLS_AES_256_GCM_SHA384) group(0x11ec) signature_alg(0x0804) alpn(h2) resumed(0) offered_ticket(0) in_early_data(0) early_data_accepted(0) false_started(0) ocsp_received(0) sct_received(0) connect_time(233ms) flight_time(136ms) rtt(135ms) write_stalls(0) read_stalls(1) pake(0x0000)]
+2026-12-30 05:19:35.912039+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_flow_connected [C9.1.1.1 IPv4#89bab78e:443 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (CFNetworkConnection-3289149678)
+2026-12-30 05:19:35.914285+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9.1.1.1 IPv4#89bab78e:443 ready socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.338s
+2026-12-30 05:19:35.915300+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9.1.1 Hostname#3f96458a:443 ready resolver (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.340s
+2026-12-30 05:19:35.916013+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9.1 Hostname#3f96458a:443 ready transform (satisfied (Path is satisfied), interface: en0)] event: flow:child_finish_connect @0.340s
+2026-12-30 05:19:35.916705+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_flow_connected [C9 IPv4#89bab78e:443 in_progress parent-flow (satisfied (Path is satisfied), interface: en0)] Output protocol connected (endpoint_flow)
+2026-12-30 05:19:35.919685+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9 IPv4#89bab78e:443 ready parent-flow (satisfied (Path is satisfied), interface: en0)] event: flow:finish_connect @0.344s
+2026-12-30 05:19:35.920992+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C9] reporting state ready
+2026-12-30 05:19:35.922563+0000 0xfc13     Activity    0x58762              21094  0    SaveMyMovie: (Security) SecKeyCopyPublicBytes
+2026-12-30 05:19:35.926174+0000 0xfc13     Activity    0x58763              21094  0    SaveMyMovie: (Security) SecKeyCopyPublicBytes
+2026-12-30 05:19:35.927618+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x129d75990] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-30 05:19:35.929388+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: connected successfully
+2026-12-30 05:19:35.930037+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: TLS handshake complete
+2026-12-30 05:19:35.930892+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: ready C(N) E(N)
+2026-12-30 05:19:35.931361+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9] event: client:connection_reused @0.356s
+2026-12-30 05:19:35.933075+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C9.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-30 05:19:35.933661+0000 0xfc13     Error       0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C9.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 05:19:35.934179+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <CE131ABA-3A45-4225-940E-B494B082FB15>.<1> now using Connection 9
+2026-12-30 05:19:35.935657+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <6767B91A-C87D-45A2-A9FD-FFBE68CA83C2>.<2> now using Connection 9
+2026-12-30 05:19:35.937374+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <5631D3FE-472E-487C-BDD6-9815A72BFA69>.<3> now using Connection 9
+2026-12-30 05:19:35.938315+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <CE131ABA-3A45-4225-940E-B494B082FB15>.<1> sent request, body N 0
+2026-12-30 05:19:35.939266+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <6767B91A-C87D-45A2-A9FD-FFBE68CA83C2>.<2> sent request, body N 0
+2026-12-30 05:19:35.956850+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <5631D3FE-472E-487C-BDD6-9815A72BFA69>.<3> sent request, body N 0
+2026-12-30 05:19:35.991003+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <6767B91A-C87D-45A2-A9FD-FFBE68CA83C2>.<2> received response, status 200 content K
+2026-12-30 05:19:35.991688+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <CE131ABA-3A45-4225-940E-B494B082FB15>.<1> received response, status 200 content K
+2026-12-30 05:19:35.994657+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <5631D3FE-472E-487C-BDD6-9815A72BFA69>.<3> received response, status 200 content K
+2026-12-30 05:19:35.995516+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <6767B91A-C87D-45A2-A9FD-FFBE68CA83C2>.<2> done using Connection 9
+2026-12-30 05:19:35.996185+0000 0xfc13     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <6767B91A-C87D-45A2-A9FD-FFBE68CA83C2>.<2> response ended
+2026-12-30 05:19:35.998766+0000 0xfe31     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <6767B91A-C87D-45A2-A9FD-FFBE68CA83C2>.<2> summary for task success {transaction_duration_ms=434, response_status=200, connection=9, reused=1, reused_after_ms=0, request_start_ms=373, request_duration_ms=1, response_start_ms=426, response_duration_ms=7, request_bytes=50, request_throughput_kbps=294, response_bytes=62851, response_throughput_kbps=65546, cache_hit=false}
+2026-12-30 05:19:35.999283+0000 0xfe31     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <6767B91A-C87D-45A2-A9FD-FFBE68CA83C2>.<2> finished successfully
+2026-12-30 05:19:36.008329+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <CE131ABA-3A45-4225-940E-B494B082FB15>.<1> done using Connection 9
+2026-12-30 05:19:36.038049+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <CE131ABA-3A45-4225-940E-B494B082FB15>.<1> response ended
+2026-12-30 05:19:36.038926+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <CE131ABA-3A45-4225-940E-B494B082FB15>.<1> summary for task success {transaction_duration_ms=474, response_status=200, connection=9, protocol="h2", domain_lookup_duration_ms=59, connect_duration_ms=273, secure_connection_duration_ms=233, private_relay=false, request_start_ms=373, request_duration_ms=0, response_start_ms=427, response_duration_ms=47, request_bytes=143, request_throughput_kbps=2784, response_bytes=206044, response_throughput_kbps=34927, cache_hit=false}
+2026-12-30 05:19:36.039496+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <CE131ABA-3A45-4225-940E-B494B082FB15>.<1> finished successfully
+2026-12-30 05:19:36.040193+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <5631D3FE-472E-487C-BDD6-9815A72BFA69>.<3> done using Connection 9
+2026-12-30 05:19:36.063887+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9] event: client:connection_idle @0.488s
+2026-12-30 05:19:36.073877+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C9.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-30 05:19:36.074213+0000 0xfc18     Error       0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C9.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 05:19:36.074593+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <5631D3FE-472E-487C-BDD6-9815A72BFA69>.<3> response ended
+2026-12-30 05:19:36.076414+0000 0xfe50     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <5631D3FE-472E-487C-BDD6-9815A72BFA69>.<3> summary for task success {transaction_duration_ms=512, response_status=200, connection=9, reused=1, reused_after_ms=0, request_start_ms=373, request_duration_ms=18, response_start_ms=430, response_duration_ms=81, request_bytes=51, request_throughput_kbps=21, response_bytes=176265, response_throughput_kbps=17235, cache_hit=false}
+2026-12-30 05:19:36.076538+0000 0xfe50     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <5631D3FE-472E-487C-BDD6-9815A72BFA69>.<3> finished successfully
+2026-12-30 05:19:36.144925+0000 0xfe50     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <9A232A40-2F01-4701-AABB-2757F4C12222>.<42> received response, status 201 content K
+2026-12-30 05:19:36.145095+0000 0xfe50     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <9A232A40-2F01-4701-AABB-2757F4C12222>.<42> done using Connection 1
+2026-12-30 05:19:36.145167+0000 0xfe50     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1] event: client:connection_idle @5.123s
+2026-12-30 05:19:36.145337+0000 0xfe50     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-30 05:19:36.145374+0000 0xfe50     Error       0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 05:19:36.145713+0000 0xfe50     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <9A232A40-2F01-4701-AABB-2757F4C12222>.<42> response ended
+2026-12-30 05:19:36.145975+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <9A232A40-2F01-4701-AABB-2757F4C12222>.<42> summary for task success {transaction_duration_ms=329, response_status=201, connection=1, reused=1, reused_after_ms=0, request_start_ms=24, request_duration_ms=13, response_start_ms=328, response_duration_ms=1, request_bytes=1705, request_throughput_kbps=1003, response_bytes=418, response_throughput_kbps=2991, cache_hit=false}
+2026-12-30 05:19:36.146085+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <9A232A40-2F01-4701-AABB-2757F4C12222>.<42> finished successfully
+2026-12-30 05:19:39.278699+0000 0xfc19     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> resuming, timeouts(0.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-30 05:19:39.280203+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1] event: client:connection_reused @8.257s
+2026-12-30 05:19:39.280650+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-30 05:19:39.280716+0000 0xfc18     Error       0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 05:19:39.280995+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> now using Connection 1
+2026-12-30 05:19:39.297379+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> sent request, body S 2055
+2026-12-30 05:19:39.513073+0000 0xfb72     Default     0x0                  21094  0    SaveMyMovie: (Security) [com.apple.securityd:SecWarning] SecTaskLoadEntitlements failed error=22 cs_flags=200, pid=21094 task=SaveMyMovie[21094]/0#-1 LF=22
+2026-12-30 05:19:39.520778+0000 0xfb72     Default     0x0                  21094  0    SaveMyMovie: (CoreVideo) Pixel format registry initialized. Constant classes enabled.
+2026-12-30 05:19:39.569879+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> received response, status 200 content K
+2026-12-30 05:19:39.570056+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> done using Connection 1
+2026-12-30 05:19:39.570145+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1] event: client:connection_idle @8.547s
+2026-12-30 05:19:39.570339+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-30 05:19:39.570379+0000 0xfc26     Error       0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 05:19:39.570858+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> response ended
+2026-12-30 05:19:39.571712+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> summary for task success {transaction_duration_ms=292, response_status=200, connection=1, reused=1, reused_after_ms=3135, request_start_ms=1, request_duration_ms=16, response_start_ms=290, response_duration_ms=1, request_bytes=2832, request_throughput_kbps=1389, response_bytes=344, response_throughput_kbps=1507, cache_hit=false}
+2026-12-30 05:19:39.572397+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <E4BB1151-8C71-4FE3-9E65-3FBF65D1ADD0>.<44> finished successfully
+2026-12-30 05:19:39.575077+0000 0xfc26     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> resuming, timeouts(0.0, 604800.0) qos(0x19) voucher((null)) activity(00000000-0000-0000-0000-000000000000)
+2026-12-30 05:19:39.576288+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1] event: client:connection_reused @8.553s
+2026-12-30 05:19:39.581043+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is false
+2026-12-30 05:19:39.581135+0000 0xfc18     Error       0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 05:19:39.581584+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> now using Connection 1
+2026-12-30 05:19:39.584777+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> sent request, body S 966
+2026-12-30 05:19:39.703991+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> received response, status 200 content K
+2026-12-30 05:19:40.093787+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> done using Connection 1
+2026-12-30 05:19:40.093931+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1] event: client:connection_idle @9.070s
+2026-12-30 05:19:40.094451+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_protocol_socket_notify [C1.1.1.1:3] nw_protocol_notification_type_connection_idle is true
+2026-12-30 05:19:40.094541+0000 0xfc18     Error       0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_set_connection_idle [C1.1.1.1:3] setsockopt SO_CONNECTION_IDLE failed [42: Protocol not available]
+2026-12-30 05:19:40.095437+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> response ended
+2026-12-30 05:19:40.097009+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Summary] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> summary for task success {transaction_duration_ms=521, response_status=200, connection=1, reused=1, reused_after_ms=10, request_start_ms=6, request_duration_ms=3, response_start_ms=128, response_duration_ms=393, request_bytes=1705, request_throughput_kbps=4202, response_bytes=318, response_throughput_kbps=6, cache_hit=false}
+2026-12-30 05:19:40.097390+0000 0xfc18     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Task <1AA0A35C-2AD1-4256-BF7C-9CDF3C96AF21>.<45> finished successfully
+2026-12-30 05:19:40.166771+0000 0xfb72     Default     0x0                  21094  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x129eb3d10] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 05:19:40.185063+0000 0xfb72     Default     0x0                  21094  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x129eab210] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 05:19:40.186084+0000 0xfb72     Default     0x0                  21094  0    SaveMyMovie: (libxpc.dylib) [com.apple.xpc:connection] [0x12da39250] activating connection: mach=true listener=false peer=false name=com.apple.metal.simulator
+2026-12-30 05:20:05.219668+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 5: cleaning up
+2026-12-30 05:20:05.227230+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C5 9364258D-FEBE-42C3-B9E9-928441E089E4 Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Dark Knight.json, tls, definite, attribution: developer] cancel
+2026-12-30 05:20:05.228336+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C5 9364258D-FEBE-42C3-B9E9-928441E089E4 Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Dark Knight.json, tls, definite, attribution: developer] cancelled
+	[C5.1.1 58B76CE9-32DE-4844-A253-07E861368FBE 192.168.64.16:54229<->IPv4#1bf15e37:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 33.551s, DNS @0.006s took 0.558s, TCP @0.588s took 1.194s, TLS 1.2 took 1.097s
+	bytes in/out: 4402/1912, packets in/out: 4/4, rtt: 0.005s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 4/3/0/0
+2026-12-30 05:20:05.234147+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C5] reporting state cancelled
+2026-12-30 05:20:05.234591+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 6: cleaning up
+2026-12-30 05:20:05.234868+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C6 6E4564EC-50AF-4FB1-AE0F-C1DA08226AAE Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather Part II.json, tls, definite, attribution: developer] cancel
+2026-12-30 05:20:05.236345+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C6 6E4564EC-50AF-4FB1-AE0F-C1DA08226AAE Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather Part II.json, tls, definite, attribution: developer] cancelled
+	[C6.1.1 58B76CE9-32DE-4844-A253-07E861368FBE 192.168.64.16:54230<->IPv4#1bf15e37:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 33.550s, DNS @0.002s took 0.554s, TCP @0.590s took 1.189s, TLS 1.2 took 1.101s
+	bytes in/out: 4455/1920, packets in/out: 3/4, rtt: 0.004s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 4/3/0/0
+2026-12-30 05:20:05.239919+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C6] reporting state cancelled
+2026-12-30 05:20:05.240498+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 8: cleaning up
+2026-12-30 05:20:05.240840+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C8 9112055E-017E-4B8C-B020-18BBBC5FECFC Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0468569.json, tls, definite, attribution: developer] cancel
+2026-12-30 05:20:05.241262+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C8 9112055E-017E-4B8C-B020-18BBBC5FECFC Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0468569.json, tls, definite, attribution: developer] cancelled
+	[C8.1.1 58B76CE9-32DE-4844-A253-07E861368FBE 192.168.64.16:54233<->IPv4#1bf15e37:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 33.327s, DNS @0.311s took 0.022s, TCP @1.201s took 0.396s, TLS 1.2 took 1.224s
+	bytes in/out: 4347/1888, packets in/out: 3/4, rtt: 0.003s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 4/3/0/0
+2026-12-30 05:20:05.247275+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C8] reporting state cancelled
+2026-12-30 05:20:05.248013+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 5: done
+2026-12-30 05:20:05.250714+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 6: done
+2026-12-30 05:20:05.253432+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 8: done
+2026-12-30 05:20:06.351639+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 3: cleaning up
+2026-12-30 05:20:06.352270+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C3 85A33A1D-F6F6-47B3-AEEC-CB4DCF322EA6 Hostname#37d565e5:443 quic-connection, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Shawshank Redemption.json, definite, attribution: developer] cancel
+2026-12-30 05:20:06.353184+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C3 85A33A1D-F6F6-47B3-AEEC-CB4DCF322EA6 Hostname#37d565e5:443 quic-connection, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Shawshank Redemption.json, definite, attribution: developer] cancelled
+	[C3.1.1.1 58B76CE9-32DE-4844-A253-07E861368FBE 192.168.64.16:54225<->IPv4#1bf15e37:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 34.889s, DNS @0.004s took 0.022s, TCP @0.030s took 0.011s, TLS 1.2 took 0.088s
+	bytes in/out: 10937/3606, packets in/out: 11/10, rtt: 0.010s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 10/10/0/0
+2026-12-30 05:20:06.401026+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C3] reporting state cancelled
+2026-12-30 05:20:06.418949+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 4: cleaning up
+2026-12-30 05:20:06.419219+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C4 B3ABB046-AF56-4FC0-B48A-DD46C7744F86 Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather.json, tls, definite, attribution: developer] cancel
+2026-12-30 05:20:06.420070+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C4 B3ABB046-AF56-4FC0-B48A-DD46C7744F86 Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/catalog/movie/top/search=The Godfather.json, tls, definite, attribution: developer] cancelled
+	[C4.1.1 58B76CE9-32DE-4844-A253-07E861368FBE 192.168.64.16:54228<->IPv4#1bf15e37:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 34.758s, DNS @0.009s took 0.569s, TCP @0.594s took 0.866s, TLS 1.2 took 0.076s
+	bytes in/out: 3300/2471, packets in/out: 4/6, rtt: 0.011s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 6/4/0/0
+2026-12-30 05:20:06.429140+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C4] reporting state cancelled
+2026-12-30 05:20:06.432583+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 7: cleaning up
+2026-12-30 05:20:06.443149+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C7 0D47A189-314C-4196-ACE9-02F8A3C096B7 Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0111161.json, tls, definite, attribution: developer] cancel
+2026-12-30 05:20:06.450636+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C7 0D47A189-314C-4196-ACE9-02F8A3C096B7 Hostname#37d565e5:443 tcp, url: https://v3-cinemeta.strem.io/meta/movie/tt0111161.json, tls, definite, attribution: developer] cancelled
+	[C7.1.1 58B76CE9-32DE-4844-A253-07E861368FBE 192.168.64.16:54232<->IPv4#1bf15e37:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 34.755s, DNS @0.068s took 0.481s, TCP @0.984s took 0.797s, TLS 1.2 took 1.046s
+	bytes in/out: 5785/2178, packets in/out: 4/5, rtt: 0.005s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 5/5/0/0
+2026-12-30 05:20:06.479824+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C7] reporting state cancelled
+2026-12-30 05:20:06.484728+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 3: done
+2026-12-30 05:20:06.489387+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 4: done
+2026-12-30 05:20:06.491623+0000 0xfe37     Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 7: done
+2026-12-30 05:21:36.064029+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_socket_handle_socket_event [C9.1.1.1:3] Socket received READ_CLOSE event
+2026-12-30 05:21:36.064322+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: read-side closed
+2026-12-30 05:21:36.064417+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: read-side closed
+2026-12-30 05:21:36.064454+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: read-side closed
+2026-12-30 05:21:36.064879+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: cleaning up
+2026-12-30 05:21:36.065892+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9 AF4EBD96-F074-4BEB-A43D-5D1A60B218C2 Hostname#3f96458a:443 quic-connection, url: https://image.tmdb.org/t/p/w780/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg, definite, attribution: developer] cancel
+2026-12-30 05:21:36.067175+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C9 AF4EBD96-F074-4BEB-A43D-5D1A60B218C2 Hostname#3f96458a:443 quic-connection, url: https://image.tmdb.org/t/p/w780/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg, definite, attribution: developer] cancelled
+	[C9.1.1.1 ECC84134-1BD9-4F65-99C7-0ADA67D83435 192.168.64.16:54243<->IPv4#89bab78e:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 120.431s, DNS @0.003s took 0.059s, TCP @0.071s took 0.016s, TLS 1.3 took 0.233s
+	bytes in/out: 454745/2009, packets in/out: 72/6, rtt: 0.012s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 6/5/0/0
+2026-12-30 05:21:36.077523+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C9] reporting state cancelled
+2026-12-30 05:21:36.077683+0000 0x106d6    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 9: done
+2026-12-30 05:23:31.560801+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 1: cleaning up
+2026-12-30 05:23:31.561269+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1 68965926-E3D0-4806-8BE1-4B2DF30C0B96 Hostname#ac60b44d:443 quic-connection, url: https://auizpgdhwelyhlrundbc.supabase.co/auth/v1/signup, definite, attribution: developer] cancel
+2026-12-30 05:23:31.561687+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C1 68965926-E3D0-4806-8BE1-4B2DF30C0B96 Hostname#ac60b44d:443 quic-connection, url: https://auizpgdhwelyhlrundbc.supabase.co/auth/v1/signup, definite, attribution: developer] cancelled
+	[C1.1.1.1 436AEAE9-3A9B-43BD-A617-B8710E3C09CC 192.168.64.16:54221<->IPv4#7006038a:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 240.422s, DNS @0.011s took 0.028s, TCP @0.040s took 0.003s, TLS 1.3 took 0.166s
+	bytes in/out: 10564/14851, packets in/out: 14/24, rtt: 0.002s, retransmitted bytes: 565, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 23/20/0/1
+2026-12-30 05:23:31.579818+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state cancelled
+2026-12-30 05:23:31.581404+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 1: done
+2026-12-30 05:23:31.584128+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 2: cleaning up
+2026-12-30 05:23:31.584986+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C2 DFD01363-4E35-4172-91D8-BB2BE5349FCF Hostname#168e949d:443 quic-connection, url: https://api.themoviedb.org/3/movie/278/external_ids, definite, attribution: developer] cancel
+2026-12-30 05:23:31.585409+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] [C2 DFD01363-4E35-4172-91D8-BB2BE5349FCF Hostname#168e949d:443 quic-connection, url: https://api.themoviedb.org/3/movie/278/external_ids, definite, attribution: developer] cancelled
+	[C2.1.1.1 149E4F1B-7C3A-4530-B4B5-4D6C098859B3 192.168.64.16:54224<->IPv4#69b9a8f0:443]
+	Connected Path: satisfied (Path is satisfied), interface: en0
+	Privacy Stance: Not Eligible
+	Duration: 240.034s, DNS @0.007s took 0.022s, TCP @0.031s took 0.003s, TLS 1.3 took 0.063s
+	bytes in/out: 29304/3258, packets in/out: 20/11, rtt: 0.004s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 11/10/0/0
+2026-12-30 05:23:31.684337+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (Network) [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C2] reporting state cancelled
+2026-12-30 05:23:31.694485+0000 0x1076c    Default     0x0                  21094  0    SaveMyMovie: (CFNetwork) [com.apple.CFNetwork:Default] Connection 2: done
