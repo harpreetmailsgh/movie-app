@@ -2,3 +2,4 @@
 10:50:39 first-open: PASS
 10:56:45 shared-back: PASS
 10:59:04 second-share-in-a-row: PASS
+11:01:58 guide-open: PASS
