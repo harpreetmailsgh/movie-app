@@ -1,0 +1,24 @@
+# After "xcrun simctl openurl movierecommender://import?sharedUrl=...", the
+# same link the share extension sends.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow:
+    when:
+      visible: "Open"
+    commands:
+      - tapOn: "Open"
+- extendedWaitUntil:
+    visible: "Add by title"
+    timeout: 20000
+- extendedWaitUntil:
+    visible: "AI found 5 movies"
+    timeout: 90000
+- scrollUntilVisible:
+    element: ".*The Conjuring.*"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: ".*The Exorcist.*"
+- assertVisible: ".*Insidious.*"
+- assertVisible: ".*Sinister.*"
+- assertVisible: ".*Hereditary.*"
+- takeScreenshot: 09-found-5
