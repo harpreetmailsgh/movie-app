@@ -79,7 +79,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://www.tiktok.com/@cass.nyuad/video/7646636420697722130"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - runFlow: ../shared/wait-import-outcome.yaml
 - takeScreenshot
 # I03 branches: exactly one executes (the two regexes are disjoint and
@@ -123,7 +123,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://www.youtube.com/shorts/kK9jr1CxROs"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 # Shared wait first (either branch) so the screenshot below captures a
 # hallucinated results card too; the verbatim assert after it is what
 # FAILS the flow on hallucination. Typing the URL cleared the previous
@@ -148,7 +148,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://www.youtube.com/watch?v=0BWo6VhJ8zI"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - runFlow: ../shared/wait-import-outcome.yaml
 - takeScreenshot
 # Known outcomes only: the duration gate OR a direct-match success.

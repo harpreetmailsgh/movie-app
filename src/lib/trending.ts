@@ -80,8 +80,8 @@ interface CountryCache {
   at: number;
 }
 
-/** ISO2 country code (e.g. "CA"), or null on any failure. */
-async function getCountryCode(): Promise<string | null> {
+/** ISO2 country code (e.g. "CA"), or null on any failure. Also used by Discover (buzz.ts). */
+export async function getCountryCode(): Promise<string | null> {
   try {
     const raw = await AsyncStorage.getItem(COUNTRY_KEY);
     if (raw) {

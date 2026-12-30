@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { View, Text, Image, StyleSheet, ActivityIndicator } from 'react-native';
 import type { QueueItem } from '../lib/queue';
 import { parseYouTubeId } from '../lib/youtube';
+import { Ionicons } from '@expo/vector-icons';
 import ClapboardPoster from './ClapboardPoster';
 import StageProgressBar from './StageProgressBar';
 
@@ -66,7 +67,10 @@ export default function QueueList({ items }: { items: QueueItem[] }) {
     <View>
       <Text style={styles.header}>Queue</Text>
       {items.length === 0 ? (
-        <Text style={styles.emptyText}>Videos being fetched will show up here.</Text>
+        <View style={styles.empty}>
+          <Ionicons name="film-outline" size={22} color="rgba(255,255,255,0.45)" />
+          <Text style={styles.emptyText}>Movies from your links show up here.</Text>
+        </View>
       ) : (
         items.map((item) => (
           <QueueRow key={item.id} item={item} />
@@ -78,7 +82,12 @@ export default function QueueList({ items }: { items: QueueItem[] }) {
 
 const styles = StyleSheet.create({
   header: { color: '#fff', fontSize: 19, fontWeight: '800', marginBottom: 8 },
-  emptyText: { color: 'rgba(255,255,255,0.55)', fontSize: 14, lineHeight: 21, marginTop: 4 },
+  empty: {
+    flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4,
+    paddingVertical: 14, paddingHorizontal: 12, borderRadius: 12,
+    borderWidth: 1, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,0.2)',
+  },
+  emptyText: { flex: 1, color: 'rgba(255,255,255,0.6)', fontSize: 14, lineHeight: 20 },
   // Flat rows: the section card is the single card, so rows are transparent
   // with no radius (no nested #1c1c1e card inside the section card).
   result: {

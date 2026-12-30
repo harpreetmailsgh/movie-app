@@ -18,6 +18,16 @@ const POINTS = [
     detail: 'No selling your data. No ads, no ad tracking, no marketing emails.',
   },
   {
+    icon: '📊',
+    title: 'How the app is used',
+    detail: 'We record a few in-app events with your account ID (anonymous unless you sign in): when you open the app, AI scans you run (and how many this month), and when you see or close the Pro screen. We also save whether you use the iPhone or the Android version. Only we see this, to count your free scans and improve the app.',
+  },
+  {
+    icon: '💳',
+    title: 'Purchases via Apple and RevenueCat',
+    detail: 'Pro is bought through Apple. RevenueCat receives your anonymous account ID and purchase status so Pro works on your phones. We never see your card or Apple ID.',
+  },
+  {
     icon: '🌍',
     title: 'Country, not location',
     detail: 'We look up your country from your internet connection, at most once a week, for the right Trending list. No GPS.',
@@ -40,7 +50,7 @@ const POINTS = [
   {
     icon: '🗑️',
     title: 'Delete anytime',
-    detail: 'Settings → Delete account & data removes your list, feedback, queue and push token from our servers.',
+    detail: 'Settings → Delete account & data removes your list, feedback, queue, usage events, scan counts and push token from our servers. A Pro subscription is cancelled in your Apple settings.',
   },
 ];
 
@@ -58,7 +68,7 @@ export default function PrivacySheet({
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
           <Text style={styles.heading}>Your privacy</Text>
-          <Text style={styles.sub}>Save My Movie is built to save movies, not to collect data about you. Here’s the short version:</Text>
+          <Text style={styles.sub}>Save My Movie collects only what it needs to save your movies and run Pro. Here’s the short version:</Text>
           <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
             {POINTS.map((p) => (
               <View key={p.title} style={styles.row}>

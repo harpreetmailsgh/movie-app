@@ -3,6 +3,8 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router } from 'expo-router';
+import BuzzSaveBar from '../components/BuzzSaveBar';
+import { rememberedBuzzVideo } from '../lib/buzz';
 
 // The trailer player is a regular Stack screen, NOT a React Native Modal:
 // the movie detail screen (movie/[id]) is itself presented as a modal, and
@@ -46,15 +48,17 @@ function videoIdFromEmbedUrl(url: string): string | null {
 }
 
 export default function TrailerScreen() {
-  const { url } = useLocalSearchParams<{ url?: string }>();
+  const { url, title, buzzId } = useLocalSearchParams<{ url?: string; title?: string; buzzId?: string }>();
   const insets = useSafeAreaInsets();
   const trailerUrl = typeof url === 'string' && url ? url : null;
   const videoId = trailerUrl ? videoIdFromEmbedUrl(trailerUrl) : null;
+  // Opened from Buzz Around: the save button lives here, under the video.
+  const buzz = rememberedBuzzVideo(typeof buzzId === 'string' ? buzzId : null);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.bar}>
-        <Text style={styles.title}>Trailer</Text>
+        <Text style={styles.title}>{typeof title === 'string' && title ? title : 'Trailer'}</Text>
         <Pressable onPress={() => router.back()} style={styles.closeBtn} hitSlop={12}>
           <Text style={styles.closeText}>✕ Done</Text>
         </Pressable>
@@ -75,6 +79,7 @@ export default function TrailerScreen() {
           mediaPlaybackRequiresUserAction={false}
         />
       )}
+      {!!buzz && <BuzzSaveBar video={buzz} bottomInset={insets.bottom} />}
     </View>
   );
 }

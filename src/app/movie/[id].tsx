@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, ScrollView, Image, Pressable, StyleSheet, Linking, TextInput, Alert } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, router } from 'expo-router';
 import { useStore } from '../../lib/store';
 import { getFeedItem } from '../../lib/feedCache';
@@ -99,37 +100,55 @@ export default function MovieDetailScreen() {
         </View>
       )}
 
-      <View style={styles.actionRow}>
-        <Pressable style={styles.trailerBtn} onPress={openTrailer} disabled={resolvingTrailer}>
-          {resolvingTrailer ? (
-            <MovieProgressBar indeterminate size="small" />
-          ) : (
-            <Text style={styles.trailerBtnText}>Trailer ▶</Text>
-          )}
-        </Pressable>
-        {inLibrary && movie.status !== 'seen' && (
-          <Pressable
-            style={styles.seenBtn}
-            onPress={() => {
-              moveMovie(movie.id, 'seen');
-              router.back();
-            }}
-          >
-            <Text style={styles.seenBtnText}>Seen</Text>
-          </Pressable>
+      {/* One main action (Dec 17): a full-width red Watch trailer button,
+          then two quieter grey buttons, so removing a movie by accident is
+          harder. Same actions as before. */}
+      <Pressable
+        style={styles.trailerBtn}
+        onPress={openTrailer}
+        disabled={resolvingTrailer}
+        accessibilityRole="button"
+        accessibilityLabel="Watch trailer"
+      >
+        {resolvingTrailer ? (
+          <MovieProgressBar indeterminate size="small" />
+        ) : (
+          <>
+            <Ionicons name="play" size={18} color="#fff" />
+            <Text style={styles.trailerBtnText}>Watch trailer</Text>
+          </>
         )}
-        {inLibrary && (
+      </Pressable>
+      {inLibrary && (
+        <View style={styles.actionRow}>
+          {movie.status !== 'seen' && (
+            <Pressable
+              style={styles.quietBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Mark as seen"
+              onPress={() => {
+                moveMovie(movie.id, 'seen');
+                router.back();
+              }}
+            >
+              <Ionicons name="checkmark-circle-outline" size={18} color="#7ee2a0" />
+              <Text style={[styles.quietBtnText, { color: '#7ee2a0' }]}>Mark as seen</Text>
+            </Pressable>
+          )}
           <Pressable
-            style={styles.trashBtn}
+            style={styles.quietBtn}
+            accessibilityRole="button"
+            accessibilityLabel="Remove"
             onPress={() => {
               deleteMovie(movie.id);
               router.back();
             }}
           >
-            <Text style={styles.trashBtnText}>Trash</Text>
+            <Ionicons name="trash-outline" size={18} color="rgba(255,255,255,0.6)" />
+            <Text style={styles.quietBtnText}>Remove</Text>
           </Pressable>
-        )}
-      </View>
+        </View>
+      )}
 
       {editingTitle ? (
         <View style={styles.editRow}>
@@ -235,20 +254,22 @@ const styles = StyleSheet.create({
   poster: { width: '100%', aspectRatio: 2 / 3, borderRadius: 18, backgroundColor: '#1c1c1e' },
   posterFallback: { alignItems: 'center', justifyContent: 'center' },
   fallbackIcon: { fontSize: 72, opacity: 0.5 },
-  actionRow: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  // Trailer gets its own style: a deeper cinematic red (NOT YouTube brand red).
-  // Smaller in the action row than the old standalone button. linkBtn/linkBtnText
-  // above stay untouched.
+  actionRow: { flexDirection: 'row', gap: 10, marginTop: 10 },
+  // Trailer: the one main button, full width, deeper cinematic red (NOT
+  // YouTube brand red).
   trailerBtn: {
-    flex: 1, backgroundColor: '#C1272D', borderRadius: 12,
+    flexDirection: 'row', gap: 8, marginTop: 14, minHeight: 48,
+    backgroundColor: '#C1272D', borderRadius: 14,
+    paddingVertical: 13, alignItems: 'center', justifyContent: 'center',
+  },
+  trailerBtnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  // Seen and Remove: smaller, equal, dark grey.
+  quietBtn: {
+    flex: 1, flexDirection: 'row', gap: 6, minHeight: 42,
+    backgroundColor: '#2c2c2e', borderRadius: 12,
     paddingVertical: 10, alignItems: 'center', justifyContent: 'center',
   },
-  trailerBtnText: { color: '#fff', fontSize: 14, fontWeight: '700' },
-  seenBtn: {
-    backgroundColor: '#30d158', borderRadius: 12,
-    paddingHorizontal: 16, paddingVertical: 10, justifyContent: 'center',
-  },
-  seenBtnText: { color: '#000', fontSize: 14, fontWeight: '700' },
+  quietBtnText: { color: 'rgba(255,255,255,0.75)', fontSize: 14, fontWeight: '600' },
   trashBtn: {
     backgroundColor: '#ff453a', borderRadius: 12,
     paddingHorizontal: 16, paddingVertical: 10, justifyContent: 'center',

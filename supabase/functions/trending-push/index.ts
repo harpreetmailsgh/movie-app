@@ -1,7 +1,7 @@
 // Supabase Edge Function: trending-push
 //
 // Weekly check for fresh titles in Trending. Every run (via the pg_cron
-// schedule in supabase/migrations/trending_push.sql, Friday 9:00 AM
+// schedule in supabase/migrations/weekly_push.sql, Friday 5:00 PM
 // Toronto) it:
 //
 //  1. Fetches the SAME sources the phone's Trending list uses
@@ -15,6 +15,21 @@
 //  4. With >= 1 new title, sends ONE batched Expo push to every token in
 //     `push_tokens` (one message per token in a single Expo push API call,
 //     same as process-queue does), then saves the new snapshot.
+//
+// Since Dec 17 (Harpreet): the ONE weekly notification for Trending AND
+// Fresh finds (Discover), Friday 5 PM Toronto. The pg_cron jobs call at
+// 21:00 and 22:00 UTC; only the call where it is 17:00 in Toronto sends
+// (send {"now": true} to run by hand at any time). Cases:
+//   both new      -> rotating "both" title,  "{T1} + N more trending, and
+//                    F fresh picks in Discover", opens Discover
+//   only Trending -> rotating "trending" title, "{T1}, {T2} + N more just
+//                    hit Trending", opens Trending
+//   only Fresh    -> rotating "fresh" title, "F fresh picks waiting in
+//                    Discover", opens Discover
+//   nothing new   -> no notification
+// Titles come from the push_titles table (next_push_title() rotates them,
+// supabase/migrations/weekly_push.sql). Fresh finds = automatic Discover
+// videos added in the last 7 days (the weekly job runs Thursday night).
 //
 // One push per run at most. Never throws: every failure path returns
 // HTTP 200 { sent, newCount }. A failed push does NOT save the snapshot,
@@ -194,16 +209,40 @@ function mergeAndDedupe(netflix: TrendingTitle[], apple: TrendingTitle[]): Trend
 /* Push copy                                                           */
 /* ------------------------------------------------------------------ */
 
-/**
- * "🎬 New in Trending: {Title1}, {Title2} + {N} more" — shortened when
- * there are fewer new titles (1 -> just Title1, 2 -> Title1, Title2).
- */
-function pushTitle(newTitles: TrendingTitle[]): string {
+type Scenario = "both" | "trending" | "fresh";
+
+// Used only if the push_titles table can't be read.
+const FALLBACK_TITLES: Record<Scenario, string> = {
+  both: "🍿 Get set for your weekend movies",
+  trending: "👀 See what everyone's watching",
+  fresh: "✨ Fresh picks for your weekend",
+};
+
+function trendingLine(newTitles: TrendingTitle[]): string {
   const [first, second, ...rest] = newTitles;
-  if (!first) return "🎬 New in Trending";
-  if (!second) return `🎬 New in Trending: ${first.title}`;
-  if (rest.length === 0) return `🎬 New in Trending: ${first.title}, ${second.title}`;
-  return `🎬 New in Trending: ${first.title}, ${second.title} + ${rest.length} more`;
+  if (!first) return "";
+  if (!second) return `${first.title} just hit Trending`;
+  if (rest.length === 0) return `${first.title}, ${second.title} just hit Trending`;
+  return `${first.title}, ${second.title} + ${rest.length} more just hit Trending`;
+}
+
+function picks(n: number): string {
+  return n === 1 ? "1 fresh pick" : `${n} fresh picks`;
+}
+
+/** Body line and where a tap opens, for the case. */
+function pushBody(scenario: Scenario, newTitles: TrendingTitle[], fresh: number): { body: string; screen: string } {
+  if (scenario === "trending") return { body: trendingLine(newTitles), screen: "trending" };
+  if (scenario === "fresh") return { body: `${picks(fresh)} waiting in Discover`, screen: "discover" };
+  const [first, ...rest] = newTitles;
+  const lead = rest.length === 0 ? `${first.title} is trending` : `${first.title} + ${rest.length} more trending`;
+  return { body: `${lead}, and ${picks(fresh)} in Discover`, screen: "discover" };
+}
+
+/** Hour of day in Toronto (0-23), daylight saving included. */
+function torontoHour(d: Date): number {
+  const h = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", hour: "numeric", hourCycle: "h23" }).format(d);
+  return parseInt(h, 10);
 }
 
 /* ------------------------------------------------------------------ */
@@ -213,9 +252,29 @@ function pushTitle(newTitles: TrendingTitle[]): string {
 interface RunResult {
   sent: number;
   newCount: number;
+  freshCount?: number;
+  scenario?: Scenario | "none";
+  title?: string;
+  body?: string;
+  skipped?: string;
 }
 
-async function run(): Promise<RunResult> {
+/** Automatic Discover videos added in the last 7 days (0 if Discover isn't set up). */
+async function freshFindsCount(sb: ReturnType<typeof createClient>): Promise<number> {
+  try {
+    const since = new Date(Date.now() - 7 * 86_400_000).toISOString();
+    const { count, error } = await sb.from("buzz_videos").select("id", { count: "exact", head: true })
+      .eq("active", true).eq("handpicked", false).gte("added_at", since);
+    return error ? 0 : (count ?? 0);
+  } catch {
+    return 0;
+  }
+}
+
+async function run(now: boolean): Promise<RunResult> {
+  if (!now && torontoHour(new Date()) !== 17) {
+    return { sent: 0, newCount: 0, skipped: "not_5pm_toronto" };
+  }
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
   if (!supabaseUrl || !serviceKey) {
@@ -232,7 +291,7 @@ async function run(): Promise<RunResult> {
     fetchApple().catch(() => [] as TrendingTitle[]),
   ]);
   const current = mergeAndDedupe(netflix, apple);
-  if (!current.length) return { sent: 0, newCount: 0 };
+  const fresh = await freshFindsCount(sb);
 
   // Last sent title set for Canada; a missing row means "everything is
   // new" (first run after deploy).
@@ -243,9 +302,11 @@ async function run(): Promise<RunResult> {
     .maybeSingle();
   const prevTitles = (snapshot?.titles ?? []) as TrendingTitle[];
   const prevKeys = new Set(prevTitles.map((t) => titleKey(t)));
-  const newTitles = current.filter((t) => !prevKeys.has(titleKey(t)));
+  // A failed Trending fetch counts as no new titles (and keeps the snapshot).
+  const newTitles = current.length ? current.filter((t) => !prevKeys.has(titleKey(t))) : [];
 
   const saveSnapshot = async (): Promise<void> => {
+    if (!current.length) return;
     const { error } = await sb.from("trending_snapshots").upsert(
       {
         country: COUNTRY,
@@ -259,9 +320,12 @@ async function run(): Promise<RunResult> {
 
   // Zero new titles -> zero pushes, snapshot still updated so the same
   // titles never re-trigger.
-  if (newTitles.length === 0) {
+  const scenario: Scenario | "none" = newTitles.length > 0
+    ? (fresh > 0 ? "both" : "trending")
+    : (fresh > 0 ? "fresh" : "none");
+  if (scenario === "none") {
     await saveSnapshot();
-    return { sent: 0, newCount: 0 };
+    return { sent: 0, newCount: 0, freshCount: 0, scenario };
   }
 
   // Tokens first: if the token read fails, don't save the snapshot — the
@@ -273,9 +337,17 @@ async function run(): Promise<RunResult> {
     console.error(`trending-push: token read failed: ${tokenError?.message ?? "no rows"}`);
     return { sent: 0, newCount: newTitles.length };
   }
-  const tokens = (tokenRows as { token?: unknown }[])
+  const tokens = [...new Set((tokenRows as { token?: unknown }[])
     .map((r) => r.token)
-    .filter((t): t is string => typeof t === "string" && t !== "");
+    .filter((t): t is string => typeof t === "string" && t !== ""))];
+
+  // The title moves on to the next one only when there is someone to send to.
+  let title = FALLBACK_TITLES[scenario];
+  if (tokens.length > 0) {
+    const { data: next } = await sb.rpc("next_push_title", { p_scenario: scenario });
+    if (typeof next === "string" && next.trim()) title = next;
+  }
+  const { body, screen } = pushBody(scenario, newTitles, fresh);
 
   if (tokens.length > 0) {
     try {
@@ -286,9 +358,9 @@ async function run(): Promise<RunResult> {
           tokens.map((to) => ({
             to,
             sound: "default",
-            title: pushTitle(newTitles),
-            body: "Tap to see what's hot",
-            data: { screen: "trending" },
+            title,
+            body,
+            data: { screen },
           })),
         ),
       });
@@ -304,7 +376,7 @@ async function run(): Promise<RunResult> {
   }
 
   await saveSnapshot();
-  return { sent: tokens.length, newCount: newTitles.length };
+  return { sent: tokens.length, newCount: newTitles.length, freshCount: fresh, scenario, title, body };
 }
 
 Deno.serve(async (req: Request): Promise<Response> => {
@@ -312,7 +384,14 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return new Response("ok", { headers: CORS_HEADERS });
   }
   try {
-    const result = await run();
+    let now = false;
+    try {
+      const body = await req.json();
+      now = body?.now === true;
+    } catch {
+      // No body: a scheduled call.
+    }
+    const result = await run(now);
     return jsonResponse(result);
   } catch {
     return jsonResponse({ sent: 0, newCount: 0 });

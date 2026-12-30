@@ -1,7 +1,8 @@
 // Supabase Edge Function: delete-account
 //
 // Deletes the authenticated caller's account and all of their data:
-// their watchlist rows, push token, queued videos and feedback, then
+// their watchlist rows, push token, queued videos, feedback, Discover
+// activity and Pro usage (AI scans, usage events, plan row), then
 // the auth user itself. The caller is identified ONLY by the
 // Authorization Bearer token — never by a user id from the request
 // body — so a caller can only ever delete their own account.
@@ -34,8 +35,13 @@ const CORS_HEADERS = {
 };
 
 // Tables holding this user's data, in delete order. Every one has a
-// user_id column.
+// user_id column. buzz_events (Discover activity) and the Save My Movie
+// Pro tables (app_events, scan_usage, pro_users, pro_grants) are listed
+// too, as the privacy policy says; pro_users and pro_grants keep no row
+// for a deleted account. A table that doesn't exist yet (Pro migration
+// not applied) is skipped, not an error.
 const USER_TABLES = ["user_movies", "push_tokens", "fetch_queue", "feedback"];
+const OPTIONAL_USER_TABLES = ["buzz_events", "app_events", "scan_usage", "pro_grants", "pro_users"];
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -78,6 +84,15 @@ async function run(req: Request): Promise<Response> {
   for (const table of USER_TABLES) {
     const { error } = await sb.from(table).delete().eq("user_id", userId);
     if (error) {
+      console.error(`delete-account: delete from ${table} failed: ${error.message}`);
+      return jsonResponse({ error: `Failed to delete data from ${table}` }, 500);
+    }
+  }
+
+  for (const table of OPTIONAL_USER_TABLES) {
+    const { error } = await sb.from(table).delete().eq("user_id", userId);
+    // 42P01 / PGRST205: the table isn't there yet — nothing to delete.
+    if (error && error.code !== "42P01" && error.code !== "PGRST205") {
       console.error(`delete-account: delete from ${table} failed: ${error.message}`);
       return jsonResponse({ error: `Failed to delete data from ${table}` }, 500);
     }

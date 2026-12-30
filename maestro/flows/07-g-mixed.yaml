@@ -95,7 +95,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://youtube.com/shorts/JeHimZxgX48"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - assertVisible: "Queue"
 
 # G02 card half: wait for the results card, then assert it is visible.

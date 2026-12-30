@@ -372,7 +372,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "F1: Shorts form enqueue, no wait before next Fetch [Q01,Q03,I02,I06] [tap Fetch]"
@@ -395,7 +395,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "F2: watch form enqueue, no wait before next Fetch [Q01,Q03,I02,I06] [tap Fetch]"
@@ -418,7 +418,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "F3: youtu.be form enqueue [Q01,Q03,I02,I06] [tap Fetch]"
@@ -471,7 +471,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "G: single mixed multi-title import enqueue, same JeHimZxgX48 Shorts again [G02,I10,G05] [tap Fetch]"
@@ -726,7 +726,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "I: E01 plain text enqueue [E01] [tap Fetch]"
@@ -758,7 +758,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "I: E02 garbage URL enqueue [E02] [tap Fetch]"
@@ -790,7 +790,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "I: E07 malformed TikTok enqueue [E07] [tap Fetch]"
@@ -822,7 +822,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "I: E03 nonexistent YouTube video enqueue [E03] [tap Fetch]"
@@ -891,7 +891,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "K: I03 TikTok caption names movies enqueue [I03] [tap Fetch]"
@@ -929,7 +929,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "K: E05 no-movie Short enqueue [E05] [tap Fetch]"
@@ -961,7 +961,7 @@
     "eventType": "VIEW_CLICKED",
     "elementDescriptors": [
       {
-        "text": "Fetch"
+        "text": "✨ Scan with AI"
       }
     ],
     "description": "K: E04 over-5-minute non-matching video enqueue [E04] [tap Fetch]"

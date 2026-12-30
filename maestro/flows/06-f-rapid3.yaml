@@ -73,29 +73,29 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Paste link"
 - inputText: "https://youtube.com/shorts/JeHimZxgX48"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - assertVisible: "Queue"
 - assertVisible:
-    text: "Fetch"
+    text: ".*Scan with AI"
     enabled: false
 
 # F2: watch form enqueue — no wait before the next Fetch (Q01, I02, I06).
 - tapOn: "Paste link"
 - inputText: "https://www.youtube.com/watch?v=JeHimZxgX48"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - assertVisible: "Queue"
 - assertVisible:
-    text: "Fetch"
+    text: ".*Scan with AI"
     enabled: false
 
 # F3: youtu.be form enqueue (Q01, I02, I06).
 - tapOn: "Paste link"
 - inputText: "https://youtu.be/JeHimZxgX48"
 - hideKeyboard
-- tapOn: "Fetch"
+- tapOn: ".*Scan with AI"
 - assertVisible:
-    text: "Fetch"
+    text: ".*Scan with AI"
     enabled: false
 
 # Q01 + Q02 + Q03, immediately after the 3rd Fetch: Queue header visible,

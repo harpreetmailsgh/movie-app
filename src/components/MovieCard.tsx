@@ -101,13 +101,18 @@ export default function MovieCard({ movie, onInfoTap }: { movie: Movie; onInfoTa
         {metaBits.length > 0 && (
           <Text style={styles.meta}>{metaBits.join(' · ')}</Text>
         )}
-        {genres.length > 0 && (
+        {(genres.length > 0 || !!sourceUrl) && (
           <View style={styles.chips}>
             {genres.slice(0, 3).map((g) => (
               <View key={g} style={styles.chip}>
                 <Text style={styles.chipText}>{g}</Text>
               </View>
             ))}
+            {!!sourceUrl && (
+              <Pressable onPress={() => Linking.openURL(sourceUrl)} hitSlop={8} style={styles.moreBox}>
+                <Text style={styles.more}>More ↗</Text>
+              </Pressable>
+            )}
           </View>
         )}
         {!!movie.overview && (
@@ -115,23 +120,22 @@ export default function MovieCard({ movie, onInfoTap }: { movie: Movie; onInfoTa
             <Text style={styles.overview} numberOfLines={3}>
               {movie.overview}
             </Text>
-            <View style={styles.linkRow}>
-              {!!sourceUrl && (
-                <Pressable onPress={() => Linking.openURL(sourceUrl)} hitSlop={8}>
-                  <Text style={styles.more}>More ↗</Text>
-                </Pressable>
-              )}
-              {!!sourceUrl && <Text style={styles.linkDot}>·</Text>}
-              <Pressable onPress={openTrailer} hitSlop={8} style={styles.trailerBtn} disabled={resolvingTrailer}>
-                {resolvingTrailer ? (
-                  <MovieProgressBar indeterminate size="small" style={{ width: 140 }} />
-                ) : (
-                  <Text style={styles.trailerBtnText}>Trailer ▶</Text>
-                )}
-              </Pressable>
-            </View>
           </View>
         )}
+        {/* Full-width trailer row across the card */}
+        <Pressable
+          onPress={openTrailer}
+          style={({ pressed }) => [styles.trailerBtn, pressed && styles.trailerBtnPressed]}
+          disabled={resolvingTrailer}
+          accessibilityRole="button"
+          accessibilityLabel="Watch trailer"
+        >
+          {resolvingTrailer ? (
+            <MovieProgressBar indeterminate size="small" style={{ width: 140 }} />
+          ) : (
+            <Text style={styles.trailerBtnText}>▶  Watch trailer</Text>
+          )}
+        </Pressable>
         {cast.length > 0 && (
           <Text style={styles.cast} numberOfLines={1}>
             Starring {cast.slice(0, 3).join(', ')}
@@ -206,17 +210,21 @@ const styles = StyleSheet.create({
   },
   chipText: { color: '#fff', fontSize: 11, fontWeight: '700' },
   overview: { color: 'rgba(255,255,255,0.8)', fontSize: 14, marginTop: 10, lineHeight: 20 },
-  more: { color: '#0a84ff', fontSize: 13, fontWeight: '700', marginTop: 4 },
+  more: { color: '#0a84ff', fontSize: 13, fontWeight: '700' },
+  moreBox: { justifyContent: 'center', paddingHorizontal: 4 },
   // Proper red trailer button on the swipe cards: cinematic red #C1272D
   // (same as the detail screen), white text, rounded corners.
   trailerBtn: {
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: '#C1272D',
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    marginTop: 4,
+    borderRadius: 12,
+    paddingVertical: 12,
+    marginTop: 12,
   },
-  trailerBtnText: { color: '#fff', fontSize: 14, fontWeight: '800' },
+  trailerBtnPressed: { opacity: 0.8 },
+  trailerBtnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
   linkRow: { flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: 8 },
   linkDot: { color: 'rgba(255,255,255,0.4)', fontSize: 13, marginTop: 4 },
   cast: { color: 'rgba(255,255,255,0.65)', fontSize: 12, marginTop: 8, fontStyle: 'italic' },

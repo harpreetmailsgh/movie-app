@@ -39,6 +39,9 @@ export type QueueItem = {
    *  Transient: progress ticks are never persisted — ticks fire every 250ms for up to
    *  45s, and writing each tick to AsyncStorage is pure churn. */
   progress: number | null;
+  /** How the link came in (Save My Movie Pro usage counts): pasted on
+   *  the Add screen or shared from another app. Old saves → 'paste'. */
+  via: 'paste' | 'share';
   createdAt: number;
 };
 
@@ -70,6 +73,7 @@ function normalizeItem(raw: unknown): QueueItem {
     progress: typeof r.progress === 'number' && Number.isFinite(r.progress)
       ? Math.min(1, Math.max(0, r.progress))
       : null,
+    via: r.via === 'share' ? 'share' : 'paste',
     createdAt: typeof r.createdAt === 'number' ? r.createdAt : Date.now(),
   };
 }
@@ -431,7 +435,7 @@ async function mergeServerRetries(items: QueueItem[]): Promise<QueueItem[]> {
 
 export interface QueueApi {
   items: QueueItem[];
-  enqueue: (url: string) => Promise<QueueItem>;
+  enqueue: (url: string, via?: 'paste' | 'share') => Promise<QueueItem>;
   /**
    * `retryReason` / `retryStatus` are mirror-only: they ride along when
    * the patch re-queues an item (so mirrorRetry can write them to the
@@ -544,7 +548,7 @@ export function useQueue(): QueueApi {
     }
   }, [persist]);
 
-  const enqueue = useCallback(async (url: string): Promise<QueueItem> => {
+  const enqueue = useCallback(async (url: string, via: 'paste' | 'share' = 'paste'): Promise<QueueItem> => {
     const item: QueueItem = {
       id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
       url,
@@ -556,6 +560,7 @@ export function useQueue(): QueueApi {
       retryCount: 0,
       retryMessage: null,
       progress: null,
+      via,
       createdAt: Date.now(),
     };
     await persist([...itemsRef.current, item]);

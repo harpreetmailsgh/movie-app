@@ -6,13 +6,16 @@ import * as Updates from 'expo-updates';
 import Constants from 'expo-constants';
 import { FontAwesome } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import ShareGuide from '../../components/ShareGuide';
 import { useStore } from '../../lib/store';
 import { useQueue } from '../../lib/queue';
 import { useAuth } from '../../lib/auth';
 import { getSupabase } from '../../lib/supabase';
 import { readShareLog } from '../../lib/shareLog';
+import { isBuzzAdmin } from '../../lib/buzz';
 import { loadGeminiFailure, describeGeminiFailure, GeminiDiagnostic } from '../../lib/geminiDiagnostics';
 import { loadMirrorFailure, describeMirrorFailure, MirrorDiagnostic } from '../../lib/mirrorDiagnostics';
+import { PRODUCTS, priceLine, shortDate, usePro } from '../../lib/pro';
 
 // Version always comes from the running update's own manifest (app.json),
 // so the About screen can never go stale behind a hardcoded string again.
@@ -39,7 +42,7 @@ function AccountSection() {
   const confirmDeleteAccount = () => {
     Alert.alert(
       'Delete account & data?',
-      'This deletes your watchlist, feedback, queued videos and push token from our servers and clears saved movies from this phone. This can’t be undone.',
+      'This deletes your watchlist, feedback, queued videos and push token from our servers and clears saved movies from this phone. This can’t be undone. It doesn’t cancel a Pro subscription: cancel that in your phone’s subscription settings first.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -161,11 +164,97 @@ function AccountSection() {
   );
 }
 
+/**
+ * Save My Movie Pro plan row (Harpreet's layout, Dec 27): "Current Plan:
+ * Free" with the red upgrade button, or "Current Plan: Pro". No Manage
+ * subscription button: people cancel in their iPhone settings. Restore
+ * purchases sits under the row.
+ */
+function PlanSection() {
+  const pro = usePro();
+  const { session, isAnonymous } = useAuth();
+  const [restoreMsg, setRestoreMsg] = useState<string | null>(null);
+  const [restoring, setRestoring] = useState(false);
+
+  const onRestore = () => {
+    setRestoring(true);
+    setRestoreMsg(null);
+    void pro.restore().then((r) => {
+      setRestoring(false);
+      setRestoreMsg(r === 'restored'
+        ? 'Your Pro plan is back on this phone.'
+        : r === 'none'
+          ? 'No Pro purchase was found for this Apple ID.'
+          : 'Couldn’t restore right now. Check your connection and try again.');
+    });
+  };
+
+  const forever = !pro.plan.proExpiresAt || new Date(pro.plan.proExpiresAt).getFullYear() >= 2099;
+  const planLabel = !pro.isPro
+    ? 'Free'
+    : pro.isGranted
+      ? forever ? 'Pro (free forever)' : `Pro (free until ${shortDate(pro.plan.proExpiresAt)})`
+      : 'Pro';
+  const price = pro.isPro && !pro.isGranted ? priceLine(pro.activeProduct, pro.packages) : null;
+  const earlyProduct = pro.activeProduct === PRODUCTS.monthlyEarly.id || pro.activeProduct === PRODUCTS.yearlyEarly.id;
+
+  return (
+    <View style={[styles.accountBox, styles.section]} testID="settings-plan">
+      <Text style={styles.planLine}>Current Plan: {planLabel}</Text>
+      <Text style={styles.dim}>
+        {pro.scansLeft} of {pro.scansLimit} AI scans left this month
+      </Text>
+      {!!price && (
+        <Text style={[styles.dim, styles.planPrice]}>Your price: {price}{earlyProduct ? ', locked in.' : '.'}</Text>
+      )}
+      {!pro.isPro && (
+        <Pressable
+          style={styles.upgradeBtn}
+          onPress={() => pro.openPaywall({ reason: 'settings' })}
+          accessibilityRole="button"
+          testID="settings-upgrade"
+        >
+          <Text style={styles.upgradeText}>
+            {pro.plan.earlyPrice ? 'Upgrade to Pro - 40% discount' : 'Upgrade to Pro'}
+          </Text>
+        </Pressable>
+      )}
+      {pro.isPro && !!session && isAnonymous && (
+        <Text style={[styles.dim, styles.planPrice]}>
+          Sign in with Apple or Google below to use Pro on your other devices.
+        </Text>
+      )}
+      <Pressable
+        style={[styles.feedbackRow, restoring && styles.authBtnDisabled]}
+        onPress={onRestore}
+        disabled={restoring}
+      >
+        <Text style={styles.feedbackText}>{restoring ? 'Restoring…' : 'Restore purchases'}</Text>
+      </Pressable>
+      {!!restoreMsg && <Text style={[styles.dim, styles.planPrice]}>{restoreMsg}</Text>}
+      {isBuzzAdmin(session) && (
+        <Pressable style={styles.feedbackRow} onPress={() => router.push('/pro-admin')} testID="settings-give-pro">
+          <Text style={styles.feedbackText}>Give Pro free</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
 function FeedbackModal({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { session } = useAuth();
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<'sent' | 'failed' | null>(null);
+  // Android: the Modal draws edge-to-edge (full screen, under the status
+  // bar), so the header needs the status-bar inset or the title and Done
+  // sit under the clock and Done can't be tapped. iOS shows this Modal as
+  // a pageSheet below the status bar, so it keeps its original padding.
+  const insets = useSafeAreaInsets();
+  const androidInsets =
+    Platform.OS === 'android'
+      ? { paddingTop: 16 + insets.top, paddingBottom: 20 + insets.bottom }
+      : null;
 
   const close = () => {
     setMessage('');
@@ -200,7 +289,7 @@ function FeedbackModal({ visible, onClose }: { visible: boolean; onClose: () => 
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={close}>
-      <View style={styles.modalRoot}>
+      <View style={[styles.modalRoot, androidInsets]}>
         <View style={styles.modalHeader}>
           <Text style={styles.modalTitle}>Send feedback</Text>
           <Pressable hitSlop={12} onPress={close}>
@@ -239,6 +328,7 @@ function FeedbackModal({ visible, onClose }: { visible: boolean; onClose: () => 
 
 export default function SettingsScreen() {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [shareGuide, setShareGuide] = useState(false);
   const { clearWatchlist, clearSeen, replayGuide, restoreFromBackup, movies, syncState, lastSyncAt, tombstoneCount, lastEmptyBreadcrumb } = useStore();
   const { session } = useAuth();
   const [restoring, setRestoring] = useState(false);
@@ -314,6 +404,8 @@ export default function SettingsScreen() {
     <ScrollView style={[styles.container, { paddingTop: insets.top }]} contentContainerStyle={styles.content}>
       <Text style={styles.pageHeader}>Settings</Text>
 
+      <PlanSection />
+
       <AccountSection />
 
       <View style={[styles.accountBox, styles.section]}>
@@ -338,6 +430,9 @@ export default function SettingsScreen() {
 
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Guide</Text>
+        <Pressable style={styles.feedbackRow} onPress={() => setShareGuide(true)} testID="settings-share-guide">
+          <Text style={styles.feedbackText}>How to save from YouTube</Text>
+        </Pressable>
         <Pressable
           style={styles.feedbackRow}
           onPress={() => {
@@ -358,6 +453,8 @@ export default function SettingsScreen() {
         </Text>
       </View>
 
+      {/* Technical details for the admin account only (Dec 17). */}
+      {isBuzzAdmin(session) && (
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Diagnostics</Text>
         <Text style={styles.dim}>
@@ -384,6 +481,7 @@ export default function SettingsScreen() {
           <Text style={styles.feedbackText}>Share-extension log</Text>
         </Pressable>
       </View>
+      )}
 
       <View style={[styles.accountBox, styles.section]}>
         <Text style={styles.heading}>Support</Text>
@@ -395,6 +493,7 @@ export default function SettingsScreen() {
         </Pressable>
       </View>
 
+      <ShareGuide visible={shareGuide} onClose={() => setShareGuide(false)} />
       <FeedbackModal visible={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </ScrollView>
   );
@@ -452,6 +551,13 @@ const styles = StyleSheet.create({
   error: { color: '#ff9f0a', fontSize: 13, marginTop: 8 },
   success: { color: '#30d158', fontSize: 14, fontWeight: '700', marginTop: 8 },
   dim: { color: 'rgba(255,255,255,0.6)', fontSize: 14 },
+  planLine: { color: '#fff', fontSize: 17, fontWeight: '800', marginBottom: 4 },
+  planPrice: { marginTop: 6 },
+  upgradeBtn: {
+    backgroundColor: '#FF453A', borderRadius: 12, paddingVertical: 13,
+    alignItems: 'center', marginTop: 12,
+  },
+  upgradeText: { color: '#fff', fontSize: 15, fontWeight: '800' },
   modalRoot: { flex: 1, backgroundColor: '#000', padding: 20, paddingTop: 16 },
   modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
   modalTitle: { color: '#fff', fontSize: 20, fontWeight: '800' },

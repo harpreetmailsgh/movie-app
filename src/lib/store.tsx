@@ -141,6 +141,7 @@ interface Store {
   enrichLibrary: () => Promise<void>;
   setGuideSeen: (tab: 'watchlist' | 'trending' | 'seen') => void;
   setPrivacySeen: () => void;
+  setShareGuideSeen: () => void;
   /** Re-shows the coach-mark arrows once (does NOT re-seed movies). */
   replayGuide: () => void;
 }
@@ -215,6 +216,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           nextSettings.seenView = 'list';
         }
         nextSettings.seenViewMigrated = true;
+        // The share guide opens by itself on new installs only. Anyone who
+        // got past the privacy sheet in an older version already knows the
+        // app; they find the guide in Add Movie and Settings.
+        if (parsed.privacySeen && parsed.shareGuideSeen === undefined) {
+          nextSettings.shareGuideSeen = true;
+        }
         let finalMovies: Movie[];
         if (moviesRaw) {
           const stored: Movie[] = JSON.parse(moviesRaw);
@@ -628,7 +635,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [settings, persistSettings]);
 
   const setPrivacySeen = useCallback(() => {
-    persistSettings({ ...settings, privacySeen: true });
+    // shareGuideSeen false (not undefined) = still owed: if the app is
+    // closed before the guide shows, the next open shows it.
+    persistSettings({ ...settings, privacySeen: true, shareGuideSeen: settings.shareGuideSeen ?? false });
+  }, [settings, persistSettings]);
+
+  const setShareGuideSeen = useCallback(() => {
+    persistSettings({ ...settings, shareGuideSeen: true });
   }, [settings, persistSettings]);
 
   /**
@@ -847,8 +860,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     tombstoneCount, lastEmptyBreadcrumb, restoreFromBackup,
     moveMovie, deleteMovie, updateMovie, addMovie, hasMovie, addTestMovies, clearLibrary,
     clearWatchlist, clearSeen,
-    importReel, revalidateTitle, setTmdbKey, playTrailer, setCardAnimation, setDeckStyle, setWatchlistView, setTrendingView, setSeenView, cycleToBack, enrichLibrary, setGuideSeen, setPrivacySeen, replayGuide,
-  }), [movies, ready, settings, importing, importMessage, seedingPosters, syncState, lastSyncAt, tombstoneCount, lastEmptyBreadcrumb, restoreFromBackup, moveMovie, deleteMovie, updateMovie, addMovie, hasMovie, addTestMovies, clearLibrary, clearWatchlist, clearSeen, importReel, revalidateTitle, setTmdbKey, playTrailer, setCardAnimation, setDeckStyle, setWatchlistView, setTrendingView, setSeenView, cycleToBack, enrichLibrary, setGuideSeen, setPrivacySeen, replayGuide]);
+    importReel, revalidateTitle, setTmdbKey, playTrailer, setCardAnimation, setDeckStyle, setWatchlistView, setTrendingView, setSeenView, cycleToBack, enrichLibrary, setGuideSeen, setPrivacySeen, setShareGuideSeen, replayGuide,
+  }), [movies, ready, settings, importing, importMessage, seedingPosters, syncState, lastSyncAt, tombstoneCount, lastEmptyBreadcrumb, restoreFromBackup, moveMovie, deleteMovie, updateMovie, addMovie, hasMovie, addTestMovies, clearLibrary, clearWatchlist, clearSeen, importReel, revalidateTitle, setTmdbKey, playTrailer, setCardAnimation, setDeckStyle, setWatchlistView, setTrendingView, setSeenView, cycleToBack, enrichLibrary, setGuideSeen, setPrivacySeen, setShareGuideSeen, replayGuide]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

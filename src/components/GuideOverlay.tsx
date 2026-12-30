@@ -37,19 +37,28 @@ const ICONS = {
   right: 'arrow-forward',
 } as const;
 
+// Small labelled pills at the card's edges (Dec 17), so the movie title,
+// details and Trailer button in the middle and lower card stay readable.
+// Left / right sit at upper-middle height, above the title.
 const POSITION: Record<GuideDir, object> = {
-  up: { top: 10, left: '50%', marginLeft: -28 },
-  down: { bottom: 10, left: '50%', marginLeft: -28 },
-  left: { left: 10, top: '50%', marginTop: -38 },
-  right: { right: 10, top: '50%', marginTop: -38 },
+  up: { top: 8, left: 0, right: 0 },
+  down: { bottom: 8, left: 0, right: 0 },
+  left: { left: 6, top: '28%' },
+  right: { right: 6, top: '28%' },
 };
+
+function pillText(m: GuideMark): string {
+  if (m.dir === 'up') return `Swipe up: ${m.label}`;
+  if (m.dir === 'down') return `Swipe down: ${m.label}`;
+  return m.label;
+}
 
 // Neutral grey — the view hint is a tap action, not a swipe gesture.
 const VIEW_HINT_COLOR = '#8e8e93';
 const VIEW_HINT_LABEL = 'Tap to switch views';
 
 /**
- * First-time guide coach-mark arrows floating over a card deck: fades in
+ * First-time guide: small labelled pills at the card deck's edges: fades in
  * on mount, loops a gentle bob on each mark (transform + opacity only,
  * native driver), stays pointer-transparent so swipes pass through. The
  * parent detects the first swipe and calls dismiss(); the overlay fades
@@ -108,18 +117,19 @@ const GuideOverlay = forwardRef<GuideOverlayHandle, GuideOverlayProps>(function 
           key={`${m.dir}-${i}`}
           style={[styles.mark, POSITION[m.dir], bobTransform(m.dir)]}
         >
-          <View style={[styles.bubble, { backgroundColor: m.color }]}>
-            <Ionicons name={ICONS[m.dir]} size={22} color="#fff" />
+          <View style={[styles.pill, { borderColor: m.color }]}>
+            {m.dir === 'right' ? null : <Ionicons name={ICONS[m.dir]} size={14} color={m.color} />}
+            <Text style={styles.pillText}>{pillText(m)}</Text>
+            {m.dir === 'right' ? <Ionicons name={ICONS[m.dir]} size={14} color={m.color} /> : null}
           </View>
-          <Text style={styles.label}>{m.label}</Text>
         </Animated.View>
       ))}
       {showViewHint && (
         <Animated.View style={[styles.mark, styles.viewHint, bobTransform('up')]}>
-          <View style={[styles.bubble, { backgroundColor: VIEW_HINT_COLOR }]}>
-            <Ionicons name="hand-left" size={22} color="#fff" />
+          <View style={[styles.pill, { borderColor: VIEW_HINT_COLOR }]}>
+            <Ionicons name="hand-left-outline" size={14} color="#fff" />
+            <Text style={styles.pillText}>{VIEW_HINT_LABEL}</Text>
           </View>
-          <Text style={[styles.label, styles.hintLabel]}>{VIEW_HINT_LABEL}</Text>
         </Animated.View>
       )}
     </Animated.View>
@@ -130,18 +140,13 @@ export default GuideOverlay;
 
 const styles = StyleSheet.create({
   overlay: { ...StyleSheet.absoluteFill, zIndex: 20 },
-  mark: { position: 'absolute', alignItems: 'center', gap: 6 },
-  // Up top, near the header's view-switch icons. Negative top lifts it
-  // out of the card deck area to sit just below the ViewHeader buttons.
-  viewHint: { top: -90, right: 24 },
-  bubble: {
-    width: 56, height: 56, borderRadius: 28,
-    borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.85)',
-    alignItems: 'center', justifyContent: 'center',
+  mark: { position: 'absolute', alignItems: 'center' },
+  // Up top, just under the header's view-switch icons (outside the card).
+  viewHint: { top: -34, right: 12 },
+  pill: {
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: 10, paddingVertical: 5, borderRadius: 14,
+    backgroundColor: 'rgba(0,0,0,0.72)', borderWidth: 1,
   },
-  label: {
-    color: '#fff', fontSize: 13, fontWeight: '700',
-    textShadowColor: 'rgba(0,0,0,0.9)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3,
-  },
-  hintLabel: { maxWidth: 110, textAlign: 'center' },
+  pillText: { color: '#fff', fontSize: 12, fontWeight: '700' },
 });

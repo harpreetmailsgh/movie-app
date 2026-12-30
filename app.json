@@ -2,7 +2,7 @@
   "expo": {
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#101010",
+        "backgroundColor": "#0c1116",
         "backgroundImage": "./assets/android-icon-background.png",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -58,6 +58,15 @@
         }
       ],
       "./plugins/withAndroidShareTarget",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Save My Movie never records audio or uses your microphone.",
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
       "expo-web-browser",
       "expo-splash-screen",
       "expo-font"
@@ -70,7 +79,7 @@
       "resizeMode": "contain"
     },
     "userInterfaceStyle": "dark",
-    "version": "1.6.33",
+    "version": "1.7.0",
     "web": {
       "favicon": "./assets/favicon.png"
     },
@@ -79,7 +88,7 @@
         "projectId": "646085b5-a3c9-4755-8dec-963c6f72223c"
       }
     },
-    "runtimeVersion": "1.6.33",
+    "runtimeVersion": "1.7.0",
     "updates": {
       "url": "https://u.expo.dev/646085b5-a3c9-4755-8dec-963c6f72223c"
     }

@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useStore } from '../../lib/store';
+import { usePro } from '../../lib/pro';
 import { Movie } from '../../lib/types';
 import SwipeDeck, { SwipeDir } from '../../components/SwipeDeck';
 import ViewHeader from '../../components/ViewHeader';
@@ -28,6 +29,7 @@ export default function SeenScreen() {
     movies, ready, settings, setSeenView,
     moveMovie, deleteMovie, cycleToBack, setGuideSeen,
   } = useStore();
+  const pro = usePro();
   const insets = useSafeAreaInsets();
   const [filters, setFilters] = useSharedFilters();
   const [query, setQuery] = useState('');
@@ -109,8 +111,8 @@ export default function SeenScreen() {
       // Next: cycle the card to the back of the deck.
       cycleToBack(movie.id);
     } else if (dir === 'up') {
-      // Seen → back to Watchlist.
-      moveMovie(movie.id, 'watchlist');
+      // Seen → back to Watchlist (free watchlist limit: paywall instead).
+      if (pro.guardWatchlistAdd()) moveMovie(movie.id, 'watchlist');
     } else if (dir === 'down') {
       deleteMovie(movie.id);
     }
@@ -229,7 +231,7 @@ export default function SeenScreen() {
           movies={searched}
           onSelect={openDetail}
           actions={{
-            onAdd: (m) => moveMovie(m.id, 'watchlist'),
+            onAdd: (m) => { if (pro.guardWatchlistAdd()) moveMovie(m.id, 'watchlist'); },
             addLabel: '＋ Watchlist',
             onRemove: (m) => deleteMovie(m.id),
             removeLabel: 'Trash',

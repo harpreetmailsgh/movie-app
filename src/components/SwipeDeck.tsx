@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Animated, PanResponder, Dimensions, View, Text, StyleSheet, Easing } from 'react-native';
+import { Animated, PanResponder, Dimensions, View, Text, StyleSheet, Easing, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Movie, CardAnimation, DeckStyle } from '../lib/types';
@@ -231,6 +231,11 @@ export default function SwipeDeck({ cards, onSwipe, onInfoTap, animation, deckSt
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
+      // Android: once a finger is on the card, keep the gesture. Without
+      // this another responder could take over a sideways drag mid-swipe,
+      // which snapped the card back and "Next" never moved to the next
+      // card. iOS keeps the default (true).
+      onPanResponderTerminationRequest: () => Platform.OS !== 'android',
       onPanResponderGrant: () => {
         // Tap: reveal the direction hint pills (text labels).
         // Grabbing mid-exit settles the pending commit instantly — the
