@@ -160,6 +160,7 @@ export default function RootLayout() {
         screenOptions={{
           headerStyle: { backgroundColor: '#000' },
           headerTintColor: '#fff',
+          headerBackTitle: 'Back',
           headerTitleStyle: { fontWeight: '700' },
           contentStyle: { backgroundColor: '#000' },
         }}
@@ -176,7 +177,7 @@ export default function RootLayout() {
         <Stack.Screen name="trailer" options={{ headerShown: false }} />
         <Stack.Screen name="privacy" options={{ title: 'Privacy Policy' }} />
         <Stack.Screen name="buzz-admin" options={{ title: 'Discover admin' }} />
-        <Stack.Screen name="pro-admin" options={{ title: 'Give Pro free', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="pro-admin" options={{ title: 'Give Pro free' }} />
       </Stack>
       <PrivacyGate />
       <ShareGuideGate />
