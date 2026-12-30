@@ -10,13 +10,13 @@ appId: com.harpreetmails.moviedeck
     element:
       id: "settings-give-pro"
     direction: DOWN
-    timeout: 20000
+    timeout: 80000
 - tapOn:
     id: "settings-give-pro"
 - extendedWaitUntil:
     visible:
       id: "pro-admin-months"
-    timeout: 20000
+    timeout: 80000
 - waitForAnimationToEnd:
     timeout: 4000
 - takeScreenshot: 30-closed
@@ -24,7 +24,7 @@ appId: com.harpreetmails.moviedeck
     id: "pro-admin-months"
 - extendedWaitUntil:
     visible: "12 months"
-    timeout: 5000
+    timeout: 20000
 - takeScreenshot: 31-open
 - tapOn: "3 months"
 - assertVisible: "3 months, change"

@@ -12,7 +12,7 @@ appId: com.harpreetmails.moviedeck
     id: "open-share-guide"
 - extendedWaitUntil:
     visible: "Try it now"
-    timeout: 10000
+    timeout: 40000
 - takeScreenshot: s3-guide-from-add
 - tapOn:
     id: "share-guide-skip"

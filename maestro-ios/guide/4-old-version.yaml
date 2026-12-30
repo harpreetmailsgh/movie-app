@@ -7,12 +7,12 @@ appId: com.harpreetmails.moviedeck
       notifications: allow
 - extendedWaitUntil:
     visible: "Your privacy"
-    timeout: 120000
+    timeout: 300000
 - assertNotVisible: ".*iPhone or the Android version.*"
 - tapOn: "Continue"
 - extendedWaitUntil:
     visible: ".*Watchlist, tab.*"
-    timeout: 60000
+    timeout: 240000
 - waitForAnimationToEnd:
     timeout: 8000
 - assertNotVisible: "Try it now"

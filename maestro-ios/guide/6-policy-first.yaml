@@ -7,11 +7,11 @@ appId: com.harpreetmails.moviedeck
       notifications: allow
 - extendedWaitUntil:
     visible: "Your privacy"
-    timeout: 120000
+    timeout: 300000
 - scrollUntilVisible:
     element: ".*full.*policy.*"
     direction: DOWN
-    timeout: 15000
+    timeout: 60000
 - tapOn: ".*full.*policy.*"
 - waitForAnimationToEnd:
     timeout: 6000

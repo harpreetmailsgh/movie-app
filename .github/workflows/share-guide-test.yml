@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
-    runs-on: ${{ contains(github.event.head_commit.message, '[native]') && 'macos-26' || 'macos-15' }}
+    runs-on: ${{ contains(github.event.head_commit.message, '[native]') && 'macos-26' || (contains(github.event.head_commit.message, '[arm]') && 'macos-15' || 'macos-15-intel') }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -79,8 +79,8 @@ jobs:
           git add -f "$D"; git commit -q -m "Share guide build errors ${{ github.run_id }} [skip ci]" && git pull -q --rebase origin test/share-guide && git push -q origin HEAD:test/share-guide || true
   test:
     needs: build
-    runs-on: ${{ contains(github.event.head_commit.message, '[native]') && 'macos-26' || 'macos-15' }}
-    timeout-minutes: 110
+    runs-on: ${{ contains(github.event.head_commit.message, '[native]') && 'macos-26' || (contains(github.event.head_commit.message, '[arm]') && 'macos-15' || 'macos-15-intel') }}
+    timeout-minutes: 170
     strategy:
       fail-fast: false
       matrix:
@@ -97,7 +97,7 @@ jobs:
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
       - name: Run
         env:
-          MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: "600000"
           SHARD: ${{ matrix.shard }}
           MSG: ${{ github.event.head_commit.message }}
         run: |

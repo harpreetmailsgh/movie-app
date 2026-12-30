@@ -6,16 +6,16 @@ appId: com.harpreetmails.moviedeck
       notifications: allow
 - extendedWaitUntil:
     visible: "Your privacy"
-    timeout: 120000
+    timeout: 300000
 - scrollUntilVisible:
     element: ".*We also save whether you use the iPhone or the Android version.*"
     direction: DOWN
-    timeout: 20000
+    timeout: 80000
 - takeScreenshot: 00-privacy-line
 - tapOn: "Continue"
 - extendedWaitUntil:
     visible: "Can’t find Save My Movie?"
-    timeout: 20000
+    timeout: 80000
 - takeScreenshot: 01-guide-a
 - takeScreenshot: 01-guide-b
 - takeScreenshot: 01-guide-c
@@ -31,18 +31,18 @@ appId: com.harpreetmails.moviedeck
 - assertNotVisible: ".*icrophone.*"
 - extendedWaitUntil:
     visible: "music playing=true moved=true muted=false loop=true"
-    timeout: 15000
+    timeout: 60000
 - tapOn:
     id: "share-guide-mute"
 - extendedWaitUntil:
     visible: "music playing=true moved=true muted=true loop=true"
-    timeout: 5000
+    timeout: 20000
 - takeScreenshot: 02-muted
 - tapOn:
     id: "share-guide-mute"
 - extendedWaitUntil:
     visible: "music playing=true moved=true muted=false loop=true"
-    timeout: 5000
+    timeout: 20000
 - tapOn:
     id: "share-guide-help-open"
 - assertVisible: ".*Tap Edit, then the green.*"
@@ -54,7 +54,7 @@ appId: com.harpreetmails.moviedeck
     id: "share-guide-skip"
 - extendedWaitUntil:
     visible: ".*Watchlist, tab.*"
-    timeout: 30000
+    timeout: 120000
 - assertNotVisible: "Try it now"
 - takeScreenshot: 04-after-skip
 # Opens again: the guide must not come back.
@@ -62,7 +62,7 @@ appId: com.harpreetmails.moviedeck
 - launchApp
 - extendedWaitUntil:
     visible: ".*Watchlist, tab.*"
-    timeout: 60000
+    timeout: 240000
 - assertNotVisible:
     text: "Try it now"
 - takeScreenshot: 05-second-open
@@ -72,31 +72,31 @@ appId: com.harpreetmails.moviedeck
     element:
       id: "settings-share-guide"
     direction: DOWN
-    timeout: 20000
+    timeout: 80000
 - takeScreenshot: 06-settings
 - tapOn:
     id: "settings-share-guide"
 - extendedWaitUntil:
     visible: "Try it now"
-    timeout: 10000
+    timeout: 40000
 - assertVisible: "Close"
 - tapOn:
     id: "share-guide-skip"
 - extendedWaitUntil:
     notVisible: "Try it now"
-    timeout: 10000
+    timeout: 40000
 # Add Movie, then Try it now leaves for YouTube.
 - tapOn: ".*Add Movie, tab.*"
 - extendedWaitUntil:
     visible:
       id: "open-share-guide"
-    timeout: 15000
+    timeout: 60000
 - takeScreenshot: 07-add-movie
 - tapOn:
     id: "open-share-guide"
 - extendedWaitUntil:
     visible: "Try it now"
-    timeout: 10000
+    timeout: 40000
 - takeScreenshot: 08-guide-from-add
 - tapOn:
     id: "share-guide-try"

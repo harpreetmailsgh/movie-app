@@ -6,7 +6,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: ".*Discover, tab.*"
 - extendedWaitUntil:
     visible: "Top picks from top YouTubers"
-    timeout: 20000
+    timeout: 80000
 - takeScreenshot: 20-discover
 - tapOn:
     id: "buzz-genre-button"
@@ -16,7 +16,7 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 21-discover-horror
 - scrollUntilVisible:
     element: "Play 5 horror movies that ruined my sleep"
-    timeout: 15000
+    timeout: 60000
 - tapOn: "Play 5 horror movies that ruined my sleep"
 - waitForAnimationToEnd:
     timeout: 5000
@@ -31,13 +31,13 @@ appId: com.harpreetmails.moviedeck
           timeout: 5000
 - extendedWaitUntil:
     visible: ".*Save all movies.*"
-    timeout: 30000
+    timeout: 120000
 - takeScreenshot: 21c-player
 - tapOn: ".*Save all movies.*"
 # Fixed code: the dialog comes first, with nothing on top of it.
 - extendedWaitUntil:
     visible: "Scan complete"
-    timeout: 60000
+    timeout: 240000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 22-dialog-saved
@@ -61,7 +61,7 @@ appId: com.harpreetmails.moviedeck
 - tapOn: ".*Save all movies.*"
 - extendedWaitUntil:
     visible: ".*already in your watchlist.*"
-    timeout: 30000
+    timeout: 120000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 24-dialog-already

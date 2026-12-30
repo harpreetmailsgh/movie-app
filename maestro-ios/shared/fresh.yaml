@@ -14,26 +14,26 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Wait"
 - extendedWaitUntil:
     visible: "Your privacy"
-    timeout: 120000
+    timeout: 300000
 - waitForAnimationToEnd:
     timeout: 8000
 - tapOn: "Continue"
 - extendedWaitUntil:
     notVisible: "Your privacy"
-    timeout: 20000
+    timeout: 80000
 # The share guide opens by itself on a new install (Dec 30).
 - extendedWaitUntil:
     visible:
       id: "share-guide-skip"
-    timeout: 20000
+    timeout: 80000
 - tapOn:
     id: "share-guide-skip"
 - extendedWaitUntil:
     notVisible: "Try it now"
-    timeout: 10000
+    timeout: 40000
 - extendedWaitUntil:
     notVisible: "Loading posters…"
-    timeout: 60000
+    timeout: 240000
 - extendedWaitUntil:
     visible: "Watchlist"
-    timeout: 30000
+    timeout: 120000

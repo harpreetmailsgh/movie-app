@@ -8,14 +8,14 @@ appId: com.harpreetmails.moviedeck
 - runFlow: ../shared/tab-settings.yaml
 - extendedWaitUntil:
     visible: ".*Current Plan: Free.*"
-    timeout: 30000
+    timeout: 120000
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 01-settings-free
 - tapOn: "Upgrade to Pro - 40% discount"
 - extendedWaitUntil:
     visible: "40% off Pro today"
-    timeout: 15000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 02-paywall-top
@@ -45,7 +45,7 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: ".*free AI scans this month.*"
-    timeout: 20000
+    timeout: 80000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 05-paywall-scan-limit
@@ -60,7 +60,7 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: ".*Watchlist is full.*"
-    timeout: 20000
+    timeout: 80000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 06-paywall-watchlist-full
@@ -86,7 +86,7 @@ appId: com.harpreetmails.moviedeck
     timeout: 3000
 - extendedWaitUntil:
     visible: ".*AI scans left this month.*"
-    timeout: 15000
+    timeout: 60000
 - takeScreenshot: 07-watchlist-banner
 # Pro (bought)
 - openLink: "movierecommender://settings?fakeplan=pro"
@@ -98,7 +98,7 @@ appId: com.harpreetmails.moviedeck
 - runFlow: ../shared/tab-settings.yaml
 - extendedWaitUntil:
     visible: "Current Plan: Pro"
-    timeout: 15000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 08-settings-pro
@@ -111,7 +111,7 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: ".*free until.*"
-    timeout: 15000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 3000
 - takeScreenshot: 09-settings-pro-free
@@ -124,7 +124,7 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: "Give Pro free"
-    timeout: 15000
+    timeout: 60000
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: 10-admin-give-pro

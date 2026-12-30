@@ -9,7 +9,7 @@ appId: com.harpreetmails.moviedeck
       - tapOn: "Open"
 - extendedWaitUntil:
     visible: "Your privacy"
-    timeout: 60000
+    timeout: 240000
 - waitForAnimationToEnd:
     timeout: 8000
 - runFlow:
@@ -26,6 +26,6 @@ appId: com.harpreetmails.moviedeck
 - tapOn: "Continue"
 - extendedWaitUntil:
     visible: "AI found 5 movies"
-    timeout: 150000
+    timeout: 300000
 - assertNotVisible: "Try it now"
 - takeScreenshot: 11-first-open-by-share
