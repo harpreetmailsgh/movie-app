@@ -19,8 +19,8 @@ Tabs: **Watchlist**, **Trending**, **+** (Add), **Seen**, **Settings**.
   top 10 and Apple's Canadian iTunes movie and TV charts.
 - **+ Add**: paste a YouTube link (regular video or Shorts) under "Scan a
   YouTube video with AI" and tap **✨ Scan with AI**, or search by
-  title. Any other link gets "Only YouTube videos supported". On iOS you can
-  also share a link to the app from the share sheet.
+  title. Any other link gets "Only YouTube videos supported". You can also
+  share a video to the app from YouTube's Share list, on iPhone and Android.
 - **Seen**: movies you've watched.
 - **Settings**: the Pro plan row ("Current Plan: Free / Pro", AI scans
   left, Upgrade button, Restore purchases), sign in with Apple or Google, send feedback, diagnostics
@@ -290,6 +290,28 @@ users only when the PR is merged and a new store build (version / runtime
   movie in it."
 - Automated test builds (`EXPO_PUBLIC_TEST_ACCOUNT=1`) skip the scan and
   watchlist limits so emulator runs don't hit the paywall.
+
+## Android (Jan 2, 2027, branch `feature/android-launch`)
+
+Same app and same server as the iPhone. What is Android's own, what is still
+missing and how to release are in `docs/android-vs-ios.md`. In short:
+
+- **Native settings:** `plugins/withAndroidApp.js` (black film M launch
+  screen, always dark, `singleTop` for Google Play purchases, portrait on
+  tablets), `plugins/withAndroidShareTarget.js` (YouTube's Share list) and
+  `android` in `app.json` (blocked permissions). None of it runs for iOS:
+  `npx expo config --type introspect` gives the same iOS settings as build 15.
+- **Pro on Android:** `PRO_ON_SALE` in `src/lib/pro.tsx` is true on iPhone
+  always, and on Android only when the build has
+  `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`. Without the key the free limits stay,
+  but a plain message replaces the paywall, and the Upgrade and Restore
+  buttons and the purchase lines in the privacy sheet are hidden. With the
+  key, the full paywall shows with Google Play wording.
+- **Push on Android:** off until `google-services.json` is there at build
+  time (`app.config.js`; CI writes it from the GitHub secret
+  `GOOGLE_SERVICES_JSON`). Until then the app doesn't ask for notifications.
+- **Google Play bundle:** Actions > "EAS Android Build" > Run workflow >
+  `production` makes the signed `.aab`; `preview` makes a test `.apk`.
 
 ### Server files for Pro (live since Dec 28, 2026)
 

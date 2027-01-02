@@ -1,9 +1,9 @@
 // Privacy policy content — the single source for the first-launch sheet
 // summary and the full policy screen (src/app/privacy.tsx). The standalone
 // web page (docs/privacy-policy.html in the repo) carries the same text for
-// the App Store Connect privacy-policy URL. Keep all three in step.
+// the App Store Connect and Google Play privacy-policy URL. Keep all three in step.
 
-export const PRIVACY_LAST_UPDATED = 'December 30, 2026';
+export const PRIVACY_LAST_UPDATED = 'January 2, 2027';
 
 export interface PrivacySection {
   title: string;
@@ -47,7 +47,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
   },
   {
     title: 'Your choices',
-    body: "You can remove any movie, clear your Watchlist or Seen list in Settings, and sign out at any time. Deleting a movie in the app also removes it from our servers. Deleting the app removes the copy on your phone but leaves the server copy behind; if you never signed in, it is no longer linked to you. You can delete your account and all its data in the app: Settings, then Delete account & data. It deletes your watchlist, feedback, queued videos, Discover activity, usage events, scan counts and push token from our servers right away. Deleting your account does not cancel a Pro subscription; cancel it in your iPhone’s subscription settings first.",
+    body: "You can remove any movie, clear your Watchlist or Seen list in Settings, and sign out at any time. Deleting a movie in the app also removes it from our servers. Deleting the app removes the copy on your phone but leaves the server copy behind; if you never signed in, it is no longer linked to you. You can delete your account and all its data in the app: Settings, then Delete account & data. It deletes your watchlist, feedback, queued videos, Discover activity, usage events, scan counts and push token from our servers right away. Deleting your account does not cancel a Pro subscription; cancel it first, in your iPhone’s subscription settings or in Google Play on Android.",
   },
   {
     title: 'Children',
