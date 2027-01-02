@@ -1,0 +1,2 @@
+    iPhone 17 (FC67E6B0-AA11-4A98-B330-1A05649FBB2D) (Booted) 
+19:09:01 first-open: FAIL
