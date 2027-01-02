@@ -1,0 +1,7 @@
+01-02 18:43:57.599 I/ReactNativeJS( 4315): Running "main"
+01-02 18:44:26.570 I/ReactNativeJS( 5173): Running "main"
+01-02 18:51:46.849 I/ReactNativeJS( 5173): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 18:52:07.168 I/ReactNativeJS( 6514): Running "main"
+01-02 19:00:02.788 I/ReactNativeJS( 7321): Running "main"
+01-02 19:07:15.011 I/ReactNativeJS( 7321): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 19:07:51.769 I/ReactNativeJS( 8173): Running "main"

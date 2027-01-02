@@ -1,0 +1,44 @@
+Running on test
+ > Flow 30-limits-no-store
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that id: share-guide-skip is visible... COMPLETED
+  Tap on id: share-guide-skip... COMPLETED
+  Assert that "Try it now" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Tap on ".*Settings, tab.*"... COMPLETED
+Run ../shared/tab-settings.yaml... COMPLETED
+Assert that "Current Plan: Free" is visible... COMPLETED
+Assert that ".*Upgrade to Pro.*" is not visible... COMPLETED
+Assert that "Restore purchases" is not visible... COMPLETED
+Assert that "Sign in with Apple" is not visible... COMPLETED
+Take screenshot 30a-settings... COMPLETED
+Open movierecommender://settings?fakeplan=limit&fakepaywall=scan_limit... COMPLETED
+Assert that "No AI scans left this month" is visible... COMPLETED
+Assert that ".*Go Pro.*" is not visible... COMPLETED
+Assert that ".*\$.*" is not visible... COMPLETED
+Take screenshot 30b-scan-limit... COMPLETED
+Tap on id: limit-ok... COMPLETED
+Open movierecommender://settings?fakeplan=free&fakepaywall=watchlist_full... COMPLETED
+Assert that "Your Watchlist is full" is visible... COMPLETED
+Take screenshot 30c-watchlist-full... COMPLETED
+Press back... COMPLETED
+Assert that "Your Watchlist is full" is not visible... COMPLETED
+Open movierecommender://settings?fakeplan=free&fakepaywall=watchlist_partial... COMPLETED
+Assert that "3 movies weren’t added.*" is visible... COMPLETED
+Take screenshot 30d-partial... COMPLETED
+Tap on id: limit-ok... COMPLETED
+Open movierecommender://settings?fakeplan=free&fakepaywall=video_length... COMPLETED
+Assert that "This video is too long" is visible... COMPLETED
+Take screenshot 30e-too-long... COMPLETED
+Tap on id: limit-ok... COMPLETED
+Assert that "Current Plan: Free" is visible... COMPLETED
