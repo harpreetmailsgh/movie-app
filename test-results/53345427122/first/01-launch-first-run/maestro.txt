@@ -1,0 +1,26 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on test
+ > Flow 01-launch-first-run
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 01a-privacy-sheet... COMPLETED
+Assert that ".*Apple.*" is not visible... COMPLETED
+Scrolling DOWN until "Delete anytime" is visible with speed 40, visibility percentage 100%, timeout 30000 ms, with centering disabled... COMPLETED
+Assert that ".*Apple.*" is not visible... COMPLETED
+Take screenshot 01a2-privacy-sheet-end... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that id: share-guide-skip is visible... COMPLETED
+Take screenshot 01c-guide-1... COMPLETED
+Take screenshot 01c-guide-2... COMPLETED
+Take screenshot 01c-guide-3... COMPLETED
+Take screenshot 01c-guide-4... COMPLETED
+Take screenshot 01c-guide-5... COMPLETED
+Take screenshot 01c-guide-6... COMPLETED
+Assert that "music playing=true moved=true muted=false loop=true" is visible... COMPLETED
+Tap on id: share-guide-mute... COMPLETED
+Assert that "music playing=true moved=true muted=true loop=true" is visible... COMPLETED
+Tap on id: share-guide-help-open... COMPLETED
+Take screenshot 01d-guide-help... COMPLETED
+Tap on id: share-guide-help-close...
