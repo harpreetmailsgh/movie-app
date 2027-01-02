@@ -1,0 +1,13 @@
+01-02 18:44:26.832 I/ReactNativeJS( 4584): Running "main"
+01-02 18:54:10.890 I/ReactNativeJS( 4584): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 18:59:34.547 I/ReactNativeJS( 6153): Running "main"
+01-02 19:08:19.992 I/ReactNativeJS( 6153): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 19:14:36.143 I/ReactNativeJS( 7054): Running "main"
+01-02 19:23:36.116 I/ReactNativeJS( 7054): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 19:24:13.806 I/ReactNativeJS( 7786): Running "main"
+01-02 19:33:05.063 I/ReactNativeJS( 7786): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 19:33:35.676 I/ReactNativeJS( 7786): [gemini] ok, titles returned
+01-02 19:33:58.867 I/ReactNativeJS( 8526): Running "main"
+01-02 19:42:10.612 I/ReactNativeJS( 8526): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 19:42:44.385 I/ReactNativeJS( 8526): [gemini] ok but empty titles (reason: no_movies)
+01-02 19:43:03.666 I/ReactNativeJS( 9228): Running "main"
