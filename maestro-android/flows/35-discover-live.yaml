@@ -9,6 +9,12 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 8000
 - takeScreenshot: 35a-handpicked
+- tapOn:
+    id: "buzz-genre-button"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 35a2-genre-sheet
+- back
 - tapOn: "Fresh finds"
 - extendedWaitUntil:
     visible: "Play .*"
