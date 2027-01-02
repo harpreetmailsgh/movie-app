@@ -18,7 +18,7 @@ Checked against the code on January 2, 2027 (version 1.7.0).
 | Part | Where | What it does |
 |---|---|---|
 | Launch screen | `plugins/withAndroidApp.js`, `assets/android-splash-logo.png` | Film M on black. `expo-splash-screen` has no options in `app.json` on purpose: options there would change the iPhone launch screen too |
-| Always dark | `plugins/withAndroidApp.js` | Alerts, keyboard and navigation bar stay dark on a phone set to light |
+| Always dark | `plugins/withAndroidApp.js` | Alerts and the navigation bar stay dark on a phone set to light (the keyboard is the phone's own and keeps its color) |
 | `singleTop` | `plugins/withAndroidApp.js` | Google Play cancels a purchase if the buyer leaves to a bank app and the activity is `singleTask` |
 | Tablets | `plugins/withAndroidApp.js` | Keeps portrait on Android 16 |
 | Share target | `plugins/withAndroidShareTarget.js`, `plugins/android/ShareActivity.java` | Takes shared text, finds the link, reuses the open app. Text without a link shows "Only YouTube videos supported". It runs in its own short task, or a second share is dropped. Back after a share that opened the app goes to the Watchlist (`import.tsx`) |
