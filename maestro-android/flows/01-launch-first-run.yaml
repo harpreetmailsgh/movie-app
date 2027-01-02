@@ -13,7 +13,7 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 01a-privacy-sheet
 - assertNotVisible: ".*Apple.*"
 - scrollUntilVisible:
-    element: ".*Settings → Delete account.*"
+    element: "Delete anytime"
     direction: DOWN
     timeout: 30000
 - assertNotVisible: ".*Apple.*"

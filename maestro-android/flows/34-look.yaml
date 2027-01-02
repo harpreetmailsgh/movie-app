@@ -4,6 +4,17 @@ appId: com.harpreetmails.moviedeck
 - launchApp:
     clearState: true
 - extendedWaitUntil:
+    visible: "(Your privacy|Got it|GOT IT)"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 5000
+# Android's own "See and do more" tip for large screens.
+- runFlow:
+    when:
+      visible: "(Got it|GOT IT)"
+    commands:
+      - tapOn: "(Got it|GOT IT)"
+- extendedWaitUntil:
     visible: "Your privacy"
     timeout: 180000
 - waitForAnimationToEnd:
