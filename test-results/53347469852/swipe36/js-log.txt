@@ -1,0 +1,13 @@
+01-02 19:49:49.309 I/ReactNativeJS( 4941): Running "main"
+01-02 19:57:13.132 I/ReactNativeJS( 4941): [swipe] grant
+01-02 19:57:13.493 I/ReactNativeJS( 4941): '[swipe] release', -236, 0, 'moves', 3
+01-02 19:57:18.445 I/ReactNativeJS( 4941): [swipe] grant
+01-02 19:57:19.112 I/ReactNativeJS( 4941): '[swipe] release', -255, 0, 'moves', 5
+01-02 19:57:23.794 I/ReactNativeJS( 4941): [swipe] grant
+01-02 19:57:24.441 I/ReactNativeJS( 4941): '[swipe] release', -94, 0, 'moves', 4
+01-02 19:57:31.378 I/ReactNativeJS( 4941): [swipe] grant
+01-02 19:57:32.202 I/ReactNativeJS( 4941): '[swipe] release', -259, 0, 'moves', 6
+01-02 19:57:34.795 I/ReactNativeJS( 4941): [swipe] grant
+01-02 19:57:36.335 I/ReactNativeJS( 4941): '[swipe] release', -282, 0, 'moves', 11
+01-02 19:57:39.611 I/ReactNativeJS( 4941): [swipe] grant
+01-02 19:57:40.273 I/ReactNativeJS( 4941): '[swipe] release', 260, 0, 'moves', 5
