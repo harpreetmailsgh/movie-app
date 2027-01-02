@@ -291,7 +291,11 @@ users only when the PR is merged and a new store build (version / runtime
 - Automated test builds (`EXPO_PUBLIC_TEST_ACCOUNT=1`) skip the scan and
   watchlist limits so emulator runs don't hit the paywall.
 
-## Android (Jan 2, 2027, branch `feature/android-launch`)
+## Android (Jan 2, 2027)
+
+Merged to master Jan 2, 2027 (PR #9, on Harpreet's yes). Nothing was sent to
+iPhones. Signed Google Play bundle: Expo build 6353ad88 (1.7.0, version code
+1), not uploaded yet.
 
 Same app and same server as the iPhone. What is Android's own, what is still
 missing and how to release are in `docs/android-vs-ios.md`. In short:
