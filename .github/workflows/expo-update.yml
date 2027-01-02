@@ -41,6 +41,13 @@ jobs:
           if [ -z "${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}" ]; then echo "EXPO_PUBLIC_REVENUECAT_IOS_KEY secret is missing or empty — publish stopped"; exit 1; fi
           echo "RevenueCat key present"
 
+      # Same Android settings as the store build, or an update would turn
+      # notifications (Firebase) and the paywall off on Android.
+      - name: Write google-services.json when it is set
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: if [ -n "$GOOGLE_SERVICES_JSON" ]; then printf '%s' "$GOOGLE_SERVICES_JSON" > google-services.json; fi
+
       - name: Publish update (official eas update)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
@@ -49,4 +56,5 @@ jobs:
           EXPO_PUBLIC_TMDB_API_KEY: ${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}
           EXPO_PUBLIC_GEMINI_API_KEY: ${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}
           EXPO_PUBLIC_REVENUECAT_IOS_KEY: ${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}
+          EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: ${{ secrets.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY }}
         run: npx eas-cli update --channel production --message "OTA ${{ github.sha }}" --non-interactive
