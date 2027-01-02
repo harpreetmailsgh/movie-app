@@ -21,7 +21,7 @@ Checked against the code on January 2, 2027 (version 1.7.0).
 | Always dark | `plugins/withAndroidApp.js` | Alerts, keyboard and navigation bar stay dark on a phone set to light |
 | `singleTop` | `plugins/withAndroidApp.js` | Google Play cancels a purchase if the buyer leaves to a bank app and the activity is `singleTask` |
 | Tablets | `plugins/withAndroidApp.js` | Keeps portrait on Android 16 |
-| Share target | `plugins/withAndroidShareTarget.js`, `plugins/android/ShareActivity.java` | Takes shared text, finds the link, reuses the open app. Text without a link shows "Only YouTube videos supported" |
+| Share target | `plugins/withAndroidShareTarget.js`, `plugins/android/ShareActivity.java` | Takes shared text, finds the link, reuses the open app. Text without a link shows "Only YouTube videos supported". It runs in its own short task, or a second share is dropped. Back after a share that opened the app goes to the Watchlist (`import.tsx`) |
 | Permissions | `app.json` `blockedPermissions` | No storage, microphone or draw-over-apps permission |
 | Notification icon | `assets/android-notification-icon.png` | White on transparent, as Android requires |
 | Text recognition | `modules/frame-ocr` | ML Kit 16.0.1 or later: older ones fail Google Play's 16 KB page rule |

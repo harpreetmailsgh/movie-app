@@ -25,6 +25,11 @@ function addShareActivityToManifest(androidManifest) {
       'android:name': ACTIVITY_NAME,
       'android:exported': 'true',
       'android:theme': '@android:style/Theme.Translucent.NoTitleBar',
+      // Its own short-lived task. In the app's task, an app first opened by a
+      // share kept that share as the task's start intent, and Android answered
+      // the next one by only bringing the app forward: the video was dropped.
+      'android:taskAffinity': '',
+      'android:excludeFromRecents': 'true',
     },
     'intent-filter': [
       {
