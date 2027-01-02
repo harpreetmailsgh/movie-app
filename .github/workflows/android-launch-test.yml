@@ -94,8 +94,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { shard: swipe,   variant: live,  api: 35, profile: pixel_6, flows: "06d" }
-          - { shard: swipe36, variant: live,  api: 36, profile: pixel_6, flows: "06d" }
+          - { shard: shots,   variant: live,  api: 35, profile: pixel_6, flows: "40" }
+          - { shard: share,   variant: live,  api: 36, profile: pixel_6, flows: "12 12e 12f 12g 12h" }
+          - { shard: first,   variant: live,  api: 35, profile: pixel_6, flows: "02 01" }
+          - { shard: small,   variant: live,  api: 28, profile: "Nexus 5", flows: "01", nav: three }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
