@@ -1,0 +1,10 @@
+Running on test
+ > Flow 12-android-share-sheet
+Assert that "Scan a YouTube video with AI" is visible... COMPLETED
+Assert that "Add to Buzz Around" is not visible... COMPLETED
+Assert that "Pick a genre.*" is not visible... COMPLETED
+Take screenshot 12a-opened-from-share... COMPLETED
+Assert that ".*(AI is finding the movies|AI found|Could not fetch any movie|Processing|Queued).*" is visible... COMPLETED
+Assert that ".*(AI found|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*" is visible... COMPLETED
+Take screenshot 12b-outcome... COMPLETED
+Assert that "AI found .*" is visible... COMPLETED

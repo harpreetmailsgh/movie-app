@@ -1,0 +1,6 @@
+Running on test
+ > Flow 12h-share-from-watchlist
+Assert that ".*(AI is finding the movies|AI found|Processing|Queued).*" is visible... COMPLETED
+Take screenshot 12h-third-share... COMPLETED
+Press back... COMPLETED
+Assert that ".*Watchlist, tab.*" is visible... COMPLETED
