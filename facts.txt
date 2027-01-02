@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="36" android:compileSdkVersionCodename="16" android:versionCode="1" android:versionName="1.7.0" package="com.harpreetmails.moviedeck" platformBuildVersionCode="36" platformBuildVersionName="16">
+ <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+ <uses-permission android:name="android.permission.VIBRATE"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.WAKE_LOCK"/>
+ <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
+ <uses-permission android:name="com.android.vending.BILLING"/>
+ <uses-permission android:name="com.harpreetmails.moviedeck.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+ <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
+ <uses-permission android:name="com.sec.android.provider.badge.permission.READ"/>
+ <uses-permission android:name="com.sec.android.provider.badge.permission.WRITE"/>
+ <uses-permission android:name="com.htc.launcher.permission.READ_SETTINGS"/>
+ <uses-permission android:name="com.htc.launcher.permission.UPDATE_SHORTCUT"/>
+ <uses-permission android:name="com.sonyericsson.home.permission.BROADCAST_BADGE"/>
+ <uses-permission android:name="com.sonymobile.home.permission.PROVIDER_INSERT_BADGE"/>
+ <uses-permission android:name="com.anddoes.launcher.permission.UPDATE_COUNT"/>
+ <uses-permission android:name="com.majeur.launcher.permission.UPDATE_BADGE"/>
+ <uses-permission android:name="com.huawei.android.launcher.permission.CHANGE_BADGE"/>
+ <uses-permission android:name="com.huawei.android.launcher.permission.READ_SETTINGS"/>
+ <uses-permission android:name="com.huawei.android.launcher.permission.WRITE_SETTINGS"/>
+ <uses-permission android:name="android.permission.READ_APP_BADGE"/>
+ <uses-permission android:name="com.oppo.launcher.permission.READ_SETTINGS"/>
+ <uses-permission android:name="com.oppo.launcher.permission.WRITE_SETTINGS"/>
+ <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_READ"/>
+ <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_WRITE"/>
+ <activity android:configChanges="0x80000fb0" android:exported="true" android:launchMode="1" android:name="com.harpreetmails.moviedeck.MainActivity" android:screenOrientation="1" android:theme="@style/Theme.App.SplashScreen" android:windowSoftInputMode="0x00000010">
+ <activity android:excludeFromRecents="true" android:exported="false" android:launchMode="0" android:name="expo.modules.notifications.service.NotificationForwarderActivity" android:noHistory="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+ <activity android:exported="false" android:launchMode="1" android:name="expo.modules.webbrowser.BrowserProxyActivity" android:taskAffinity=".webContainer" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+all 64-bit native code 16 KB ready
