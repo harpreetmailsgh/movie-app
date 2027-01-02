@@ -1,0 +1,8 @@
+01-02 20:04:19.524 I/ReactNativeJS( 4813): Running "main"
+01-02 20:11:35.280 I/ReactNativeJS( 6159): Running "main"
+01-02 20:11:35.380 I/ReactNativeJS( 6159): '[import] sharedUrl:', 'present', 'queue length:', 0
+01-02 20:11:38.346 I/ReactNativeJS( 6159): [gemini] ok, titles returned
+01-02 20:11:55.249 I/ReactNativeJS( 6159): '[import] sharedUrl:', 'present', 'queue length:', 0
+01-02 20:11:57.627 I/ReactNativeJS( 6159): [gemini] ok, titles returned
+01-02 20:14:23.587 I/ReactNativeJS( 6159): '[import] sharedUrl:', 'present', 'queue length:', 0
+01-02 20:14:26.329 I/ReactNativeJS( 6159): [gemini] ok, titles returned
