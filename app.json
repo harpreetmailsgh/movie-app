@@ -9,7 +9,13 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.harpreetmails.moviedeck",
-      "versionCode": 1
+      "versionCode": 1,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "experiments": {
       "typedRoutes": true
@@ -32,8 +38,8 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/icon-filmm.png",
-          "color": "#000000"
+          "icon": "./assets/android-notification-icon.png",
+          "color": "#FF453A"
         }
       ],
       [
@@ -58,6 +64,16 @@
         }
       ],
       "./plugins/withAndroidShareTarget",
+      [
+        "./plugins/withAndroidApp",
+        {
+          "splash": {
+            "image": "./assets/android-splash-logo.png",
+            "imageWidth": 170,
+            "backgroundColor": "#000000"
+          }
+        }
+      ],
       [
         "expo-audio",
         {

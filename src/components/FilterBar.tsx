@@ -128,7 +128,7 @@ export default function FilterBar({
         )}
       </ScrollView>
 
-      <Modal visible={openDef !== null} transparent animationType="slide">
+      <Modal visible={openDef !== null} transparent animationType="slide" onRequestClose={() => setOpenKey(null)}>
         <View style={styles.backdrop}>
           <Pressable style={styles.dismiss} onPress={() => setOpenKey(null)} />
           {openDef && (

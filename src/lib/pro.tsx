@@ -45,6 +45,23 @@ const RC_KEY = (Platform.OS === 'ios'
   ? process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY
   : process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY) ?? '';
 
+/**
+ * Can Pro be bought in this build? Android builds made before the Google
+ * Play subscriptions exist carry no RevenueCat key: they keep the free
+ * plan's limits but never show a price or a Go Pro button that can't work.
+ * The day the key is in the build, Android gets the full paywall. iPhone is
+ * always true, exactly as before.
+ */
+export const PRO_ON_SALE = Platform.OS !== 'android' || RC_KEY.length > 0;
+
+/**
+ * Google Play names a subscription "product:base-plan" (RevenueCat), the
+ * App Store just "product". Compare by the product part.
+ */
+function storeProductId(id: string | null | undefined): string | null {
+  return id ? id.split(':')[0] : null;
+}
+
 /** Automated test builds (EXPO_PUBLIC_TEST_ACCOUNT=1, never store or
  *  TestFlight builds) skip the scan and watchlist limits, so emulator
  *  runs late in a month don't hit the paywall. */
@@ -143,8 +160,9 @@ export function shortDate(iso: string | null | undefined): string {
 export function priceLine(productId: string | null, packages: ProPackages): string | null {
   if (!productId) return null;
   const all = [packages.monthly, packages.yearly, packages.regularMonthly, packages.regularYearly];
-  const live = all.find((p) => p?.product.identifier === productId);
-  const known = Object.values(PRODUCTS).find((p) => p.id === productId);
+  const wanted = storeProductId(productId);
+  const live = all.find((p) => storeProductId(p?.product.identifier) === wanted);
+  const known = Object.values(PRODUCTS).find((p) => p.id === wanted);
   if (!known && !live) return null;
   const yearly = !!live && (live === packages.yearly || live === packages.regularYearly);
   const per = known?.per ?? (yearly ? 'a year' : 'a month');
@@ -390,7 +408,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     if (!pushWaiting || !ready) return;
     void Promise.resolve().then(() => {
       setPushWaiting(false);
-      if (!isProRef.current) openPaywall({ reason: 'push' });
+      if (!isProRef.current && PRO_ON_SALE) openPaywall({ reason: 'push' });
     });
   }, [pushWaiting, ready, openPaywall]);
 
@@ -460,7 +478,7 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
   }, [refresh]);
 
   const takeGoodMoment = useCallback(async () => {
-    if (isProRef.current) return false;
+    if (isProRef.current || !PRO_ON_SALE) return false;
     try {
       if (await AsyncStorage.getItem(GOOD_MOMENT_KEY)) return false;
       await AsyncStorage.setItem(GOOD_MOMENT_KEY, '1');
@@ -470,8 +488,8 @@ export function ProProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const activeProduct = customerInfo?.entitlements?.active?.[PRO_ENTITLEMENT]?.productIdentifier
-    ?? (plan.plan === 'pro' ? plan.proProduct : null);
+  const activeProduct = storeProductId(customerInfo?.entitlements?.active?.[PRO_ENTITLEMENT]?.productIdentifier
+    ?? (plan.plan === 'pro' ? plan.proProduct : null));
 
   const value: ProApi = {
     ready,

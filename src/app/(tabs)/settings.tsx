@@ -15,7 +15,7 @@ import { readShareLog } from '../../lib/shareLog';
 import { isBuzzAdmin } from '../../lib/buzz';
 import { loadGeminiFailure, describeGeminiFailure, GeminiDiagnostic } from '../../lib/geminiDiagnostics';
 import { loadMirrorFailure, describeMirrorFailure, MirrorDiagnostic } from '../../lib/mirrorDiagnostics';
-import { PRODUCTS, priceLine, shortDate, usePro } from '../../lib/pro';
+import { PRODUCTS, PRO_ON_SALE, priceLine, shortDate, usePro } from '../../lib/pro';
 
 // Version always comes from the running update's own manifest (app.json),
 // so the About screen can never go stale behind a hardcoded string again.
@@ -167,7 +167,7 @@ function AccountSection() {
 /**
  * Save My Movie Pro plan row (Harpreet's layout, Dec 27): "Current Plan:
  * Free" with the red upgrade button, or "Current Plan: Pro". No Manage
- * subscription button: people cancel in their iPhone settings. Restore
+ * subscription button: people cancel in their phone's store settings. Restore
  * purchases sits under the row.
  */
 function PlanSection() {
@@ -184,7 +184,7 @@ function PlanSection() {
       setRestoreMsg(r === 'restored'
         ? 'Your Pro plan is back on this phone.'
         : r === 'none'
-          ? 'No Pro purchase was found for this Apple ID.'
+          ? `No Pro purchase was found for this ${Platform.OS === 'ios' ? 'Apple ID' : 'Google account'}.`
           : 'Couldn’t restore right now. Check your connection and try again.');
     });
   };
@@ -207,7 +207,7 @@ function PlanSection() {
       {!!price && (
         <Text style={[styles.dim, styles.planPrice]}>Your price: {price}{earlyProduct ? ', locked in.' : '.'}</Text>
       )}
-      {!pro.isPro && (
+      {!pro.isPro && PRO_ON_SALE && (
         <Pressable
           style={styles.upgradeBtn}
           onPress={() => pro.openPaywall({ reason: 'settings' })}
@@ -221,16 +221,18 @@ function PlanSection() {
       )}
       {pro.isPro && !!session && isAnonymous && (
         <Text style={[styles.dim, styles.planPrice]}>
-          Sign in with Apple or Google below to use Pro on your other devices.
+          Sign in with {Platform.OS === 'ios' ? 'Apple or Google' : 'Google'} below to use Pro on your other devices.
         </Text>
       )}
-      <Pressable
-        style={[styles.feedbackRow, restoring && styles.authBtnDisabled]}
-        onPress={onRestore}
-        disabled={restoring}
-      >
-        <Text style={styles.feedbackText}>{restoring ? 'Restoring…' : 'Restore purchases'}</Text>
-      </Pressable>
+      {PRO_ON_SALE && (
+        <Pressable
+          style={[styles.feedbackRow, restoring && styles.authBtnDisabled]}
+          onPress={onRestore}
+          disabled={restoring}
+        >
+          <Text style={styles.feedbackText}>{restoring ? 'Restoring…' : 'Restore purchases'}</Text>
+        </Pressable>
+      )}
       {!!restoreMsg && <Text style={[styles.dim, styles.planPrice]}>{restoreMsg}</Text>}
       {isBuzzAdmin(session) && (
         <Pressable style={styles.feedbackRow} onPress={() => router.push('/pro-admin')} testID="settings-give-pro">

@@ -15,5 +15,6 @@ android {
 }
 
 dependencies {
-  implementation 'com.google.mlkit:text-recognition:16.0.0'
+  // 16.0.1 or later: Google Play refuses native code without 16 KB memory pages.
+  implementation 'com.google.mlkit:text-recognition:16.0.1'
 }

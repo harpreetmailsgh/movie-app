@@ -3,7 +3,7 @@ import { ActivityIndicator, Linking, Modal, Platform, Pressable, ScrollView, Sty
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { PRODUCTS, PaywallRequest, priceLine, shortDate, usePro } from '../lib/pro';
+import { PRODUCTS, PRO_ON_SALE, PaywallRequest, priceLine, shortDate, usePro } from '../lib/pro';
 
 /**
  * The Save My Movie Pro paywall (approved wording and look, Dec 27):
@@ -46,7 +46,56 @@ function contextLine(req: PaywallRequest, p: ReturnType<typeof usePro>): React.R
   }
 }
 
+/**
+ * The same moments on a phone where Pro can't be bought (PRO_ON_SALE false:
+ * Android before its Google Play subscriptions exist). Says what the limit
+ * is and when it lifts. No price, no sale, no button that can't work.
+ */
+function limitText(req: PaywallRequest, p: ReturnType<typeof usePro>, resetDay: string): { title: string; body: string } {
+  const minutes = Math.round(p.plan.freeMaxVideoSeconds / 60);
+  switch (req.reason) {
+    case 'video_length':
+      return { title: 'This video is too long', body: `AI scans work on videos up to ${minutes} minutes. Try a shorter one.` };
+    case 'watchlist_full':
+      return { title: 'Your Watchlist is full', body: `It holds ${p.plan.freeWatchlistMax} movies. Delete some or move them to Seen to add more.` };
+    case 'watchlist_partial': {
+      const n = req.notAdded ?? 0;
+      return { title: 'Your Watchlist is full', body: `${n} ${n === 1 ? 'movie wasn’t' : 'movies weren’t'} added. Delete some or move them to Seen to add more.` };
+    }
+    default: {
+      const back = resetDay ? `You get ${p.plan.freeScansPerMonth} more on ${resetDay}.` : '';
+      return p.scansLeft > 0
+        ? { title: `${p.scansLeft} of ${p.scansLimit} AI scans left`, body: back }
+        : { title: 'No AI scans left this month', body: back };
+    }
+  }
+}
+
+function LimitDialog() {
+  const pro = usePro();
+  const req = pro.paywall;
+  const text = req ? limitText(req, pro, shortDate(pro.plan.scansResetAt)) : null;
+  const close = () => pro.closePaywall('closed');
+  return (
+    <Modal visible={!!req} transparent animationType="fade" onRequestClose={close}>
+      <View style={styles.limitBackdrop}>
+        <View style={styles.limitBox} testID="limit-dialog">
+          <Text style={styles.limitTitle}>{text?.title}</Text>
+          {!!text?.body && <Text style={styles.limitBody}>{text.body}</Text>}
+          <Pressable style={[styles.cta, styles.limitButton]} onPress={close} accessibilityRole="button" testID="limit-ok">
+            <Text style={styles.ctaText}>OK</Text>
+          </Pressable>
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
 export default function Paywall() {
+  return PRO_ON_SALE ? <ProPaywall /> : <LimitDialog />;
+}
+
+function ProPaywall() {
   const pro = usePro();
   const insets = useSafeAreaInsets();
   const [choice, setChoice] = useState<'yearly' | 'monthly'>('yearly');
@@ -101,7 +150,7 @@ export default function Paywall() {
       setBoughtLine('Your Pro plan is back on this phone.');
     } else {
       setMessage(r === 'none'
-        ? 'No Pro purchase was found for this Apple ID.'
+        ? `No Pro purchase was found for this ${Platform.OS === 'ios' ? 'Apple ID' : 'Google account'}.`
         : 'Couldn’t restore right now. Check your connection and try again.');
     }
   };
@@ -291,6 +340,11 @@ function PlanRow({ selected, onPress, title, price, badge, note, testID }: {
 }
 
 const styles = StyleSheet.create({
+  limitBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', alignItems: 'center', justifyContent: 'center', padding: 28 },
+  limitBox: { width: '100%', maxWidth: 360, backgroundColor: '#1c1c1e', borderRadius: 18, padding: 22 },
+  limitTitle: { color: '#fff', fontSize: 20, fontWeight: '800', textAlign: 'center' },
+  limitBody: { color: 'rgba(255,255,255,0.75)', fontSize: 15, lineHeight: 21, textAlign: 'center', marginTop: 10 },
+  limitButton: { alignSelf: 'stretch' },
   root: { flex: 1, backgroundColor: '#000' },
   close: { alignSelf: 'flex-end', paddingHorizontal: 16, paddingVertical: 4 },
   scroll: { paddingHorizontal: 22, paddingBottom: 24 },

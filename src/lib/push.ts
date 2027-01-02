@@ -69,13 +69,42 @@ export async function registerPushToken(
 }
 
 /**
+ * Android needs Firebase (google-services.json) built into the app before a
+ * phone can get a push token. app.config.js sets this flag when the file was
+ * there at build time. Without it the app doesn't ask for notifications it
+ * could never show. iPhone doesn't use it.
+ */
+const ANDROID_PUSH_READY = Constants.expoConfig?.extra?.androidPush === true;
+
+/**
+ * Android 13+ shows the "Allow notifications?" question only once the app has
+ * a notification channel, so the channel comes before the permission request.
+ */
+async function ensureAndroidChannel(): Promise<void> {
+  if (Platform.OS !== 'android') return;
+  try {
+    await Notifications.setNotificationChannelAsync('default', {
+      name: 'Movies and news',
+      importance: Notifications.AndroidImportance.DEFAULT,
+    });
+  } catch {
+    // channel setup is best-effort
+  }
+}
+
+/**
  * Returns the Expo push token, or null when permissions are denied or
  * anything else fails. Never throws, never nags — asks once via
  * requestPermissionsAsync and bows out quietly on denial.
  */
 export async function getPushToken(): Promise<string | null> {
   if (cachedToken !== undefined) return cachedToken;
+  if (Platform.OS === 'android' && !ANDROID_PUSH_READY) {
+    cachedToken = null;
+    return null;
+  }
   try {
+    await ensureAndroidChannel();
     const stored = await AsyncStorage.getItem(TOKEN_KEY);
     if (stored) {
       cachedToken = stored;
@@ -105,8 +134,8 @@ export async function getPushToken(): Promise<string | null> {
 }
 
 /**
- * One-time push setup: foreground handler, Android default channel, and
- * tap-to-open behaviour. Idempotent — safe to call repeatedly.
+ * One-time push setup: foreground handler and tap-to-open behaviour (the
+ * Android channel is made in getPushToken). Idempotent — safe to call repeatedly.
  */
 export function setupPushListeners(): void {
   if (listenersSetUp) return;
@@ -119,14 +148,6 @@ export function setupPushListeners(): void {
       shouldSetBadge: false,
     }),
   });
-  if (Platform.OS === 'android') {
-    Notifications.setNotificationChannelAsync('default', {
-      name: 'default',
-      importance: Notifications.AndroidImportance.DEFAULT,
-    }).catch(() => {
-      /* channel setup is best-effort */
-    });
-  }
   // Tap a notification → open the screen its data names: 'discover' (Buzz
   // Around pushes) opens the Discover tab on Buzz Around; 'trending' (the
   // weekly Trending push) opens Discover on its Trending side, since

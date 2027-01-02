@@ -1,5 +1,9 @@
 import React from 'react';
-import { View, Text, Pressable, StyleSheet, Modal, ScrollView } from 'react-native';
+import { View, Text, Pressable, StyleSheet, Modal, Platform, ScrollView } from 'react-native';
+import { PRO_ON_SALE } from '../lib/pro';
+
+/** Where Pro is bought and cancelled on this phone. */
+const IOS = Platform.OS === 'ios';
 
 const POINTS = [
   {
@@ -22,11 +26,12 @@ const POINTS = [
     title: 'How the app is used',
     detail: 'We record a few in-app events with your account ID (anonymous unless you sign in): when you open the app, AI scans you run (and how many this month), and when you see or close the Pro screen. We also save whether you use the iPhone or the Android version. Only we see this, to count your free scans and improve the app.',
   },
-  {
+  // Left out on Android until Pro can be bought there.
+  ...(PRO_ON_SALE ? [{
     icon: '💳',
-    title: 'Purchases via Apple and RevenueCat',
-    detail: 'Pro is bought through Apple. RevenueCat receives your anonymous account ID and purchase status so Pro works on your phones. We never see your card or Apple ID.',
-  },
+    title: `Purchases via ${IOS ? 'Apple' : 'Google Play'} and RevenueCat`,
+    detail: `Pro is bought through ${IOS ? 'Apple' : 'Google Play'}. RevenueCat receives your anonymous account ID and purchase status so Pro works on your phones. We never see your card${IOS ? ' or Apple ID' : ''}.`,
+  }] : []),
   {
     icon: '🌍',
     title: 'Country, not location',
@@ -50,7 +55,7 @@ const POINTS = [
   {
     icon: '🗑️',
     title: 'Delete anytime',
-    detail: 'Settings → Delete account & data removes your list, feedback, queue, usage events, scan counts and push token from our servers. A Pro subscription is cancelled in your Apple settings.',
+    detail: `Settings → Delete account & data removes your list, feedback, queue, usage events, scan counts and push token from our servers.${PRO_ON_SALE ? ` A Pro subscription is cancelled in your ${IOS ? 'Apple settings' : 'Google Play subscriptions'}.` : ''}`,
   },
 ];
 
@@ -68,7 +73,7 @@ export default function PrivacySheet({
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
           <Text style={styles.heading}>Your privacy</Text>
-          <Text style={styles.sub}>Save My Movie collects only what it needs to save your movies and run Pro. Here’s the short version:</Text>
+          <Text style={styles.sub}>Save My Movie collects only what it needs to save your movies{PRO_ON_SALE ? ' and run Pro' : ''}. Here’s the short version:</Text>
           <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
             {POINTS.map((p) => (
               <View key={p.title} style={styles.row}>
