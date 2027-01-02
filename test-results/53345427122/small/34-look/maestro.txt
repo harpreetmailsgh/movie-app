@@ -1,0 +1,41 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on test
+ > Flow 34-look
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "(Your privacy|Got it|GOT IT)" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Run flow when "(Got it|GOT IT)" is visible...
+Run flow when "(Got it|GOT IT)" is visible... SKIPPED
+Assert that "Your privacy" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 34a-privacy... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that id: share-guide-skip is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 34b-guide... COMPLETED
+Tap on id: share-guide-skip... COMPLETED
+Assert that "Loading posters…" is not visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 34c-watchlist... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Wait for animation to end within 4000 ms... COMPLETED
+Take screenshot 34d-tiles... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Wait for animation to end within 6000 ms... COMPLETED
+Take screenshot 34e-discover... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Add by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Wait for animation to end within 4000 ms... COMPLETED
+Take screenshot 34f-add... COMPLETED
+Press back... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Tap on ".*Settings, tab.*"... COMPLETED
+Run ../shared/tab-settings.yaml... COMPLETED
+Wait for animation to end within 4000 ms... COMPLETED
+Take screenshot 34g-settings... COMPLETED

@@ -1,0 +1,50 @@
+Running on test
+ > Flow 32-dialogs-and-back
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "(Your privacy|Got it|GOT IT)" is visible... COMPLETED
+  Wait for animation to end within 5000 ms... COMPLETED
+  Run flow when "(Got it|GOT IT)" is visible...
+  Run flow when "(Got it|GOT IT)" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that id: share-guide-skip is visible... COMPLETED
+  Tap on id: share-guide-skip... COMPLETED
+  Assert that "Try it now" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Tap on "List view"... COMPLETED
+Tap on ".*Genre.*"... COMPLETED
+Assert that "Done" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 32a-filter-sheet... COMPLETED
+Press back... COMPLETED
+Assert that "Done" is not visible... COMPLETED
+Assert that ".*Watchlist, tab.*" is visible... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Add by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 32b-add-movie... COMPLETED
+Tap on "Search movies"... COMPLETED
+Input text Incep... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 32c-keyboard-open... COMPLETED
+Hide Keyboard... COMPLETED
+Press back... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Tap on ".*Settings, tab.*"... COMPLETED
+Run ../shared/tab-settings.yaml... COMPLETED
+Scrolling DOWN until "Delete account & data" is visible with speed 40, visibility percentage 100%, timeout 20000 ms, with centering disabled... COMPLETED
+Tap on "Delete account & data"... COMPLETED
+Assert that "Delete account & data\?" is visible... COMPLETED
+Take screenshot 32d-delete-alert... COMPLETED
+Tap on "(?i)^delete$"... COMPLETED
+Assert that ".*Your account and data were deleted.*" is visible... COMPLETED
+Take screenshot 32e-deleted... COMPLETED
