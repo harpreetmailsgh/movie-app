@@ -1,0 +1,4 @@
+2929
+RUNNING
+crashes: 0
+01-02 20:18:46.038  2929  2985 I ReactNativeJS: Running "main"
