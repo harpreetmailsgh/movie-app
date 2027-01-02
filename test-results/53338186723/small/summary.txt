@@ -1,0 +1,13 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+34-look: PASS (260s)
+01-launch-first-run: FAIL (73s) Scrolling DOWN until ".*Settings → Delete account.*" is visible with speed 40, visibility percentage 100%, timeout 30000 ms, with centering disabled... FAILED - `waitToSettleTimeoutMs`: current = Not defined → Set this value (e.g., 500ms) if your UI updates frequently between scrolls 
+07-search-add: PASS (411s)
+32-dialogs-and-back: PASS (302s)
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+9
+Android SDK built for x86_64
+Physical size: 1080x1920
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.7.0

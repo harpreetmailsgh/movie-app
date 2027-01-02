@@ -1,0 +1,12 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+34-look: FAIL (146s) Assert that id: share-guide-skip is visible... FAILED Assertion is false: id: share-guide-skip is visible 
+30-limits-no-store: PASS (508s)
+04-detail-trailer-seen: FAIL (510s) Assert that "Mark as seen" is visible... FAILED Assertion is false: "Mark as seen" is visible 
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+16
+sdk_gphone64_x86_64
+Physical size: 2560x1600
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.7.0
