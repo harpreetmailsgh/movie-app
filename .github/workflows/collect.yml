@@ -1,0 +1,23 @@
+# Test-only: copies an earlier run's results to this branch ([collect] in the message, run id in tools/collect-run.txt).
+name: Collect Android results
+on:
+  push:
+    branches: [test/android-launch]
+permissions: { contents: write, actions: read }
+jobs:
+  collect:
+    if: ${{ contains(github.event.head_commit.message, '[collect') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "RUN=$(tr -dc 0-9 < tools/collect-run.txt)" >> $GITHUB_ENV
+      - uses: actions/download-artifact@v4
+        with: { pattern: "res-*", path: raw, run-id: "${{ env.RUN }}", github-token: "${{ github.token }}" }
+      - run: |
+          sudo apt-get install -y -q pngquant >/dev/null 2>&1 || true
+          for d in raw/res-*/; do s=$(basename $d); s=${s#res-}; case $s in check-*) ;; *) bash tools/save-results.sh $RUN $s $d;; esac; done
+          find out -name "*.png" -print0 | xargs -0 -P4 -n20 pngquant --force --ext .png --quality 40-70 2>/dev/null || true
+          mkdir -p test-results; cp -r out/* test-results/
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f test-results; git commit -q -m "Android results $RUN [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin test/android-launch && git push -q origin HEAD:test/android-launch && break; sleep 4; done

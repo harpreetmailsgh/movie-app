@@ -10,7 +10,7 @@ permissions:
   actions: read
 jobs:
   keys:
-    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[collect') }}
     runs-on: ubuntu-latest
     steps:
       - name: Which build keys exist (yes or no only)
@@ -20,7 +20,7 @@ jobs:
           y REVENUECAT_IOS "${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}"; y REVENUECAT_ANDROID "${{ secrets.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY }}"
           y GOOGLE_SERVICES_JSON "${{ secrets.GOOGLE_SERVICES_JSON }}"; y EXPO_TOKEN "${{ secrets.EXPO_TOKEN }}"
   build:
-    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[collect') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -139,11 +139,7 @@ jobs:
         if: always()
         run: |
           sudo apt-get install -y -q pngquant >/dev/null 2>&1 || true
-          D="out/$GITHUB_RUN_ID/${{ matrix.shard }}"; mkdir -p "$D"
-          cp test-results/summary.txt test-results/crashes.txt "$D/" 2>/dev/null || true
-          tail -n 300 test-results/js-log.txt > "$D/js-log.txt" 2>/dev/null || true
-          for d in test-results/*/; do n=$(basename "$d"); mkdir -p "$D/$n"; tail -n 60 "$d/maestro.txt" > "$D/$n/maestro.txt" 2>/dev/null; cp "$d/hook.txt" "$D/$n/" 2>/dev/null
-            find "$d" -name "*.png" | while read -r p; do cp "$p" "$D/$n/$(basename "$p" | tr -c 'A-Za-z0-9._\n-' '_')"; done; done
+          bash tools/save-results.sh "$GITHUB_RUN_ID" "${{ matrix.shard }}" test-results; D=out
           find "$D" -name "*.png" -exec pngquant --force --ext .png --quality 40-70 {} \; 2>/dev/null || true
           git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/w; git fetch -q --depth 1 origin test/android-launch; git worktree add -q /tmp/w FETCH_HEAD; mkdir -p /tmp/w/test-results; cp -r out/* /tmp/w/test-results/
