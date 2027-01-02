@@ -1,0 +1,60 @@
+Assert that ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins).*" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot scan-result... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... FAILED
+Run ../shared/tab-watchlist.yaml... FAILED
+
+Element not found: Text matching regex: .*Watchlist, tab.*
+
+Element with Text matching regex: .*Watchlist, tab.* not found. Check the UI hierarchy in debug artifacts to verify if the element exists.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state.
+- This could be a real regression that needs to be addressed.
+
+==== Debug output (logs & screenshots) ====
+
+/home/runner/work/movie-app/movie-app/test-results/40-store-shots/2027-01-02_192947
+--- retry (driver) ---
+Running on test
+ > Flow 40-store-shots
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "(Your privacy|Got it|GOT IT)" is visible... COMPLETED
+  Wait for animation to end within 5000 ms... COMPLETED
+  Run flow when "(Got it|GOT IT)" is visible...
+  Run flow when "(Got it|GOT IT)" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that id: share-guide-skip is visible... COMPLETED
+  Tap on id: share-guide-skip... COMPLETED
+  Assert that "Try it now" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Open movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY... COMPLETED
+Assert that ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins).*" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot scan-result... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... FAILED
+Run ../shared/tab-watchlist.yaml... FAILED
+
+Element not found: Text matching regex: .*Watchlist, tab.*
+
+Element with Text matching regex: .*Watchlist, tab.* not found. Check the UI hierarchy in debug artifacts to verify if the element exists.
+
+Possible causes:
+- Element selector may be incorrect - check if there are similar elements with slightly different names/properties.
+- Element may be temporarily unavailable due to loading state.
+- This could be a real regression that needs to be addressed.
+
+==== Debug output (logs & screenshots) ====
+
+/home/runner/work/movie-app/movie-app/test-results/40-store-shots/2027-01-02_193545
