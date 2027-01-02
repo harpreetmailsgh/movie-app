@@ -46,10 +46,10 @@ jobs:
       - name: Inside the bundle
         run: |
           curl -fsSL -o bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
-          java -jar bt.jar dump manifest --bundle app.aab | grep -E "versionCode|versionName|targetSdk|minSdk|uses-permission|launchMode" | tr -s ' ' | head -50
+          java -jar bt.jar dump manifest --bundle app.aab | grep -E "versionCode|versionName|targetSdk|minSdk|uses-permission|launchMode" | tr -s ' ' | head -50 | tee facts.txt
           keytool -printcert -jarfile app.aab | grep -E "Owner|SHA256:|Valid" | head -5
           mkdir so; unzip -q app.aab 'base/lib/*' -d so; ls so/base/lib
-          for f in $(find so -name '*.so' -path '*64*'); do readelf -lW $f | awk -v f=$f '/LOAD/ && $NF=="0x1000"{print "NOT 16 KB:", f}'; done | sort -u | tee bad.txt; [ -s bad.txt ] || echo "all 64-bit native code 16 KB ready"
+          for f in $(find so -name '*.so' -path '*64*'); do readelf -lW $f | awk -v f=$f '/LOAD/ && $NF=="0x1000"{print "NOT 16 KB:", f}'; done | sort -u | tee bad.txt; [ -s bad.txt ] || echo "all 64-bit native code 16 KB ready" | tee -a facts.txt
           java -jar bt.jar build-apks --bundle app.aab --output u.apks --mode=universal; unzip -q u.apks universal.apk
       - name: Enable KVM
         run: |
@@ -74,5 +74,5 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: w, ref: test/android-store-build }
       - run: |
-          cd w; cp ../start.png start.png; git config user.name github-actions; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f start.png; git commit -qm "Store bundle start picture [skip ci]"; git push -q
+          cd w; cp ../start.png ../facts.txt .; git config user.name github-actions; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f start.png facts.txt; git commit -qm "Store bundle start picture [skip ci]"; git push -q
