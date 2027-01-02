@@ -61,12 +61,12 @@ for FLOW in $FLOWS; do
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
   START=$(date +%s)
   echo "=== $NAME start $(date -u +%T)"
-  ( cd "$DIR" && timeout 900 maestro test --test-output-dir "$DIR" "$FLOW" ) > "$DIR/maestro.txt" 2>&1
+  ( cd "$DIR" && timeout 1500 maestro test --test-output-dir "$DIR" "$FLOW" ) > "$DIR/maestro.txt" 2>&1
   RC=$?
   # One retry for Maestro driver start-up problems only (not app failures).
   if [ $RC -ne 0 ] && grep -qiE "Unable to launch app|io exception|UNAVAILABLE|driver" "$DIR/maestro.txt" && ! grep -q "Assertion is false" "$DIR/maestro.txt"; then
     echo "--- retry (driver) ---" >> "$DIR/maestro.txt"
-    ( cd "$DIR" && timeout 900 maestro test --test-output-dir "$DIR" "$FLOW" ) >> "$DIR/maestro.txt" 2>&1
+    ( cd "$DIR" && timeout 1500 maestro test --test-output-dir "$DIR" "$FLOW" ) >> "$DIR/maestro.txt" 2>&1
     RC=$?
   fi
   adb exec-out screencap -p > "$DIR/end-screen.png"

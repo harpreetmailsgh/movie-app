@@ -16,7 +16,10 @@ appId: com.harpreetmails.moviedeck
 - takeScreenshot: 02b-seen-empty
 - runFlow: ../shared/tab-settings.yaml
 - assertVisible: "Settings"
-- assertVisible: "Save My Movie v1\\.7\\.0"
+- scrollUntilVisible:
+    element: "Save My Movie v1\\.7\\.0"
+    direction: DOWN
+    timeout: 30000
 - takeScreenshot: 02c-settings
 - runFlow: ../shared/open-add.yaml
 - assertVisible: "Scan a YouTube video with AI"
