@@ -1,0 +1,9 @@
+01-02 18:44:11.970 I/ReactNativeJS( 5033): Running "main"
+01-02 18:50:26.764 I/ReactNativeJS( 6064): Running "main"
+01-02 18:50:26.840 I/ReactNativeJS( 6064): '[import] sharedUrl:', 'present', 'queue length:', 0
+01-02 18:50:42.510 I/ReactNativeJS( 6064): [gemini] ok, titles returned
+01-02 18:56:33.839 I/ReactNativeJS( 7308): Running "main"
+01-02 19:03:28.469 I/ReactNativeJS( 7308): '[import] sharedUrl:', 'absent', 'queue length:', 0
+01-02 19:03:52.480 I/ReactNativeJS( 7308): [gemini] ok, titles returned
+01-02 19:04:11.792 I/ReactNativeJS( 8154): Running "main"
+01-02 19:11:39.742 W/ReactNativeJS( 8154): WebCrypto API is not supported. Code challenge method will default to use plain instead of sha256.

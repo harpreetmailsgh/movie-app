@@ -1,0 +1,14 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+12-android-share-sheet: PASS (26s)
+12e-second-share: FAIL (310s) Assert that "AI found 5 movies" is visible... FAILED Assertion is false: "AI found 5 movies" is visible 
+12f-share-text: PASS (9s)
+10b-paste-user-link: PASS (458s)
+33-google-sign-in: PASS (606s)
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+16
+sdk_gphone64_x86_64
+Physical size: 1080x2400
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.7.0
