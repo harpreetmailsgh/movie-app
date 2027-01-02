@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View, Text, TextInput, Pressable, ScrollView, StyleSheet, Image, ActivityIndicator, Alert,
+  Platform, useWindowDimensions,
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useStore } from '../lib/store';
@@ -126,6 +127,9 @@ function RecentVideoRow({ entry, expanded, onToggle, onRetry }: {
 export default function ImportScreen() {
   const { importReel, settings, addMovie, hasMovie } = useStore();
   const pro = usePro();
+  const { width, fontScale } = useWindowDimensions();
+  /** Small Android phones (360 wide) or large text: the button goes under the field, or the field's hint is cut. */
+  const stackFetch = Platform.OS === 'android' && width / fontScale < 400;
   /** One-time "Pro gives you 30 AI scans a month" card after a big scan. */
   const [goodMoment, setGoodMoment] = useState(false);
   const [shareGuide, setShareGuide] = useState(false);
@@ -601,8 +605,8 @@ export default function ImportScreen() {
             </View>
             <Ionicons name="chevron-forward" size={18} color="#c8c8cd" />
           </Pressable>
-          <View style={styles.fetchRow}>
-            <View style={[styles.inputWrap, styles.inputFlex]}>
+          <View style={stackFetch ? styles.fetchColumn : styles.fetchRow}>
+            <View style={[styles.inputWrap, !stackFetch && styles.inputFlex]}>
             <Ionicons name="link" size={18} color="rgba(255,255,255,0.55)" />
             <TextInput
               style={styles.input}
@@ -754,6 +758,7 @@ const styles = StyleSheet.create({
   shareTitle: { color: '#fff', fontSize: 15, fontWeight: '700' },
   shareSub: { color: '#b9b9be', fontSize: 13, marginTop: 2 },
   fetchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  fetchColumn: { gap: 10 },
   fetchButton: {
     backgroundColor: '#fff', borderRadius: 12, paddingHorizontal: 20,
     paddingVertical: 13, alignItems: 'center', justifyContent: 'center',
