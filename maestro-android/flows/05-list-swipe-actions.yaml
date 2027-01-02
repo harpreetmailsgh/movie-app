@@ -1,0 +1,34 @@
+# T05 Watchlist List view: swipe a row left to reveal its buttons;
+# "Seen" moves it to Seen, "Delete" removes it.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- tapOn: "List view"
+- swipe:
+    from:
+      text: "12 Angry Men"
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "✓ Seen"
+    timeout: 5000
+- takeScreenshot: 05a-row-actions
+- tapOn: "✓ Seen"
+- extendedWaitUntil:
+    notVisible: "12 Angry Men"
+    timeout: 5000
+- swipe:
+    from:
+      text: "The Godfather Part II"
+    direction: LEFT
+- extendedWaitUntil:
+    visible: "🗑 Delete"
+    timeout: 5000
+- tapOn: "🗑 Delete"
+- extendedWaitUntil:
+    notVisible: "The Godfather Part II"
+    timeout: 5000
+- assertVisible: "The Godfather"
+- takeScreenshot: 05b-after-actions
+- runFlow: ../shared/tab-seen.yaml
+- assertVisible: "12 Angry Men"
+- assertNotVisible: "The Godfather Part II"

@@ -1,0 +1,12 @@
+appId: com.harpreetmails.moviedeck
+---
+- runFlow:
+    when:
+      visible: ".*Watchlist, tab.*"
+    commands:
+      - tapOn: ".*Watchlist, tab.*"
+- runFlow:
+    when:
+      notVisible: ".*Watchlist, tab.*"
+    commands:
+      - tapOn: "Watchlist"

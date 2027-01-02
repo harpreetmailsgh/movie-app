@@ -1,0 +1,46 @@
+# Android without Google Play subscriptions (no RevenueCat key in the
+# build): the limits show a plain message, never a price or Go Pro.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-settings.yaml
+- extendedWaitUntil:
+    visible: "Current Plan: Free"
+    timeout: 60000
+- assertNotVisible: ".*Upgrade to Pro.*"
+- assertNotVisible: "Restore purchases"
+- assertNotVisible: "Sign in with Apple"
+- takeScreenshot: 30a-settings
+- openLink: "movierecommender://settings?fakeplan=limit&fakepaywall=scan_limit"
+- extendedWaitUntil:
+    visible: "No AI scans left this month"
+    timeout: 30000
+- assertNotVisible: ".*Go Pro.*"
+- assertNotVisible: ".*\\$.*"
+- takeScreenshot: 30b-scan-limit
+- tapOn:
+    id: "limit-ok"
+- openLink: "movierecommender://settings?fakeplan=free&fakepaywall=watchlist_full"
+- extendedWaitUntil:
+    visible: "Your Watchlist is full"
+    timeout: 30000
+- takeScreenshot: 30c-watchlist-full
+- back
+- extendedWaitUntil:
+    notVisible: "Your Watchlist is full"
+    timeout: 15000
+- openLink: "movierecommender://settings?fakeplan=free&fakepaywall=watchlist_partial"
+- extendedWaitUntil:
+    visible: "3 movies weren’t added.*"
+    timeout: 30000
+- takeScreenshot: 30d-partial
+- tapOn:
+    id: "limit-ok"
+- openLink: "movierecommender://settings?fakeplan=free&fakepaywall=video_length"
+- extendedWaitUntil:
+    visible: "This video is too long"
+    timeout: 30000
+- takeScreenshot: 30e-too-long
+- tapOn:
+    id: "limit-ok"
+- assertVisible: "Current Plan: Free"

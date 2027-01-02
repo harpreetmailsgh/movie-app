@@ -1,0 +1,13 @@
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 240000
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Can’t find Save My Movie?"
+    timeout: 80000

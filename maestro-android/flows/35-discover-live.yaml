@@ -1,0 +1,35 @@
+# Discover with the live server: videos load, one plays, Save all works.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 35a-handpicked
+- tapOn: "Fresh finds"
+- extendedWaitUntil:
+    visible: "Play .*"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 35b-fresh-finds
+- tapOn:
+    text: "Play .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "✕ Done"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 10000
+- takeScreenshot: 35c-player
+- tapOn: "✕ Done"
+- tapOn: "Trending"
+- extendedWaitUntil:
+    notVisible: "Finding what's trending…"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 35d-trending

@@ -1,0 +1,31 @@
+# Control: an ordinary video (its AI answer is already saved on the server)
+# must count as one scan; the practice Short before it must not.
+appId: com.harpreetmails.moviedeck
+---
+- waitForAnimationToEnd:
+    timeout: 4000
+- repeat:
+    times: 4
+    while:
+      visible: ".*Open in.*Save My Movie.*"
+    commands:
+      - tapOn: "Open"
+      - waitForAnimationToEnd:
+          timeout: 4000
+- extendedWaitUntil:
+    visible: ".*Caddo Lake.*|Not Now"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 5000
+# iOS's rating card (5th saved movie) can come on top; a simulator always shows it.
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+      - waitForAnimationToEnd:
+          timeout: 4000
+- extendedWaitUntil:
+    visible: ".*Caddo Lake.*"
+    timeout: 300000
+- takeScreenshot: 10-other-video

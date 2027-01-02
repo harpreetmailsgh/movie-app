@@ -1,0 +1,7 @@
+# A second video shared while the app is still open on Add Movie.
+appId: com.harpreetmails.moviedeck
+---
+- extendedWaitUntil:
+    visible: "AI found 5 movies"
+    timeout: 300000
+- takeScreenshot: 12e-second-share

@@ -1,0 +1,60 @@
+# T27 UI refresh (Dec 17): cinema tab icons with the red pill, watchlist
+# guide pills at the card edges, one main Watch trailer button, dark Add
+# Movie fields with an empty Queue message, no Diagnostics for normal users.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- extendedWaitUntil:
+    visible: ".*The Shawshank Redemption.*"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 8000
+- assertVisible: "Swipe up: Seen"
+- assertVisible: "Swipe down: Trash"
+# Full-width red trailer row across the swipe card
+- assertVisible: "Watch trailer"
+# "Tap to switch views" sits above the card, outside the overlay, so
+# Maestro cannot see it; the 27a screenshot shows it.
+- takeScreenshot: 27a-watchlist-guide-tabs
+- tapOn: "Tiles view"
+- tapOn: "The Dark Knight"
+# The swipe card also shows "Watch trailer" now, so wait for a
+# details-only button instead
+- extendedWaitUntil:
+    visible: "Mark as seen"
+    timeout: 15000
+- assertVisible: "Watch trailer"
+- assertVisible: "Remove"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 27b-movie-details
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    stopApp: true
+- extendedWaitUntil:
+    visible: "Tiles view"
+    timeout: 60000
+- runFlow: ../shared/open-add.yaml
+- assertVisible: "Videos you fetch will show up here."
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 27c-add-movie
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    stopApp: true
+- extendedWaitUntil:
+    visible: "Tiles view"
+    timeout: 60000
+- runFlow: ../shared/tab-discover.yaml
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 27d-discover-tab-selected
+- runFlow: ../shared/tab-settings.yaml
+- scrollUntilVisible:
+    element:
+      text: "Read Privacy Policy"
+    direction: DOWN
+    timeout: 15000
+- assertNotVisible: "Diagnostics"
+- assertNotVisible: "Share-extension log"
+- takeScreenshot: 27e-settings-bottom

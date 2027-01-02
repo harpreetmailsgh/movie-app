@@ -1,0 +1,33 @@
+# Google sign-in opens Google's page in the browser and the way back into
+# the app works (a refused sign-in is simulated; no real Google account).
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-settings.yaml
+- scrollUntilVisible:
+    element: "Sign in with Google"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "Sign in with Google"
+- runFlow:
+    when:
+      visible: "(?i).*(without an account|accept & continue|no thanks).*"
+    commands:
+      - tapOn: "(?i).*(without an account|accept & continue|no thanks).*"
+- runFlow:
+    when:
+      visible: "(?i).*(no thanks|got it).*"
+    commands:
+      - tapOn: "(?i).*(no thanks|got it).*"
+- extendedWaitUntil:
+    visible: ".*(Sign in|Email or phone|accounts.google.com).*"
+    timeout: 90000
+- takeScreenshot: 33a-google-page
+- openLink: "movierecommender://auth/callback?error=access_denied"
+- extendedWaitUntil:
+    visible: ".*(Settings|Watchlist), tab.*"
+    timeout: 30000
+- takeScreenshot: 33b-back-in-app
+- runFlow: ../shared/tab-settings.yaml
+- assertVisible: "Google sign-in failed.*"
+- assertVisible: "Sign in with Google"

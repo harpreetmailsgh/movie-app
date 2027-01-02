@@ -1,0 +1,102 @@
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 300000
+- scrollUntilVisible:
+    element: ".*We also save whether you use the iPhone or the Android version.*"
+    direction: DOWN
+    timeout: 80000
+- takeScreenshot: 00-privacy-line
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "Can’t find Save My Movie?"
+    timeout: 80000
+- takeScreenshot: 01-guide-a
+- takeScreenshot: 01-guide-b
+- takeScreenshot: 01-guide-c
+- takeScreenshot: 01-guide-d
+- takeScreenshot: 01-guide-e
+- takeScreenshot: 01-guide-f
+- takeScreenshot: 01-guide-g
+- takeScreenshot: 01-guide-h
+- takeScreenshot: 01-guide-i
+- takeScreenshot: 01-guide-j
+- takeScreenshot: 01-guide-k
+- takeScreenshot: 01-guide-l
+- assertNotVisible: ".*icrophone.*"
+- extendedWaitUntil:
+    visible: "music playing=true moved=true muted=false loop=true"
+    timeout: 60000
+- tapOn:
+    id: "share-guide-mute"
+- extendedWaitUntil:
+    visible: "music playing=true moved=true muted=true loop=true"
+    timeout: 20000
+- takeScreenshot: 02-muted
+- tapOn:
+    id: "share-guide-mute"
+- extendedWaitUntil:
+    visible: "music playing=true moved=true muted=false loop=true"
+    timeout: 20000
+- tapOn:
+    id: "share-guide-help-open"
+- assertVisible: ".*Tap Edit, then the green.*"
+- takeScreenshot: 03-help
+- tapOn:
+    id: "share-guide-help-close"
+- assertNotVisible: ".*Tap Edit, then the green.*"
+- tapOn:
+    id: "share-guide-skip"
+- extendedWaitUntil:
+    visible: ".*Watchlist, tab.*"
+    timeout: 120000
+- assertNotVisible: "Try it now"
+- takeScreenshot: 04-after-skip
+# Opens again: the guide must not come back.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: ".*Watchlist, tab.*"
+    timeout: 240000
+- assertNotVisible:
+    text: "Try it now"
+- takeScreenshot: 05-second-open
+# Settings
+- tapOn: ".*Settings, tab.*"
+- scrollUntilVisible:
+    element:
+      id: "settings-share-guide"
+    direction: DOWN
+    timeout: 80000
+- takeScreenshot: 06-settings
+- tapOn:
+    id: "settings-share-guide"
+- extendedWaitUntil:
+    visible: "Try it now"
+    timeout: 40000
+- assertVisible: "Close"
+- tapOn:
+    id: "share-guide-skip"
+- extendedWaitUntil:
+    notVisible: "Try it now"
+    timeout: 40000
+# Add Movie, then Try it now leaves for YouTube.
+- tapOn: ".*Add Movie, tab.*"
+- extendedWaitUntil:
+    visible:
+      id: "open-share-guide"
+    timeout: 60000
+- takeScreenshot: 07-add-movie
+- tapOn:
+    id: "open-share-guide"
+- extendedWaitUntil:
+    visible: "Try it now"
+    timeout: 40000
+- takeScreenshot: 08-guide-from-add
+- tapOn:
+    id: "share-guide-try"

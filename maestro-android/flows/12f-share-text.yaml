@@ -1,0 +1,4 @@
+# Text without a link: a short message, and nothing opens or crashes.
+appId: com.harpreetmails.moviedeck
+---
+- assertNotVisible: ".*(keeps stopping|has stopped).*"

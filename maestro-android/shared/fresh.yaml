@@ -1,0 +1,39 @@
+# Fresh install start: wipe app data, launch, get past the first-run
+# privacy sheet, wait for the seeded Watchlist (5 top IMDb movies).
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    clearState: true
+    permissions:
+      all: allow
+- runFlow:
+    when:
+      visible: ".*isn't responding.*"
+    commands:
+      - tapOn: "Wait"
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 8000
+- tapOn: "Continue"
+- extendedWaitUntil:
+    notVisible: "Your privacy"
+    timeout: 80000
+# The share guide opens by itself on a new install (Dec 30).
+- extendedWaitUntil:
+    visible:
+      id: "share-guide-skip"
+    timeout: 80000
+- tapOn:
+    id: "share-guide-skip"
+- extendedWaitUntil:
+    notVisible: "Try it now"
+    timeout: 40000
+- extendedWaitUntil:
+    notVisible: "Loading posters…"
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "Watchlist"
+    timeout: 120000

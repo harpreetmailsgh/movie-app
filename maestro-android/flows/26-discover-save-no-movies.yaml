@@ -1,0 +1,48 @@
+# T26 Save all on a video with no stored movies: the first tap shows
+# "Finding movies…" while the server reads the video, then saves the movies;
+# the second tap is instant (the list is kept). Never the admin card.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 15000
+- tapOn:
+    id: "buzz-genre-button"
+- tapOn: "Sci-fi genre"
+- tapOn: "Fresh finds"
+- extendedWaitUntil:
+    visible: "Mind-blowing sci-fi picks"
+    timeout: 20000
+- tapOn: "Play Mind-blowing sci-fi picks"
+- extendedWaitUntil:
+    visible: "✕ Done"
+    timeout: 10000
+- tapOn: "Save all movies with AI.*"
+- extendedWaitUntil:
+    visible: ".*Finding movies.*"
+    timeout: 20000
+- takeScreenshot: 26a-finding-movies
+# iOS may show its "Enjoying Save My Movie?" rating prompt after a save
+- extendedWaitUntil:
+    visible: ".*(Saved 5 movies to your watchlist|Not Now).*"
+    timeout: 15000
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+- extendedWaitUntil:
+    visible: ".*Saved 5 movies to your watchlist\\..*"
+    timeout: 10000
+- takeScreenshot: 26b-saved
+- tapOn:
+    id: "buzz-save-ok"
+- tapOn: "Save all movies with AI.*"
+- extendedWaitUntil:
+    visible: ".*These movies are already in your watchlist\\..*"
+    timeout: 20000
+- assertNotVisible: ".*Finding movies.*"
+- assertNotVisible: "Scan a YouTube video with AI"
+- assertNotVisible: "Add to Buzz Around"

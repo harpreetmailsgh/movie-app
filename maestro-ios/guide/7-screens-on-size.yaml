@@ -1,0 +1,18 @@
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: s1-watchlist
+- runFlow: ../shared/open-add.yaml
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: s2-add
+- tapOn:
+    id: "open-share-guide"
+- extendedWaitUntil:
+    visible: "Try it now"
+    timeout: 40000
+- takeScreenshot: s3-guide-from-add
+- tapOn:
+    id: "share-guide-skip"

@@ -1,0 +1,42 @@
+# After "xcrun simctl openurl movierecommender://import?sharedUrl=...", the
+# same link the share extension sends.
+appId: com.harpreetmails.moviedeck
+---
+- waitForAnimationToEnd:
+    timeout: 4000
+- repeat:
+    times: 4
+    while:
+      visible: ".*Open in.*Save My Movie.*"
+    commands:
+      - tapOn: "Open"
+      - waitForAnimationToEnd:
+          timeout: 4000
+- extendedWaitUntil:
+    visible: "Add by title"
+    timeout: 240000
+- extendedWaitUntil:
+    visible: "AI found 5 movies|Not Now"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 5000
+# iOS's rating card (5th saved movie) can come on top; a simulator always shows it.
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+      - waitForAnimationToEnd:
+          timeout: 4000
+- extendedWaitUntil:
+    visible: "AI found 5 movies"
+    timeout: 300000
+- scrollUntilVisible:
+    element: ".*The Conjuring.*"
+    direction: DOWN
+    timeout: 240000
+- assertVisible: ".*The Exorcist.*"
+- assertVisible: ".*Insidious.*"
+- assertVisible: ".*Sinister.*"
+- assertVisible: ".*Hereditary.*"
+- takeScreenshot: 09-found-5

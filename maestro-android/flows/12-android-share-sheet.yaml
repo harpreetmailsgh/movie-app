@@ -1,0 +1,21 @@
+# T12 Android share sheet: a YouTube link shared from another app opens
+# Save My Movie's import screen and starts finding the movie.
+# Normal (non-admin) users never get the Buzz Around admin card.
+# Uses a Short the movie server reliably finds movies in.
+# (The share itself is sent by hooks/12-android-share-sheet.pre.sh.)
+appId: com.harpreetmails.moviedeck
+---
+- extendedWaitUntil:
+    visible: "Scan a YouTube video with AI"
+    timeout: 30000
+- assertNotVisible: "Add to Buzz Around"
+- assertNotVisible: "Pick a genre.*"
+- takeScreenshot: 12a-opened-from-share
+- extendedWaitUntil:
+    visible: ".*(AI is finding the movies|AI found|Could not fetch any movie|Processing|Queued).*"
+    timeout: 30000
+- extendedWaitUntil:
+    visible: ".*(AI found|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
+    timeout: 300000
+- takeScreenshot: 12b-outcome
+- assertVisible: "AI found .*"

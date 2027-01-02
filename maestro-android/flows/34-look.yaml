@@ -1,0 +1,47 @@
+# The main screens on another screen size.
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 180000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 34a-privacy
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible:
+      id: "share-guide-skip"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 34b-guide
+- tapOn:
+    id: "share-guide-skip"
+- extendedWaitUntil:
+    notVisible: "Loading posters…"
+    timeout: 90000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 34c-watchlist
+- tapOn: "Tiles view"
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 34d-tiles
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 60000
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: 34e-discover
+- runFlow: ../shared/open-add.yaml
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 34f-add
+- back
+- runFlow: ../shared/tab-settings.yaml
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 34g-settings

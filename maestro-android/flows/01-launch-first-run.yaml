@@ -1,0 +1,62 @@
+# T01 Fresh install: privacy sheet once (Android wording), the share guide
+# with Android steps, then the Watchlist with the 5 seeded movies.
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    appId: com.harpreetmails.moviedeck
+    clearState: true
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 01a-privacy-sheet
+- assertNotVisible: ".*Apple.*"
+- scrollUntilVisible:
+    element: ".*Settings → Delete account.*"
+    direction: DOWN
+    timeout: 30000
+- assertNotVisible: ".*Apple.*"
+- takeScreenshot: 01a2-privacy-sheet-end
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible:
+      id: "share-guide-skip"
+    timeout: 60000
+- takeScreenshot: 01c-guide-1
+- takeScreenshot: 01c-guide-2
+- takeScreenshot: 01c-guide-3
+- takeScreenshot: 01c-guide-4
+- takeScreenshot: 01c-guide-5
+- takeScreenshot: 01c-guide-6
+- extendedWaitUntil:
+    visible: "music playing=true moved=true muted=false loop=true"
+    timeout: 60000
+- tapOn:
+    id: "share-guide-mute"
+- extendedWaitUntil:
+    visible: "music playing=true moved=true muted=true loop=true"
+    timeout: 20000
+- tapOn:
+    id: "share-guide-help-open"
+- takeScreenshot: 01d-guide-help
+- tapOn:
+    id: "share-guide-help-close"
+- tapOn:
+    id: "share-guide-skip"
+- extendedWaitUntil:
+    notVisible: "Loading posters…"
+    timeout: 60000
+- extendedWaitUntil:
+    visible: "The Shawshank Redemption"
+    timeout: 30000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: 01b-watchlist-cards
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: ".*Watchlist, tab.*"
+    timeout: 60000
+- assertNotVisible: "Your privacy"
+- assertNotVisible: "Try it now"

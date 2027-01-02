@@ -1,0 +1,55 @@
+# New install whose very first open is a shared video: privacy, then the scan,
+# never the guide.
+appId: com.harpreetmails.moviedeck
+---
+- waitForAnimationToEnd:
+    timeout: 4000
+- repeat:
+    times: 4
+    while:
+      visible: ".*Open in.*Save My Movie.*"
+    commands:
+      - tapOn: "Open"
+      - waitForAnimationToEnd:
+          timeout: 4000
+- extendedWaitUntil:
+    visible: "Your privacy|.*Send You Notifications.*|Not Now"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 8000
+- repeat:
+    times: 3
+    commands:
+      - runFlow:
+          when:
+            visible: "Allow"
+          commands:
+            - tapOn: "Allow"
+      - runFlow:
+          when:
+            visible: "Not Now"
+          commands:
+            - tapOn: "Not Now"
+      - waitForAnimationToEnd:
+          timeout: 5000
+- assertVisible: "Your privacy"
+- takeScreenshot: 11-privacy-over-scan
+- tapOn: "Continue"
+- extendedWaitUntil:
+    visible: "AI found 5 movies|Not Now"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 5000
+# iOS's rating card (5th saved movie) can come on top; a simulator always shows it.
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+      - waitForAnimationToEnd:
+          timeout: 4000
+- extendedWaitUntil:
+    visible: "AI found 5 movies"
+    timeout: 300000
+- assertNotVisible: "Try it now"
+- takeScreenshot: 11-first-open-by-share

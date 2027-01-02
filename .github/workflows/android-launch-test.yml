@@ -1,0 +1,151 @@
+# Test-only (branch test/android-launch, never merged): builds the Android
+# app on GitHub runners (no Expo credits) and runs maestro-android on
+# several emulators at once. Results go to test-results/ on this branch.
+name: Android launch test
+on:
+  push:
+    branches: [test/android-launch]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  keys:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Which build keys exist (yes or no only)
+        run: |
+          y() { [ -n "$2" ] && echo "$1: yes" || echo "$1: NO"; }
+          y TMDB "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}"; y SUPABASE "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}"
+          y REVENUECAT_IOS "${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}"; y REVENUECAT_ANDROID "${{ secrets.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY }}"
+          y GOOGLE_SERVICES_JSON "${{ secrets.GOOGLE_SERVICES_JSON }}"; y EXPO_TOKEN "${{ secrets.EXPO_TOKEN }}"
+  build:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [live, store]
+    steps:
+      - uses: actions/checkout@v4
+      - name: APK cache (skips the build when app code is unchanged)
+        id: apk
+        uses: actions/cache@v4
+        with:
+          path: app.apk
+          key: launch-${{ matrix.variant }}-${{ hashFiles('src/**', 'app.json', 'app.config.js', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'assets/**', 'tools/*.js', '.github/workflows/android-launch-test.yml') }}
+      - uses: actions/setup-node@v4
+        if: steps.apk.outputs.cache-hit != 'true'
+        with: { node-version: "22", cache: npm }
+      - uses: actions/setup-java@v4
+        if: steps.apk.outputs.cache-hit != 'true'
+        with: { distribution: temurin, java-version: "17" }
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: npm ci
+      - name: Keys, updates off, test-only patches
+        if: steps.apk.outputs.cache-hit != 'true'
+        run: |
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\n' \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
+          [ "${{ matrix.variant }}" = store ] && echo 'EXPO_PUBLIC_BUZZ_FIXTURE=1' >> .env.production
+          node tools/android-test-patch.js ${{ matrix.variant }}
+          node tools/pro-screens-patch.js
+          node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: npx expo prebuild --platform android --no-install --clean
+      - uses: actions/cache@v4
+        if: steps.apk.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-launch-${{ hashFiles('package-lock.json', 'modules/**') }}
+      - name: Gradle assembleRelease
+        if: steps.apk.outputs.cache-hit != 'true'
+        working-directory: android
+        env: { NODE_ENV: production }
+        run: |
+          sed -i '/^org.gradle.jvmargs=/d' gradle.properties
+          printf '\norg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=2g -Dfile.encoding=UTF-8\nkotlin.daemon.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g\n' >> gradle.properties
+          ARCH=x86_64; [ "${{ matrix.variant }}" = live ] && ARCH=x86_64,arm64-v8a
+          G="-PreactNativeArchitectures=$ARCH --no-daemon -x lintVitalAnalyzeRelease -x lintVitalRelease -x lintVitalReportRelease"
+          ./gradlew assembleRelease $G > ../gradle.log 2>&1 || { tail -60 ../gradle.log; sleep 20; ./gradlew assembleRelease $G --stacktrace; }
+          cp app/build/outputs/apk/release/app-release.apk ../app.apk
+      - name: What Google Play looks at (permissions, API level, 16 KB pages)
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1); mkdir -p check
+          $BT/aapt2 dump badging app.apk | grep -E "^package|sdkVersion|targetSdk|uses-permission|uses-feature" | tee check/badging.txt
+          $BT/aapt2 dump xmltree app.apk --file AndroidManifest.xml | grep -iE "launchMode|RESTRICTED|ShareActivity|E: property" | tee check/manifest.txt
+          $BT/zipalign -c -P 16 -v 4 app.apk | grep -vE "\(OK( - compressed)?\)$" | tail -5 | tee check/zipalign.txt
+          mkdir -p so && unzip -q -o app.apk 'lib/*' -d so
+          for f in $(find so -name '*.so' | sort); do echo "$(readelf -lW $f | awk '/LOAD/{print $NF}' | sort -u | tr '\n' ' ') ${f#so/}"; done | tee check/so-align.txt | grep "0x1000 " && echo "NOT 16 KB ready" || echo "all native code 16 KB ready"
+          ls -l app.apk >> check/badging.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: "apk-${{ matrix.variant }}", path: app.apk, retention-days: 5 }
+      - uses: actions/upload-artifact@v4
+        with: { name: "res-check-${{ matrix.variant }}", path: check, retention-days: 5 }
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { shard: first,   variant: live,  api: 35, profile: pixel_6, flows: "01 02 03 04 05 05b" }
+          - { shard: cards,   variant: live,  api: 35, profile: pixel_6, flows: "06 06b 06c 13 14 15" }
+          - { shard: add,     variant: live,  api: 35, profile: pixel_6, flows: "07 08 09 10 11 16" }
+          - { shard: share,   variant: live,  api: 36, profile: pixel_6, flows: "12 12e 12f 10b 33" }
+          - { shard: limits,  variant: live,  api: 36, profile: pixel_6, flows: "34 30 32 35", nav: three }
+          - { shard: discover, variant: store, api: 35, profile: pixel_6, flows: "20 23 31" }
+          - { shard: play,    variant: store, api: 35, profile: pixel_6, flows: "24 26 27 21" }
+          - { shard: small,   variant: live,  api: 28, profile: "Nexus 5", flows: "34 01 07 32", nav: three }
+          - { shard: tablet,  variant: live,  api: 36, profile: pixel_tablet, flows: "34 30 04" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "apk-${{ matrix.variant }}" }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - uses: reactivecircus/android-emulator-runner@v2
+        env:
+          SHARD_FLOWS: ${{ matrix.flows }}
+          NAV: ${{ matrix.nav }}
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: "300000"
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.profile }}
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          emulator-boot-timeout: 900
+          cores: 4
+          ram-size: 4096M
+          script: bash ./maestro-android/run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "res-${{ matrix.shard }}", path: test-results, retention-days: 7, if-no-files-found: warn }
+      - name: Save this shard's results to the branch
+        if: always()
+        run: |
+          sudo apt-get install -y -q pngquant >/dev/null 2>&1 || true
+          D="out/$GITHUB_RUN_ID/${{ matrix.shard }}"; mkdir -p "$D"
+          cp test-results/summary.txt test-results/crashes.txt "$D/" 2>/dev/null || true
+          tail -n 300 test-results/js-log.txt > "$D/js-log.txt" 2>/dev/null || true
+          for d in test-results/*/; do n=$(basename "$d"); mkdir -p "$D/$n"; tail -n 60 "$d/maestro.txt" > "$D/$n/maestro.txt" 2>/dev/null; cp "$d/hook.txt" "$D/$n/" 2>/dev/null
+            find "$d" -name "*.png" | while read -r p; do cp "$p" "$D/$n/$(basename "$p" | tr -c 'A-Za-z0-9._\n-' '_')"; done; done
+          find "$D" -name "*.png" -exec pngquant --force --ext .png --quality 40-70 {} \; 2>/dev/null || true
+          git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf /tmp/w; git fetch -q --depth 1 origin test/android-launch; git worktree add -q /tmp/w FETCH_HEAD; mkdir -p /tmp/w/test-results; cp -r out/* /tmp/w/test-results/
+          cd /tmp/w; git checkout -q -b r; git add -f test-results; git commit -q -m "Android results $GITHUB_RUN_ID ${{ matrix.shard }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin test/android-launch && git push -q origin HEAD:test/android-launch && break; sleep $((RANDOM % 8 + 2)); done

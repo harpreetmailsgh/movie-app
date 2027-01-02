@@ -1,0 +1,14 @@
+# T10b Paste Harpreet's Shorts link into Add Movie (compare with sharing it).
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- runFlow: ../shared/open-add.yaml
+- tapOn: "Paste link"
+- inputText: "https://youtube.com/shorts/jbYNrTUlf1U?si=8tj47kQP2aCKXqzC"
+- hideKeyboard
+- tapOn: "✨ Scan with AI"
+- extendedWaitUntil:
+    visible: ".*(AI found|Could not fetch any movie|read that|up to 5 mins|Diagnostic).*"
+    timeout: 300000
+- takeScreenshot: 10b-1-outcome
+- assertVisible: "AI found .*"
