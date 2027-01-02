@@ -9,6 +9,7 @@ appId: com.harpreetmails.moviedeck
 - waitForAnimationToEnd:
     timeout: 5000
 - takeScreenshot: scan-result
+- back
 - runFlow: ../shared/tab-watchlist.yaml
 - tapOn: "Tiles view"
 - waitForAnimationToEnd:

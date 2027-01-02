@@ -5,7 +5,7 @@ set +e
 ROOT="$(pwd)"
 OUT="$ROOT/test-results"
 APP=com.harpreetmails.moviedeck
-mkdir -p "$OUT"
+rm -rf "$OUT"; mkdir -p "$OUT"
 SUMMARY="$OUT/summary.txt"
 : > "$SUMMARY"
 

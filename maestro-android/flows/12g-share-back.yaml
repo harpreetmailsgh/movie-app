@@ -2,6 +2,10 @@
 # the header arrow and the phone's Back must lead to the Watchlist.
 appId: com.harpreetmails.moviedeck
 ---
+- launchApp:
+    stopApp: false
+- waitForAnimationToEnd:
+    timeout: 5000
 - assertVisible: "Back to Watchlist"
 - back
 - extendedWaitUntil:
