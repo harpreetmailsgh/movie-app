@@ -1,0 +1,11 @@
+# A third video shared while the app sits on the Watchlist.
+appId: com.harpreetmails.moviedeck
+---
+- extendedWaitUntil:
+    visible: ".*(AI is finding the movies|AI found|Processing|Queued).*"
+    timeout: 60000
+- takeScreenshot: 12h-third-share
+- back
+- extendedWaitUntil:
+    visible: ".*Watchlist, tab.*"
+    timeout: 20000

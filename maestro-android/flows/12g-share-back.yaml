@@ -1,0 +1,12 @@
+# The app was opened by a share, so Add Movie has nothing behind it:
+# the header arrow and the phone's Back must lead to the Watchlist.
+appId: com.harpreetmails.moviedeck
+---
+- assertVisible: "Back to Watchlist"
+- back
+- extendedWaitUntil:
+    visible: ".*Watchlist, tab.*"
+    timeout: 20000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 12g-after-back
