@@ -1,0 +1,35 @@
+Running on test
+ > Flow 35-discover-live
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that id: share-guide-skip is visible... COMPLETED
+  Tap on id: share-guide-skip... COMPLETED
+  Assert that "Try it now" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 35a-handpicked... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Assert that "Play .*" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 35b-fresh-finds... COMPLETED
+Tap on "Play .*", Index: 0... COMPLETED
+Assert that "✕ Done" is visible... COMPLETED
+Wait for animation to end within 10000 ms... COMPLETED
+Take screenshot 35c-player... COMPLETED
+Tap on "✕ Done"... COMPLETED
+Tap on "Trending"... COMPLETED
+Assert that "Finding what's trending…" is not visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 35d-trending... COMPLETED
