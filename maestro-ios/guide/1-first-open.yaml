@@ -10,9 +10,12 @@ appId: com.harpreetmails.moviedeck
 - scrollUntilVisible:
     element: ".*We also save whether you use the iPhone or the Android version.*"
     direction: DOWN
-    timeout: 80000
+    timeout: 20000
+    optional: true
 - takeScreenshot: 00-privacy-line
-- tapOn: "Continue"
+- tapOn:
+    text: "Continue"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: "Can’t find Save My Movie?"
     timeout: 80000

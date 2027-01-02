@@ -17,7 +17,9 @@ appId: com.harpreetmails.moviedeck
     timeout: 300000
 - waitForAnimationToEnd:
     timeout: 8000
-- tapOn: "Continue"
+- tapOn:
+    text: "Continue"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     notVisible: "Your privacy"
     timeout: 80000

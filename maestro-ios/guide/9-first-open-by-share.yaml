@@ -53,3 +53,11 @@ appId: com.harpreetmails.moviedeck
     timeout: 300000
 - assertNotVisible: "Try it now"
 - takeScreenshot: 11-first-open-by-share
+# Is there a way from here to the Watchlist? (looked at by eye)
+- swipe:
+    start: "50%,14%"
+    end: "50%,85%"
+    duration: 500
+- waitForAnimationToEnd:
+    timeout: 4000
+- takeScreenshot: 12-after-swipe-down
