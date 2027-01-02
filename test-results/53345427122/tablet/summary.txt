@@ -1,0 +1,11 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+34-look: PASS (429s)
+04-detail-trailer-seen: FAIL (523s) Assert that "Watch trailer" is visible... FAILED Assertion is false: "Watch trailer" is visible 
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+16
+sdk_gphone64_x86_64
+Physical size: 2560x1600
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.7.0
