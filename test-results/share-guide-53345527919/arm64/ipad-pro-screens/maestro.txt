@@ -1,0 +1,105 @@
+Running on iPad Pro 13-inch (M4) - iOS 26.2 - ACDC0C34-EF2F-4C62-B4C6-CB3C10A3433A
+ > Flow screens
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that id: share-guide-skip is visible... COMPLETED
+  Tap on id: share-guide-skip... COMPLETED
+  Assert that "Try it now" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Run ../shared/tab-settings.yaml...
+  Run flow when ".*Settings, tab.*" is visible...
+    Tap on ".*Settings, tab.*"... COMPLETED
+  Run flow when ".*Settings, tab.*" is visible... COMPLETED
+  Run flow when ".*Settings, tab.*" is not visible...
+  Run flow when ".*Settings, tab.*" is not visible... SKIPPED
+Run ../shared/tab-settings.yaml... COMPLETED
+Assert that ".*Current Plan: Free.*" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 01-settings-free... COMPLETED
+Tap on "Upgrade to Pro - 40% discount"... COMPLETED
+Assert that "40% off Pro today" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 02-paywall-top... COMPLETED
+Scroll vertically... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 03-paywall-bottom... COMPLETED
+Tap on id: paywall-close... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Run ../shared/open-add.yaml...
+  Tap on ".*Add Movie, tab.*"... COMPLETED
+  Assert that "Add by title" is visible... COMPLETED
+Run ../shared/open-add.yaml... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 04-add-screen... COMPLETED
+Swiping in DOWN direction in 400 ms... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Open movierecommender://settings?fakeplan=limit&fakepaywall=scan_limit... COMPLETED
+Run flow when "Open" is visible...
+  Tap on "Open"... COMPLETED
+Run flow when "Open" is visible... COMPLETED
+Assert that ".*free AI scans this month.*" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 05-paywall-scan-limit... COMPLETED
+Tap on id: paywall-close... COMPLETED
+Open movierecommender://settings?fakeplan=free&fakepaywall=watchlist_full... COMPLETED
+Run flow when "Open" is visible...
+Run flow when "Open" is visible... SKIPPED
+Assert that ".*Watchlist is full.*" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 06-paywall-watchlist-full... COMPLETED
+Tap on id: paywall-close... COMPLETED
+Open movierecommender://settings?fakeplan=low... COMPLETED
+Run flow when "Open" is visible...
+Run flow when "Open" is visible... SKIPPED
+Wait for animation to end within 3000 ms... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Run flow when ".*Watchlist, tab.*" is visible...
+    Tap on ".*Watchlist, tab.*"... COMPLETED
+  Run flow when ".*Watchlist, tab.*" is visible... COMPLETED
+  Run flow when ".*Watchlist, tab.*" is not visible...
+  Run flow when ".*Watchlist, tab.*" is not visible... SKIPPED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Swiping in LEFT direction in 400 ms... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Run flow when ".*Tap to switch views.*" is visible...
+  Take screenshot 06b-after-first-swipe... COMPLETED
+  Swipe from (62%,30%) to (20%,30%) in 250 ms... COMPLETED
+Run flow when ".*Tap to switch views.*" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Assert that ".*AI scans left this month.*" is visible... COMPLETED
+Take screenshot 07-watchlist-banner... COMPLETED
+Open movierecommender://settings?fakeplan=pro... COMPLETED
+Run flow when "Open" is visible...
+Run flow when "Open" is visible... SKIPPED
+Run ../shared/tab-settings.yaml...
+  Run flow when ".*Settings, tab.*" is visible...
+    Tap on ".*Settings, tab.*"... COMPLETED
+  Run flow when ".*Settings, tab.*" is visible... COMPLETED
+  Run flow when ".*Settings, tab.*" is not visible...
+  Run flow when ".*Settings, tab.*" is not visible... SKIPPED
+Run ../shared/tab-settings.yaml... COMPLETED
+Assert that "Current Plan: Pro" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 08-settings-pro... COMPLETED
+Open movierecommender://settings?fakeplan=grant... COMPLETED
+Run flow when "Open" is visible...
+Run flow when "Open" is visible... SKIPPED
+Assert that ".*free until.*" is visible... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot 09-settings-pro-free... COMPLETED
+Open movierecommender://pro-admin... COMPLETED
+Run flow when "Open" is visible...
+Run flow when "Open" is visible... SKIPPED
+Assert that "Give Pro free" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 10-admin-give-pro... COMPLETED
