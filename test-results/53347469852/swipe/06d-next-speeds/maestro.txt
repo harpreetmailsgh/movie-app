@@ -1,0 +1,41 @@
+Anonymous analytics enabled. To opt out, set MAESTRO_CLI_NO_ANALYTICS environment variable to any value before running Maestro.
+
+Running on test
+ > Flow 06d-next-speeds
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "(Your privacy|Got it|GOT IT)" is visible... COMPLETED
+  Wait for animation to end within 5000 ms... COMPLETED
+  Run flow when "(Got it|GOT IT)" is visible...
+  Run flow when "(Got it|GOT IT)" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that id: share-guide-skip is visible... COMPLETED
+  Tap on id: share-guide-skip... COMPLETED
+  Assert that "Try it now" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Take screenshot 06d-0... COMPLETED
+Swipe from (85%, 25%) to (10%, 25%) in 250 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06d-1-250ms-high... COMPLETED
+Swipe from (85%, 25%) to (10%, 25%) in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06d-2-400ms-high... COMPLETED
+Swipe from (60%, 45%) to (5%, 45%) in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06d-3-400ms-mid... COMPLETED
+Swipe from (85%, 45%) to (10%, 45%) in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06d-4-400ms-same-as-06... COMPLETED
+Swipe from (85%, 25%) to (10%, 25%) in 1500 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06d-5-1500ms-high... COMPLETED
+Swipe from (15%, 25%) to (90%, 25%) in 400 ms... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot 06d-6-400ms-right... COMPLETED
