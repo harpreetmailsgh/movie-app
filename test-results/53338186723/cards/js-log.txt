@@ -1,0 +1,8 @@
+01-02 18:43:38.362 I/ReactNativeJS( 4506): Running "main"
+01-02 18:51:05.602 I/ReactNativeJS( 5522): Running "main"
+01-02 18:57:41.770 I/ReactNativeJS( 6380): Running "main"
+01-02 19:07:06.171 I/ReactNativeJS( 7205): Running "main"
+01-02 19:13:48.996 W/ReactNativeJS( 7205): [store] persist([]) on non-empty library: 2027-01-02T19:13:48.996Z — library went from 5 movies to empty (caller: clearWatchlist)
+01-02 19:16:37.520 I/ReactNativeJS( 8013): Running "main"
+01-02 19:23:40.775 I/ReactNativeJS( 8495): Running "main"
+01-02 19:24:02.312 I/ReactNativeJS( 8973): Running "main"
