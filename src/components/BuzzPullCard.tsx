@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { BUZZ_GENRES, BuzzGenre, pullFreshFinds } from '../lib/buzz';
+import { useSheetBottom } from '../lib/sheetInset';
 
 type Pick = BuzzGenre | 'all';
 
@@ -16,6 +17,7 @@ type Pick = BuzzGenre | 'all';
  */
 export default function BuzzPullCard({ onPulled }: { onPulled: () => void }) {
   const [pick, setPick] = useState<Pick | null>(null);
+  const sheetBottom = useSheetBottom(34);
   const [busy, setBusy] = useState<string | null>(null);
   const [result, setResult] = useState<{ text: string; ok: boolean } | null>(null);
   const [picking, setPicking] = useState(false);
@@ -63,7 +65,7 @@ export default function BuzzPullCard({ onPulled }: { onPulled: () => void }) {
       <View style={styles.backdrop}>
         {/* A sibling, not a parent, so iOS still lists each genre row on its own. */}
         <Pressable style={StyleSheet.absoluteFill} onPress={() => setPicking(false)} accessibilityLabel="Close genres" />
-        <View style={styles.sheet}>
+        <View style={[styles.sheet, { paddingBottom: sheetBottom }]}>
           <Text style={styles.sheetTitle}>Pull which genre?</Text>
           <ScrollView bounces={false}>
             {options.map((o) => {
