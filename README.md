@@ -307,6 +307,9 @@ missing and how to release are in `docs/android-vs-ios.md`. In short:
   but a plain message replaces the paywall, and the Upgrade and Restore
   buttons and the purchase lines in the privacy sheet are hidden. With the
   key, the full paywall shows with Google Play wording.
+- **Small phones:** `src/lib/sheetInset.ts` keeps the last button of the
+  filter and genre sheets above Android's navigation bar; on phones under 400
+  wide, Scan with AI sits under the link field. Android only.
 - **Push on Android:** off until `google-services.json` is there at build
   time (`app.config.js`; CI writes it from the GitHub secret
   `GOOGLE_SERVICES_JSON`). Until then the app doesn't ask for notifications.

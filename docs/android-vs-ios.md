@@ -18,13 +18,15 @@ Checked against the code on January 2, 2027 (version 1.7.0).
 | Part | Where | What it does |
 |---|---|---|
 | Launch screen | `plugins/withAndroidApp.js`, `assets/android-splash-logo.png` | Film M on black. `expo-splash-screen` has no options in `app.json` on purpose: options there would change the iPhone launch screen too |
-| Always dark | `plugins/withAndroidApp.js` | Alerts, keyboard and navigation bar stay dark on a phone set to light |
+| Always dark | `plugins/withAndroidApp.js` | Alerts and the navigation bar stay dark on a phone set to light (the keyboard is the phone's own and keeps its color) |
 | `singleTop` | `plugins/withAndroidApp.js` | Google Play cancels a purchase if the buyer leaves to a bank app and the activity is `singleTask` |
 | Tablets | `plugins/withAndroidApp.js` | Keeps portrait on Android 16 |
-| Share target | `plugins/withAndroidShareTarget.js`, `plugins/android/ShareActivity.java` | Takes shared text, finds the link, reuses the open app. Text without a link shows "Only YouTube videos supported" |
+| Share target | `plugins/withAndroidShareTarget.js`, `plugins/android/ShareActivity.java` | Takes shared text, finds the link, reuses the open app. Text without a link shows "Only YouTube videos supported". It runs in its own short task, or a second share is dropped. Back after a share that opened the app goes to the Watchlist (`import.tsx`) |
 | Permissions | `app.json` `blockedPermissions` | No storage, microphone or draw-over-apps permission |
 | Notification icon | `assets/android-notification-icon.png` | White on transparent, as Android requires |
 | Text recognition | `modules/frame-ocr` | ML Kit 16.0.1 or later: older ones fail Google Play's 16 KB page rule |
+| Bottom sheets | `src/lib/sheetInset.ts` | Filter and genre sheets keep their last button above the navigation bar. iPhone spacing unchanged |
+| Add Movie on small phones | `src/app/import.tsx` `stackFetch` | Under 400 wide (or with large text) Scan with AI goes under the link field |
 | Back button | every `Modal` has `onRequestClose` | Back closes sheets. The first privacy sheet is the exception: it needs Continue |
 
 iPhone only: Sign in with Apple, the share extension, App Store purchases.

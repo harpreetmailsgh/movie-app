@@ -10,6 +10,7 @@ import {
 } from '../lib/buzz';
 import { isBuzzFixture } from '../lib/buzzFixture';
 import { useAuth } from '../lib/auth';
+import { useSheetBottom } from '../lib/sheetInset';
 import { SlideSwitch } from './DiscoverSwitch';
 
 const LISTS: { id: BuzzList; label: string }[] = [
@@ -34,6 +35,7 @@ const SECTION_H = 12;
  */
 export default function BuzzAround() {
   const { width } = useWindowDimensions();
+  const sheetBottom = useSheetBottom(34);
   const [videos, setVideos] = useState<BuzzVideo[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -213,7 +215,7 @@ export default function BuzzAround() {
       <View style={styles.backdrop}>
         {/* A sibling, not a parent, so iOS still lists each genre row on its own. */}
         <Pressable style={StyleSheet.absoluteFill} onPress={() => setPicking(false)} accessibilityLabel="Close genres" />
-        <View style={styles.sheet}>
+        <View style={[styles.sheet, { paddingBottom: sheetBottom }]}>
           <Text style={styles.sheetTitle}>Choose a genre</Text>
           <ScrollView bounces={false}>
             {BUZZ_FILTERS.map((f) => {
