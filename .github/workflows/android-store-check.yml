@@ -1,0 +1,43 @@
+# Test-only: installs the signed bundle from an earlier run (signed again with
+# a throwaway key, as Google Play does with its own) and starts it offline.
+name: Android store bundle start
+on:
+  push:
+    branches: [test/android-store-build]
+permissions: { contents: write, actions: read }
+jobs:
+  start:
+    if: contains(github.event.head_commit.message, '[start]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: aab, run-id: 53350082303, github-token: "${{ github.token }}" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - run: |
+          curl -fsSL -o bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          keytool -genkeypair -keystore t.jks -storepass android -keypass android -alias t -keyalg RSA -validity 30 -dname CN=test
+          java -jar bt.jar build-apks --bundle app.aab --output u.apks --mode=universal --ks t.jks --ks-pass pass:android --ks-key-alias t --key-pass pass:android
+          unzip -q u.apks universal.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb shell cmd connectivity airplane-mode enable; sleep 5
+            adb install universal.apk; adb logcat -c
+            adb shell am start -W -n com.harpreetmails.moviedeck/.MainActivity; sleep 40
+            adb exec-out screencap -p > start.png
+            (adb shell pidof com.harpreetmails.moviedeck && echo RUNNING || echo NOT RUNNING; echo "crashes: $(adb logcat -d | grep -c 'FATAL EXCEPTION')"; adb logcat -d | grep ReactNativeJS | head -20) > start.txt
+      - uses: actions/checkout@v4
+        with: { path: w, ref: test/android-store-build }
+      - run: |
+          cd w; cp ../start.png ../start.txt .; git config user.name github-actions; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f start.png start.txt; git commit -qm "Store bundle start picture [skip ci]"; git push -q
