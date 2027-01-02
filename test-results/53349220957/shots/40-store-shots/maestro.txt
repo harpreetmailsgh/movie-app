@@ -1,0 +1,60 @@
+Run ../shared/fresh.yaml...
+  Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+  Run flow when ".*isn't responding.*" is visible...
+  Run flow when ".*isn't responding.*" is visible... SKIPPED
+  Assert that "(Your privacy|Got it|GOT IT)" is visible... COMPLETED
+  Wait for animation to end within 5000 ms... COMPLETED
+  Run flow when "(Got it|GOT IT)" is visible...
+  Run flow when "(Got it|GOT IT)" is visible... SKIPPED
+  Assert that "Your privacy" is visible... COMPLETED
+  Wait for animation to end within 8000 ms... COMPLETED
+  Tap on "Continue"... COMPLETED
+  Assert that "Your privacy" is not visible... COMPLETED
+  Assert that id: share-guide-skip is visible... COMPLETED
+  Tap on id: share-guide-skip... COMPLETED
+  Assert that "Try it now" is not visible... COMPLETED
+  Assert that "Loading posters…" is not visible... COMPLETED
+  Assert that "Watchlist" is visible... COMPLETED
+Run ../shared/fresh.yaml... COMPLETED
+Open movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY... COMPLETED
+Assert that ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins).*" is visible... COMPLETED
+Wait for animation to end within 5000 ms... COMPLETED
+Take screenshot scan-result... COMPLETED
+Press back... COMPLETED
+Run ../shared/tab-watchlist.yaml...
+  Tap on ".*Watchlist, tab.*"... COMPLETED
+Run ../shared/tab-watchlist.yaml... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Wait for animation to end within 10000 ms... COMPLETED
+Take screenshot wl-tiles... COMPLETED
+Tap on "List view"... COMPLETED
+Wait for animation to end within 6000 ms... COMPLETED
+Take screenshot wl-list... COMPLETED
+Tap on ".*The Dark Knight.*"... COMPLETED
+Assert that "Watch trailer" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot detail... COMPLETED
+Press back... COMPLETED
+Run ../shared/tab-discover.yaml...
+  Tap on ".*Discover, tab.*"... COMPLETED
+Run ../shared/tab-discover.yaml... COMPLETED
+Assert that "Top picks from top YouTubers" is visible... COMPLETED
+Tap on "Fresh finds"... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Tap on id: buzz-genre-button... COMPLETED
+Wait for animation to end within 3000 ms... COMPLETED
+Take screenshot disc-genres... COMPLETED
+Tap on "Time travel genre"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+
+
+ Warning: Assertion is false: "NeverShown" is visible
+Take screenshot disc-timetravel... COMPLETED
+Tap on "Trending"... COMPLETED
+Assert that "Finding what's trending…" is not visible... COMPLETED
+Tap on "Tiles view"... COMPLETED
+Assert that (Optional) "NeverShown" is visible... WARNED
+
+
+ Warning: Assertion is false: "NeverShown" is visible
+Take screenshot trend-tiles... COMPLETED

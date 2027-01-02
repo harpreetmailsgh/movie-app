@@ -1,0 +1,10 @@
+BUILD+INSTALL: PASS (adb install exit 0)
+01-launch-first-run: FAIL (69s) Scrolling DOWN until "Delete anytime" is visible with speed 20, visibility percentage 30%, timeout 30000 ms, with centering disabled... FAILED - `waitToSettleTimeoutMs`: current = Not defined → Set this value (e.g., 500ms) if your UI updates frequently between scrolls 
+CRASHES (FATAL EXCEPTION in logcat): 0
+ANRs for com.harpreetmails.moviedeck: 0
+React Native JS error lines: 0
+9
+Android SDK built for x86_64
+Physical size: 1080x1920
+    versionCode=1 minSdk=24 targetSdk=36
+    versionName=1.7.0
