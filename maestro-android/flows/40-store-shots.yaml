@@ -1,0 +1,56 @@
+# The Google Play pictures: same screens as the approved iPhone set.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- openLink: "movierecommender://import?sharedUrl=https%3A%2F%2Fyoutube.com%2Fshorts%2FenuG-w5gIKY"
+- extendedWaitUntil:
+    visible: ".*(AI found .*|Could not fetch any movie|read that|up to 5 mins).*"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: scan-result
+- runFlow: ../shared/tab-watchlist.yaml
+- tapOn: "Tiles view"
+- waitForAnimationToEnd:
+    timeout: 10000
+- takeScreenshot: wl-tiles
+- tapOn: "List view"
+- waitForAnimationToEnd:
+    timeout: 6000
+- takeScreenshot: wl-list
+- tapOn: ".*The Dark Knight.*"
+- extendedWaitUntil:
+    visible: "Watch trailer"
+    timeout: 15000
+- waitForAnimationToEnd:
+    timeout: 8000
+- takeScreenshot: detail
+- back
+- runFlow: ../shared/tab-discover.yaml
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 60000
+- tapOn: "Fresh finds"
+- waitForAnimationToEnd:
+    timeout: 8000
+- tapOn:
+    id: "buzz-genre-button"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: disc-genres
+- tapOn: "Time travel genre"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 15000
+    optional: true
+- takeScreenshot: disc-timetravel
+- tapOn: "Trending"
+- extendedWaitUntil:
+    notVisible: "Finding what's trending…"
+    timeout: 90000
+- tapOn: "Tiles view"
+- extendedWaitUntil:
+    visible: "NeverShown"
+    timeout: 15000
+    optional: true
+- takeScreenshot: trend-tiles
