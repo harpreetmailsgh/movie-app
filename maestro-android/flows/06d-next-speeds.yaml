@@ -1,0 +1,24 @@
+# "Next" by swiping left at different speeds and heights; every one must move
+# on to another movie. The app logs what it saw as [swipe] lines.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- takeScreenshot: 06d-0
+- swipe: { start: "85%, 25%", end: "10%, 25%", duration: 250 }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 06d-1-250ms-high
+- swipe: { start: "85%, 25%", end: "10%, 25%", duration: 400 }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 06d-2-400ms-high
+- swipe: { start: "60%, 45%", end: "5%, 45%", duration: 400 }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 06d-3-400ms-mid
+- swipe: { start: "85%, 45%", end: "10%, 45%", duration: 400 }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 06d-4-400ms-same-as-06
+- swipe: { start: "85%, 25%", end: "10%, 25%", duration: 1500 }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 06d-5-1500ms-high
+- swipe: { start: "15%, 25%", end: "90%, 25%", duration: 400 }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: 06d-6-400ms-right

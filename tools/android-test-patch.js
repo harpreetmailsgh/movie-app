@@ -12,3 +12,15 @@ if (process.argv[2] === 'store') {
   if (!t.includes(a)) process.exit(1);
   fs.writeFileSync(f, t.replace(a, 'export const PRO_ON_SALE = true;'));
 }
+
+// Swipe log: what the card's own gesture code sees.
+{
+  const fs = require('fs'); const f = 'src/components/SwipeDeck.tsx'; let s = fs.readFileSync(f, 'utf8');
+  const add = (a, b) => { if (s.split(a).length !== 2) throw new Error('swipe log: ' + a); s = s.replace(a, a + b); };
+  add('onPanResponderGrant: () => {', "\n        console.log('[swipe] grant'); moves.n = 0;");
+  add('onPanResponderMove: (_, g) => {', '\n        moves.n += 1;');
+  add('onPanResponderRelease: (_, g) => {', "\n        console.log('[swipe] release', Math.round(g.dx), Math.round(g.dy), 'moves', moves.n);");
+  add('onPanResponderTerminate: () => {', "\n        console.log('[swipe] terminate, moves', moves.n);");
+  s = s.replace('export default function SwipeDeck', 'const moves = { n: 0 };\nexport default function SwipeDeck');
+  fs.writeFileSync(f, s);
+}
