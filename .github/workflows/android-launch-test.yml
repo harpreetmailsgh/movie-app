@@ -140,7 +140,7 @@ jobs:
         run: |
           sudo apt-get install -y -q pngquant >/dev/null 2>&1 || true
           bash tools/save-results.sh "$GITHUB_RUN_ID" "${{ matrix.shard }}" test-results; D=out
-          find "$D" -name "*.png" -exec pngquant --force --ext .png --quality 40-70 {} \; 2>/dev/null || true
+          find "$D" -name "*.png" ! -path '*40-store*' -exec pngquant --force --ext .png --quality 40-70 {} \; 2>/dev/null || true
           git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf /tmp/w; git fetch -q --depth 1 origin test/android-launch; git worktree add -q /tmp/w FETCH_HEAD; mkdir -p /tmp/w/test-results; cp -r out/* /tmp/w/test-results/
           cd /tmp/w; git checkout -q -b r; git add -f test-results; git commit -q -m "Android results $GITHUB_RUN_ID ${{ matrix.shard }} [skip ci]" || exit 0
