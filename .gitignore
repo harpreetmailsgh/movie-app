@@ -42,3 +42,6 @@ yarn-error.*
 
 # One-off CI probe output
 test-results/
+
+# Firebase (Android push), written by CI from a secret
+google-services.json

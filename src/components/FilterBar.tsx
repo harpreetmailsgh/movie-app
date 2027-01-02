@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, Pressable, ScrollView, Modal, StyleSheet } from 'react-native';
 import { ALL_GENRES } from '../lib/genres';
+import { useSheetBottom } from '../lib/sheetInset';
 
 export interface FilterValues {
   type: string | null;
@@ -79,6 +80,7 @@ export default function FilterBar({
   values: FilterValues;
   onChange: (v: FilterValues) => void;
 }) {
+  const sheetBottom = useSheetBottom(28);
   const [openKey, setOpenKey] = useState<keyof FilterValues | null>(null);
   const openDef = SHEETS.find((s) => s.key === openKey) ?? null;
 
@@ -128,11 +130,11 @@ export default function FilterBar({
         )}
       </ScrollView>
 
-      <Modal visible={openDef !== null} transparent animationType="slide">
+      <Modal visible={openDef !== null} transparent animationType="slide" onRequestClose={() => setOpenKey(null)}>
         <View style={styles.backdrop}>
           <Pressable style={styles.dismiss} onPress={() => setOpenKey(null)} />
           {openDef && (
-            <View style={styles.sheet}>
+            <View style={[styles.sheet, { paddingBottom: sheetBottom }]}>
               <View style={styles.sheetHead}>
                 <Text style={styles.sheetTitle}>{openDef.title}</Text>
                 <Pressable onPress={() => clearSheet(openDef)} hitSlop={8}>

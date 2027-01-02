@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.widget.Toast;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -37,8 +38,13 @@ public class ShareActivity extends Activity {
         Intent.ACTION_VIEW,
         Uri.parse("movierecommender://import?sharedUrl=" + Uri.encode(url))
       );
-      view.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+      // Only this app, never another one that registers the same link type.
+      view.setPackage(getPackageName());
+      // Reuse the open app (MainActivity is singleTop) instead of a second copy.
+      view.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
       startActivity(view);
+    } else {
+      Toast.makeText(this, "Only YouTube videos supported", Toast.LENGTH_LONG).show();
     }
     finish();
   }
