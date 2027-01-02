@@ -16,7 +16,7 @@ jobs:
       - run: |
           sudo apt-get install -y -q pngquant >/dev/null 2>&1 || true
           for d in raw/res-*/; do s=$(basename $d); s=${s#res-}; case $s in check-*) ;; *) bash tools/save-results.sh $RUN $s $d;; esac; done
-          find out -name "*.png" -print0 | xargs -0 -P4 -n20 pngquant --force --ext .png --quality 40-70 2>/dev/null || true
+          find out -name "*.png" ! -path '*40-store*' -print0 | xargs -0 -P4 -n20 pngquant --force --ext .png --quality 40-70 2>/dev/null || true
           mkdir -p test-results; cp -r out/* test-results/
           git config user.name "github-actions"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f test-results; git commit -q -m "Android results $RUN [skip ci]" || exit 0
