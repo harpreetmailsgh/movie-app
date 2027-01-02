@@ -1,0 +1,34 @@
+Running on test
+ > Flow 01-launch-first-run
+Launch app "com.harpreetmails.moviedeck" with clear state... COMPLETED
+Assert that "Your privacy" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 01a-privacy-sheet... COMPLETED
+Assert that ".*Apple.*" is not visible... COMPLETED
+Scrolling DOWN until "Delete anytime" is visible with speed 20, visibility percentage 30%, timeout 30000 ms, with centering disabled... COMPLETED
+Assert that ".*Apple.*" is not visible... COMPLETED
+Take screenshot 01a2-privacy-sheet-end... COMPLETED
+Tap on "Continue"... COMPLETED
+Assert that id: share-guide-skip is visible... COMPLETED
+Take screenshot 01c-guide-1... COMPLETED
+Take screenshot 01c-guide-2... COMPLETED
+Take screenshot 01c-guide-3... COMPLETED
+Take screenshot 01c-guide-4... COMPLETED
+Take screenshot 01c-guide-5... COMPLETED
+Take screenshot 01c-guide-6... COMPLETED
+Assert that "music playing=true moved=true muted=false loop=true" is visible... COMPLETED
+Tap on id: share-guide-mute... COMPLETED
+Assert that "music playing=true moved=true muted=true loop=true" is visible... COMPLETED
+Tap on id: share-guide-help-open... COMPLETED
+Take screenshot 01d-guide-help... COMPLETED
+Tap on id: share-guide-help-close... COMPLETED
+Tap on id: share-guide-skip... COMPLETED
+Assert that "Loading posters…" is not visible... COMPLETED
+Assert that "The Shawshank Redemption" is visible... COMPLETED
+Wait for animation to end within 8000 ms... COMPLETED
+Take screenshot 01b-watchlist-cards... COMPLETED
+Stop com.harpreetmails.moviedeck... COMPLETED
+Launch app "com.harpreetmails.moviedeck"... COMPLETED
+Assert that ".*Watchlist, tab.*" is visible... COMPLETED
+Assert that "Your privacy" is not visible... COMPLETED
+Assert that "Try it now" is not visible... COMPLETED
