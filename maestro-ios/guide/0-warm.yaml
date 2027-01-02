@@ -1,0 +1,10 @@
+# Starts the test driver once, so the first real flow doesn't time out.
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 300000

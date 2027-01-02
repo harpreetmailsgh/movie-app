@@ -1,0 +1,19 @@
+# New install, reads the full policy first: the guide waits until they leave it.
+appId: com.harpreetmails.moviedeck
+---
+- launchApp:
+    clearState: true
+    permissions:
+      notifications: allow
+- extendedWaitUntil:
+    visible: "Your privacy"
+    timeout: 300000
+- scrollUntilVisible:
+    element: ".*full.*policy.*"
+    direction: DOWN
+    timeout: 60000
+- tapOn: ".*full.*policy.*"
+- waitForAnimationToEnd:
+    timeout: 6000
+- assertNotVisible: "Try it now"
+- takeScreenshot: policy-open

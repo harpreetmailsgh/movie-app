@@ -1,0 +1,71 @@
+# Discover Save all result dialog (Dec 29), with the runner-only fixture
+# videos (EXPO_PUBLIC_BUZZ_FIXTURE=1): saved, then already in the list.
+appId: com.harpreetmails.moviedeck
+---
+- runFlow: ../shared/fresh.yaml
+- tapOn: ".*Discover, tab.*"
+- extendedWaitUntil:
+    visible: "Top picks from top YouTubers"
+    timeout: 80000
+- takeScreenshot: 20-discover
+- tapOn:
+    id: "buzz-genre-button"
+- tapOn: "Horror genre"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 21-discover-horror
+- scrollUntilVisible:
+    element: "Play 5 horror movies that ruined my sleep"
+    timeout: 60000
+- tapOn: "Play 5 horror movies that ruined my sleep"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 21b-after-play-tap
+- runFlow:
+    when:
+      notVisible: ".*Save all movies.*"
+    commands:
+      - tapOn:
+          point: "26%,40%"
+      - waitForAnimationToEnd:
+          timeout: 5000
+- extendedWaitUntil:
+    visible: ".*Save all movies.*"
+    timeout: 120000
+- takeScreenshot: 21c-player
+- tapOn: ".*Save all movies.*"
+# Fixed code: the dialog comes first, with nothing on top of it.
+- extendedWaitUntil:
+    visible: "Scan complete"
+    timeout: 240000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 22-dialog-saved
+- assertNotVisible: "Not Now"
+- tapOn:
+    id: "buzz-save-ok"
+# The rating request (5th saved movie) comes only after OK.
+# iOS decides whether its rating sheet shows (it often doesn't), so only
+# get past it when it is there.
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: 22b-after-ok
+- runFlow:
+    when:
+      visible: "Not Now"
+    commands:
+      - tapOn: "Not Now"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    point: "50%,58%"
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 23-after-ok
+- tapOn: ".*Save all movies.*"
+- extendedWaitUntil:
+    visible: ".*already in your watchlist.*"
+    timeout: 120000
+- waitForAnimationToEnd:
+    timeout: 3000
+- takeScreenshot: 24-dialog-already

@@ -1,0 +1,111 @@
+# Test-only (branch test/android-launch-ios, never merged): builds the share guide
+# for the iOS Simulator on GitHub macOS runners (no Expo credits), then runs
+# maestro-ios on a normal iPhone, an iPhone SE and an iPad at the same time.
+# Results go to test-results/ on this branch.
+# Put [only: name] in the commit message to run one of: main pro se ipad
+name: iPhone check for the Android work
+on:
+  push:
+    branches: [test/android-launch-ios]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the newest Xcode
+        run: |
+          ls -d /Applications/Xcode_*.app; X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1); echo "$X"; sudo xcode-select -s "$X"; xcodebuild -version; swift --version
+      - name: Native app cache (the JS is always rebuilt)
+        id: appcache
+        uses: actions/cache@v4
+        with:
+          path: app.app
+          key: guide-native3-${{ hashFiles('app.json', 'package-lock.json', 'modules/**', 'plugins/**', 'patches/**', 'index.share.js') }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Keys, updates off (runner only)
+        run: |
+          printf 'EXPO_PUBLIC_SUPABASE_URL=%s\nEXPO_PUBLIC_SUPABASE_ANON_KEY=%s\nEXPO_PUBLIC_TMDB_API_KEY=%s\nEXPO_PUBLIC_GEMINI_API_KEY=%s\nEXPO_PUBLIC_TEST_ACCOUNT=1\nEXPO_PUBLIC_BUZZ_FIXTURE=1\n' \
+            "${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}" "${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}" \
+            "${{ secrets.EXPO_PUBLIC_TMDB_API_KEY }}" "${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}" > .env.production
+          node -e "const f='app.json';const j=JSON.parse(require('fs').readFileSync(f));j.expo.updates=Object.assign({},j.expo.updates,{enabled:false});require('fs').writeFileSync(f,JSON.stringify(j,null,2));"
+      - name: Native build (only when no cached app)
+        if: steps.appcache.outputs.cache-hit != 'true'
+        env:
+          NODE_ENV: production
+        run: |
+          npx expo prebuild --platform ios --clean
+          cd ios; WS=$(ls -d *.xcworkspace | head -1); SCHEME=$(basename "$WS" .xcworkspace); set -o pipefail
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build > ../xcodebuild.log 2>&1 || { grep -nE "error:|The following build commands failed|\*\* BUILD" ../xcodebuild.log | head -40; exit 1; }
+          cp -R "build/Build/Products/Release-iphonesimulator/$SCHEME.app" ../app.app; lipo -info ../app.app/$SCHEME
+      - name: Info.plist, no microphone text, no background audio
+        run: plutil -p app.app/Info.plist | grep -i -E "microphone|BackgroundModes" -A3 || echo "none OK"
+      - name: JS bundles (main, Pro pictures, Android steps, App Store 1.6.33)
+        env:
+          NODE_ENV: production
+        run: |
+          B() { npx expo export:embed --platform ios --dev false --minify true --reset-cache --bundle-output "$1.app/main.jsbundle" --assets-dest "$1.app" > "$1.log" 2>&1 || { tail -20 "$1.log"; exit 1; }; echo "$1 bundled"; }
+          for x in main pro; do cp -R app.app $x.app; done
+          node tools/guide-test-patch.js; B main
+          git checkout src; node tools/pro-screens-patch.js
+          node -e "const f='src/app/(tabs)/settings.tsx',fs=require('fs');let s=fs.readFileSync(f,'utf8');const a='{isBuzzAdmin(session) && (';if(!s.includes(a))process.exit(1);fs.writeFileSync(f,s.replace(a,'{(isBuzzAdmin(session) || true) && ('))"; B pro
+          git checkout src
+      - name: Pack
+        run: tar -czf apps.tgz main.app pro.app; ls -la apps.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apps
+          path: apps.tgz
+          retention-days: 3
+      - name: Save build errors
+        if: failure()
+        run: |
+          D="test-results/share-guide-${{ github.run_id }}"; mkdir -p "$D"; grep -E "error:|The following build commands failed" -A3 xcodebuild.log | head -120 > "$D/xcode-errors.txt" || true
+          git stash -q || true; git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -f "$D"; git commit -q -m "Share guide build errors ${{ github.run_id }} [skip ci]" && git pull -q --rebase origin test/android-launch-ios && git push -q origin HEAD:test/android-launch-ios || true
+  test:
+    needs: build
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [main, first, pro, ipad]
+        mac: [macos-15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apps
+      - name: Install Maestro
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1); sudo xcode-select -s "$X"
+          tar -xzf apps.tgz; curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+      - name: Run
+        env:
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: "600000"
+          SHARD: ${{ matrix.shard }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          case "$MSG" in *"[only: "*) case "$MSG" in *"[only: "*"$SHARD"*"]"*) ;; *) echo skipped; exit 0;; esac;; esac
+          bash tools/guide-run.sh "$SHARD"
+      - name: Save results to the branch
+        if: always()
+        run: |
+          D="test-results/share-guide-${{ github.run_id }}"; mkdir -p "$D"
+          [ -d ios-results ] && rsync -a --include='*/' --include='*.png' --include='*.txt' --exclude='*' ios-results/ "$D/"
+          find "$D" -name '*.png' -path '*/debug/*' ! -path '*/takeScreenshot/*' -delete 2>/dev/null || true
+          tail -200 /tmp/applog.txt > "$D/app-errors-${{ matrix.shard }}.txt" 2>/dev/null || true
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add -f "$D"; git commit -q -m "Share guide results ${{ github.run_id }} ${{ matrix.shard }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin test/android-launch-ios && git push -q origin HEAD:test/android-launch-ios && break; sleep $((RANDOM % 8 + 3)); done

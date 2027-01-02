@@ -1,0 +1,29 @@
+# The new app installed over the old one: nothing interrupts.
+appId: com.harpreetmails.moviedeck
+---
+- launchApp
+- extendedWaitUntil:
+    visible: ".*Watchlist, tab.*"
+    timeout: 300000
+- waitForAnimationToEnd:
+    timeout: 8000
+- assertNotVisible: "Your privacy"
+- assertNotVisible: "Try it now"
+- takeScreenshot: updated-watchlist
+- tapOn: ".*Settings, tab.*"
+- extendedWaitUntil:
+    visible: ".*Current Plan.*"
+    timeout: 80000
+- scrollUntilVisible:
+    element:
+      id: "settings-share-guide"
+    direction: DOWN
+    timeout: 80000
+- tapOn:
+    id: "settings-share-guide"
+- extendedWaitUntil:
+    visible: "Try it now"
+    timeout: 40000
+- takeScreenshot: updated-guide-from-settings
+- tapOn:
+    id: "share-guide-skip"
